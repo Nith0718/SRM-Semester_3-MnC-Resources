@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centum Compendium — Probability &amp; Stochastic Processes</title>
+<script>
+MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, chtml: { scale: 0.96 } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<style>
+:root{
+  --ink:#1c2434; --soft:#5b6478; --line:#e5e9f2; --bg:#f6f8fc; --card:#ffffff;
+  --acc:#4338ca; --accsoft:#eef2ff; --gold:#b45309; --goldbg:#fffbeb; --goldline:#f3d9a4;
+  --green:#15803d; --greenbg:#f2fbf5; --greenline:#cdeed9;
+  --red:#b91c1c; --redbg:#fef2f2; --redline:#f5cdcd;
+  --teal:#0e7490; --tealbg:#effafc;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.62; font-size:16.5px; padding-bottom:80px;}
+.wrap{max-width:880px; margin:0 auto; padding:0 22px;}
+header{background:linear-gradient(135deg,#312e81,#4338ca 55%,#6d28d9); color:#fff; padding:52px 0 44px; margin-bottom:34px;}
+header h1{font-family:Georgia,"Times New Roman",serif; font-size:2.15rem; line-height:1.25; font-weight:700;}
+header p{margin-top:12px; color:#e0e7ff; max-width:660px; font-size:1.02rem;}
+.chips{margin-top:20px; display:flex; flex-wrap:wrap; gap:7px;}
+.chips a{color:#fff; text-decoration:none; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); padding:4px 12px; border-radius:999px; font-size:.83rem; transition:background .15s;}
+.chips a:hover{background:rgba(255,255,255,.26);}
+section{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:30px 32px; margin-bottom:26px; box-shadow:0 1px 3px rgba(28,36,52,.05);}
+h2{font-family:Georgia,serif; font-size:1.55rem; color:var(--acc); margin-bottom:4px;}
+h2 .no{color:#a5b4fc; font-size:1rem; vertical-align:middle; margin-right:6px; letter-spacing:.06em;}
+.sub{color:var(--soft); font-size:.95rem; margin-bottom:18px;}
+h3{font-size:1.12rem; margin:26px 0 10px; color:var(--ink);}
+p{margin:10px 0;}
+b{color:#111827;}
+.box{border-radius:12px; padding:14px 18px; margin:16px 0; border:1px solid;}
+.def{background:var(--accsoft); border-color:#c7d2fe; border-radius:12px; padding:14px 18px; margin:16px 0; border:1px solid #c7d2fe;}
+.def .tag{color:var(--acc);}
+.formula{background:var(--goldbg); border:1px solid var(--goldline); border-radius:12px; padding:14px 18px; margin:16px 0;}
+.formula .tag{color:var(--gold);}
+.plain{background:#f8fafc; border:1px solid #dbe1ec; border-radius:12px; padding:14px 18px; margin:16px 0;}
+.plain .tag{color:var(--soft);}
+.trap{background:var(--redbg); border:1px solid var(--redline); border-radius:12px; padding:14px 18px; margin:16px 0;}
+.trap .tag{color:var(--red);}
+.tag{display:block; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px;}
+.ex{background:var(--greenbg); border:1px solid var(--greenline); border-radius:14px; padding:18px 20px; margin:20px 0;}
+.ex .qh{display:flex; align-items:baseline; gap:10px; margin-bottom:8px;}
+.ex .qn{background:var(--green); color:#fff; font-weight:700; font-size:.8rem; padding:3px 11px; border-radius:999px; white-space:nowrap;}
+.ex .qt{font-weight:600;}
+.ex .step{margin:8px 0;}
+.ans{background:#fff; border:2px solid var(--green); border-radius:10px; padding:9px 15px; margin-top:12px; font-weight:600; display:inline-block;}
+.ans::before{content:"Answer  "; color:var(--green); font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; display:block;}
+figure{margin:20px 0; text-align:center;}
+figure svg{max-width:100%; height:auto;}
+figcaption{font-size:.85rem; color:var(--soft); margin-top:6px;}
+table{border-collapse:collapse; margin:14px auto; width:auto; font-size:.95rem;}
+th,td{border:1px solid var(--line); padding:7px 13px; text-align:center;}
+th{background:var(--accsoft); color:var(--acc); font-weight:700;}
+tbody tr:nth-child(even){background:#fafbfe;}
+.scroll{overflow-x:auto;}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr;}}
+.mini{font-size:.9rem; color:var(--soft);}
+ul.tick{list-style:none; margin:8px 0;}
+ul.tick li{padding-left:26px; position:relative; margin:7px 0;}
+ul.tick li::before{content:"✔"; position:absolute; left:2px; color:var(--green); font-weight:700;}
+ul.x li::before{content:"✘"; color:var(--red);}
+ol{margin:8px 0 8px 22px;}
+ol li{margin:6px 0;}
+.pill{display:inline-block; background:var(--tealbg); color:var(--teal); border:1px solid #bae6fd; border-radius:8px; padding:1px 9px; font-size:.83rem; font-weight:600;}
+.partbar{background:linear-gradient(135deg,#312e81,#6d28d9); color:#fff; border-radius:14px; padding:16px 24px; margin:34px 0 20px; font-family:Georgia,serif; font-size:1.3rem; font-weight:700;}
+.partbar small{display:block; font-family:"Segoe UI",system-ui,sans-serif; font-size:.85rem; font-weight:400; color:#e0e7ff; margin-top:3px;}
+.yt{display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0;}
+.yt .n{background:#dc2626; color:#fff; font-weight:800; border-radius:8px; padding:2px 10px; font-size:.85rem; white-space:nowrap;}
+.yt a{color:var(--acc); font-weight:600; text-decoration:none;}
+.yt a:hover{text-decoration:underline;}
+.yt .why{color:var(--soft); font-size:.88rem; margin-top:2px;}
+footer{text-align:center; color:var(--soft); font-size:.85rem; margin-top:30px;}
+@media print{ body{background:#fff;} section{box-shadow:none; break-inside:avoid-page;} header{background:#312e81;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>The Centum Compendium<br>Probability &amp; Stochastic Processes</h1>
+    <p>Units 1 &amp; 2 of 21MAB203T rebuilt from zero for a non-math-major: every definition in plain words, all 48 classwork questions solved and corrected, 5 extra exam-pattern problems, the derivations papers ask for, a mock 50-mark test, and a video path for doubts. One focused read ≈ 4–6 hours; finish with the mock and you're at 90%+.</p>
+    <div class="chips">
+      <a href="#f1">1&nbsp;Experiments</a><a href="#f2">2&nbsp;Events</a><a href="#f3">3&nbsp;Probability</a><a href="#f4">4&nbsp;Random&nbsp;Variables</a><a href="#f5">5&nbsp;CDF</a><a href="#f6">6&nbsp;PMF</a><a href="#f7">7&nbsp;PDF</a><a href="#f8">8&nbsp;Expectation</a><a href="#f9">9&nbsp;Variance</a><a href="#f10">10&nbsp;Moments</a><a href="#d1">11&nbsp;Bernoulli</a><a href="#d2">12&nbsp;Binomial</a><a href="#d3">13&nbsp;Poisson</a><a href="#d4">14&nbsp;Exponential</a><a href="#d5">15&nbsp;Normal</a><a href="#d6">16&nbsp;Uniform</a><a href="#d7">17&nbsp;Functions&nbsp;of&nbsp;a&nbsp;RV</a><a href="#j1">18&nbsp;Joint&nbsp;Discrete</a><a href="#j2">19&nbsp;Joint&nbsp;Continuous</a><a href="#j3">20&nbsp;Cov&nbsp;&amp;&nbsp;Correlation</a><a href="#j4">21&nbsp;Conditional&nbsp;E</a><a href="#j5">22&nbsp;Transformations</a><a href="#sheet">★&nbsp;Formula&nbsp;Sheet</a><a href="#traps">⚠&nbsp;Traps</a><a href="#mock">✍&nbsp;Mock&nbsp;Test</a><a href="#yt">▶&nbsp;Video&nbsp;Path</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="partbar">Unit 1 &mdash; Foundations <small>Experiments &rarr; Probability &rarr; Random Variables &rarr; CDF / PMF / PDF &rarr; Expectation &rarr; Variance &rarr; Moments</small></div>
+
+<!-- ============ F1. EXPERIMENTS ============ -->
+<section id="f1">
+  <h2><span class="no">1</span>Random Experiments &amp; Sample Spaces</h2>
+  <p class="sub">Where probability begins: experiments whose outcome you cannot predict.</p>
+
+  <p>An <b>experiment</b> is any process that produces an outcome. Two kinds:</p>
+  <figure>
+  <svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13.5">
+    <rect x="270" y="10" width="160" height="36" rx="9" fill="#4338ca"/>
+    <text x="350" y="33" fill="#fff" text-anchor="middle" font-weight="700">EXPERIMENT</text>
+    <line x1="350" y1="46" x2="175" y2="80" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="350" y1="46" x2="525" y2="80" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="55" y="80" width="240" height="40" rx="9" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="175" y="99" fill="#4338ca" text-anchor="middle" font-weight="700">Deterministic</text>
+    <text x="175" y="114" fill="#5b6478" text-anchor="middle" font-size="12">unique outcome — no surprise</text>
+    <rect x="405" y="80" width="240" height="40" rx="9" fill="#fffbeb" stroke="#b45309"/>
+    <text x="525" y="99" fill="#b45309" text-anchor="middle" font-weight="700">Non-deterministic = Random</text>
+    <text x="525" y="114" fill="#5b6478" text-anchor="middle" font-size="12">non-unique outcome — surprise!</text>
+    <text x="175" y="145" text-anchor="middle" fill="#1c2434" font-size="12.5">Ex(1): f(x) = x²   Ex(2): PV = const</text>
+    <text x="525" y="145" text-anchor="middle" fill="#1c2434" font-size="12.5">Ex(1): tossing a coin = {H, T}</text>
+    <text x="525" y="163" text-anchor="middle" fill="#1c2434" font-size="12.5">Ex(2): rolling a die = {1, 2, …, 6}</text>
+    <text x="175" y="163" text-anchor="middle" fill="#5b6478" font-size="12">(same input → same answer, always)</text>
+  </svg>
+  <figcaption>Probability only cares about the right branch.</figcaption>
+  </figure>
+
+  <div class="def"><span class="tag">Definition — Sample Space (S)</span>
+    The set of <b>all possible outcomes</b> of a random experiment. Denoted \(\Omega\) or \(S\).
+    Ex.: tossing a coin, \(S=\{H,T\}\).
+  </div>
+
+  <h3>1.1 Two types of "infinite" (needed to classify sample spaces)</h3>
+  <ul class="tick">
+    <li><b>Countably infinite</b> — you can list the elements one-by-one: \(\mathbb{N}=\{1,2,3,\dots\}\) <i>has a start "1"</i>; also \(\mathbb{Z}\), \(\mathbb{Q}\).</li>
+    <li><b>Uncountably infinite</b> — no list possible: \(\mathbb{R}\), any interval \([a,b]\) — <i>neither a start nor an end</i> inside; between any two values live infinitely many more.</li>
+  </ul>
+  <p class="mini">Notes' example: \(S=\{(x,y): x^2+y^2\le 1\}\) (all points of a disc) → uncountably infinite.</p>
+
+  <div class="formula"><span class="tag">Two types of sample space</span>
+    ① <b>Discrete</b> — finite or countably infinite (coin, dice, counts).<br>
+    ② <b>Continuous</b> — uncountably infinite (heights, times, lengths).
+  </div>
+</section>
+
+<!-- ============ F2. EVENTS ============ -->
+<section id="f2">
+  <h2><span class="no">2</span>Events</h2>
+  <p class="sub">The things we compute probabilities of.</p>
+
+  <div class="def"><span class="tag">Definition — Event</span>
+    A <b>subset of the sample space</b>: \(A\subseteq S\). "The thing happened" = "the outcome landed inside A".
+  </div>
+
+  <p><b>Ex. (from the notes):</b> toss a coin, \(S=\{H,T\}\). All possible events:
+  \(\varphi,\ \{H\},\ \{T\},\ \{H,T\}\) — that's \(2^2 = 4\); in general a sample space with \(n\) outcomes has \(\boxed{2^n}\) possible events.</p>
+  <ul class="tick">
+    <li>\(\varphi\) (empty set) = the <b>impossible event</b> — can never happen.</li>
+    <li>\(S\) itself = the <b>sure event</b> — always happens.</li>
+  </ul>
+
+  <div class="grid2">
+    <div class="plain"><span class="tag">Mutually exclusive (disjoint) events</span>
+      \(A\cap B=\varphi\) — they can't happen together (no common outcome). E.g. "die shows 1" and "die shows 6".
+    </div>
+    <div class="plain"><span class="tag">Exhaustive events</span>
+      \(A\cup B=S\) — together they cover everything; at least one of them must happen.
+    </div>
+  </div>
+</section>
+
+<!-- ============ F3. PROBABILITY ============ -->
+<section id="f3">
+  <h2><span class="no">3</span>Probability</h2>
+  <p class="sub">Why probability? To quantify the chances of possible outcomes.</p>
+
+  <div class="def"><span class="tag">Definition — Probability (equally likely outcomes)</span>
+    For \(A\subseteq S\):
+    \[P(A)=\frac{|A|}{|S|}=\frac{\text{outcomes in }A}{\text{all outcomes}}\]
+    E.g. die, "even number": \(P=\frac{|\{2,4,6\}|}{|\{1,\dots,6\}|}=\frac36=\frac12\).
+  </div>
+
+  <div class="formula"><span class="tag">The five properties (memorise)</span>
+    ① \(0\le P(A)\le 1\)&emsp;
+    ② \(P(A^c)=1-P(A)\) (complement — "not A")&emsp;
+    ③ \(P(\varphi)=0\)&emsp;
+    ④ \(P(S)=1\)<br>
+    ⑤ \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\); for <b>disjoint</b> events \(P(A\cap B)=0\), so it's just the sum.
+  </div>
+
+  <div class="def"><span class="tag">Conditional probability</span>
+    \[P(A\mid B)=\frac{P(A\cap B)}{P(B)}\]
+    "Probability of A, <b>given</b> B already happened." Intuition: shrink the world to \(B\), then ask how much of it is also \(A\).
+  </div>
+
+  <div class="def"><span class="tag">Independent events</span>
+    If \(P(A\mid B)=P(A)\) — knowing B tells you nothing about A — then A and B are <b>independent</b>. Equivalent form: \(P(A\cap B)=P(A)\,P(B)\).
+  </div>
+
+  <div class="plain"><span class="tag">Counting tool used everywhere — nCx</span>
+    \(\binom{n}{x}\) (read "n choose x") = number of ways to pick x things from n, order not mattering.
+    \[\binom{n}{x}=\frac{n!}{x!\,(n-x)!}\qquad e.g.\ \binom52=\frac{5\cdot4}{2\cdot1}=10,\quad \binom{10}{7}=120\]
+    Facts: \(\binom nx=\binom{n}{n-x}\) (so \(\binom64=\binom62=15\)); \(\binom n0=\binom nn=1\).
+  </div>
+</section>
+
+<!-- ============ F4. RANDOM VARIABLES ============ -->
+<section id="f4">
+  <h2><span class="no">4</span>Random Variables</h2>
+  <p class="sub">Turning outcomes into numbers — so we can do maths on randomness.</p>
+
+  <div class="def"><span class="tag">Definition — Random Variable (r.v.)</span>
+    \[X: S\to\mathbb{R}\]
+    A random variable is a <b>function which converts each element of the sample space into a real number</b>.
+  </div>
+
+  <figure>
+  <svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+    <rect x="60" y="30" width="180" height="170" rx="16" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="150" y="22" text-anchor="middle" fill="#4338ca" font-weight="700" font-size="13">S (outcomes)</text>
+    <rect x="470" y="30" width="160" height="170" rx="16" fill="#f2fbf5" stroke="#16a34a"/>
+    <text x="550" y="22" text-anchor="middle" fill="#15803d" font-weight="700" font-size="13">ℝ (numbers)</text>
+    <text x="150" y="68" text-anchor="middle">HH</text><text x="150" y="108" text-anchor="middle">HT</text>
+    <text x="150" y="148" text-anchor="middle">TH</text><text x="150" y="188" text-anchor="middle">TT</text>
+    <text x="550" y="78" text-anchor="middle" font-weight="700">2</text>
+    <text x="550" y="128" text-anchor="middle" font-weight="700">1</text>
+    <text x="550" y="178" text-anchor="middle" font-weight="700">0</text>
+    <g stroke="#94a3b8" stroke-width="1.8" fill="none">
+      <path d="M175,64 C330,64 380,74 528,74"/>
+      <path d="M175,104 C330,104 380,120 528,124"/>
+      <path d="M175,144 C330,144 380,130 528,127"/>
+      <path d="M175,184 C330,184 380,174 528,174"/>
+    </g>
+    <text x="350" y="215" text-anchor="middle" fill="#4338ca" font-weight="700">X = number of heads</text>
+  </svg>
+  <figcaption>One rule, every outcome gets a number. Different rules = different random variables on the same S.</figcaption>
+  </figure>
+
+  <p><b>The notes' three examples:</b></p>
+  <ol>
+    <li><b>Tossing a coin</b>, \(S=\{H,T\}\): \(X=1\) if H, \(0\) if T → \(X\in\{1,0\}\).</li>
+    <li><b>Rolling a die</b>, \(S=\{1,\dots,6\}\): \(X=2\) if an even number occurs, \(1\) if odd; <i>or</i> \(X=1,2,3\) according as the face is a multiple of 3, (multiple of 3)+1, (multiple of 3)+2. Same S, different variables!</li>
+    <li><b>Tossing a coin two times</b>, \(S=\{HH,HT,TH,TT\}\): \(X=1\) if both tosses give the same output, \(2\) otherwise; <i>or</i> an indicator (1/0) of a condition on the number of heads.</li>
+  </ol>
+
+  <div class="formula"><span class="tag">Discrete vs continuous r.v.</span>
+    <b>Discrete r.v.</b> — defined on an S that is finite or countably infinite (counts: marks in a test, accidents in a month).<br>
+    <b>Continuous r.v.</b> — defined on an S that is uncountably infinite (measurements).<br>
+    <span class="mini">Notes' rule of thumb: data collected in <u>decimals</u> is always considered continuous data.</span>
+  </div>
+
+  <h3>4.1 Events, rewritten with random variables</h3>
+  <p>From now on, events look like \(\{x: X(s)\le a\}\), written \(\{X\le a\}\), for any \(a\in\mathbb{R}\) — <b>restrictions imposed on the r.v. are called events</b>.</p>
+  <div class="ex" style="background:#f8fafc;border-color:#dbe1ec;">
+    <div class="qh"><span class="qn" style="background:#5b6478;">Ex</span><span class="qt">Tossing two coins simultaneously; X = number of heads, X ∈ {0, 1, 2}.</span></div>
+    <p class="step">\(E_1=\{X\le 4\}=\{HH,HT,TH,TT\}\) (everything — the sure event);&ensp;
+    \(E_2=\{X\le1\}=\{TT,TH,HT\}\);&ensp; \(E_3=\{X\le 0\}=\{TT\}\).</p>
+  </div>
+  <p><b>Disjointness carries over:</b> \(\{x\le1\}\) and \(\{x\ge2\}\) are disjoint, so
+  \(P(x\le 1\text{ or }x>2)=P(x\le1)+P(x>2)\).
+  And \(\{x=a\},\{x=b\}\) are disjoint iff \(a\neq b\): then \(P(x=a\text{ or }x=b)=P(x=a)+P(x=b)\).</p>
+</section>
+
+<!-- ============ F5. CDF ============ -->
+<section id="f5">
+  <h2><span class="no">5</span>The Distribution Function (CDF)</h2>
+  <p class="sub">One function that describes any random variable — discrete or continuous.</p>
+
+  <div class="def"><span class="tag">Definition — Cumulative Distribution Function</span>
+    For a r.v. X, the function
+    \[F(x)=P(X\le x),\qquad \forall x\in\mathbb{R}\]
+    is called the CDF of X. It answers: "how much probability has accumulated up to x?"
+  </div>
+
+  <div class="formula"><span class="tag">CDF properties (the notes list five)</span>
+    ① \(a&lt;b \Rightarrow F(a)\le F(b)\) — non-decreasing (probability only accumulates).<br>
+    ② \(0\le F(x)\le 1\).<br>
+    ③ \(P(a&lt;X\le b)=F(b)-F(a)\) — the workhorse formula.<br>
+    ④ \(P(a\le X\le b)=F(b)-F(a)+P(X=a)\) (add the left endpoint back if it's included).<br>
+    ⑤ \(F(-\infty)=0\), \(F(\infty)=1\).
+  </div>
+
+  <figure>
+  <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+    <line x1="70" y1="200" x2="650" y2="200" stroke="#1c2434" stroke-width="1.5"/>
+    <line x1="70" y1="200" x2="70" y2="20" stroke="#1c2434" stroke-width="1.5"/>
+    <g stroke="#4338ca" stroke-width="3">
+      <line x1="70" y1="200" x2="160" y2="200"/>
+      <line x1="160" y1="185" x2="280" y2="185"/>
+      <line x1="280" y1="140" x2="400" y2="140"/>
+      <line x1="400" y1="80" x2="520" y2="80"/>
+      <line x1="520" y1="35" x2="645" y2="35"/>
+    </g>
+    <g stroke="#a5b4fc" stroke-width="1.3" stroke-dasharray="3 3">
+      <line x1="160" y1="200" x2="160" y2="185"/><line x1="280" y1="185" x2="280" y2="140"/>
+      <line x1="400" y1="140" x2="400" y2="80"/><line x1="520" y1="80" x2="520" y2="35"/>
+    </g>
+    <g fill="#4338ca"><circle cx="160" cy="185" r="4"/><circle cx="280" cy="140" r="4"/><circle cx="400" cy="80" r="4"/><circle cx="520" cy="35" r="4"/></g>
+    <g fill="#fff" stroke="#4338ca" stroke-width="1.5"><circle cx="160" cy="200" r="4"/><circle cx="280" cy="185" r="4"/><circle cx="400" cy="140" r="4"/><circle cx="520" cy="80" r="4"/></g>
+    <g fill="#5b6478" text-anchor="middle">
+      <text x="160" y="218">0</text><text x="280" y="218">1</text><text x="400" y="218">2</text><text x="520" y="218">3</text>
+    </g>
+    <g fill="#5b6478" text-anchor="end">
+      <text x="62" y="190">1/12</text><text x="62" y="144">1/3</text><text x="62" y="84">2/3</text><text x="62" y="40">1</text>
+    </g>
+    <text x="360" y="30" fill="#4338ca" font-weight="700">Step function — each jump = P(X = that value)</text>
+  </svg>
+  <figcaption>CDF of the distribution in Q5 below. Discrete r.v. ⇔ the CDF graph is a step function.</figcaption>
+  </figure>
+
+  <div class="trap"><span class="tag">The classification test (from the notes)</span>
+    A r.v. is <b>discrete</b> iff its distribution-function graph is a <b>step function</b>.
+    A r.v. is <b>continuous</b> iff its distribution function is <b>not</b> a step function but a continuous curve.
+    And the jump heights recover the pmf: \(P(X=x_i)=F(x_i)-F(x_{i-1})\).
+  </div>
+</section>
+
+<!-- ============ F6. PMF ============ -->
+<section id="f6">
+  <h2><span class="no">6</span>PMF — the Probability Mass Function (discrete)</h2>
+  <p class="sub">The probability list of a discrete random variable — plus five classic solved problems.</p>
+
+  <div class="def"><span class="tag">Definition — PMF</span>
+    Let X be a discrete r.v. with possible values \(x_1,x_2,\dots,x_n\). Then
+    \[P(X=x_i)=\begin{cases}p_i, & x=x_i\\ 0, & \text{else}\end{cases}\]
+    <b>Properties:</b> ① every \(p_i\ge 0\); ② \(\sum_i p_i=1\).
+  </div>
+
+  <div class="formula"><span class="tag">Discrete distribution function (CDF from a PMF)</span>
+    \[F(x)=P(X\le x)=\sum_{i:\,x_i\le x}P(X=x_i)\]
+    Running total: \(F(x_1)=P(x_1)\); \(F(x_2)=P(x_1)+P(x_2)\); … last value = 1.
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q1</span><span class="qt">A r.v. X has the following probability function — X: 0,1,2,3,4,5,6,7 with p(x): 0, k, 2k, 2k, 3k, k², 2k², 7k²+k. Find: (i) k; (ii) P(X&lt;6); (iii) P(X≥6); (iv) P(0&lt;x&lt;5); (v) the least a with P(X≤a)=½; (vi) the CDF.</span></div>
+    <p class="step"><b>(i)</b> Use \(\sum p_i=1\):
+    \(0+k+2k+2k+3k+k^2+2k^2+7k^2+k=1 \Rightarrow 10k^2+9k-1=0 \Rightarrow k=-1 \text{ or } \tfrac1{10}\).
+    A probability can't be negative, so</p>
+    <div class="ans">(i) \(k=\dfrac1{10}\)</div>
+    <p class="step" style="margin-top:12px;">The table becomes: \(p = 0,\ \tfrac1{10},\ \tfrac2{10},\ \tfrac2{10},\ \tfrac3{10},\ \tfrac1{100},\ \tfrac2{100},\ \tfrac{17}{100}\).</p>
+    <p class="step"><b>(ii)</b> \(P(X&lt;6)=p(0)+\dots+p(5)=0+\tfrac1{10}+\tfrac15+\tfrac15+\tfrac3{10}+\tfrac1{100}\)</p>
+    <div class="ans">(ii) \(P(X&lt;6)=\dfrac{81}{100}\)</div>
+    <p class="step" style="margin-top:12px;"><b>(iii)</b> \(P(X\ge6)=p(6)+p(7)=\tfrac2{100}+\tfrac{17}{100}\) — or the shortcut \(1-P(X&lt;6)=1-\tfrac{81}{100}\).</p>
+    <div class="ans">(iii) \(P(X\ge6)=\dfrac{19}{100}\)</div>
+    <p class="step" style="margin-top:12px;"><b>(iv)</b> strictly between: \(P(0&lt;x&lt;5)=p(1)+p(2)+p(3)+p(4)=\tfrac{1+2+2+3}{10}\)</p>
+    <div class="ans">(iv) \(P(0&lt;x&lt;5)=\dfrac{8}{10}\)</div>
+    <p class="step" style="margin-top:12px;"><b>(v)</b> accumulate until you hit ½: \(F(3)=0+\tfrac1{10}+\tfrac2{10}+\tfrac2{10}=\tfrac12\).</p>
+    <div class="ans">(v) \(a=3\)</div>
+    <p class="step" style="margin-top:12px;"><b>(vi)</b> running totals give the CDF:</p>
+    <div class="scroll"><table>
+      <tr><th>X</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+      <tr><th>p(x)</th><td>0</td><td>1/10</td><td>2/10</td><td>2/10</td><td>3/10</td><td>1/100</td><td>2/100</td><td>17/100</td></tr>
+      <tr><th>F(x)</th><td>0</td><td>1/10</td><td>3/10</td><td>5/10</td><td>8/10</td><td>81/100</td><td>83/100</td><td>1</td></tr>
+    </table></div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q2</span><span class="qt">If p(x) = x/15 for x = 1,2,3,4,5 (0 else), find (i) P(X=1 or X=2); (ii) P(½ &lt; X &lt; 5⁄2 | X &gt; 1).</span></div>
+    <p class="step"><b>(i)</b> disjoint values, so add: \(P=\tfrac1{15}+\tfrac2{15}=\tfrac3{15}\)</p>
+    <div class="ans">(i) \(\dfrac15\)</div>
+    <p class="step" style="margin-top:12px;"><b>(ii)</b> \(\{\tfrac12&lt;X&lt;\tfrac52\}=\{X=1\text{ or }2\}\). Intersect with \(\{X&gt;1\}\): only \(X=2\) survives. So</p>
+    \[P\Big(\tfrac12&lt;X&lt;\tfrac52\,\Big|\,X&gt;1\Big)=\frac{P(X=2)}{P(X&gt;1)}=\frac{2/15}{14/15}=\frac{2}{14}\]
+    <div class="ans">(ii) \(\dfrac17\)</div>
+    <p class="mini">Careful: the numerator is only P(X=2) = 2/15 — the notes' final scribble (6/7) slipped here; 1/7 is the correct value.</p>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q3</span><span class="qt">Two dice are rolled. X = total of points on the upward faces. Construct the table of the non-zero values of the PMF, and the CDF.</span></div>
+    <p class="step">36 equally likely pairs; count how many give each sum (1 way for 2, 2 for 3, … 6 for 7, … back to 1 for 12):</p>
+    <div class="scroll"><table>
+      <tr><th>X</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+      <tr><th>p(x)</th><td>1/36</td><td>2/36</td><td>3/36</td><td>4/36</td><td>5/36</td><td>6/36</td><td>5/36</td><td>4/36</td><td>3/36</td><td>2/36</td><td>1/36</td></tr>
+      <tr><th>F(x)</th><td>1/36</td><td>3/36</td><td>6/36</td><td>10/36</td><td>15/36</td><td>21/36</td><td>26/36</td><td>30/36</td><td>33/36</td><td>35/36</td><td>1</td></tr>
+    </table></div>
+    <figure>
+    <svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="12">
+      <line x1="60" y1="155" x2="650" y2="155" stroke="#1c2434" stroke-width="1.5"/>
+      <g fill="#6366f1">
+        <rect x="80"  y="135" width="36" height="20"/><rect x="132" y="115" width="36" height="40"/>
+        <rect x="184" y="95"  width="36" height="60"/><rect x="236" y="75" width="36" height="80"/>
+        <rect x="288" y="55"  width="36" height="100"/><rect x="340" y="35" width="36" height="120"/>
+        <rect x="392" y="55"  width="36" height="100"/><rect x="444" y="75" width="36" height="80"/>
+        <rect x="496" y="95"  width="36" height="60"/><rect x="548" y="115" width="36" height="40"/>
+        <rect x="600" y="135" width="36" height="20"/>
+      </g>
+      <g fill="#5b6478" text-anchor="middle">
+        <text x="98" y="172">2</text><text x="150" y="172">3</text><text x="202" y="172">4</text><text x="254" y="172">5</text>
+        <text x="306" y="172">6</text><text x="358" y="172">7</text><text x="410" y="172">8</text><text x="462" y="172">9</text>
+        <text x="514" y="172">10</text><text x="566" y="172">11</text><text x="618" y="172">12</text>
+      </g>
+      <text x="358" y="22" text-anchor="middle" fill="#4338ca" font-weight="700" font-size="13">Sum of two dice — the triangle shape, peak at 7</text>
+    </svg>
+    </figure>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q4</span><span class="qt">The CDF of a discrete r.v. X takes the values 3/20 (x=1), (2k+3)/20 (x=2), (k+5)/10 (x=4), (k+2)/4 (x=5). Find k.</span></div>
+    <p class="step">A CDF must end at 1 — its final value is \(F(\infty)=1\):</p>
+    \[\frac{k+2}{4}=1 \;\Rightarrow\; k+2=4\]
+    <div class="ans">\(k=2\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q5</span><span class="qt">The probability distribution of a r.v. X: values 0, 1, 2, 3 with p(x) = 1/12, 1/4, 1/3, 1/3. (a) Find P(1 &lt; X ≤ 3); (b) find F(x), and F(1.5).</span></div>
+    <p class="step"><b>(a)</b> \(P(1&lt;X\le3)=p(2)+p(3)=\tfrac13+\tfrac13\)</p>
+    <div class="ans">(a) \(\dfrac23\)</div>
+    <p class="step" style="margin-top:12px;"><b>(b)</b> accumulate (this is the step graph drawn in section 5):</p>
+    \[F(x)=P(X\le x)=\begin{cases}0, & x&lt;0\\[2pt] \tfrac1{12}, & 0\le x&lt;1\\[2pt] \tfrac1{12}+\tfrac14=\tfrac13, & 1\le x&lt;2\\[2pt] \tfrac1{12}+\tfrac14+\tfrac13=\tfrac23, & 2\le x&lt;3\\[2pt] 1, & x\ge3\end{cases}\]
+    <p class="step">\(F(1.5)\): 1.5 falls in the piece \(1\le x&lt;2\).</p>
+    <div class="ans">(b) \(F(1.5)=\dfrac13\)</div>
+  </div>
+</section>
+
+<!-- ============ F7. PDF ============ -->
+<section id="f7">
+  <h2><span class="no">7</span>PDF — the Probability Density Function (continuous)</h2>
+  <p class="sub">For continuous r.v.'s, probability = area under a curve.</p>
+
+  <div class="def"><span class="tag">Definition — Continuous r.v. and its PDF</span>
+    X is a <b>continuous r.v.</b> iff there is a non-negative, integrable function \(f\) such that
+    \[F(x)=P(X\le x)=\int_{-\infty}^{x}f(t)\,dt\]
+    That \(f\) is the <b>PDF</b>. <b>Properties:</b> ① \(f(x)\ge0\ \forall x\); ② \(\displaystyle\int_{-\infty}^{\infty}f(x)dx=1\) (total area 1).
+  </div>
+
+  <div class="formula"><span class="tag">Notes to live by (if f is continuous on [a,b])</span>
+    ① \(F'(x)=f(x)\) — <b>differentiate the CDF to get the PDF</b>; integrate the PDF to get the CDF.<br>
+    ② \(P(a\le x\le b)=\displaystyle\int_a^b f(x)dx=P(a&lt;x&lt;b)\) — endpoints don't matter, because…<br>
+    ③ \(P(X=a)=\displaystyle\int_a^a f(t)dt=0\) — a single exact value has zero area.
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q6</span><span class="qt">X is continuous with pdf f(x) = ax on 0≤x≤1; a on 1≤x≤2; −ax+3a on 2≤x≤3; 0 else. Find a, and P(X ≤ 1.5).</span></div>
+    <figure>
+    <svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+      <line x1="60" y1="140" x2="650" y2="140" stroke="#1c2434" stroke-width="1.5"/>
+      <line x1="60" y1="140" x2="60" y2="25" stroke="#1c2434" stroke-width="1.5"/>
+      <polygon points="100,140 280,60 460,60 640,140" fill="#eef2ff" stroke="none"/>
+      <polygon points="100,140 280,60 370,60 370,140" fill="#c7d2fe"/>
+      <polyline points="100,140 280,60 460,60 640,140" fill="none" stroke="#4338ca" stroke-width="2.5"/>
+      <g fill="#5b6478" text-anchor="middle">
+        <text x="100" y="158">0</text><text x="280" y="158">1</text><text x="370" y="158">1.5</text><text x="460" y="158">2</text><text x="640" y="158">3</text>
+      </g>
+      <text x="80" y="55" fill="#5b6478">height a</text>
+      <text x="300" y="110" fill="#312e81" font-weight="700" font-size="12.5">P(X≤1.5)</text>
+    </svg>
+    <figcaption>A trapezoid pdf: rise, plateau, fall. 1.5 is its exact centre.</figcaption>
+    </figure>
+    <p class="step"><b>Find a</b> — total area must be 1:</p>
+    \[\int_0^1 ax\,dx+\int_1^2 a\,dx+\int_2^3(-ax+3a)\,dx=\frac a2+a+\frac a2=2a=1\]
+    <div class="ans">\(a=\dfrac12\)</div>
+    <p class="step" style="margin-top:12px;"><b>P(X ≤ 1.5)</b> — area up to 1.5:</p>
+    \[P(X\le1.5)=\int_0^1 \frac x2\,dx+\int_1^{1.5}\frac12\,dx=\frac14+\frac14=\frac12\]
+    <div class="ans">\(P(X\le1.5)=\dfrac12\) — as it must be, since 1.5 is the symmetry centre.</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q7</span><span class="qt">The diameter of an electric cable, X, is a continuous r.v. with pdf f(x) = 6x(1−x), 0 ≤ x ≤ 1. (i) Check it is a pdf. (ii) Find b such that P(X &lt; b) = P(X &gt; b).</span></div>
+    <p class="step"><b>(i)</b> \(f\ge0\) on [0,1], and
+    \(\displaystyle\int_0^1 6x(1-x)dx=\big[3x^2-2x^3\big]_0^1=3-2=1\) ✓</p>
+    <p class="step"><b>(ii)</b> set the two areas equal:</p>
+    \[\int_0^b(6x-6x^2)dx=\int_b^1(6x-6x^2)dx \;\Rightarrow\; 3b^2-2b^3=1-3b^2+2b^3 \;\Rightarrow\; 4b^3-6b^2+1=0\]
+    <p class="step">The root in (0,1) is \(b=\tfrac12\) (check: \(4\cdot\tfrac18-6\cdot\tfrac14+1=\tfrac12-\tfrac32+1=0\) ✓). No surprise — this pdf is symmetric about ½.</p>
+    <div class="ans">\(b=\dfrac12\) (b is the <b>median</b>: half the probability on each side)</div>
+  </div>
+</section>
+
+<!-- ============ F8. EXPECTATION ============ -->
+<section id="f8">
+  <h2><span class="no">8</span>Mathematical Expectation (Expected Value)</h2>
+  <p class="sub">The long-run average of a random variable.</p>
+
+  <div class="def"><span class="tag">Definition — E[X] = Mean</span>
+    ① Discrete (uses the PMF): \(\displaystyle E[X]=\sum_i x_i\,p(x_i)\) — each value weighted by its probability.<br>
+    ② Continuous (uses the PDF): \(\displaystyle E[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx\).
+  </div>
+  <div class="plain"><span class="tag">Note — higher powers work the same way</span>
+    \(E[X^2]=\sum_i x_i^2\,p(x_i)\) (discrete);&emsp; \(E[X^3]=\displaystyle\int x^3f(x)dx\) (continuous); any power: put it inside.
+  </div>
+
+  <div class="formula"><span class="tag">Properties of expectation (five, from the notes)</span>
+    ① \(E[a]=a\) (a constant averages to itself)&emsp;
+    ② \(E[aX]=a\,E[X]\)&emsp;
+    ③ \(E[aX+b]=a\,E[X]+b\)<br>
+    ④ \(E[aX+bY]=a\,E[X]+b\,E[Y]\)&emsp;
+    ⑤ \(E[X-\bar X]=E[X]-E[X]=0\) (deviations from the mean average to zero).
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q8</span><span class="qt">X takes values −3,−2,−1,0,1,2,3 with P(x) = 0.05, 0.10, 0.3, 0, 0.3, 0.15, 0.10. Find (i) E[X]; (ii) E[X²]; (iii) E[2X−3].</span></div>
+    <p class="step"><b>(i)</b> \(E[X]=\sum x_ip_i=-3(0.05)-2(0.10)-1(0.3)+0+1(0.3)+2(0.15)+3(0.10)\)</p>
+    <div class="ans">(i) \(E[X]=0.25\)</div>
+    <p class="step" style="margin-top:12px;"><b>(ii)</b> square the values, keep the probabilities:
+    \(E[X^2]=9(0.05)+4(0.10)+1(0.3)+0+1(0.3)+4(0.15)+9(0.10)\)</p>
+    <div class="ans">(ii) \(E[X^2]=2.95\)</div>
+    <p class="step" style="margin-top:12px;"><b>(iii)</b> property ③: \(E[2X-3]=2E[X]-3=2(0.25)-3\)</p>
+    <div class="ans">(iii) \(E[2X-3]=-2.5\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q9</span><span class="qt">The pdf of a continuous r.v. X is f(x) = 2(x−1) for 1 &lt; x &lt; 2 (0 else). Find E[X].</span></div>
+    \[E[X]=\int_1^2 x\cdot2(x-1)\,dx=\Big[\frac{2x^3}{3}-x^2\Big]_1^2=\Big(\frac{16}3-4\Big)-\Big(\frac23-1\Big)=\frac43+\frac13\]
+    <div class="ans">\(E[X]=\dfrac53\approx1.67\)</div>
+    <p class="mini">Sanity check that catches the notes' slip (19/6 ≈ 3.17): X lives in (1,2), so its mean must lie in (1,2). 5/3 does; 19/6 can't.</p>
+  </div>
+</section>
+
+<!-- ============ F9. VARIANCE ============ -->
+<section id="f9">
+  <h2><span class="no">9</span>Variance &amp; Standard Deviation</h2>
+  <p class="sub">How spread out the values are around the mean — plus six solved problems.</p>
+
+  <div class="def"><span class="tag">Definition — Variance and SD</span>
+    \[\mathrm{Var}(X)=\sigma_X^2=E[X^2]-\big(E[X]\big)^2\qquad\text{Standard deviation }=\sqrt{\sigma_X^2}\]
+  </div>
+
+  <div class="formula"><span class="tag">Properties of variance (from the notes)</span>
+    ① \(\mathrm{Var}(a)=0\) (constants don't spread)&emsp;
+    ② \(\mathrm{Var}(aX)=a^2\,\mathrm{Var}(X)\)&emsp;
+    ③ \(\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)\) (shifting by b changes nothing)<br>
+    ④ \(\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\,\mathrm{Cov}(X,Y)\) (co-variance term)&emsp;
+    ⑤ if X, Y independent: \(\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)\).
+  </div>
+
+  <div class="plain"><span class="tag">Tool — the Gamma function (used in Q10, Q21)</span>
+    \[\Gamma(n)=\int_0^\infty e^{-x}x^{\,n-1}\,dx,\qquad \Gamma(n)=(n-1)!\ \text{ for whole numbers}\]
+    So \(\int_0^\infty x^2e^{-x}dx=\Gamma(3)=2!=2\), \(\int_0^\infty x^3e^{-x}dx=\Gamma(4)=6\), \(\int_0^\infty x^4e^{-x}dx=\Gamma(5)=24\).
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q10</span><span class="qt">A continuous r.v. X has pdf f(x) = k x² e^(−x), x ≥ 0. Find k, the mean and the variance.</span></div>
+    <p class="step"><b>k:</b> \(\displaystyle k\int_0^\infty x^2e^{-x}dx=k\,\Gamma(3)=2k=1\)</p>
+    <div class="ans">\(k=\dfrac12\)</div>
+    <p class="step" style="margin-top:12px;"><b>Mean:</b> \(\displaystyle E[X]=\frac12\int_0^\infty x^3e^{-x}dx=\frac{\Gamma(4)}2=\frac62\;=3\).&emsp;
+    <b>E[X²]:</b> \(\dfrac{\Gamma(5)}2=\dfrac{24}2=12\).</p>
+    <div class="ans">Mean \(=3\), Variance \(=12-3^2=3\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q11</span><span class="qt">A discrete r.v. has mean 7 and variance 11. Find (a) E[X²]; (b) given Y = 2X − 4, the mean and variance of Y.</span></div>
+    <p class="step"><b>(a)</b> \(\mathrm{Var}=E[X^2]-(E[X])^2\Rightarrow 11=E[X^2]-49\)</p>
+    <div class="ans">(a) \(E[X^2]=60\)</div>
+    <p class="step" style="margin-top:12px;"><b>(b)</b> \(E[Y]=E[2X-4]=2E[X]-4=2(7)-4=10\);&ensp;
+    \(\mathrm{Var}(Y)=\mathrm{Var}(2X-4)=2^2\,\mathrm{Var}(X)=4(11)\) (the −4 doesn't matter).</p>
+    <div class="ans">(b) \(E[Y]=10,\;\; \mathrm{Var}(Y)=44\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q12</span><span class="qt">P(X = x) = 1/12 for x = 1, …, 12 (0 else). Find P(X+2 &lt; 3X−4 ≤ 2X+7).</span></div>
+    <p class="step">Solve the two inequalities for X:
+    \(X+2&lt;3X-4\Rightarrow 6&lt;2X\Rightarrow X&gt;3\);&emsp;
+    \(3X-4\le 2X+7\Rightarrow X\le 11\).</p>
+    <p class="step">Possible values: 4 to 11 → eight of the twelve equally likely values:</p>
+    <div class="ans">\(P=\dfrac8{12}=\dfrac23\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q13</span><span class="qt">A pdf rises linearly from (0,0) to a peak at (3,h) and falls to (6,0): f(x) = ax on 0≤x&lt;3; b+cx on 3&lt;x≤6. (i) Find a, b, c (and h); (ii) find E[X] (and the variance).</span></div>
+    <figure>
+    <svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+      <line x1="60" y1="140" x2="650" y2="140" stroke="#1c2434" stroke-width="1.5"/>
+      <line x1="60" y1="140" x2="60" y2="25" stroke="#1c2434" stroke-width="1.5"/>
+      <polygon points="100,140 355,50 610,140" fill="#eef2ff"/>
+      <polyline points="100,140 355,50 610,140" fill="none" stroke="#4338ca" stroke-width="2.5"/>
+      <line x1="355" y1="140" x2="355" y2="50" stroke="#a5b4fc" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <g fill="#5b6478" text-anchor="middle"><text x="100" y="158">0</text><text x="355" y="158">3</text><text x="610" y="158">6</text></g>
+      <text x="370" y="45" fill="#4338ca" font-weight="700">(3, h)</text>
+      <text x="180" y="80" fill="#5b6478" font-size="12">slope a</text>
+      <text x="500" y="80" fill="#5b6478" font-size="12">slope c (negative)</text>
+    </svg>
+    <figcaption>Triangle area must equal 1 — that alone gives the peak height.</figcaption>
+    </figure>
+    <p class="step"><b>(i)</b> Area of the triangle \(=\tfrac12\times\text{base}\times\text{height}=\tfrac12(6)h=1\Rightarrow h=\tfrac13\); peak \((3,\tfrac13)\).</p>
+    <p class="step">Slope formula \(\frac{y_2-y_1}{x_2-x_1}\): rising side \(a=\dfrac{1/3-0}{3-0}=\dfrac19\). Falling side: \(c=-\dfrac19\), and the line hits \((6,0)\): \(b+6c=0\Rightarrow b=\dfrac69=\dfrac23\).</p>
+    <div class="ans">(i) \(h=\tfrac13,\;\; a=\tfrac19,\;\; b=\tfrac23,\;\; c=-\tfrac19\)</div>
+    <p class="step" style="margin-top:12px;"><b>(ii)</b></p>
+    \[E[X]=\int_0^3 x\cdot\frac x9\,dx+\int_3^6 x\Big(\frac23-\frac x9\Big)dx=\Big[\frac{x^3}{27}\Big]_0^3+\Big[\frac{x^2}{3}-\frac{x^3}{27}\Big]_3^6=1+2=3\]
+    <p class="step">(Obvious in hindsight: the triangle is symmetric about 3.) Also \(E[X^2]=\tfrac{21}2\), so Var \(=\tfrac{21}2-9=\tfrac32\).</p>
+    <div class="ans">(ii) \(E[X]=3\),&ensp; Var \(=\tfrac32\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q14</span><span class="qt">(PDF ⇒ CDF.) f(x) = (2/9)(5−x) for 2 ≤ x ≤ 5 (0 else). Find F(x).</span></div>
+    <p class="step">Integrate from the left edge up to x (for 2 ≤ x ≤ 5):</p>
+    \[F(x)=\int_2^x\frac29(5-t)\,dt=\frac29\Big[5t-\frac{t^2}2\Big]_2^x=\frac{10x-x^2-16}{9}\]
+    <div class="ans">\(F(x)=0\) for \(x&lt;2\);&ensp; \(F(x)=\dfrac{10x-x^2-16}{9}\) for \(2\le x\le5\);&ensp; \(F(x)=1\) for \(x&gt;5\)</div>
+    <p class="mini">Check the ends: F(2) = (20−4−16)/9 = 0 ✓ and F(5) = (50−25−16)/9 = 1 ✓.</p>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q15</span><span class="qt">(CDF ⇒ PDF.) F(x) = 0 for x&lt;1; k(x⁴+2x²−3) for 1 ≤ x ≤ 3; 1 for x&gt;3. Find f(x) and k.</span></div>
+    <p class="step">Differentiate: \(f(x)=F'(x)=k(4x^3+4x)\) on \(1\le x\le3\) (0 else). Then make the area 1:</p>
+    \[\int_1^3 k(4x^3+4x)\,dx=k\big[x^4+2x^2\big]_1^3=k\,(99-3)=96k=1\]
+    <div class="ans">\(k=\dfrac1{96}\),&ensp; \(f(x)=\dfrac{4x^3+4x}{96}\) on [1,3]</div>
+  </div>
+</section>
+
+<!-- ============ F10. MOMENTS ============ -->
+<section id="f10">
+  <h2><span class="no">10</span>Moments</h2>
+  <p class="sub">One family of numbers that captures a distribution's centre, spread and shape.</p>
+
+  <div class="def"><span class="tag">Definition — Moments</span>
+    <b>Moment about a point A</b> (n-th): \(E[(X-A)^n]\).<br><br>
+    ① <b>Raw moments</b> (about the origin, A = 0): \(\mu_n'=E[X^n]\).
+    For \(n=1\): \(\mu_1'=E[X]=\) <b>Mean</b> — "the mean is the first moment about the origin."<br><br>
+    ② <b>Central moments</b> (about the mean, A = μ): \(\mu_n=E[(X-\mu)^n]\).
+  </div>
+
+  <div class="formula"><span class="tag">The two central moments you can compute instantly</span>
+    <b>n = 1:</b> \(\mu_1=E[X-\mu]=E[X]-\mu=0\) — always zero.<br>
+    <b>n = 2:</b> \(\mu_2=E[(X-\mu)^2]=E[X^2]+\mu^2-2\mu E[X]=E[X^2]-\mu^2=\mathrm{Var}(X)\)<br>
+    — "<b>variance is the second central moment</b>." In raw-moment language: \(\mathrm{Var}=\mu_2'-(\mu_1')^2\).
+  </div>
+
+  <div class="plain"><span class="tag">Converting moments about a point A into central moments</span>
+    With \(d=\mu-A\) (distance from the point to the mean) and \(m_n=E[(X-A)^n]\):
+    \[\mu_2=m_2-m_1^2\qquad \mu_3=m_3-3m_2m_1+2m_1^3\qquad \mu_4=m_4-4m_3m_1+6m_2m_1^2-3m_1^4\]
+    (same shape as the binomial expansion — that's exactly where they come from).
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q16</span><span class="qt">The first 4 moments of a distribution about x = 4 are 1, 4, 10, 45. Show that the mean is 5 and Var(X) = 3; also μ₃ = 0 and μ₄ = 26.</span></div>
+    <p class="step">Given \(m_1,m_2,m_3,m_4 = E[(X-4)^n] = 1,4,10,45\).</p>
+    <p class="step"><b>Mean:</b> \(E[X-4]=1\Rightarrow E[X]=5\) ✓</p>
+    <p class="step"><b>Variance:</b> \(E[(X-4)^2]=4\Rightarrow E[X^2]-8E[X]+16=4\Rightarrow E[X^2]=28\), so \(\mathrm{Var}=28-5^2=3\) ✓
+    (equivalently \(\mu_2=m_2-m_1^2=4-1=3\)).</p>
+    <p class="step"><b>Third and fourth central moments</b> (conversion formulas with \(m_1=1\)):</p>
+    \[\mu_3=10-3(4)(1)+2(1)^3=10-12+2=0\qquad
+    \mu_4=45-4(10)(1)+6(4)(1)^2-3(1)^4=45-40+24-3=26\]
+    <div class="ans">Mean \(=5\), Var \(=3\), \(\mu_3=0\), \(\mu_4=26\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q17</span><span class="qt">Given μ₁′ = E[X] = 5, μ₂′ = E[X²] = 26, μ₃′ = E[X³] = 78, calculate the first three moments about x = 3.</span></div>
+    <p class="step">Expand \((X-3)^n\) and use linearity of E:</p>
+    \[E[X-3]=5-3=2\]
+    \[E[(X-3)^2]=E[X^2]-6E[X]+9=26-30+9=5\]
+    \[E[(X-3)^3]=E[X^3]-9E[X^2]+27E[X]-27=78-234+135-27=-48\]
+    <div class="ans">Moments about 3: \(\;2,\;5,\;-48\)</div>
+    <p class="mini">Consistency check: Var must be the same either way: \(5-2^2=1\) and \(26-5^2=1\) ✓.</p>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q18</span><span class="qt">A continuous r.v. X has pdf f(x) = 3x², 0 ≤ x ≤ 1. Find k, α, β such that (a) P(X ≤ k) = P(X &gt; k); (b) P(X &gt; α) = 0.1; (c) find P(|X| ≤ 1); (d) P(X &gt; β) = 0.05.</span></div>
+    <p class="step">First note the handy fact \(P(X\le t)=\int_0^t 3x^2dx=t^3\) (and \(\int_0^1=1\) ✓ pdf).</p>
+    <p class="step"><b>(a)</b> the two probabilities add to 1 and are equal → each is ½: \(k^3=\tfrac12\).</p>
+    <div class="ans">(a) \(k=\left(\tfrac12\right)^{1/3}\approx0.794\) (the median)</div>
+    <p class="step" style="margin-top:12px;"><b>(b)</b> \(1-\alpha^3=0.1\Rightarrow \alpha^3=0.9\)</p>
+    <div class="ans">(b) \(\alpha=(0.9)^{1/3}\approx0.9654\)</div>
+    <p class="step" style="margin-top:12px;"><b>(c)</b> \(P(|X|\le1)=P(-1\le X\le1)\); all of X's probability lives in [0,1]:</p>
+    <div class="ans">(c) \(P(|X|\le1)=[x^3]_0^1=1\)</div>
+    <p class="step" style="margin-top:12px;"><b>(d)</b> \(1-\beta^3=0.05\Rightarrow \beta^3=0.95=\tfrac{95}{100}\)</p>
+    <div class="ans">(d) \(\beta=(0.95)^{1/3}\approx0.983\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q19</span><span class="qt">f(x) = (x+1)/2 for −1 ≤ x ≤ 1 (0 else). Find the first four central moments.</span></div>
+    <p class="step"><b>μ₁ = 0</b> always. First get the mean and raw moments:</p>
+    \[\mu=E[X]=\int_{-1}^1 x\,\frac{x+1}2dx=\frac12\Big[\frac{x^3}3+\frac{x^2}2\Big]_{-1}^1=\frac12\Big(\frac56-\frac16\Big)=\frac13\]
+    \[E[X^2]=\frac12\Big[\frac{x^4}4+\frac{x^3}3\Big]_{-1}^1=\frac13\qquad E[X^3]=E[X^4]=\frac15\ \text{(same method)}\]
+    <p class="step"><b>μ₂</b> (variance): \(\tfrac13-\left(\tfrac13\right)^2=\tfrac13-\tfrac19\).&ensp;
+    <b>μ₃, μ₄</b>: expand \((X-\tfrac13)^n\):</p>
+    \[\mu_3=E[X^3]-3\mu E[X^2]+2\mu^3=\frac15-\frac13\cdot\frac33+\frac2{27}=-\frac8{135}\]
+    \[\mu_4=E[X^4]-4\mu E[X^3]+6\mu^2E[X^2]-3\mu^4=\frac15-\frac4{15}+\frac2{9}-\frac1{27}=\frac{16}{135}\]
+    <div class="ans">\(\mu_1=0,\;\; \mu_2=\dfrac29,\;\; \mu_3=-\dfrac8{135},\;\; \mu_4=\dfrac{16}{135}\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q20</span><span class="qt">f(x) = C(1−x), 0 &lt; x &lt; 1 (0 else). Find the n-th moment about the origin; then the mean and variance.</span></div>
+    <p class="step"><b>C:</b> \(\displaystyle\int_0^1C(1-x)dx=C\Big(1-\frac12\Big)=\frac C2=1\Rightarrow C=2\).</p>
+    <p class="step"><b>n-th raw moment:</b></p>
+    \[\mu_n'=E[X^n]=\int_0^1 2x^n(1-x)\,dx=2\Big(\frac1{n+1}-\frac1{n+2}\Big)=\frac{2}{(n+1)(n+2)}\]
+    <p class="step">Plug in n = 1 and n = 2: mean \(=\tfrac2{2\cdot3}=\tfrac13\); \(E[X^2]=\tfrac2{3\cdot4}=\tfrac16\); Var \(=\tfrac16-\tfrac19\).</p>
+    <div class="ans">\(\mu_n'=\dfrac{2}{(n+1)(n+2)}\),&ensp; Mean \(=\dfrac13\),&ensp; Var \(=\dfrac1{18}\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q21</span><span class="qt">f(x) = k x² e^(−x), x ≥ 0. Find the n-th moment about the origin.</span></div>
+    <p class="step">With \(k=\tfrac12\) (from Q10) and the Gamma function:</p>
+    \[\mu_n'=E[X^n]=\frac12\int_0^\infty x^{\,n+2}e^{-x}dx=\frac{\Gamma(n+3)}{2}=\frac{(n+2)!}{2}\]
+    <p class="step">Check against Q10: \(n=1: \tfrac{\Gamma4}2=3=\) mean ✓; \(n=2:\tfrac{\Gamma5}2=12=E[X^2]\), Var \(=12-9=3\) ✓.</p>
+    <div class="ans">\(\mu_n'=\dfrac{\Gamma(n+3)}2\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q22</span><span class="qt">A coin is tossed until a head appears. What is the expectation of the number of tosses required?</span></div>
+    <p class="step">Sample space \(S=\{H,\ TH,\ TTH,\ TTTH,\dots\}\). X = number of tosses; to need n tosses you must see \(n-1\) tails then a head:</p>
+    <div class="scroll"><table>
+      <tr><th>X</th><td>1</td><td>2</td><td>3</td><td>…</td><td>n</td></tr>
+      <tr><th>P(x)</th><td>1/2</td><td>1/2²</td><td>1/2³</td><td>…</td><td>1/2ⁿ</td></tr>
+    </table></div>
+    <p class="step">Mean \(=\sum_{n\ge1}\dfrac n{2^n}=1\big(\tfrac12\big)+2\big(\tfrac1{4}\big)+3\big(\tfrac1{8}\big)+\cdots\). Trick: call the sum M, then</p>
+    \[M-\tfrac12M=\tfrac12+\tfrac14+\tfrac18+\cdots=1 \;\Rightarrow\; \tfrac12M=1\]
+    <div class="ans">Expected number of tosses \(=2\)</div>
+    <p class="mini">Makes sense: heads shows up half the time, so on average you wait 2 tosses. (In Part II language: X is geometric with p = ½, mean 1/p.)</p>
+  </div>
+</section>
+
+<div class="partbar">Unit 1 (contd.) — The Five Standard Distributions <small>Binomial → Poisson → Exponential → Normal → Uniform → Functions of a Random Variable (syllabus order)</small></div>
+
+<!-- ============ D1. BERNOULLI ============ -->
+<section id="d1">
+  <h2><span class="no">11</span>Bernoulli Trial</h2>
+  <p class="sub">The single building block behind Binomial and Poisson.</p>
+  <div class="def"><span class="tag">Definition — Bernoulli trial</span>
+    A random experiment with only <b>two possible outcomes</b>: <b>Success</b> (probability \(p\)) and <b>Failure</b> (probability \(q=1-p\)).
+  </div>
+  <ul class="tick">
+    <li><b>Tossing a coin</b> — Success → Head, Failure → Tail.</li>
+    <li><b>Checking items from a production line</b> — Success → not defective, Failure → defective.</li>
+    <li><b>Phoning a call centre</b> — Success → operator free, Failure → not free.</li>
+  </ul>
+  <p class="mini">"Success" is just the label for whatever you're counting — even "defective" can be the success.</p>
+  <figure>
+  <svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="14">
+    <rect x="270" y="10" width="160" height="36" rx="9" fill="#4338ca"/>
+    <text x="350" y="33" fill="#fff" text-anchor="middle" font-weight="700">Random Variable</text>
+    <line x1="350" y1="46" x2="180" y2="72" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="350" y1="46" x2="520" y2="72" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="60" y="72" width="240" height="38" rx="9" fill="#eef2ff" stroke="#4338ca"/>
+    <text x="180" y="90" fill="#4338ca" text-anchor="middle" font-weight="700" font-size="13">Discrete (counts)</text>
+    <text x="180" y="105" fill="#5b6478" text-anchor="middle" font-size="12">Binomial · Poisson</text>
+    <rect x="400" y="72" width="240" height="38" rx="9" fill="#effafc" stroke="#0e7490"/>
+    <text x="520" y="90" fill="#0e7490" text-anchor="middle" font-weight="700" font-size="13">Continuous (measures)</text>
+    <text x="520" y="105" fill="#5b6478" text-anchor="middle" font-size="12">Exponential · Normal · Uniform</text>
+  </svg>
+  <figcaption>The classification the course uses.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ D2. BINOMIAL ============ -->
+<section id="d2">
+  <h2><span class="no">12</span>Binomial Distribution</h2>
+  <p class="sub">Counting successes in a fixed number of independent yes/no trials.</p>
+
+  <div class="plain"><span class="tag">The Binomial experiment — 3 conditions</span>
+    ① \(n\) repeated Bernoulli trials; ② trials are <b>independent</b>; ③ success probability \(p\) is the <b>same every trial</b>. X = number of successes; \(x\) successes ⇒ \(n-x\) failures.
+  </div>
+
+  <p><b>Where the formula comes from</b> (n=5, x=2): one order like <span class="pill">S S F F F</span> has probability \(p^2q^3\) (independence → multiply). Every order with two S's has that same probability, and there are \(\binom52\) such orders. So \(P(X=2)=\binom52p^2q^3\). In general:</p>
+
+  <div class="def"><span class="tag">Definition — X ~ B(n, p)</span>
+    \[P(X=x)=\binom{n}{x}p^x q^{\,n-x},\qquad x=0,1,\dots,n\quad (q=1-p;\ \text{0 otherwise})\]
+    Two parameters: \(n\) and \(p\).
+  </div>
+
+  <div class="formula"><span class="tag">Facts</span>
+    ① \(\sum_x \binom nx p^xq^{n-x}=(p+q)^n=1\) ✓ valid pmf (that's the binomial theorem — hence the name).<br>
+    ② <b>Mean</b> \(=np\) &ensp; ③ <b>Variance</b> \(=npq\), SD \(=\sqrt{npq}\).
+  </div>
+  <div class="trap"><span class="tag">Key fact</span>
+    \(q&lt;1\) ⇒ <b>Mean &gt; Variance, always</b>, in a binomial distribution.
+  </div>
+  <div class="plain"><span class="tag">2-mark derivations — write these from memory</span>
+    <b>Mean:</b> \(E[X]=\sum_x x\binom nx p^xq^{n-x}=np\sum_x\binom{n-1}{x-1}p^{x-1}q^{(n-1)-(x-1)}=np\,(p+q)^{n-1}=np.\)<br>
+    <b>Variance:</b> same trick twice gives \(E[X(X-1)]=n(n-1)p^2\), so \(E[X^2]=n(n-1)p^2+np\) and
+    \(\mathrm{Var}=n(n-1)p^2+np-n^2p^2=np(1-p)=npq.\)
+  </div>
+
+  <figure>
+  <svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+    <line x1="60" y1="175" x2="660" y2="175" stroke="#1c2434" stroke-width="1.5"/>
+    <g fill="#6366f1">
+      <rect x="86"  y="174.5" width="34" height="0.5"/><rect x="138" y="169.6" width="34" height="5.4"/>
+      <rect x="190" y="151" width="34" height="24"/><rect x="242" y="111" width="34" height="64"/>
+      <rect x="294" y="63"  width="34" height="112"/><rect x="346" y="40"  width="34" height="135"/>
+      <rect x="398" y="63"  width="34" height="112"/><rect x="450" y="111" width="34" height="64"/>
+      <rect x="502" y="151" width="34" height="24"/><rect x="554" y="169.6" width="34" height="5.4"/>
+      <rect x="606" y="174.5" width="34" height="0.5"/>
+    </g>
+    <g fill="#5b6478" text-anchor="middle">
+      <text x="103" y="192">0</text><text x="155" y="192">1</text><text x="207" y="192">2</text><text x="259" y="192">3</text>
+      <text x="311" y="192">4</text><text x="363" y="192">5</text><text x="415" y="192">6</text><text x="467" y="192">7</text>
+      <text x="519" y="192">8</text><text x="571" y="192">9</text><text x="623" y="192">10</text>
+    </g>
+    <text x="363" y="28" text-anchor="middle" fill="#4338ca" font-weight="700">B(10, ½): bar heights are P(X = x); all 11 bars sum to 1</text>
+  </svg>
+  </figure>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q23</span><span class="qt">Mean and variance of a binomial distribution are 3 and 4. Comment.</span></div>
+    <p class="step">\(np=3,\ npq=4\Rightarrow q=\tfrac43&gt;1\) — impossible for a probability.</p>
+    <div class="ans">No such binomial distribution exists — in a binomial, mean &gt; variance, but here 4 &gt; 3.</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q24</span><span class="qt">Ten coins are thrown simultaneously. Find the probability of getting at least 7 heads.</span></div>
+    <p class="step">\(n=10,\ p=q=\tfrac12\); "at least 7" = 7, 8, 9 or 10. Each term shares the factor \((\tfrac12)^{10}=\tfrac1{1024}\):</p>
+    \[P(X\ge7)=\frac{\binom{10}7+\binom{10}8+\binom{10}9+\binom{10}{10}}{1024}=\frac{120+45+10+1}{1024}\]
+    <div class="ans">\(P(X\ge7)=\dfrac{176}{1024}=\dfrac{11}{64}\approx0.172\)</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q25</span><span class="qt">Mean and variance are 4 and 4/3. Find P(X ≥ 1).</span></div>
+    <p class="step">\(q=\dfrac{npq}{np}=\dfrac{4/3}{4}=\dfrac13\Rightarrow p=\dfrac23,\ n=\dfrac{4}{2/3}=6\). Complement trick:</p>
+    \[P(X\ge1)=1-P(X=0)=1-\Big(\tfrac13\Big)^6\]
+    <div class="ans">\(P(X\ge1)=\dfrac{728}{729}\)</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q26</span><span class="qt">X ~ B(n, p) with n = 6 and 9·P(X=4) = P(X=2). Find p.</span></div>
+    <p class="step">\(9\binom64p^4q^2=\binom62p^2q^4\); but \(\binom64=\binom62=15\) cancels, and dividing by \(p^2q^2\):</p>
+    \[9p^2=q^2\Rightarrow 3p=q=1-p\Rightarrow 4p=1\]
+    <div class="ans">\(p=\dfrac14\)</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q27</span><span class="qt">A machine produces 5% defective screws. In a random sample of 15, find P(exactly 3 defective) and P(not more than 3 defective).</span></div>
+    <p class="step">Success = defective: \(p=0.05,\ q=0.95,\ n=15\).</p>
+    <p class="step">(i) \(P(X=3)=\binom{15}3(0.05)^3(0.95)^{12}\approx0.0307\)&emsp;
+    (ii) \(P(X\le3)=\sum_{i=0}^{3}\binom{15}{i}(0.05)^i(0.95)^{15-i}=0.4633+0.3658+0.1348+0.0307\)</p>
+    <div class="ans">(i) ≈ 0.0307&ensp;(ii) ≈ 0.9945</div>
+  </div>
+</section>
+
+<!-- ============ D3. POISSON ============ -->
+<section id="d3">
+  <h2><span class="no">13</span>Poisson Distribution</h2>
+  <p class="sub">The Binomial's limiting case — for rare events.</p>
+
+  <p>Take a Binomial where ① \(n\to\infty\) (in practice \(n\ge20\)), ② \(p\) is tiny (success is <b>rare</b>), ③ \(np=\lambda\) stays fixed. Substituting \(p=\lambda/n\) and letting \(n\to\infty\) (the pieces \(\frac{n(n-1)\cdots}{n^x}\to1\) and \((1-\frac\lambda n)^n\to e^{-\lambda}\)) leaves:</p>
+
+  <div class="def"><span class="tag">Definition — X ~ Poi(λ)</span>
+    \[P(X=x)=\frac{e^{-\lambda}\lambda^{x}}{x!},\qquad x=0,1,2,\dots\quad(\lambda=np&gt;0,\ \text{the only parameter; no upper limit on }x)\]
+  </div>
+  <div class="formula"><span class="tag">Facts</span>
+    ① \(\sum_x\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}e^{\lambda}=1\) ✓ (the series for \(e^\lambda\)).&ensp;
+    ② <b>Mean</b> \(=\lambda\).&ensp; ③ <b>Variance</b> \(=\lambda\) too.
+  </div>
+  <div class="trap"><span class="tag">Signature fact</span>
+    Poisson: <b>Mean = Variance = λ</b>. (Binomial: mean &gt; variance.)
+  </div>
+  <div class="plain"><span class="tag">2-mark derivations</span>
+    <b>Mean:</b> \(E[X]=\sum_{x\ge1}x\frac{e^{-\lambda}\lambda^x}{x!}=\lambda e^{-\lambda}\sum_{x\ge1}\frac{\lambda^{x-1}}{(x-1)!}=\lambda e^{-\lambda}e^{\lambda}=\lambda.\)<br>
+    <b>Variance:</b> \(E[X(X-1)]=\lambda^2\) (same trick), so \(E[X^2]=\lambda^2+\lambda\) and \(\mathrm{Var}=\lambda^2+\lambda-\lambda^2=\lambda.\)
+  </div>
+  <p><b>Typical Poisson counts:</b> deaths from a disease or snake bite, suicides reported in a city, printing mistakes on a page, wrong telephone calls received.</p>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q28</span><span class="qt">0.1% of medicine bottles are defective; boxes hold 500 bottles; a buyer takes 100 boxes. Using Poisson, how many boxes have (i) no defective, (ii) at least two defectives?</span></div>
+    <p class="step">Per box: \(n=500,\ p=0.001\) → \(\lambda=np=0.5\).</p>
+    <p class="step">(i) \(P(0)=e^{-0.5}=0.6065\) → \(100\times0.6065\approx61\) boxes.</p>
+    <p class="step">(ii) \(P(X\ge2)=1-e^{-0.5}(1+0.5)=1-0.9098=0.0902\) → \(\approx9\) boxes.</p>
+    <div class="ans">(i) ≈ 61 boxes&ensp;(ii) ≈ 9 boxes</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q29</span><span class="qt">X ~ Poi(λ) with P(X=2) = 9·P(X=4) + 90·P(X=6). Find the mean and variance.</span></div>
+    <p class="step">\(e^{-\lambda}\) cancels from every term:</p>
+    \[\frac{\lambda^2}{2!}=\frac{9\lambda^4}{4!}+\frac{90\lambda^6}{6!}\Rightarrow 4=3\lambda^2+\lambda^4
+    \Rightarrow(\lambda^2+4)(\lambda^2-1)=0\Rightarrow\lambda=1\]
+    <div class="ans">Mean = Variance = λ = 1</div>
+  </div>
+</section>
+
+<!-- ============ D4. EXPONENTIAL ============ -->
+<section id="d4">
+  <h2><span class="no">14</span>Exponential Distribution</h2>
+  <p class="sub">Waiting time until an event happens.</p>
+
+  <div class="def"><span class="tag">Definition — X ~ exp(λ)</span>
+    \[f(x)=\lambda e^{-\lambda x},\ x\ge0\ (\lambda&gt;0;\ 0\ \text{otherwise})\]
+  </div>
+  <div class="formula"><span class="tag">Facts</span>
+    ① \(\int_0^\infty\lambda e^{-\lambda x}dx=1\) ✓&ensp;
+    ② <b>Mean</b> \(=\dfrac1\lambda\)&ensp; ③ <b>Variance</b> \(=\dfrac1{\lambda^2}\)&ensp;
+    ④ <b>Tail rule (solves everything):</b> \(P(X&gt;a)=e^{-\lambda a}\), so \(P(a&lt;X&lt;b)=e^{-\lambda a}-e^{-\lambda b}\).
+  </div>
+  <div class="def"><span class="tag">Memoryless property</span>
+    \[P(X&gt;s+t\mid X&gt;t)=P(X&gt;s)\]
+    Already waited t? The chance of s <b>more</b> is a fresh start — the past is forgotten. E.g. \(P(X&gt;5\mid X&gt;2)=P(X&gt;3)\).
+  </div>
+  <div class="plain"><span class="tag">2-mark derivations + the memoryless proof</span>
+    <b>Mean:</b> \(\int_0^\infty x\lambda e^{-\lambda x}dx=\frac1\lambda\) (integration by parts, or \(\Gamma(2)/\lambda\)).&ensp;
+    <b>Variance:</b> \(E[X^2]=\frac2{\lambda^2}\Rightarrow\mathrm{Var}=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2}.\)<br>
+    <b>Proof of memorylessness (one line):</b>
+    \(P(X&gt;s+t\mid X&gt;t)=\dfrac{P(X&gt;s+t)}{P(X&gt;t)}=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda t}}=e^{-\lambda s}=P(X&gt;s).\ \blacksquare\)
+  </div>
+  <figure>
+  <svg viewBox="0 0 700 205" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+    <defs><clipPath id="tailclip"><rect x="340" y="0" width="360" height="180"/></clipPath></defs>
+    <polygon clip-path="url(#tailclip)" fill="#ccfbf1" points="30,30 43,44.3 56,57.2 69,68.9 82,79.5 94,89 107,97.7 120,105.5 133,112.6 146,119 159,124.8 172,130.1 185,134.8 198,139.1 210,143 223,146.5 236,149.7 249,152.6 262,155.2 275,157.6 288,159.7 301,161.6 314,163.4 326,165 339,166.4 352,167.7 365,168.9 378,169.9 391,170.9 404,171.7 417,172.5 430,173.2 442,173.9 455,174.5 468,175 481,175.5 494,175.9 507,176.3 520,176.6 533,177 546,177.3 558,177.5 571,177.8 584,178 597,178.2 610,178.3 610,180 30,180"/>
+    <polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="30,30 43,44.3 56,57.2 69,68.9 82,79.5 94,89 107,97.7 120,105.5 133,112.6 146,119 159,124.8 172,130.1 185,134.8 198,139.1 210,143 223,146.5 236,149.7 249,152.6 262,155.2 275,157.6 288,159.7 301,161.6 314,163.4 326,165 339,166.4 352,167.7 365,168.9 378,169.9 391,170.9 404,171.7 417,172.5 430,173.2 442,173.9 455,174.5 468,175 481,175.5 494,175.9 507,176.3 520,176.6 533,177 546,177.3 558,177.5 571,177.8 584,178 597,178.2 610,178.3"/>
+    <line x1="30" y1="180" x2="650" y2="180" stroke="#1c2434" stroke-width="1.5"/>
+    <line x1="30" y1="180" x2="30" y2="15" stroke="#1c2434" stroke-width="1.5"/>
+    <line x1="340" y1="180" x2="340" y2="166" stroke="#0e7490" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="340" y="198" text-anchor="middle" fill="#0e7490" font-weight="700">a</text>
+    <text x="40" y="28" fill="#5b6478">height λ at 0</text>
+    <text x="425" y="158" fill="#0e7490" font-weight="600">shaded area = P(X&gt;a) = e^(−λa)</text>
+  </svg>
+  </figure>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q30</span><span class="qt">Phone-call length is exponential with mean 6 minutes. Find (i) P(more than 8 min), (ii) P(between 4 and 8 min), (iii) P(X&gt;7 | X&gt;2).</span></div>
+    <p class="step">Mean \(=\tfrac1\lambda=6\Rightarrow\lambda=\tfrac16\); tail rule \(P(X&gt;a)=e^{-a/6}\).</p>
+    <p class="step">(i) \(e^{-8/6}=e^{-4/3}\approx0.2636\)&emsp;
+    (ii) \(e^{-2/3}-e^{-4/3}\approx0.5134-0.2636=0.2498\)&emsp;
+    (iii) memoryless: only the extra \(7-2=5\) minutes count.</p>
+    <div class="ans">(i) \(e^{-4/3}\approx0.264\)&ensp;(ii) ≈ 0.250&ensp;(iii) \(P(X&gt;5)=e^{-5/6}\approx0.435\)</div>
+  </div>
+</section>
+
+<!-- ============ D5. NORMAL ============ -->
+<section id="d5">
+  <h2><span class="no">15</span>Normal Distribution — the bell curve</h2>
+  <p class="sub">Gaussian / symmetric / bell-shaped. Every question = convert to Z, read the table.</p>
+
+  <div class="def"><span class="tag">Definition — X ~ N(μ, σ²)</span>
+    \[f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2},\quad -\infty&lt;x&lt;\infty
+    \qquad \mu=\text{centre},\ \sigma=\text{spread}=\sqrt{\mathrm{Var}}\]
+    Bell-shaped, <b>symmetric about μ</b>; total area 1 (each half 0.5); <b>Mean = Median = Mode = μ</b>.
+  </div>
+  <div class="def"><span class="tag">Standard Normal Z ~ N(0,1) and the bridge to it</span>
+    \[f(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}\qquad\qquad \boxed{\,Z=\frac{X-\mu}{\sigma}\,}\ \text{("how many SDs from the mean?")}\]
+    The table gives \(A(z)=P(0&lt;Z&lt;z)\), the area from the centre to z; by symmetry \(P(-z&lt;Z&lt;0)=A(z)\).
+  </div>
+
+  <div class="grid3">
+    <figure style="margin:6px 0;">
+    <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="20">
+      <defs><clipPath id="cA"><rect x="174" y="0" width="208" height="180"/></clipPath></defs>
+      <polygon clip-path="url(#cA)" fill="#a5b4fc" points="20,179.5 38,179.1 55,178.3 73,177 91,174.9 108,171.6 126,166.7 144,159.7 161,150.3 179,138.3 196,123.7 214,107 232,89 249,71.1 267,54.7 285,41.5 302,33 320,30 338,33 355,41.5 373,54.7 391,71.1 408,89 426,107 444,123.7 461,138.3 479,150.3 496,159.7 514,166.7 532,171.6 549,174.9 567,177 585,178.3 602,179.1 620,179.5 620,180 20,180"/>
+      <polyline fill="none" stroke="#4338ca" stroke-width="3" points="20,179.5 38,179.1 55,178.3 73,177 91,174.9 108,171.6 126,166.7 144,159.7 161,150.3 179,138.3 196,123.7 214,107 232,89 249,71.1 267,54.7 285,41.5 302,33 320,30 338,33 355,41.5 373,54.7 391,71.1 408,89 426,107 444,123.7 461,138.3 479,150.3 496,159.7 514,166.7 532,171.6 549,174.9 567,177 585,178.3 602,179.1 620,179.5"/>
+      <line x1="20" y1="180" x2="625" y2="180" stroke="#1c2434" stroke-width="2"/>
+      <line x1="320" y1="180" x2="320" y2="28" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="174" y="212" text-anchor="middle" font-weight="700">−a</text><text x="320" y="212" text-anchor="middle" fill="#5b6478">0</text><text x="382" y="212" text-anchor="middle" font-weight="700">b</text>
+      <text x="320" y="237" text-anchor="middle" fill="#4338ca" font-weight="700">opposite sides → ADD</text>
+    </svg>
+    <figcaption>\(P(-a&lt;Z&lt;b)=A(a)+A(b)\)</figcaption>
+    </figure>
+    <figure style="margin:6px 0;">
+    <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="20">
+      <defs><clipPath id="cB"><rect x="430" y="0" width="133" height="180"/></clipPath></defs>
+      <polygon clip-path="url(#cB)" fill="#a5b4fc" points="20,179.5 38,179.1 55,178.3 73,177 91,174.9 108,171.6 126,166.7 144,159.7 161,150.3 179,138.3 196,123.7 214,107 232,89 249,71.1 267,54.7 285,41.5 302,33 320,30 338,33 355,41.5 373,54.7 391,71.1 408,89 426,107 444,123.7 461,138.3 479,150.3 496,159.7 514,166.7 532,171.6 549,174.9 567,177 585,178.3 602,179.1 620,179.5 620,180 20,180"/>
+      <polyline fill="none" stroke="#4338ca" stroke-width="3" points="20,179.5 38,179.1 55,178.3 73,177 91,174.9 108,171.6 126,166.7 144,159.7 161,150.3 179,138.3 196,123.7 214,107 232,89 249,71.1 267,54.7 285,41.5 302,33 320,30 338,33 355,41.5 373,54.7 391,71.1 408,89 426,107 444,123.7 461,138.3 479,150.3 496,159.7 514,166.7 532,171.6 549,174.9 567,177 585,178.3 602,179.1 620,179.5"/>
+      <line x1="20" y1="180" x2="625" y2="180" stroke="#1c2434" stroke-width="2"/>
+      <line x1="320" y1="180" x2="320" y2="28" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="320" y="212" text-anchor="middle" fill="#5b6478">0</text><text x="430" y="212" text-anchor="middle" font-weight="700">a</text><text x="563" y="212" text-anchor="middle" font-weight="700">b</text>
+      <text x="320" y="237" text-anchor="middle" fill="#4338ca" font-weight="700">same side → SUBTRACT</text>
+    </svg>
+    <figcaption>\(P(a&lt;Z&lt;b)=A(b)-A(a)\)</figcaption>
+    </figure>
+    <figure style="margin:6px 0;">
+    <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="20">
+      <defs><clipPath id="cC"><rect x="408" y="0" width="220" height="180"/></clipPath></defs>
+      <polygon clip-path="url(#cC)" fill="#a5b4fc" points="20,179.5 38,179.1 55,178.3 73,177 91,174.9 108,171.6 126,166.7 144,159.7 161,150.3 179,138.3 196,123.7 214,107 232,89 249,71.1 267,54.7 285,41.5 302,33 320,30 338,33 355,41.5 373,54.7 391,71.1 408,89 426,107 444,123.7 461,138.3 479,150.3 496,159.7 514,166.7 532,171.6 549,174.9 567,177 585,178.3 602,179.1 620,179.5 620,180 20,180"/>
+      <polyline fill="none" stroke="#4338ca" stroke-width="3" points="20,179.5 38,179.1 55,178.3 73,177 91,174.9 108,171.6 126,166.7 144,159.7 161,150.3 179,138.3 196,123.7 214,107 232,89 249,71.1 267,54.7 285,41.5 302,33 320,30 338,33 355,41.5 373,54.7 391,71.1 408,89 426,107 444,123.7 461,138.3 479,150.3 496,159.7 514,166.7 532,171.6 549,174.9 567,177 585,178.3 602,179.1 620,179.5"/>
+      <line x1="20" y1="180" x2="625" y2="180" stroke="#1c2434" stroke-width="2"/>
+      <line x1="320" y1="180" x2="320" y2="28" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="320" y="212" text-anchor="middle" fill="#5b6478">0</text><text x="408" y="212" text-anchor="middle" font-weight="700">a</text>
+      <text x="320" y="237" text-anchor="middle" fill="#4338ca" font-weight="700">tail → 0.5 − A(a)</text>
+    </svg>
+    <figcaption>\(P(Z&gt;a)=0.5-A(a)\)</figcaption>
+    </figure>
+  </div>
+
+  <div class="plain"><span class="tag">Mini table — A(z) = P(0 &lt; Z &lt; z), the values these problems use</span>
+    <div class="scroll">
+    <table>
+      <tr><th>z</th><td>0.25</td><td>0.50</td><td>0.70</td><td>0.75</td><td>1.00</td><td>1.15</td><td>1.25</td><td>1.50</td><td>1.65</td><td>1.96</td><td>2.00</td><td>2.50</td><td>2.75</td><td>3.00</td></tr>
+      <tr><th>A(z)</th><td>0.0987</td><td>0.1915</td><td>0.2580</td><td>0.2734</td><td>0.3413</td><td>0.3750</td><td>0.3944</td><td>0.4332</td><td>0.4505</td><td>0.4750</td><td>0.4772</td><td>0.4938</td><td>0.4970</td><td>0.4987</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q31</span><span class="qt">Z ~ N(0,1). Find (a) P(0&lt;Z&lt;2); (b) P(−1.65&lt;Z&lt;0.7); (c) P(1.25&lt;Z&lt;2.75).</span></div>
+    <p class="step">(a) straight from the table: \(A(2)\).&ensp;
+    (b) straddles 0 → add: \(A(1.65)+A(0.7)=0.4505+0.2580\).&ensp;
+    (c) same side → subtract: \(A(2.75)-A(1.25)=0.4970-0.3944\).</p>
+    <div class="ans">(a) 0.4772&ensp;(b) 0.7085&ensp;(c) 0.1026</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q32</span><span class="qt">X ~ N(16, 3²). Find P(X ≥ 19).</span></div>
+    <p class="step">\(Z=\dfrac{19-16}{3}=1\); right tail: \(0.5-A(1)=0.5-0.3413\).</p>
+    <div class="ans">\(P(X\ge19)=0.1587\)</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q33</span><span class="qt">μ = 20, σ = 10. Find P(15 ≤ X ≤ 40).</span></div>
+    <p class="step">\(z_1=\dfrac{15-20}{10}=-0.5,\ z_2=\dfrac{40-20}{10}=2\); opposite sides → add: \(A(0.5)+A(2)=0.1915+0.4772\).</p>
+    <div class="ans">\(P=0.6687\)</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q34</span><span class="qt">Marks are normal with μ = 65, SD = 5. If 3 students are picked at random, find P(exactly 2 scored over 70).</span></div>
+    <p class="step"><b>Normal first:</b> \(p=P(X\ge70)=P(Z\ge1)=0.1587\).&ensp;
+    <b>Then Binomial</b> (3 students, count who cleared 70): \(P(Y=2)=\binom32(0.1587)^2(0.8413)\).</p>
+    <div class="ans">\(\approx 0.064\)</div>
+    <p class="mini">Two distributions in one question — the favourite exam combo.</p>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q35</span><span class="qt">Soldiers' heights: mean 68.22 in, variance 10.8. In a regiment of 1000, how many are over 6 feet (72 in)?</span></div>
+    <p class="step">Variance given → \(\sigma=\sqrt{10.8}=3.286\). \(Z=\dfrac{72-68.22}{3.286}=1.15\); tail \(=0.5-0.3749=0.1251\); count \(=1000\times0.1251\).</p>
+    <div class="ans">≈ 125 soldiers</div>
+  </div>
+</section>
+
+<!-- ============ D6. UNIFORM ============ -->
+<section id="d6">
+  <h2><span class="no">16</span>Uniform (Rectangular) Distribution</h2>
+  <p class="sub">Every value between a and b equally likely.</p>
+
+  <div class="def"><span class="tag">Definition — X ~ U(a, b)</span>
+    \[f(x)=\frac{1}{b-a},\quad a&lt;x&lt;b\ \text{(0 otherwise)}\]
+    A rectangle of width \(b-a\); its area must be 1, hence the height.
+  </div>
+  <div class="formula"><span class="tag">Facts</span>
+    ① <b>Mean</b> \(=\dfrac{a+b}2\) (the midpoint)&ensp; ② <b>Variance</b> \(=\dfrac{(b-a)^2}{12}\)&ensp;
+    ③ <b>Everything is a length ratio:</b> \(P(c&lt;X&lt;d)=\dfrac{d-c}{b-a}\).
+  </div>
+  <div class="plain"><span class="tag">2-mark derivations</span>
+    <b>Mean:</b> \(\int_a^b\frac{x}{b-a}dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2.\)&ensp;
+    <b>Variance:</b> \(E[X^2]=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}{3}\), and
+    \(\frac{a^2+ab+b^2}{3}-\frac{(a+b)^2}{4}=\frac{(b-a)^2}{12}.\)
+  </div>
+  <figure>
+  <svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+    <line x1="40" y1="150" x2="660" y2="150" stroke="#1c2434" stroke-width="1.5"/>
+    <line x1="40" y1="150" x2="40" y2="25" stroke="#1c2434" stroke-width="1.5"/>
+    <rect x="150" y="60" width="400" height="90" fill="#eef2ff"/>
+    <rect x="300" y="60" width="130" height="90" fill="#c7d2fe"/>
+    <line x1="150" y1="60" x2="550" y2="60" stroke="#4338ca" stroke-width="3"/>
+    <line x1="150" y1="150" x2="150" y2="60" stroke="#4338ca" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="550" y1="150" x2="550" y2="60" stroke="#4338ca" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="150" y="168" text-anchor="middle" font-weight="700">a</text><text x="550" y="168" text-anchor="middle" font-weight="700">b</text>
+    <text x="300" y="168" text-anchor="middle" fill="#4338ca" font-weight="700">c</text><text x="430" y="168" text-anchor="middle" fill="#4338ca" font-weight="700">d</text>
+    <text x="62" y="55" fill="#5b6478">height 1/(b−a)</text>
+    <text x="365" y="110" text-anchor="middle" fill="#312e81" font-weight="700" font-size="12.5">(d−c)/(b−a)</text>
+  </svg>
+  </figure>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q36</span><span class="qt">X ~ U(0, 10). Find P(X ≥ 4), P(X &gt; 6), P(2 &lt; X &lt; 5), the mean and the variance.</span></div>
+    <p class="step">Length ratios over 10: \(\tfrac6{10},\ \tfrac4{10},\ \tfrac3{10}\); mean \(=\tfrac{0+10}2\); var \(=\tfrac{100}{12}\).</p>
+    <div class="ans">\(\tfrac35,\ \tfrac25,\ \tfrac3{10}\); mean 5; variance \(\tfrac{25}3\)</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q37</span><span class="qt">X ~ U(a, b) with mean 2 and variance 12. Find P(X &lt; 3).</span></div>
+    <p class="step">\(\tfrac{a+b}2=2\Rightarrow a+b=4\);&ensp; \(\tfrac{(b-a)^2}{12}=12\Rightarrow b-a=12\). Solving: \(b=8,\ a=-4\).</p>
+    <p class="step">\(P(X&lt;3)=\dfrac{3-(-4)}{12}\)</p>
+    <div class="ans">\(P(X&lt;3)=\dfrac7{12}\)</div>
+  </div>
+  <div class="ex">
+    <div class="qh"><span class="qn">Q38</span><span class="qt">X ~ U(0, 5). Probability of waiting at least 3 minutes?</span></div>
+    <div class="ans">\(P(X\ge3)=\dfrac{5-3}{5}=\dfrac25\)</div>
+  </div>
+</section>
+
+<!-- ============ D7. FUNCTIONS OF A RV ============ -->
+<section id="d7">
+  <h2><span class="no">17</span>Functions of a Random Variable</h2>
+  <p class="sub">Know the pdf of X; find the pdf of Y = g(X).</p>
+
+  <div class="formula"><span class="tag">Transformation formula</span>
+    If \(y=g(x)\) is <b>strictly monotonic</b> (one x per y):
+    \[f_Y(y)=f_X(x)\left|\frac{dx}{dy}\right|\quad\text{with }x\text{ rewritten in terms of }y\]
+    <b>Recipe:</b> ① invert; ② differentiate \(dx/dy\); ③ substitute; ④ transform the <b>range</b> too.
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q39</span><span class="qt">f(x) = x/12 on 1 &lt; x &lt; 5. Y = 2X − 3: find the pdf of Y.</span></div>
+    <p class="step">① \(x=\tfrac{y+3}2\)&ensp;② \(\tfrac{dx}{dy}=\tfrac12\)&ensp;③ \(f_Y(y)=\tfrac12\cdot\tfrac{(y+3)/2}{12}=\tfrac{y+3}{48}\)&ensp;④ endpoints \(1\to-1,\ 5\to7\).</p>
+    <div class="ans">\(f_Y(y)=\dfrac{y+3}{48},\ -1&lt;y&lt;7\) &nbsp;<span class="mini">(check: integrates to 1 ✓)</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q40</span><span class="qt">f(x) = (2/9)(x+1) on −1 &lt; x &lt; 2. Y = X²: find the pdf of Y.</span></div>
+    <p class="step">\(y=x^2\) is <b>not</b> monotone: both \(x=\pm\sqrt y\) map to y, each with \(\big|\tfrac{dx}{dy}\big|=\tfrac1{2\sqrt y}\). Add every branch that lies inside (−1, 2); the range of Y is [0, 4), split at y = 1:</p>
+    <p class="step"><b>0 &lt; y &lt; 1</b> (both branches in range):</p>
+    \[f_Y(y)=\frac{f_X(\sqrt y)+f_X(-\sqrt y)}{2\sqrt y}=\frac{\frac29(\sqrt y+1)+\frac29(1-\sqrt y)}{2\sqrt y}=\frac{2}{9\sqrt y}\]
+    <p class="step"><b>1 &lt; y &lt; 4</b> (only \(+\sqrt y\) is in range):</p>
+    \[f_Y(y)=\frac{f_X(\sqrt y)}{2\sqrt y}=\frac{\sqrt y+1}{9\sqrt y}\]
+    <div class="ans">\(f_Y(y)=\dfrac{2}{9\sqrt y}\) on (0,1);&ensp; \(\dfrac{\sqrt y+1}{9\sqrt y}\) on (1,4); 0 otherwise.
+    <span class="mini">(areas: \(\tfrac49+\tfrac59=1\) ✓)</span></div>
+  </div>
+</section>
+
+<div class="partbar">Unit 2 — Two-Dimensional Random Variables &amp; Correlation <small>Joint distributions → marginals → conditionals → covariance &amp; correlation → conditional expectation → transformations</small></div>
+
+<!-- ============ J1. JOINT DISCRETE ============ -->
+<section id="j1">
+  <h2><span class="no">18</span>Two Random Variables at Once — the Discrete Case</h2>
+  <p class="sub">One experiment, two numbers (X, Y). The table replaces the list.</p>
+
+  <div class="def"><span class="tag">Definition — Joint PMF and marginals</span>
+    <b>Joint PMF:</b> \(P(X=x_i,\ Y=y_j)\) — probability that <i>both</i> happen together (a table of cells; all cells sum to 1).<br>
+    <b>Marginal of X:</b> \(P(X=x_i)=\sum_j P(X=x_i,Y=y_j)\) — a <b>row total</b> (Y summed out).<br>
+    <b>Marginal of Y:</b> the <b>column total</b>.
+  </div>
+  <div class="def"><span class="tag">Conditional probability &amp; independence (discrete)</span>
+    \[P(X=x_i\mid Y=y_j)=\frac{P(X=x_i,\ Y=y_j)}{P(Y=y_j)}
+    \qquad
+    P(Y=y_j\mid X=x_i)=\frac{P(X=x_i,\ Y=y_j)}{P(X=x_i)}\]
+    <b>Independent</b> ⇔ every cell factorises: \(P(X=x_i,Y=y_j)=P(X=x_i)\,P(Y=y_j)\).
+  </div>
+  <div class="plain"><span class="tag">Joint CDF (for completeness — appears in the slides)</span>
+    \(F(x,y)=P(X\le x,\ Y\le y)\). Properties: goes from 0 (either argument \(\to-\infty\)) to 1 (both \(\to\infty\)); non-decreasing in each argument; marginal CDFs come free: \(F_X(x)=F(x,\infty)\); and
+    \(P(a&lt;X\le b,\ c&lt;Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c)\).
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q41</span><span class="qt">X and Y have the joint PMF table below (rows X = 1,2,3; columns Y = 2,4,5). Find (a) P(X ≤ 2, Y ≤ 4); (b) the marginal PMFs of X and Y; (c) P(Y = 2 | X = 1).</span></div>
+    <div class="scroll"><table>
+      <tr><th></th><th>Y=2</th><th>Y=4</th><th>Y=5</th><th>row total = P(X)</th></tr>
+      <tr><th>X=1</th><td>1/12</td><td>1/24</td><td>1/24</td><td><b>1/6</b></td></tr>
+      <tr><th>X=2</th><td>1/6</td><td>1/12</td><td>1/8</td><td><b>3/8</b></td></tr>
+      <tr><th>X=3</th><td>1/4</td><td>1/8</td><td>1/12</td><td><b>11/24</b></td></tr>
+      <tr><th>col total = P(Y)</th><td><b>1/2</b></td><td><b>1/4</b></td><td><b>1/4</b></td><td>1 ✓</td></tr>
+    </table></div>
+    <p class="step"><b>(a)</b> add the four cells with X ∈ {1,2} and Y ∈ {2,4}:
+    \(\tfrac1{12}+\tfrac1{24}+\tfrac16+\tfrac1{12}=\tfrac{2+1+4+2}{24}\)</p>
+    <div class="ans">(a) \(P(X\le2,Y\le4)=\dfrac38\)</div>
+    <p class="step" style="margin-top:12px;"><b>(b)</b> row and column totals — already in the table margins above (each set sums to 1 ✓).</p>
+    <div class="ans">(b) \(P(X)=\tfrac16,\tfrac38,\tfrac{11}{24}\);&ensp; \(P(Y)=\tfrac12,\tfrac14,\tfrac14\)</div>
+    <p class="step" style="margin-top:12px;"><b>(c)</b> cell ÷ its row total: \(\dfrac{1/12}{1/6}\)</p>
+    <div class="ans">(c) \(P(Y=2\mid X=1)=\dfrac12\)</div>
+  </div>
+</section>
+
+<!-- ============ J2. JOINT CONTINUOUS ============ -->
+<section id="j2">
+  <h2><span class="no">19</span>Joint Distributions — the Continuous Case</h2>
+  <p class="sub">Probability = volume under a surface. Marginals = integrate the other variable out.</p>
+
+  <div class="def"><span class="tag">Definition — Joint PDF, marginals, conditionals</span>
+    Joint PDF \(f(x,y)\ge0\) with \(\iint f=1\) (total volume 1).<br>
+    <b>Marginals:</b> \(f(x)=\int f(x,y)\,dy\), \(f(y)=\int f(x,y)\,dx\) — integrate over the <i>allowed range</i> of the other variable (sketch the region!).<br>
+    <b>Conditionals:</b> \(f(x\mid y)=\dfrac{f(x,y)}{f(y)}\), \(f(y\mid x)=\dfrac{f(x,y)}{f(x)}\).<br>
+    <b>Independent</b> ⇔ \(f(x,y)=f(x)\,f(y)\).
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q42</span><span class="qt">Joint pdf f(x, y) = 8xy for 0 ≤ y ≤ x ≤ 1 (0 else). Find the marginal distributions of X and Y.</span></div>
+    <figure>
+    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial" font-size="13">
+      <line x1="200" y1="170" x2="560" y2="170" stroke="#1c2434" stroke-width="1.5"/>
+      <line x1="220" y1="185" x2="220" y2="20" stroke="#1c2434" stroke-width="1.5"/>
+      <polygon points="220,170 520,170 520,45" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+      <line x1="220" y1="170" x2="540" y2="37" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="548" y="32" fill="#5b6478">y = x</text>
+      <text x="520" y="188" text-anchor="middle" font-weight="700">1</text>
+      <text x="208" y="188" text-anchor="middle" fill="#5b6478">0</text>
+      <text x="420" y="140" fill="#312e81" font-weight="700" font-size="12.5">the region: below y = x</text>
+      <text x="585" y="175" fill="#5b6478">x</text><text x="212" y="16" fill="#5b6478">y</text>
+    </svg>
+    <figcaption>Always sketch the region first — it sets the integration limits.</figcaption>
+    </figure>
+    <p class="step">For fixed x, y runs 0 → x; for fixed y, x runs y → 1:</p>
+    \[f(x)=\int_0^x 8xy\,dy=4x^3,\ 0\le x\le1
+    \qquad
+    f(y)=\int_y^1 8xy\,dx=4y(1-y^2),\ 0\le y\le1\]
+    <div class="ans">\(f(x)=4x^3\);&ensp; \(f(y)=4y(1-y^2)\) — both integrate to 1 ✓</div>
+    <p class="mini">Not independent: \(f(x)f(y)\neq f(x,y)\) — the triangular region ties X and Y together.</p>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q43</span><span class="qt">Joint pdf f(x, y) = k·x·y·e^−(x²+y²), x, y &gt; 0. Find k and show X and Y are independent.</span></div>
+    <p class="step"><b>k:</b> the double integral must be 1, and it splits:
+    \(k\int_0^\infty xe^{-x^2}dx\int_0^\infty ye^{-y^2}dy = k\cdot\tfrac12\cdot\tfrac12\) (substitute \(u=x^2\): each factor is ½).</p>
+    <div class="ans">\(k=4\)</div>
+    <p class="step" style="margin-top:12px;"><b>Independence:</b> marginals \(f(x)=2xe^{-x^2}\), \(f(y)=2ye^{-y^2}\), and
+    \(f(x)f(y)=4xye^{-(x^2+y^2)}=f(x,y)\) ✓</p>
+    <div class="ans">\(f(x,y)=f(x)\,f(y)\) ⇒ X, Y independent</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q44</span><span class="qt">f(x, y) = xy² + x²/8 for 0 ≤ x ≤ 2, 0 ≤ y ≤ 1. Find (i) f(x), f(y); (ii) P(X &gt; 1); (iii) P(Y &lt; ½); (iv) P(X &gt; 1 | Y &lt; ½).</span></div>
+    <p class="step"><b>(i)</b> \(f(x)=\displaystyle\int_0^1\!\Big(xy^2+\frac{x^2}8\Big)dy=\frac x3+\frac{x^2}8\) (0≤x≤2);&ensp;
+    \(f(y)=\displaystyle\int_0^2\!\Big(xy^2+\frac{x^2}8\Big)dx=2y^2+\frac13\) (0≤y≤1). Both integrate to 1 ✓ — keep <b>both</b> terms of f(x).</p>
+    <p class="step"><b>(ii)</b> \(P(X&gt;1)=\displaystyle\int_1^2\Big(\frac x3+\frac{x^2}8\Big)dx=\Big[\frac{x^2}6+\frac{x^3}{24}\Big]_1^2=1-\frac5{24}\)</p>
+    <div class="ans">(ii) \(P(X&gt;1)=\dfrac{19}{24}\)</div>
+    <p class="mini">⚠ The classwork used only the x/3 term and got ½ — wrong; the marginal has two terms.</p>
+    <p class="step" style="margin-top:12px;"><b>(iii)</b> \(P(Y&lt;\tfrac12)=\displaystyle\int_0^{1/2}\Big(2y^2+\frac13\Big)dy=\frac1{12}+\frac16\)</p>
+    <div class="ans">(iii) \(P(Y&lt;\tfrac12)=\dfrac14\)</div>
+    <p class="step" style="margin-top:12px;"><b>(iv)</b> conditional = joint ÷ given. The joint piece:
+    \(P(X&gt;1, Y&lt;\tfrac12)=\displaystyle\int_1^2\!\!\int_0^{1/2}\!\Big(xy^2+\frac{x^2}8\Big)dy\,dx=\int_1^2\Big(\frac{x}{24}+\frac{x^2}{16}\Big)dx=\frac5{24}\). Then</p>
+    \[P\Big(X&gt;1\ \Big|\ Y&lt;\tfrac12\Big)=\frac{5/24}{1/4}=\frac56\]
+    <div class="ans">(iv) \(\dfrac56\)</div>
+    <p class="mini">⚠ The classwork's "2" is impossible — a probability can't exceed 1. Never multiply/divide marginals as if independent; compute the joint piece.</p>
+  </div>
+</section>
+
+<!-- ============ J3. COV & CORRELATION ============ -->
+<section id="j3">
+  <h2><span class="no">20</span>Expectation, Covariance &amp; Correlation</h2>
+  <p class="sub">Do X and Y move together? One number answers it.</p>
+
+  <div class="def"><span class="tag">Expectations for pairs</span>
+    Marginal means as usual: \(E[X]=\sum x_iP(X=x_i)\) or \(\int xf(x)dx\). The new object is
+    \[E[XY]=\sum_i\sum_j x_iy_j\,P(X=x_i,Y=y_j)\quad\text{or}\quad\iint xy\,f(x,y)\,dx\,dy\]
+    (weight every <i>cell</i> by \(x\cdot y\)).
+  </div>
+  <div class="formula"><span class="tag">Covariance and correlation coefficient</span>
+    \[\mathrm{Cov}(X,Y)=E[(X-\mu_x)(Y-\mu_y)]=E[XY]-E[X]\,E[Y]\]
+    \[\rho_{xy}=\frac{\mathrm{Cov}(X,Y)}{\sigma_x\,\sigma_y}\in[-1,1],\qquad \sigma_x=\sqrt{\mathrm{Var}(X)}\]
+    Notes: ① \(\mathrm{Cov}(X,X)=\mathrm{Var}(X)\); ② independent ⇒ \(\mathrm{Cov}=0\);
+    ③ \(\rho=+1\): perfectly positively linear; \(\rho=-1\): perfectly negatively linear; \(\rho=0\): not <i>linearly</i> related.
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q45</span><span class="qt">Two ideal dice are thrown; X₁ = score on the first die, Y = max{X₁, X₂}. (i) Write the joint distribution of (X₁, Y). (ii) Find the mean and variance of Y, and Cov(X₁, Y).</span></div>
+    <p class="step"><b>(i) Logic:</b> given X₁ = i — Y &lt; i is impossible; Y = i needs X₂ ≤ i (i ways); Y = j &gt; i needs X₂ = j (1 way):</p>
+    \[P(X_1=i,\ Y=j)=\begin{cases}0,&j&lt;i\\ i/36,&j=i\\ 1/36,&j&gt;i\end{cases}\]
+    <div class="scroll"><table>
+      <tr><th>i \ j</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+      <tr><th>1</th><td>1/36</td><td>1/36</td><td>1/36</td><td>1/36</td><td>1/36</td><td>1/36</td></tr>
+      <tr><th>2</th><td>0</td><td>2/36</td><td>1/36</td><td>1/36</td><td>1/36</td><td>1/36</td></tr>
+      <tr><th>3</th><td>0</td><td>0</td><td>3/36</td><td>1/36</td><td>1/36</td><td>1/36</td></tr>
+      <tr><th>4</th><td>0</td><td>0</td><td>0</td><td>4/36</td><td>1/36</td><td>1/36</td></tr>
+      <tr><th>5</th><td>0</td><td>0</td><td>0</td><td>0</td><td>5/36</td><td>1/36</td></tr>
+      <tr><th>6</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6/36</td></tr>
+    </table></div>
+    <p class="step">Marginals: \(P(X_1=i)=\tfrac16\) each; column totals \(P(Y=j)=\dfrac{2j-1}{36}\): \(\tfrac1{36},\tfrac3{36},\tfrac5{36},\tfrac7{36},\tfrac9{36},\tfrac{11}{36}\).
+    <span class="mini">⚠ classwork slip: P(Y=5) is 9/36, not 8/36.</span></p>
+    <p class="step" style="margin-top:12px;"><b>(ii)</b></p>
+    \[E[Y]=\frac{1+6+15+28+45+66}{36}=\frac{161}{36}\qquad
+    E[Y^2]=\frac{1+12+45+112+225+396}{36}=\frac{791}{36}\]
+    \[\mathrm{Var}(Y)=\frac{791}{36}-\Big(\frac{161}{36}\Big)^2=\frac{28476-25921}{1296}=\frac{2555}{1296}\approx1.97\]
+    <p class="step">For the covariance (completing the classwork's unfinished sum): diagonal cells give \(\sum i^3=441\); above-diagonal cells give \(\sum_i i(\text{sum of }j&gt;i)=20+36+45+44+30=175\):</p>
+    \[E[X_1Y]=\frac{441+175}{36}=\frac{154}{9}
+    \qquad
+    \mathrm{Cov}(X_1,Y)=\frac{154}{9}-\frac72\cdot\frac{161}{36}=\frac{1232-1127}{72}=\frac{35}{24}\]
+    <div class="ans">\(E[Y]=\dfrac{161}{36}\),&ensp; \(\mathrm{Var}(Y)=\dfrac{2555}{1296}\),&ensp; \(\mathrm{Cov}(X_1,Y)=\dfrac{35}{24}\approx1.458\)</div>
+    <p class="mini">Bonus (slides ask for ρ): \(\mathrm{Var}(X_1)=\tfrac{35}{12}\), so
+    \(\rho=\dfrac{35/24}{\sqrt{(35/12)(2555/1296)}}\approx0.61\) — max moves with the first die, but not perfectly.</p>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q46</span><span class="qt">(Correlation from a table — and a famous trap.) X and Y have the joint PMF: rows X = 1,2,3, columns Y = 1,2, with cells 0.1, 0.2 / 0.3, 0.1 / 0.1, 0.2. Find ρ(X, Y). Are X and Y independent?</span></div>
+    <div class="scroll"><table>
+      <tr><th></th><th>Y=1</th><th>Y=2</th><th>P(X)</th></tr>
+      <tr><th>X=1</th><td>0.1</td><td>0.2</td><td><b>0.3</b></td></tr>
+      <tr><th>X=2</th><td>0.3</td><td>0.1</td><td><b>0.4</b></td></tr>
+      <tr><th>X=3</th><td>0.1</td><td>0.2</td><td><b>0.3</b></td></tr>
+      <tr><th>P(Y)</th><td><b>0.5</b></td><td><b>0.5</b></td><td>1 ✓</td></tr>
+    </table></div>
+    <p class="step"><b>The five ingredients</b> (this is the template for every ρ problem):</p>
+    <p class="step">\(E[X]=1(0.3)+2(0.4)+3(0.3)=2\);&ensp; \(E[Y]=1(0.5)+2(0.5)=1.5\);&ensp;
+    \(E[X^2]=0.3+1.6+2.7=4.6\Rightarrow\mathrm{Var}(X)=4.6-4=0.6\);&ensp;
+    \(E[Y^2]=0.5+2=2.5\Rightarrow\mathrm{Var}(Y)=0.25\).</p>
+    <p class="step">\(E[XY]\) — weight every cell by \(x\cdot y\):
+    \(1(0.1)+2(0.2)+2(0.3)+4(0.1)+3(0.1)+6(0.2)=3.0\)</p>
+    \[\mathrm{Cov}=E[XY]-E[X]E[Y]=3.0-(2)(1.5)=0\ \Rightarrow\ \rho=0\]
+    <p class="step"><b>Independent?</b> Test one cell: \(P(X{=}1,Y{=}1)=0.1\) but \(P(X{=}1)P(Y{=}1)=0.3\times0.5=0.15\). Not equal ⇒ <b>not independent</b>.</p>
+    <div class="ans">\(\rho=0\), yet X and Y are <b>not</b> independent — uncorrelated only means "no <i>linear</i> link".</div>
+    <p class="mini">Independent ⇒ Cov = 0, but Cov = 0 ⇏ independent. Exams love this exact one-way street.</p>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q47</span><span class="qt">(Correlation for a continuous joint pdf.) f(x, y) = x + y on 0 ≤ x, y ≤ 1. Find ρ(X, Y).</span></div>
+    <p class="step">By the symmetry of \(x+y\), X and Y have identical marginals: \(f(x)=\int_0^1(x+y)dy=x+\tfrac12\).</p>
+    <p class="step">\(E[X]=\int_0^1 x(x+\tfrac12)dx=\tfrac13+\tfrac14=\tfrac7{12}=E[Y]\);&ensp;
+    \(E[X^2]=\tfrac14+\tfrac16=\tfrac5{12}\Rightarrow \mathrm{Var}(X)=\tfrac5{12}-\tfrac{49}{144}=\tfrac{11}{144}=\mathrm{Var}(Y)\).</p>
+    <p class="step">\(E[XY]=\displaystyle\int_0^1\!\!\int_0^1 xy(x+y)\,dx\,dy=2\int_0^1\!\!\int_0^1x^2y\,dx\,dy=2\cdot\tfrac13\cdot\tfrac12=\tfrac13\)</p>
+    \[\mathrm{Cov}=\tfrac13-\Big(\tfrac7{12}\Big)^2=\tfrac{48-49}{144}=-\tfrac1{144}
+    \qquad
+    \rho=\frac{-1/144}{\sqrt{\tfrac{11}{144}\cdot\tfrac{11}{144}}}=-\frac1{11}\]
+    <div class="ans">\(\rho=-\dfrac1{11}\approx-0.09\) — weak negative linear relation.</div>
+  </div>
+</section>
+
+<!-- ============ J4. CONDITIONAL EXPECTATION ============ -->
+<section id="j4">
+  <h2><span class="no">21</span>Conditional Expectation</h2>
+  <p class="sub">The average of Y once you know X — average over the conditional pdf.</p>
+
+  <div class="def"><span class="tag">Definition</span>
+    \[E[Y\mid X=x]=\int y\,f(y\mid x)\,dy
+    \qquad
+    \mathrm{Var}(Y\mid X=x)=E[Y^2\mid X=x]-\big(E[Y\mid X=x]\big)^2\]
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q48</span><span class="qt">(Warm-up, discrete.) Using the table of Q41, find the conditional PMF of Y given X = 2, and E[Y | X = 2].</span></div>
+    <p class="step">Take the X = 2 row \((\tfrac16,\tfrac1{12},\tfrac18)\) and divide by its total \(P(X{=}2)=\tfrac38\):</p>
+    \[P(Y{=}2\mid X{=}2)=\frac{1/6}{3/8}=\frac49,\quad
+    P(Y{=}4\mid X{=}2)=\frac{1/12}{3/8}=\frac29,\quad
+    P(Y{=}5\mid X{=}2)=\frac{1/8}{3/8}=\frac39\]
+    <p class="step">(they sum to 1 ✓ — a conditional PMF is just a renormalised row). Then</p>
+    \[E[Y\mid X=2]=2\cdot\tfrac49+4\cdot\tfrac29+5\cdot\tfrac13=\tfrac{8+8+15}{9}\]
+    <div class="ans">\(E[Y\mid X=2]=\dfrac{31}{9}\approx3.44\)</div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q49</span><span class="qt">f(x, y) = 8xy for 0 &lt; x &lt; y &lt; 1. Find E[Y | X = x] and Var(Y | X = x).</span></div>
+    <p class="step">Here y runs x → 1. Marginal and conditional:</p>
+    \[f(x)=\int_x^1 8xy\,dy=4x(1-x^2)
+    \qquad
+    f(y\mid x)=\frac{8xy}{4x(1-x^2)}=\frac{2y}{1-x^2},\quad x&lt;y&lt;1\]
+    \[E[Y\mid X=x]=\int_x^1\frac{2y^2}{1-x^2}dy=\frac{2(1-x^3)}{3(1-x^2)}=\frac{2(x^2+x+1)}{3(x+1)}\]
+    \[E[Y^2\mid X=x]=\int_x^1\frac{2y^3}{1-x^2}dy=\frac{1-x^4}{2(1-x^2)}=\frac{1+x^2}{2}\]
+    <div class="ans">\(E[Y\mid X=x]=\dfrac{2(x^2+x+1)}{3(x+1)}\),&ensp;
+    \(\mathrm{Var}(Y\mid X=x)=\dfrac{1+x^2}{2}-\left[\dfrac{2(1-x^3)}{3(1-x^2)}\right]^2\)</div>
+    <p class="mini">Sanity check at x = 0: E = 2/3 and Var = ½ − 4/9 = 1/18 — exactly the mean and variance of the pdf 2y on (0,1). ✓</p>
+  </div>
+</section>
+
+<!-- ============ J5. TRANSFORMATIONS ============ -->
+<section id="j5">
+  <h2><span class="no">22</span>Functions of Two Random Variables (Jacobian method)</h2>
+  <p class="sub">Handles Z = X+Y, XY, X−Y, X/Y … in one uniform recipe.</p>
+
+  <div class="formula"><span class="tag">Transformation of a 2-D random variable</span>
+    If \(Z=g(X,Y)\) and \(W=h(X,Y)\), the joint pdf of (Z, W) is
+    \[f(z,w)=|J|\,f(x,y)
+    \qquad
+    J=\begin{vmatrix}\dfrac{\partial x}{\partial z}&\dfrac{\partial x}{\partial w}\\[6pt]\dfrac{\partial y}{\partial z}&\dfrac{\partial y}{\partial w}\end{vmatrix}\ \text{(Jacobian)}\]
+    <b>Recipe:</b> ① if only Z is given, take <b>W = Y</b>; ② invert to get x, y in terms of z, w; ③ compute |J|; ④ write \(f(z,w)\) and find the (z, w) region; ⑤ integrate w out for \(f(z)\).
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q50</span><span class="qt">X and Y independent with pdfs e^−x (x ≥ 0) and e^−y (y ≥ 0). Find the density of U = (X + Y)/2.</span></div>
+    <p class="step">\(f(x,y)=e^{-(x+y)}\). Take \(V=Y\): then \(x=2u-v,\ y=v\), and
+    \(|J|=\begin{vmatrix}2&-1\\0&1\end{vmatrix}=2\). So \(f(u,v)=2e^{-2u}\) where \(x\ge0\Rightarrow 0\le v\le2u\):</p>
+    \[f(u)=\int_0^{2u}2e^{-2u}\,dv=4u\,e^{-2u},\qquad u\ge0\]
+    <div class="ans">\(f(u)=4ue^{-2u}\), u ≥ 0 &nbsp;<span class="mini">(integrates to 1 ✓)</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q51</span><span class="qt">(Difference type.) X, Y independent, each with pdf e^−x (x ≥ 0). Find the density of Z = X − Y.</span></div>
+    <p class="step">\(f(x,y)=e^{-(x+y)}\). Take \(W=Y\): \(x=z+w,\ y=w\), \(|J|=\begin{vmatrix}1&1\\0&1\end{vmatrix}=1\). So
+    \(f(z,w)=e^{-(z+2w)}\) with \(w\ge0\) and \(x\ge0\Rightarrow w\ge-z\). Note Z can be negative!</p>
+    <p class="step"><b>z ≥ 0:</b> \(f(z)=\int_0^\infty e^{-(z+2w)}dw=\tfrac12e^{-z}\).&ensp;
+    <b>z &lt; 0:</b> the constraint bites: \(f(z)=\int_{-z}^\infty e^{-(z+2w)}dw=\tfrac12e^{z}\).</p>
+    <div class="ans">\(f(z)=\tfrac12e^{-|z|}\), all real z (the "double exponential") &nbsp;<span class="mini">(integrates to 1 ✓)</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q52</span><span class="qt">(Product type.) X, Y independent, each uniform on (0, 1). Find the density of Z = XY.</span></div>
+    <p class="step">\(f(x,y)=1\) on the unit square. Take \(W=Y\): \(x=z/w,\ y=w\),
+    \(|J|=\begin{vmatrix}1/w&-z/w^2\\0&1\end{vmatrix}=\dfrac1w\). So \(f(z,w)=\dfrac1w\) where \(0&lt;z/w&lt;1\Rightarrow z&lt;w&lt;1\):</p>
+    \[f(z)=\int_z^1\frac{dw}{w}=\ln\frac1z,\qquad 0&lt;z&lt;1\]
+    <div class="ans">\(f(z)=-\ln z=\ln(1/z)\) on (0,1) &nbsp;<span class="mini">(integrates to 1 ✓; blows up near 0 but the area is still finite)</span></div>
+  </div>
+
+  <div class="ex">
+    <div class="qh"><span class="qn">Q53</span><span class="qt">X, Y independent with f(x) = e^−x·u(x) and f(y) = 3e^−3y·u(y). Find f(z) for Z = X/Y.</span></div>
+    <p class="step">\(f(x,y)=3e^{-(x+3y)}\). Take \(W=Y\): \(x=zw,\ y=w\), and
+    \(|J|=\begin{vmatrix}w&z\\0&1\end{vmatrix}=w\). So \(f(z,w)=3w\,e^{-w(z+3)}\), \(w\ge0,z\ge0\). Integrate w out (\(\int_0^\infty we^{-aw}dw=1/a^2\)):</p>
+    \[f(z)=\int_0^\infty 3w\,e^{-w(z+3)}\,dw=\frac{3}{(z+3)^2},\qquad z\ge0\]
+    <div class="ans">\(f(z)=\dfrac{3}{(z+3)^2}\), z ≥ 0 &nbsp;<span class="mini">(integrates to 1 ✓)</span></div>
+  </div>
+</section>
+
+<!-- ============ FORMULA SHEET ============ -->
+<section id="sheet">
+  <h2><span class="no">★</span>One-Page Formula Sheet</h2>
+  <p class="sub">Everything above, compressed. Rebuild any solution from this table.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Distribution</th><th>pmf / pdf</th><th>Mean</th><th>Variance</th><th>Use when…</th></tr></thead>
+    <tbody>
+      <tr><td><b>Binomial</b> B(n,p)</td><td>\(\binom nx p^xq^{n-x}\), x=0..n</td><td>\(np\)</td><td>\(npq\)</td><td>successes in n fixed yes/no trials</td></tr>
+      <tr><td><b>Poisson</b> Poi(λ)</td><td>\(e^{-\lambda}\lambda^x/x!\), x≥0</td><td>\(\lambda\)</td><td>\(\lambda\)</td><td>rare events; λ = np</td></tr>
+      <tr><td><b>Exponential</b> exp(λ)</td><td>\(\lambda e^{-\lambda x}\), x≥0</td><td>\(1/\lambda\)</td><td>\(1/\lambda^2\)</td><td>waiting time; memoryless; \(P(X&gt;a)=e^{-\lambda a}\)</td></tr>
+      <tr><td><b>Normal</b> N(μ,σ²)</td><td>\(\frac1{\sigma\sqrt{2\pi}}e^{-\frac12(\frac{x-\mu}{\sigma})^2}\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td><td>bell data; \(Z=\frac{X-\mu}{\sigma}\) + table</td></tr>
+      <tr><td><b>Uniform</b> U(a,b)</td><td>\(1/(b-a)\)</td><td>\(\frac{a+b}2\)</td><td>\(\frac{(b-a)^2}{12}\)</td><td>equally likely range; P = length ratio</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid2">
+    <div class="plain"><span class="tag">Unit 1 essentials</span>
+      • \(P(A)=\frac{|A|}{|S|}\); \(P(A^c)=1-P(A)\); \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)<br>
+      • \(P(A\mid B)=\frac{P(A\cap B)}{P(B)}\); independent ⇔ \(P(A\cap B)=P(A)P(B)\)<br>
+      • CDF \(F(x)=P(X\le x)\); \(P(a&lt;X\le b)=F(b)-F(a)\); \(F'=f\); \(P(X=a)=0\) (continuous)<br>
+      • \(E[aX+b]=aE[X]+b\); \(\mathrm{Var}=E[X^2]-(E[X])^2\); \(\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)\)<br>
+      • Moments: raw \(\mu_n'=E[X^n]\); central \(\mu_n=E[(X-\mu)^n]\); \(\mu_1=0,\ \mu_2=\mathrm{Var}\)<br>
+      • \(\Gamma(n)=\int_0^\infty e^{-x}x^{n-1}dx=(n-1)!\)&ensp;• \(f_Y(y)=f_X(x)\big|\frac{dx}{dy}\big|\) (monotone g)
+    </div>
+    <div class="plain"><span class="tag">Unit 2 essentials</span>
+      • marginal: integrate/sum the other variable out over its <i>allowed range</i><br>
+      • \(f(y\mid x)=\frac{f(x,y)}{f(x)}\); independent ⇔ joint = product of marginals<br>
+      • \(\mathrm{Cov}(X,Y)=E[XY]-E[X]E[Y]\); \(\rho=\frac{\mathrm{Cov}}{\sigma_x\sigma_y}\in[-1,1]\)<br>
+      • \(E[Y\mid X=x]=\int y f(y\mid x)dy\)<br>
+      • transformation: \(f(z,w)=|J|f(x,y)\), take \(w=y\), integrate w out<br>
+      • handy: \(\int_0^\infty we^{-aw}dw=\frac1{a^2}\); \(\int_0^\infty xe^{-x^2}dx=\frac12\)
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAPS ============ -->
+<section id="traps">
+  <h2><span class="no">⚠</span>Exam Traps — lose zero marks</h2>
+  <p class="sub">Every mistake these 48 questions are designed to catch (several were made in the classwork itself).</p>
+  <ul class="tick x">
+    <li><b>σ vs σ².</b> Q35 gives variance 10.8 — take √ before standardising.</li>
+    <li><b>Impossible binomial.</b> Variance ≥ mean (Q23) ⇒ it can't be binomial — say so and stop.</li>
+    <li><b>"At least one" the long way.</b> \(P(X\ge1)=1-P(0)\), one line (Q25).</li>
+    <li><b>Wrong λ.</b> Poisson: λ = np per unit asked (per box, Q28). Exponential: λ = 1/mean (Q30), not the mean.</li>
+    <li><b>Probability vs count.</b> "How many boxes/soldiers?" → multiply by N (Q28 ×100, Q35 ×1000).</li>
+    <li><b>Z-table add/subtract.</b> Draw the bell: opposite sides → add; same side → subtract; tail → 0.5 − A(z) (Q31–Q33).</li>
+    <li><b>Units.</b> 6 feet = 72 inches first (Q35).</li>
+    <li><b>Invalid roots.</b> Solving Σp = 1 gives k = −1 or 1/10 (Q1) — discard anything outside [0, 1].</li>
+    <li><b>A CDF ends at exactly 1</b> and never decreases — that alone solves Q4.</li>
+    <li><b>Conditional = intersect first, then divide.</b> Q2's numerator is only P(X=2) → 1/7. And in 2-D, compute the <i>joint</i> piece — never assume independence (Q44's "2" was impossible; correct 5/6).</li>
+    <li><b>Sanity-check every mean.</b> E[X] must lie inside X's range (Q9: 5/3 ✓, notes' 19/6 ✗). And no probability may exceed 1.</li>
+    <li><b>Marginals need ALL terms.</b> Q44: f(x) = x/3 + x²/8 — dropping a term poisons every later part.</li>
+    <li><b>Region before limits.</b> In joint problems sketch the region (0≤y≤x vs x&lt;y&lt;1 flip the limits — Q42 vs Q49).</li>
+    <li><b>pdf → CDF: integrate; CDF → pdf: differentiate</b> (Q14, Q15). Transform the <i>range</i> along with the pdf (Q39), and non-monotone maps need branch-adding (Q40).</li>
+    <li><b>Uncorrelated ≠ independent.</b> Independent ⇒ ρ = 0, but ρ = 0 does NOT imply independent (Q46 is the counter-example). State the direction correctly.</li>
+    <li><b>&lt; vs ≤ matters for discrete only.</b> For continuous r.v.'s they're equal since P(X=c)=0.</li>
+  </ul>
+</section>
+
+<!-- ============ MOCK ============ -->
+<section id="mock">
+  <h2><span class="no">✍</span>The 50-Mark Blueprint + Mock Test</h2>
+  <p class="sub">What the paper usually looks like, and a rehearsal you can mark yourself.</p>
+
+  <div class="plain"><span class="tag">Typical unit-test shape (50 marks)</span>
+    <b>Part A — 5 × 2 marks:</b> definitions and one-liners (properties, statements, tiny computations).<br>
+    <b>Part B — 5 × 8 marks:</b> one long problem per block, almost always drawn from these five types:
+    ① pmf-table / find-k / CDF↔PDF&ensp;② Binomial or Poisson application&ensp;③ Normal with the z-table&ensp;④ joint pmf/pdf: marginals + a conditional&ensp;⑤ correlation coefficient or a Jacobian transformation.
+  </div>
+
+  <h3>Mock Part A — 10 minutes, from memory</h3>
+  <ol>
+    <li>Define a random variable, and discrete vs continuous. <span class="mini">(§4)</span></li>
+    <li>State the two properties of a PMF and the two of a PDF. <span class="mini">(§6–7)</span></li>
+    <li>State (and prove) the memoryless property of the exponential. <span class="mini">(§14)</span></li>
+    <li>Define raw and central moments; what are μ₁ and μ₂? <span class="mini">(§10)</span></li>
+    <li>Define Cov(X, Y) and ρ; state ρ's range and what ρ = 0 does <i>not</i> mean. <span class="mini">(§20)</span></li>
+  </ol>
+
+  <h3>Mock Part B — 2 hours, attempt cold, then mark against the solutions</h3>
+  <ol>
+    <li><b>[8]</b> The pmf-table with k (Q1) — all six parts.</li>
+    <li><b>[8]</b> Defective screws (Q27) or the bottles-Poisson (Q28).</li>
+    <li><b>[8]</b> Normal: soldiers (Q35) or marks + binomial combo (Q34).</li>
+    <li><b>[8]</b> Joint pdf with marginals and a conditional probability (Q44).</li>
+    <li><b>[8]</b> Correlation coefficient from a table (Q46) or dice-max covariance (Q45).</li>
+    <li><b>[8, spare]</b> A Jacobian transformation — sum (Q50) or ratio (Q53).</li>
+  </ol>
+  <p class="mini">Scoring 40+/50 on this cold = you're ready. Anything you missed, reread that section and redo the neighbouring questions.</p>
+
+  <div class="formula"><span class="tag">Final self-check — tick every box before the exam</span>
+    ☐ I can find k from Σp = 1 or ∫f = 1 and reject invalid roots&ensp;
+    ☐ I can build a CDF from a pmf table and read F(1.5)-style values&ensp;
+    ☐ I can differentiate a CDF / integrate a pdf both directions&ensp;
+    ☐ I know mean &amp; variance of all five distributions cold (and the two derivation tricks)&ensp;
+    ☐ I can standardise and pick add / subtract / 0.5−A(z) from the bell sketch&ensp;
+    ☐ I can extract marginals (row/column totals, or integrate the other variable over the <i>region</i>)&ensp;
+    ☐ I can do conditional = joint ÷ marginal without assuming independence&ensp;
+    ☐ I can produce the five ρ ingredients (E[X], E[Y], E[XY], two variances) from any table&ensp;
+    ☐ I can run the Jacobian recipe with w = y for sum / difference / product / ratio&ensp;
+    ☐ I sanity-check: probabilities ≤ 1, means inside the range, pdfs integrate to 1
+  </div>
+</section>
+
+<!-- ============ VIDEO PATH ============ -->
+<section id="yt">
+  <h2><span class="no">▶</span>The Video Path — watch in this order</h2>
+  <p class="sub">Chronological, topic-wise. Watch a video only when a topic feels shaky; the compendium remains the main source.</p>
+
+  <h3>Unit 1 — foundations</h3>
+  <div class="yt"><span class="n">1</span><div><a href="https://www.youtube.com/watch?v=SkidyDQuupA" target="_blank">Introduction to Probability — Sample Space &amp; Tree Diagrams (Organic Chemistry Tutor)</a><div class="why">Sections 1–3: outcomes, sample spaces, counting probabilities.</div></div></div>
+  <div class="yt"><span class="n">2</span><div><a href="https://www.youtube.com/watch?v=QE2uR6Z-NcU" target="_blank">Addition Rule for Probability (Khan Academy)</a> · <a href="https://www.youtube.com/watch?v=6xPkG2pA-TU" target="_blank">Conditional Probability (Khan Academy)</a> · <a href="https://www.youtube.com/watch?v=uzkc-qNVoOk" target="_blank">Independent vs Dependent Events (Khan Academy)</a><div class="why">The five probability rules, P(A|B), independence — Section 3.</div></div></div>
+  <div class="yt"><span class="n">3</span><div><a href="https://www.youtube.com/playlist?list=PLvxOuBpazmsNIHP5cz37oOPZx0JKyNszN" target="_blank">Discrete Probability Distributions — playlist (jbstatistics)</a><div class="why">Random variables, PMF, CDF — Sections 4–6. Short, calm, exam-level.</div></div></div>
+  <div class="yt"><span class="n">4</span><div><a href="https://www.youtube.com/watch?v=Vyk8HQOckIE" target="_blank">Expected Value and Variance of Discrete Random Variables (jbstatistics)</a><div class="why">Sections 8–9: E[X], E[X²], Var — with a worked table exactly like Q8.</div></div></div>
+  <div class="yt"><span class="n">5</span><div><a href="https://www.youtube.com/watch?v=OWSOhpS00_s" target="_blank">An Introduction to Continuous Probability Distributions (jbstatistics)</a> · <a href="https://www.youtube.com/playlist?list=PLvxOuBpazmsPDZGwqhhjE3KkLWnTD34R0" target="_blank">full continuous playlist</a><div class="why">Section 7: pdf as area, why P(X=a)=0; the playlist also covers Uniform.</div></div></div>
+  <div class="yt"><span class="n">6</span><div><a href="https://www.youtube.com/watch?v=kHs4XkDgeD4" target="_blank">Moments — Raw and Central (NPTEL lecture)</a> · <a href="https://www.youtube.com/watch?v=oEhTPwpbs6E" target="_blank">Raw &amp; Central Moments of a Random Variable</a><div class="why">Section 10: exactly the μₙ′ / μₙ machinery used in Q16–Q21.</div></div></div>
+
+  <h3>Unit 1 — the five distributions</h3>
+  <div class="yt"><span class="n">7</span><div><a href="https://www.youtube.com/watch?v=qIzC1-9PwQo" target="_blank">An Introduction to the Binomial Distribution (jbstatistics)</a> · <a href="https://www.youtube.com/watch?v=8idr1WZ1A7Q" target="_blank">Binomial distributions (3Blue1Brown)</a><div class="why">Section 12. The 3b1b one is for intuition, the first for exam technique.</div></div></div>
+  <div class="yt"><span class="n">8</span><div><a href="https://www.youtube.com/watch?v=jmqZG6roVqU" target="_blank">An Introduction to the Poisson Distribution (jbstatistics)</a><div class="why">Section 13: where e^−λ λ^x/x! comes from and when to use it.</div></div></div>
+  <div class="yt"><span class="n">9</span><div><a href="https://www.youtube.com/watch?v=HDFjSqy4i-4" target="_blank">The Exponential Distribution (intro + the three probability equations)</a><div class="why">Section 14: tail rule and memorylessness = Q30's whole toolkit.</div></div></div>
+  <div class="yt"><span class="n">10</span><div><a href="https://www.youtube.com/watch?v=iYiOVISWXS4" target="_blank">An Introduction to the Normal Distribution (jbstatistics)</a> · <a href="https://www.youtube.com/watch?v=4R8xm19DmPM" target="_blank">Standardizing Normally Distributed Random Variables (jbstatistics)</a><div class="why">Section 15: the bell, then Z = (X−μ)/σ and table reading — Q31–Q35.</div></div></div>
+  <div class="yt"><span class="n">11</span><div><a href="https://www.youtube.com/watch?v=rnP9fZqOxV0" target="_blank">Transformations of Random Variables — Example 1</a> · <a href="https://www.youtube.com/watch?v=qeWvqUFNp90" target="_blank">Transformation of a 1-D Random Variable (Jacobian)</a><div class="why">Section 17: the |dx/dy| method of Q39–Q40.</div></div></div>
+
+  <h3>Unit 2 — two-dimensional r.v.'s</h3>
+  <div class="yt"><span class="n">12</span><div><a href="https://www.youtube.com/watch?v=dbLLdbX-JFM" target="_blank">Joint and Conditional Distributions — 1st-Year Lecture (Oxford)</a> · <a href="https://www.youtube.com/watch?v=2sErJfDLgVM" target="_blank">Joint, Marginal &amp; Conditional Distributions (SOA Exam P)</a><div class="why">Sections 18–19: tables, row/column marginals, conditionals.</div></div></div>
+  <div class="yt"><span class="n">13</span><div><a href="https://www.youtube.com/watch?v=pribJ8bUBzo" target="_blank">Joint PDFs: Marginal and Conditional Densities</a> · <a href="https://www.youtube.com/watch?v=aGYHGaLCHI8" target="_blank">Marginal Distributions — Worked Example</a><div class="why">Continuous joints with regions — the Q42/Q44 style.</div></div></div>
+  <div class="yt"><span class="n">14</span><div><a href="https://www.youtube.com/watch?v=KDw3hC2YNFc" target="_blank">Covariance and Correlation (jbstatistics)</a> · <a href="https://www.youtube.com/watch?v=qtaqvPAeEJY" target="_blank">Covariance, Clearly Explained (StatQuest)</a><div class="why">Section 20: Cov, ρ and what the sign/size means — Q45.</div></div></div>
+  <div class="yt"><span class="n">15</span><div><a href="https://www.youtube.com/watch?v=lr_UEYqPvPQ" target="_blank">Transformation of Two-Dimensional Random Variables (Dr. Harish Garg)</a> · <a href="https://www.youtube.com/watch?v=qUBlhsJpf1g" target="_blank">Bivariate Transformation Technique — Example</a><div class="why">Section 22: the Jacobian recipe behind Q50–Q53.</div></div></div>
+</section>
+
+<footer>
+  Built from your classwork (48 pages), the course syllabus and both unit slide decks · 53 questions solved, cross-checked and corrected · every number re-verified by computation.<br>
+  Study order = page order. Finish with the formula sheet + traps the night before.
+</footer>
+
+</div>
+</body>
+</html>
