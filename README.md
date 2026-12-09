@@ -17,6 +17,7 @@ The compendiums are web pages. Read them at **[https://nith0718.github.io/SRM-Se
 - [How to find what you need](#how-to-find-what-you-need)
 - [How to download](#how-to-download)
 - [What is not here](#what-is-not-here)
+- [Older versions](#older-versions)
 - [Contributing](#contributing)
 - [Who this is for](#who-this-is-for)
 - [Ownership and fair use](#ownership-and-fair-use)
@@ -106,6 +107,15 @@ becomes a problem. Buy them, borrow them from the library, or use the notes and 
 which cover the examinable material.
 
 Cycle-test papers and their answer keys are also left out.
+
+---
+
+## Older versions
+
+[`Backups/`](./Backups/) holds earlier drafts of the compendiums, kept exactly as they were at the
+point each one was rewritten. They are not maintained and some of them are wrong in places the
+current versions fix. Use the course folders for studying. These are here so that nothing that was
+written is lost, and so that a passage dropped in a rewrite can still be recovered.
 
 ---
 

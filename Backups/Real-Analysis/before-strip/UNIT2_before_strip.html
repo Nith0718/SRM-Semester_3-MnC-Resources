@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Analysis · Unit 2 complete + Unit 3 (connectedness &amp; compactness) — the one file</title>
+<script>
+MathJax = {
+  tex: {inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script','noscript','style','textarea','pre']}
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --ink:#1c1b19; --muted:#5f5b54; --rule:#ded8cc;
+  --accent:#8a3324; --accent2:#3f5c3a; --gold:#b07d2b; --violet:#5b3a8a; --blue:#1f5673;
+  --card:#fff; --def:#f1f6f0; --ex:#f7f4ee; --thm:#f2f6fa; --warn:#fdf3f0; --lec:#f4f1fa;
+  --code:#f2efe9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:17px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px 90px}
+header.hero{background:linear-gradient(140deg,#3f5c3a 0%,#24391f 55%,#152413 100%);
+  color:#f6f2e9;padding:42px 22px 32px;margin-bottom:24px;border-bottom:5px solid var(--gold)}
+header.hero .inner{max-width:980px;margin:0 auto}
+header.hero h1{margin:0 0 6px;font-size:2rem;letter-spacing:-.3px}
+header.hero .sub{opacity:.88;font-size:1rem;margin:0}
+header.hero .meta{margin-top:12px;font-size:.84rem;opacity:.72;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+h2{font-size:1.42rem;margin:46px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--rule);color:var(--accent2)}
+h2 .num{color:var(--gold);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;margin-right:9px}
+h3{font-size:1.1rem;margin:26px 0 8px;color:var(--accent)}
+h3 .it{display:inline-block;background:var(--accent2);color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:.72rem;padding:2px 8px;border-radius:11px;margin-right:8px;vertical-align:2px;font-weight:700}
+h3 .itc{display:inline-block;background:var(--violet);color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:.72rem;padding:2px 8px;border-radius:11px;margin-right:8px;vertical-align:2px;font-weight:700}
+.u3{background:#f4f1fa;border-left-color:var(--violet)}
+.u3 .tag{background:var(--violet)}
+h4{margin:16px 0 5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-size:.78rem;
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+p{margin:.55em 0}
+a{color:var(--accent2)}
+ul,ol{margin:.4em 0 .7em;padding-left:1.35em}
+li{margin:.25em 0}
+
+.box{border-radius:9px;padding:14px 17px;margin:15px 0;border:1px solid var(--rule);border-left-width:5px}
+.def{background:var(--def);border-left-color:#3f5c3a}
+.ex{background:var(--ex);border-left-color:var(--gold)}
+.thm{background:var(--thm);border-left-color:#1f5673}
+.warn{background:var(--warn);border-left-color:var(--accent)}
+.lec{background:var(--lec);border-left-color:var(--violet)}
+.box .tag{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;
+  letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:7px;color:#fff}
+.def .tag{background:#3f5c3a} .ex .tag{background:var(--gold)} .thm .tag{background:#1f5673}
+.warn .tag{background:var(--accent)} .lec .tag{background:var(--violet)}
+.verbatim{float:right;font-size:.7rem;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+
+.proof{border-left:3px solid var(--rule);padding:2px 0 2px 15px;margin:10px 0}
+.proof::after{content:"∎";display:block;text-align:right;color:var(--muted)}
+.idea{background:var(--code);border-radius:7px;padding:10px 14px;margin:11px 0;font-size:.94rem}
+.idea b{color:var(--accent)}
+
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem;background:var(--card)}
+th,td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eceee6;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.4px}
+tbody tr:nth-child(even){background:#faf8f4}
+td.c,th.c{text-align:center}
+.pill{display:inline-block;padding:1px 8px;border-radius:11px;font-size:.72rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.yes{background:#dff0d8;color:#2d5a2d}
+.no{background:#f8d7da;color:#7a2530}
+.both{background:#e2e0f5;color:#3d3277}
+.nei{background:#f6ecd7;color:#7a5410}
+.tick{color:#2d5a2d;font-weight:700}
+.cross{color:#8a3324;font-weight:700}
+
+figure{margin:16px 0;text-align:center}
+figure svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:7px}
+figcaption{font-size:.83rem;color:var(--muted);margin-top:6px;font-style:italic}
+
+nav.toc{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:15px 19px;margin:20px 0}
+nav.toc h3{margin:0 0 7px;color:var(--accent2);font-size:.98rem}
+nav.toc ol{columns:2;column-gap:32px;margin:0;font-size:.9rem}
+@media(max-width:620px){nav.toc ol{columns:1}}
+
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.87em}
+details.qa{border:1px solid var(--rule);border-radius:8px;margin:10px 0;background:var(--card);overflow:hidden}
+details.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;background:#f1f2ec;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"▸ ";color:var(--accent)}
+details.qa[open] summary::before{content:"▾ "}
+details.qa .body{padding:3px 15px 11px}
+
+.vid{border-bottom:1px dashed var(--rule);padding:7px 0}
+.vid:last-child{border-bottom:none}
+.vid .n{display:inline-block;min-width:28px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gold);font-weight:700}
+.vid .ch{color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;font-size:.66rem;padding:1px 7px;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-left:5px;vertical-align:1px}
+.b-in{background:#fde9d0;color:#8a5a12}
+.b-uni{background:#dde8f2;color:#1f5673}
+.b-must{background:#8a3324;color:#fff}
+.checklist{background:var(--card);border:2px solid var(--gold);border-radius:9px;padding:15px 19px;margin:20px 0}
+hr.sep{border:none;border-top:1px solid var(--rule);margin:34px 0}
+.small{font-size:.86rem;color:var(--muted)}
+@media print{header.hero{background:#24391f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box,table,figure svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}details.qa{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <h1>Open &amp; Closed Sets · Dense Sets · Connectedness &amp; Compactness</h1>
+    <p class="sub">21MAC211T Real Analysis · <b>Complete and self-contained.</b> Both summary sheets, the two syllabus topics neither sheet mentions, your class-notes map, all videos — in one document</p>
+    <p class="meta">THE ONLY FILE YOU NEED · 20 sections · 43 summary items + the 2 syllabus topics no sheet covers · nothing to open alongside</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="box warn">
+<span class="tag">How to use this file</span>
+<p>This covers <b>both</b> of your summary sheets, <b>43 items</b> in total, each in its own numbered block in the sheet's own order:</p>
+<table style="margin:8px 0">
+<thead><tr><th style="width:20%">Tag</th><th style="width:34%">Sheet</th><th>Covered in</th></tr></thead>
+<tbody>
+<tr><td><span style="background:#3f5c3a;color:#fff;font-family:ui-monospace;font-size:.72rem;padding:2px 8px;border-radius:11px">#1</span>…<span style="background:#3f5c3a;color:#fff;font-family:ui-monospace;font-size:.72rem;padding:2px 8px;border-radius:11px">#25</span></td><td><em>Summary (open sets, closed sets, dense sets)</em></td><td>§1–§11</td></tr>
+<tr><td><span style="background:#5b3a8a;color:#fff;font-family:ui-monospace;font-size:.72rem;padding:2px 8px;border-radius:11px">C1</span>…<span style="background:#5b3a8a;color:#fff;font-family:ui-monospace;font-size:.72rem;padding:2px 8px;border-radius:11px">C18</span></td><td><em>Summary on Connectedness &amp; Compactness</em></td><td>§14–§18</td></tr>
+<tr><td><span class="badge b-gap">gap</span></td><td><b>On neither sheet, but on the syllabus</b> — discontinuous functions on ℝ; distance from a point to a set</td><td><b>§12–§13</b></td></tr>
+<tr><td><span class="badge b-gap">extra</span></td><td>Traps, negations, page map, 44 videos, self-test · your class-notes map and errata</td><td>§19–§20</td></tr>
+</tbody>
+</table>
+<p><b>Theory vs problem set</b>, since the two sheets are laid out differently:</p>
+<ul>
+<li><b>Sheet 1:</b> items 1–16 are theory; 17–25 are the problem set.</li>
+<li><b>Sheet 2:</b> theory is <b>C1, C8, C16, C18</b> (the definitions and the equivalence theorem); everything else — <b>C2–C7, C9–C15, C17</b> — is a problem. Your sheet even writes "<em>Note: check the proofs of 2–6</em>" against those.</li>
+</ul>
+<p>The problem items are the ones most likely to appear verbatim on a test, and each is fully worked.</p>
+<p><b>Start with the summary tables.</b> §1 answers items 1–25 (Tables A and B); §14 answers C1–C18 (Tables C and D). Then read the blocks for whatever is not yet obvious.</p>
+<p class="small">Two deviations from strict sheet order, both to avoid circular reading: §11 proves <b>24 and 25 before 23</b> (23 follows from them in one line), and §17 handles <b>C15's Heine–Borel</b> right after C13–C14 rather than in isolation.</p>
+</div>
+
+<div class="box u3">
+<span class="tag">⚠ Important — which UNIT this material belongs to</span>
+<p>Your second sheet is titled "Connectedness &amp; Compactness". On the <b>21MAC211T syllabus those are Unit 3 topics</b>, not Unit 2:</p>
+<table style="margin:8px 0">
+<thead><tr><th class="c" style="width:12%">Unit</th><th>Syllabus topics</th><th class="c" style="width:18%">Sheet</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>Unit 2</b></td><td>Open sets · Closed sets · <b>Discontinuous function on ℝ</b> · <b>The distance from a point to a set</b> · More about open sets</td><td class="c">Sheet 1<br><span class="small">(items 1–25)</span></td></tr>
+<tr><td class="c"><b>Unit 3</b></td><td><b>Connected sets</b> · Bounded and totally bounded sets · Complete metric spaces · <b>Compact metric spaces</b> · Continuous functions on compact metric spaces · Continuity of the inverse function, Uniform continuity</td><td class="c">Sheet 2<br><span class="small">(items C1–C18)</span></td></tr>
+</tbody>
+</table>
+<p>So your lecturer is running straight on into Unit 3. Two consequences worth knowing now:</p>
+<ol>
+<li><b>Two Unit 2 syllabus topics appear on neither sheet</b> — <em>discontinuous functions on ℝ</em> and <em>the distance from a point to a set</em>. They are examinable, and they are worked in full <b>right here in §12 and §13</b>.</li>
+<li><b>Unit 3 is not finished by sheet 2 either.</b> Still to come: totally bounded sets, complete metric spaces (your lecturer covered these back during Unit 1 — but on the syllabus they are Unit 3 topics), continuous functions on compact spaces, continuity of the inverse function, and uniform continuity.</li>
+</ol>
+</div>
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#s1">Everything on one page (all 25 answers)</a></li>
+    <li><a href="#s2">Items 1–2 · Open &amp; closed sets; the intervals</a></li>
+    <li><a href="#s3">Items 3–4 · Open ball is open; closed ball is closed</a></li>
+    <li><a href="#s4">Item 5 · Unions and intersections</a></li>
+    <li><a href="#s5">Item 6 · Open ⟺ complement closed</a></li>
+    <li><a href="#s6">Items 7–8 · Interior, closure, boundary</a></li>
+    <li><a href="#s7">Items 9–14 · The six characterisations</a></li>
+    <li><a href="#s8">Items 15–16 · Dense sets</a></li>
+    <li><a href="#s9">Item 17 · The master table (8 sets)</a></li>
+    <li><a href="#s10">Items 18–22 · The remaining problems</a></li>
+    <li><a href="#s11">Items 23–25 · Density of ℚ and ℝ∖ℚ</a></li>
+  </ol>
+  <h3 style="margin-top:14px">Not on either sheet — but on the syllabus <span class="badge b-gap">must read</span></h3>
+  <ol start="12">
+    <li><a href="#s12">Discontinuous functions on ℝ</a></li>
+    <li><a href="#s13">The distance from a point to a set</a></li>
+  </ol>
+  <h3 style="margin-top:14px">Sheet 2 — Connectedness &amp; Compactness <span class="badge" style="background:#5b3a8a;color:#fff">C1–C18</span></h3>
+  <ol start="12">
+    <li><a href="#s14">All 18 answers on one page</a></li>
+    <li><a href="#s15">C1–C2 · Connected, disconnected, the clopen test</a></li>
+    <li><a href="#s16">C3–C7 · Which spaces are connected</a></li>
+    <li><a href="#s17">C8–C15 · Sequential compactness &amp; Heine–Borel</a></li>
+    <li><a href="#s18">C16–C18 · Covering compactness</a></li>
+    <li><a href="#s19">Traps, page map, videos, checklist</a></li>
+    <li><a href="#s20">Your class notes ↔ this document</a></li>
+  </ol>
+</nav>
+
+<!-- ================================================================= -->
+<h2 id="s1"><span class="num">§1</span>Everything on one page</h2>
+
+<p class="small">Tables A and B cover <b>sheet 1</b> (items 1–25). <b>Sheet 2</b> (items C1–C18) has Tables C and D in <a href="#s14">§14</a>.</p>
+
+<h4>Table A — sheet 1, the theory items (1–16)</h4>
+<table>
+<thead><tr><th class="c" style="width:6%">Item</th><th style="width:34%">What it asks</th><th>The answer in one line</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>1</b></td><td>Define open set, closed set</td><td>$U$ open: every $x\in U$ has a ball $B_r(x)\subseteq U$. &nbsp;$A$ closed: every convergent sequence from $A$ has its limit in $A$.</td></tr>
+<tr><td class="c"><b>2</b></td><td>$(a,b)$ open, $[a,b]$ closed, and $(a,b]$?</td><td>$(a,b)$ open with $r=\min\{x-a,\,b-x\}$; $[a,b]$ closed since weak inequalities survive limits; $(a,b]$ is <b>neither</b>.</td></tr>
+<tr><td class="c"><b>3</b></td><td>$B_r(x)$ is open</td><td>Yes — for $y\in B_r(x)$ take $s=r-d(x,y)&gt;0$; triangle inequality gives $B_s(y)\subseteq B_r(x)$.</td></tr>
+<tr><td class="c"><b>4</b></td><td>$\overline B_r(x)=\{y:d(y,x)\le r\}$ is closed</td><td>Yes — if $y_n\to y$ with $d(y_n,x)\le r$ then $d(y,x)&lt;r+\epsilon$ for all $\epsilon&gt;0$, so $d(y,x)\le r$.</td></tr>
+<tr><td class="c"><b>5</b></td><td>Unions / intersections (4 parts + 2 "what about")</td><td><b>Open</b> survives arbitrary $\bigcup$ and finite $\bigcap$. <b>Closed</b> survives arbitrary $\bigcap$ and finite $\bigcup$. The other two <b>fail</b> — see §4 for both counterexamples.</td></tr>
+<tr><td class="c"><b>6</b></td><td>$U$ open $\iff$ $U^{c}$ closed</td><td>True, both directions. The $\Leftarrow$ direction builds a sequence using radii $\tfrac1n$.</td></tr>
+<tr><td class="c"><b>7</b></td><td>Define interior point, limit point, boundary point</td><td>$s$ interior: some $B_r(s)\subseteq S$. &nbsp;$x$ limit point: some sequence in $S$ converges to $x$. &nbsp;$x$ boundary: every ball meets both $S$ and $S^{c}$.</td></tr>
+<tr><td class="c"><b>8</b></td><td>$\operatorname{int}S\subseteq S\subseteq\overline S=\operatorname{int}S\cup\partial S$</td><td>All three inclusions hold in every metric space; the last is an equality.</td></tr>
+<tr><td class="c"><b>9</b></td><td>$S$ open $\iff\operatorname{int}S=S$</td><td>True — this is just the definition of open, restated.</td></tr>
+<tr><td class="c"><b>10</b></td><td>$S$ closed $\iff S=\overline S$</td><td>True — the definition of closed, restated.</td></tr>
+<tr><td class="c"><b>11</b></td><td>$\operatorname{int}S$ = largest open set inside $S$</td><td>True: $\operatorname{int}S=\bigcup\{U \text{ open}: U\subseteq S\}$.</td></tr>
+<tr><td class="c"><b>12</b></td><td>$\overline S$ = smallest closed set containing $S$</td><td>True: $\overline S=\bigcap\{A \text{ closed}: S\subseteq A\}$.</td></tr>
+<tr><td class="c"><b>13</b></td><td>$S$ open $\iff$ contains <em>no</em> part of its boundary</td><td>True: $S$ open $\iff S\cap\partial S=\emptyset$.</td></tr>
+<tr><td class="c"><b>14</b></td><td>$S$ closed $\iff$ contains <em>all</em> of its boundary</td><td>True: $S$ closed $\iff \partial S\subseteq S$.</td></tr>
+<tr><td class="c"><b>15</b></td><td>Define dense set</td><td>$S$ is dense in $X$ if $\overline S=X$ — equivalently, every point of $X$ is a limit of points of $S$.</td></tr>
+<tr><td class="c"><b>16</b></td><td>Dense $\iff$ meets every nonempty open set</td><td>True: $S$ dense in $X$ $\iff$ $S\cap U\ne\emptyset$ for every nonempty open $U\subseteq X$.</td></tr>
+</tbody>
+</table>
+
+<h4>Table B — sheet 1, the problem items (17–25)</h4>
+<table>
+<thead><tr><th class="c" style="width:6%">Item</th><th style="width:34%">Problem</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>17</b></td><td>Find $\operatorname{int}S$, $\overline S$, $\partial S$ for 8 sets in $\mathbb{R}$</td><td><b>See the master table in §9.</b> Verdicts: $\emptyset$ clopen · $\{\tfrac1n\}$ neither · $\mathbb{N}$, $\mathbb{Z}$ closed · $\mathbb{Q}$ neither · $\mathbb{R}$ clopen · $(1,\sqrt2)$ open · $[1,\sqrt2]$ closed.</td></tr>
+<tr><td class="c"><b>18</b></td><td>$S-T$ open, $S=(0,1]$, $T=\{\tfrac1n\}$</td><td>$S\setminus T=\displaystyle\bigcup_{n\ge1}\Big(\tfrac{1}{n+1},\,\tfrac1n\Big)$ — an <b>arbitrary union of open intervals</b>, hence open by item 5(i).</td></tr>
+<tr><td class="c"><b>19</b></td><td>$\emptyset$ and $X$ are clopen</td><td>Both open (vacuously / because balls live in $X$) and both closed (complements of each other).</td></tr>
+<tr><td class="c"><b>20</b></td><td>Two spaces where $(0,1]$ is clopen / only closed</td><td><b>Clopen:</b> $X=(0,1]$ itself (or $X=(0,1]\cup(2,3)$). &nbsp;<b>Only closed:</b> $X=(0,2)$.</td></tr>
+<tr><td class="c"><b>21</b></td><td>$S=\{x\in\mathbb{Q}:-\sqrt2&lt;x&lt;\sqrt2\}$ in $\mathbb{Q}$</td><td><b>CLOPEN in $\mathbb{Q}$.</b> Because $\pm\sqrt2\notin\mathbb{Q}$, the set has no reachable edge. (In $\mathbb{R}$ it would be neither.)</td></tr>
+<tr><td class="c"><b>22</b></td><td>All open and closed sets in $(X,d_{\text{discrete}})$</td><td><b>Every subset is both.</b> Open sets $=$ closed sets $=\mathcal{P}(X)$, the power set.</td></tr>
+<tr><td class="c"><b>23</b></td><td>$\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ dense in $\mathbb{R}$</td><td>True — both have closure $\mathbb{R}$; every real interval contains both a rational and an irrational.</td></tr>
+<tr><td class="c"><b>24</b></td><td>Rationals converging to any irrational</td><td>Pick $r_n\in\mathbb{Q}\cap\left(x-\tfrac1n,\;x\right)$; then $|r_n-x|&lt;\tfrac1n\to0$.</td></tr>
+<tr><td class="c"><b>25</b></td><td>Irrationals converging to any rational</td><td>Explicitly: $y_n=q+\dfrac{\sqrt2}{n}$. Each is irrational, and $|y_n-q|=\dfrac{\sqrt2}{n}\to0$.</td></tr>
+</tbody>
+</table>
+
+<div class="idea"><b>If you remember only one thing:</b> open and closed are <b>not opposites</b>, and both words are <b>relative to an ambient space</b>. Items 17, 20, 21 and 22 exist entirely to hammer those two facts. Four combinations are possible — open-not-closed, closed-not-open, both (clopen), neither — and all four occur in item 17.</div>
+
+<!-- ================================================================= -->
+<h2 id="s2"><span class="num">§2</span>Items 1–2 · The definitions, and the intervals</h2>
+
+<h3><span class="it">#1</span>Definition: open set and closed set</h3>
+
+<div class="box def">
+<span class="verbatim">metric-spaces.pdf, p.13 · Definition 9</span>
+<span class="tag">Verbatim</span>
+<p><b>A subset $U$ of a metric space $(X,d)$ is <em>open in $X$</em> if for any $x\in U$ there exists $r&gt;0$ such that $B_r(x)\subseteq U$. A subset $A\subseteq X$ is <em>closed in $X$</em> if whenever $(a_n)$ is a sequence of points in $A$ converging to some $a\in X$, then $a\in A$.</b></p>
+</div>
+
+<table>
+<thead><tr><th style="width:16%">Word</th><th style="width:38%">Formally</th><th>In plain English</th></tr></thead>
+<tbody>
+<tr><td><b>Open</b></td><td>$\forall x\in U\ \exists r&gt;0:\ B_r(x)\subseteq U$</td><td>Every point of $U$ has <b>elbow room</b>: you can step a little in any direction and still be inside. No point of $U$ sits on its own edge.</td></tr>
+<tr><td><b>Closed</b></td><td>$(a_n)\subseteq A,\ a_n\to a\in X\ \Rightarrow\ a\in A$</td><td>$A$ <b>catches its own limits</b>. If points of $A$ chase a target, the target is already in $A$.</td></tr>
+</tbody>
+</table>
+
+<div class="box warn">
+<span class="tag">Two rules you must never break</span>
+<ol>
+<li><b>Always say "open <em>in $X$</em>".</b> These are two-place words. "$(0,1)$ is open" is meaningless; "$(0,1)$ is open in $\mathbb{R}$" is a statement. Items 20, 21, 22 are testing exactly this.</li>
+<li><b>Open is not the negation of closed.</b> A set may be both (item 19, 21, 22), neither (item 2, 17, 20), or exactly one.</li>
+</ol>
+</div>
+
+<figure>
+<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M40 120 C 40 45, 130 28, 190 52 C 250 76, 268 38, 282 96 C 296 154, 200 194, 122 184 C 62 177, 40 164, 40 120 Z"
+  fill="#eef4ed" stroke="#3f5c3a" stroke-width="2.2" stroke-dasharray="7 4"/>
+ <circle cx="105" cy="120" r="3.4" fill="#8a3324"/><circle cx="105" cy="120" r="32" fill="none" stroke="#8a3324" stroke-width="1.4"/>
+ <circle cx="208" cy="86" r="3.4" fill="#8a3324"/><circle cx="208" cy="86" r="17" fill="none" stroke="#8a3324" stroke-width="1.4"/>
+ <circle cx="260" cy="118" r="3.4" fill="#8a3324"/><circle cx="260" cy="118" r="8" fill="none" stroke="#8a3324" stroke-width="1.4"/>
+ <text x="165" y="196" text-anchor="middle" font-size="13" fill="#2d4429">OPEN — dashed edge is excluded, every point has room</text>
+
+ <path d="M370 120 C 370 45, 460 28, 520 52 C 580 76, 598 38, 612 96 C 626 154, 530 194, 452 184 C 392 177, 370 164, 370 120 Z"
+  fill="#f2f6fa" stroke="#1f5673" stroke-width="3.4"/>
+ <circle cx="612" cy="100" r="4.4" fill="#1f5673"/>
+ <circle cx="612" cy="100" r="14" fill="none" stroke="#1f5673" stroke-width="1.2" stroke-dasharray="3 3"/>
+ <text x="495" y="196" text-anchor="middle" font-size="13" fill="#1f5673">CLOSED — solid edge is included, limits cannot escape</text>
+</svg>
+<figcaption>The visual difference: a dashed boundary means "not mine"; a solid one means "mine".</figcaption>
+</figure>
+
+<h3><span class="it">#2</span>$(a,b)$ is open, $[a,b]$ is closed, and $(a,b]$ is neither — in $(\mathbb{R},d_{\text{usual}})$</h3>
+
+<div class="box thm">
+<span class="tag">(a) $(a,b)$ is open in $\mathbb{R}$</span>
+<div class="proof">
+<p>Let $x\in(a,b)$, so $a&lt;x&lt;b$ and both $x-a&gt;0$ and $b-x&gt;0$. Put
+$$r=\min\{\,x-a,\;b-x\,\}\ &gt;\ 0 .$$
+In $\mathbb{R}$, $B_r(x)=(x-r,\,x+r)$. If $y\in B_r(x)$ then
+$$a\ \le\ x-r\ &lt;\ y\ &lt;\ x+r\ \le\ b,$$
+using $r\le x-a$ on the left and $r\le b-x$ on the right. Hence $y\in(a,b)$, so $B_r(x)\subseteq(a,b)$.</p>
+</div>
+<p class="small"><b>Why the min?</b> The point $x$ sits between two obstacles. Halving the distance to just one of them is not enough — at $x=1.9$ in $(1,2)$, the radius $\tfrac{|x-1|}{2}=0.45$ gives $(1.45,\,2.35)$, which spills past $2$. Take the min over <em>both</em>.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">(b) $[a,b]$ is closed in $\mathbb{R}$</span>
+<div class="proof">
+<p>Let $(x_n)$ be a sequence in $[a,b]$ with $x_n\to x\in\mathbb{R}$. Each $x_n$ satisfies $a\le x_n\le b$; we show $a\le x\le b$.</p>
+<p>Suppose $x&gt;b$ and put $\epsilon=x-b&gt;0$. Since $x_n\to x$ there is $N$ with $|x_n-x|&lt;\epsilon$ for $n\ge N$, so $x_N&gt;x-\epsilon=b$, contradicting $x_N\le b$. Symmetrically, $x&lt;a$ with $\epsilon=a-x$ gives $x_N&lt;a$, a contradiction.</p>
+<p>Hence $x\in[a,b]$, so $[a,b]$ is closed.</p>
+</div>
+</div>
+
+<div class="box warn">
+<span class="tag">(c) "What about $(a,b]$?" — NEITHER</span>
+<p><b>Not open:</b> at the included endpoint $b$, every ball $(b-r,\,b+r)$ contains $b+\tfrac r2&gt;b$, which is not in $(a,b]$. So no ball around $b$ fits inside.</p>
+<p><b>Not closed:</b> take $x_n=a+\dfrac{b-a}{n+1}$. Every $x_n\in(a,b]$, and $x_n\to a\notin(a,b]$. A sequence escaped.</p>
+<p>So $(a,b]$ holds one of its two boundary points and misses the other — the textbook "neither" case, and the same set that item 20 revisits.</p>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s3"><span class="num">§3</span>Items 3–4 · Why the balls deserve their names</h2>
+
+<h3><span class="it">#3</span>Every ball $B_r(x)$ is open in $X$</h3>
+
+<div class="box thm">
+<span class="verbatim">p.15 · Proposition 6</span>
+<span class="tag">Verbatim statement</span>
+<p><b>Let $(X,d)$ be a metric space. Then for any $x\in X$ and $r&gt;0$, the ball $B_r(x)$ of radius $r$ around $x$ is open in $X$.</b></p>
+</div>
+
+<div class="box warn">
+<span class="tag">Why this needs proving at all</span>
+<p>"Open ball" is only a <em>name</em>. Nothing in the definition $B_r(x)=\{y:d(x,y)&lt;r\}$ says it satisfies the definition of <em>open</em>. This proposition is what earns the word — and it is a favourite exam question precisely because students assume it.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof</span>
+<div class="proof">
+<p>Let $y\in B_r(x)$; we must find $s&gt;0$ with $B_s(y)\subseteq B_r(x)$. Take
+$$\boxed{\,s=r-d(x,y)\,}$$
+which is $&gt;0$ because $y\in B_r(x)$ means exactly $d(x,y)&lt;r$.</p>
+<p>Now let $p\in B_s(y)$, i.e. $d(p,y)&lt;s$. By the triangle inequality,
+$$d(p,x)\ \le\ d(p,y)+d(y,x)\ &lt;\ s+d(x,y)\ =\ \big(r-d(x,y)\big)+d(x,y)\ =\ r .$$
+So $p\in B_r(x)$. As $p$ was arbitrary, $B_s(y)\subseteq B_r(x)$, and $B_r(x)$ is open.</p>
+</div>
+</div>
+
+<figure>
+<svg viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <circle cx="195" cy="126" r="104" fill="#eef4ed" stroke="#3f5c3a" stroke-width="2.2" stroke-dasharray="7 4"/>
+ <circle cx="195" cy="126" r="4" fill="#3f5c3a"/><text x="183" y="119" font-size="14" fill="#3f5c3a">x</text>
+ <circle cx="258" cy="162" r="4" fill="#8a3324"/><text x="266" y="174" font-size="14" fill="#8a3324">y</text>
+ <circle cx="258" cy="162" r="31" fill="#fbeeea" fill-opacity=".85" stroke="#8a3324" stroke-width="2" stroke-dasharray="5 3"/>
+ <path d="M195 126 L 258 162" stroke="#1f5673" stroke-width="1.6"/>
+ <text x="212" y="137" font-size="12" fill="#1f5673">d(x,y)</text>
+ <path d="M195 126 L 195 22" stroke="#3f5c3a" stroke-width="1.5"/><text x="201" y="66" font-size="13" fill="#3f5c3a">r</text>
+ <path d="M258 162 L 284 178" stroke="#8a3324" stroke-width="1.5"/>
+ <text x="276" y="196" font-size="13" fill="#8a3324">s = r − d(x,y)</text>
+ <text x="220" y="240" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">The leftover budget is exactly what fits.</text>
+</svg>
+<figcaption>Item 3: shrink the radius by exactly how far you already travelled.</figcaption>
+</figure>
+
+<h3><span class="it">#4</span>Every closed ball $\overline B_r(x)=\{y\in X: d(y,x)\le r\}$ is closed in $X$</h3>
+
+<div class="box thm">
+<span class="tag">Proof (sequence method)</span>
+<div class="proof">
+<p>Let $(y_n)$ be a sequence in $\overline B_r(x)$ with $y_n\to y\in X$. So $d(y_n,x)\le r$ for every $n$, and we must show $d(y,x)\le r$.</p>
+<p>Let $\epsilon&gt;0$. Since $y_n\to y$, choose $n$ with $d(y_n,y)&lt;\epsilon$. Then by the triangle inequality,
+$$d(y,x)\ \le\ d(y,y_n)+d(y_n,x)\ &lt;\ \epsilon+r .$$
+This holds for <em>every</em> $\epsilon&gt;0$. If we had $d(y,x)&gt;r$, taking $\epsilon=d(y,x)-r&gt;0$ would give $d(y,x)&lt;d(y,x)$ — impossible. Hence $d(y,x)\le r$, i.e. $y\in\overline B_r(x)$.</p>
+</div>
+<p class="small"><b>Alternative proof (complement method).</b> Show $X\setminus\overline B_r(x)=\{y:d(y,x)&gt;r\}$ is open: given such a $y$, put $s=d(y,x)-r&gt;0$; if $d(p,y)&lt;s$ then $d(p,x)\ge d(y,x)-d(y,p)&gt;d(y,x)-s=r$. Then apply item 6.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">A trap worth knowing</span>
+<p><b>Notation first.</b> Your summary sheet writes the closed ball as $\overline{B_r(x)}$. That same overline is also the standard symbol for <em>closure</em>, so to keep the two apart, this box writes
+$$B_r[x]:=\{y\in X: d(y,x)\le r\}\quad\text{(closed ball)},\qquad \overline{B_r(x)}:=\text{closure of the open ball}.$$</p>
+<p><b>The trap: the closed ball is <em>not</em> always the closure of the open ball.</b> In a discrete space with $r=1$:
+$$B_1(x)=\{x\},\qquad \overline{B_1(x)}=\{x\},\qquad\text{but}\qquad B_1[x]=\{y:d(y,x)\le1\}=X .$$
+Different sets as soon as $X$ has more than one point. So never write "closure of the open ball $=$ closed ball" without justification — even though item 4 shows both are closed sets.</p>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s4"><span class="num">§4</span>Item 5 · Unions and intersections — the four rules and two counterexamples</h2>
+
+<div class="box thm">
+<span class="verbatim">p.16 · Theorems 4 and 5</span>
+<span class="tag">Verbatim statements</span>
+<p><b>Theorem 4.</b> Let $(X,d)$ be a metric space. The union of any collection open sets in $X$ is open in $X$, and the intersection of finitely many open sets in $X$ is open in $X$.</p>
+<p><b>Theorem 5.</b> Let $(X,d)$ be a metric space. The intersection of any collection of closed sets in $X$ is closed in $X$, and the union of finitely many closed sets in $X$ is closed in $X$.</p>
+</div>
+
+<h4>The complete picture — memorise this table</h4>
+<table>
+<thead><tr><th style="width:26%">Operation</th><th class="c" style="width:20%">Open sets</th><th class="c" style="width:20%">Closed sets</th><th>If it fails, the counterexample is</th></tr></thead>
+<tbody>
+<tr><td><b>Arbitrary union</b> $\bigcup$</td><td class="c"><span class="pill yes">OPEN ✓ (5i)</span></td><td class="c"><span class="pill no">may FAIL</span></td><td>$\displaystyle\bigcup_{n}\Big[-1+\tfrac1n,\;1-\tfrac1n\Big]=(-1,1)$, not closed</td></tr>
+<tr><td><b>Finite intersection</b> $\bigcap$</td><td class="c"><span class="pill yes">OPEN ✓ (5ii)</span></td><td class="c"><span class="pill yes">CLOSED ✓</span></td><td>—</td></tr>
+<tr><td><b>Finite union</b> $\bigcup$</td><td class="c"><span class="pill yes">OPEN ✓</span></td><td class="c"><span class="pill yes">CLOSED ✓ (5iii)</span></td><td>—</td></tr>
+<tr><td><b>Arbitrary intersection</b> $\bigcap$</td><td class="c"><span class="pill no">may FAIL</span></td><td class="c"><span class="pill yes">CLOSED ✓ (5iv)</span></td><td>$\displaystyle\bigcap_{n}\Big(-\tfrac1n,\;\tfrac1n\Big)=\{0\}$, not open</td></tr>
+</tbody>
+</table>
+
+<div class="idea"><b>Memory hook: O-U-C-I.</b> <b>O</b>pen loves <b>U</b>nions, <b>C</b>losed loves <b>I</b>ntersections. Anything <em>finite</em> is safe for both. Only the two mismatched infinite cases fail, and they are mirror images.</div>
+
+<h3><span class="it">#5(i)</span>Arbitrary union of open sets is open</h3>
+<div class="box thm"><div class="proof">
+<p>Let $\{U_\alpha\}_{\alpha\in I}$ be open sets and let $x\in\bigcup_\alpha U_\alpha$. Then $x\in U_\beta$ for some $\beta$. Since $U_\beta$ is open, there is $r&gt;0$ with $B_r(x)\subseteq U_\beta$. But $U_\beta\subseteq\bigcup_\alpha U_\alpha$, so
+$$B_r(x)\subseteq U_\beta\subseteq\bigcup_\alpha U_\alpha .$$
+As $x$ was arbitrary, the union is open. <b>Note the index set $I$ may be infinite, even uncountable — nothing in the argument cares.</b></p>
+</div></div>
+
+<h3><span class="it">#5(ii)</span>Finite intersection of open sets is open</h3>
+<div class="box thm"><div class="proof">
+<p>Let $U_1,\dots,U_n$ be open and $x\in U_1\cap\cdots\cap U_n$. For each $i$ there is $r_i&gt;0$ with $B_{r_i}(x)\subseteq U_i$. Put
+$$r=\min\{r_1,\dots,r_n\}\ &gt;\ 0,$$
+positive because it is the minimum of <b>finitely many</b> positive numbers. Then $B_r(x)\subseteq B_{r_i}(x)\subseteq U_i$ for every $i$, so $B_r(x)\subseteq\bigcap_{i=1}^n U_i$.</p>
+</div></div>
+
+<div class="box warn">
+<span class="tag">★ "What about arbitrary intersection?" — IT FAILS</span>
+<p>Take $U_n=\left(-\tfrac1n,\tfrac1n\right)$ in $\mathbb{R}$, each open. Then
+$$\bigcap_{n=1}^{\infty}\left(-\tfrac1n,\;\tfrac1n\right)=\{0\},$$
+which is <b>not open</b> in $\mathbb{R}$.</p>
+<div class="proof">
+<p><b>(⊇)</b> $0\in\left(-\tfrac1n,\tfrac1n\right)$ for every $n$. <b>(⊆)</b> If $x\ne0$ then $|x|&gt;0$; by the Archimedean property pick $N$ with $\tfrac1N&lt;|x|$, so $x\notin\left(-\tfrac1N,\tfrac1N\right)$. Hence the intersection is exactly $\{0\}$, and no ball $(-r,r)$ sits inside $\{0\}$ since it contains $\tfrac r2\ne0$.</p>
+</div>
+<p><b>Where the proof of 5(ii) breaks:</b> you would need $r=\inf\{r_1,r_2,r_3,\dots\}$, and an infinite set of positive numbers can have infimum $0$. A "ball of radius $0$" is empty. <b>That single sentence is the whole answer</b> — say it in an exam.</p>
+</div>
+
+<h3><span class="it">#5(iii)</span>Finite union of closed sets is closed</h3>
+
+<div class="box thm">
+<span class="tag">Proof A — pigeonhole (direct, and the one your lecturer showed)</span>
+<div class="proof">
+<p>Let $A_1,\dots,A_n$ be closed and let $(x_k)$ be a sequence in $A_1\cup\cdots\cup A_n$ with $x_k\to\ell$.</p>
+<p><b>Step 1.</b> Every term lies in at least one of the $n$ sets. There are infinitely many terms but only <b>finitely many sets</b>, so by the <b>pigeonhole principle</b> some $A_i$ contains $x_k$ for infinitely many $k$.</p>
+<p><b>Step 2.</b> Listing those indices $k_1&lt;k_2&lt;\cdots$ gives a subsequence $(x_{k_j})$ lying entirely inside that one set $A_i$.</p>
+<p><b>Step 3.</b> Any subsequence of a convergent sequence converges to the same limit, so $x_{k_j}\to\ell$.</p>
+<p><b>Step 4.</b> $A_i$ is closed and $(x_{k_j})$ lies in $A_i$, so $\ell\in A_i\subseteq A_1\cup\cdots\cup A_n$.</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof B — De Morgan (shorter, if you may cite items 5(ii) and 6)</span>
+<div class="proof">
+<p>$X\setminus(A_1\cup\cdots\cup A_n)=(X\setminus A_1)\cap\cdots\cap(X\setminus A_n)$ is a <em>finite</em> intersection of open sets (item 6), hence open (item 5ii); so the union is closed (item 6 again).</p>
+</div>
+</div>
+
+<h3><span class="it">#5(iv)</span>Arbitrary intersection of closed sets is closed</h3>
+<div class="box thm"><div class="proof">
+<p>Let $\{A_\alpha\}_{\alpha\in I}$ be closed and let $(x_n)$ be a sequence in $\bigcap_\alpha A_\alpha$ with $x_n\to x$. Fix any $\beta\in I$. Every $x_n$ lies in $A_\beta$, and $A_\beta$ is closed, so $x\in A_\beta$. Since $\beta$ was arbitrary, $x\in\bigcap_\alpha A_\alpha$.</p>
+</div></div>
+
+<div class="box warn">
+<span class="tag">★ "What about arbitrary union?" — IT FAILS</span>
+<p>Two standard counterexamples; either earns full marks.</p>
+<p><b>(1)</b> $\displaystyle\bigcup_{n\ge1}\Big[-1+\tfrac1n,\ 1-\tfrac1n\Big]=(-1,1)$, which is <b>not closed</b> in $\mathbb{R}$ (the sequence $1-\tfrac1n$ lies inside but converges to $1\notin(-1,1)$).</p>
+<p><b>(2)</b> $\displaystyle\bigcup_{n\ge1}\Big[1+\tfrac1n,\ 2\Big]=(1,2]$, also <b>not closed</b> (the sequence $1+\tfrac1n$ converges to $1\notin(1,2]$).</p>
+<div class="proof">
+<p><b>Verifying (2).</b> (⊆) $1&lt;1+\tfrac1n$ and $2\le2$, so each interval sits inside $(1,2]$. (⊇) If $x\in(1,2]$ then $x-1&gt;0$; choose $N$ with $\tfrac1N&lt;x-1$, i.e. $1+\tfrac1N&lt;x\le2$, so $x\in\left[1+\tfrac1N,2\right]$. First few terms: $n=1$ gives $\{2\}$, $n=2$ gives $[1.5,2]$, $n=3$ gives $\left[\tfrac43,2\right]$ — the left ends creep down to $1$ but never reach it.</p>
+</div>
+<p><b>Where the pigeonhole proof breaks:</b> with infinitely many sets, <em>no single $A_i$ need receive infinitely many terms.</em> In example (2), the interval $\left[1+\tfrac1m,2\right]$ contains only the finitely many terms $x_1,\dots,x_m$ of the sequence $x_n=1+\tfrac1n$ — so no subsequence is trapped in one closed set, and the limit escapes.</p>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s5"><span class="num">§5</span>Item 6 · $U$ is open in $X$ $\iff$ $U^{c}$ is closed in $X$</h2>
+
+<div class="box thm">
+<span class="verbatim">p.16 · Theorem 6</span>
+<span class="tag">Verbatim</span>
+<p><b>Let $(X,d)$ be a metric space. A subset $U$ of $X$ is open in $X$ if and only if the complement $X\setminus U$ is closed in $X$; a subset $A$ of $X$ is closed in $X$ if and only if the complement $X\setminus A$ is open in $X$.</b></p>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof, direction ⟹ &nbsp;($U$ open $\Rightarrow$ $U^{c}$ closed)</span>
+<div class="proof">
+<p>Let $(x_n)$ be a sequence in $X\setminus U$ with $x_n\to x\in X$. We must show $x\in X\setminus U$.</p>
+<p>Suppose instead $x\in U$. Since $U$ is open there is $\epsilon&gt;0$ with $B_\epsilon(x)\subseteq U$. For this $\epsilon$, convergence gives $N$ with $d(x_n,x)&lt;\epsilon$ for $n\ge N$ — that is, $x_N\in B_\epsilon(x)\subseteq U$. But $x_N\in X\setminus U$. A point cannot be in $U$ and outside $U$ at once, so $x\in X\setminus U$.</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof, direction ⟸ &nbsp;($U^{c}$ closed $\Rightarrow$ $U$ open)</span>
+<div class="proof">
+<p>Let $x\in U$. Suppose, for contradiction, that <b>no</b> radius works, i.e. $B_r(x)\not\subseteq U$ for every $r&gt;0$. Apply this with the shrinking radii $r=1,\tfrac12,\tfrac13,\dots$: for each $n$ there exists
+$$x_n\in B_{1/n}(x)\quad\text{with}\quad x_n\notin U .$$
+Then $(x_n)$ is a sequence in $X\setminus U$ with $d(x_n,x)&lt;\tfrac1n$, so $x_n\to x$. Since $X\setminus U$ is closed, the limit $x$ must lie in $X\setminus U$ — contradicting $x\in U$.</p>
+<p>Hence some ball around $x$ does sit inside $U$, and $U$ is open.</p>
+</div>
+<p class="small"><b>The second statement</b> follows from the first applied to $U:=X\setminus A$, using $X\setminus(X\setminus A)=A$.</p>
+</div>
+
+<div class="idea"><b>The $\tfrac1n$ device.</b> To manufacture a sequence converging to $x$ out of a failure assumption, feed the failure the radii $\tfrac1n$. Each $n$ hands you a point within $\tfrac1n$ of $x$, and the Archimedean property forces convergence. You will use this again in item 8 and item 24.</div>
+
+<div class="box thm">
+<span class="tag">What this buys you</span>
+<p>A second, often faster route to "is this set closed?": <b>show the complement is open instead.</b> E.g. $[a,b]$ is closed in $\mathbb{R}$ because
+$$\mathbb{R}\setminus[a,b]=(-\infty,a)\cup(b,\infty)$$
+is a union of two open intervals, hence open by item 5(i). Likewise $\mathbb{Z}$ is closed in $\mathbb{R}$ because $\mathbb{R}\setminus\mathbb{Z}=\bigcup_{n\in\mathbb{Z}}(n,n+1)$ is open.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">What item 6 does NOT say</span>
+<p>It says <b>closed $=$ complement-of-open</b>. It does <b>not</b> say closed $=$ not-open. $(a,b]$ is neither open nor closed, and so is its complement — no contradiction.</p>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s6"><span class="num">§6</span>Items 7–8 · Interior, closure, boundary</h2>
+
+<h3><span class="it">#7</span>The three definitions</h3>
+
+<div class="box def">
+<span class="verbatim">p.17 · Definition 10</span>
+<span class="tag">Verbatim — interior point and limit point</span>
+<p><b>Let $S$ be a subset of a metric space $X$. A point $s\in S$ is said to be an <em>interior point</em> of $S$ if there exists $r&gt;0$ such that $B_r(s)\subseteq S$. The set of all interior points of $S$ is called the <em>interior of $S$ in $X$</em> and is denoted by $\operatorname{int}S$. A point $x\in X$ is said to be a <em>limit point</em> of $S$ if there exists a sequence $(x_n)$ in $S$ converging to $x$. The set of all limit points of $S$ is called the <em>closure of $S$ in $X$</em> and is denoted by $\overline S$.</b></p>
+</div>
+
+<div class="box def">
+<span class="verbatim">p.19 · Definition 12</span>
+<span class="tag">Verbatim — boundary point</span>
+<p><b>Let $S$ be a subset of a metric space $X$. A point $x\in X$ is a <em>boundary point</em> of $S$ if for any $r&gt;0$, the ball $B_r(x)$ of radius $r$ around $x$ contains an element of $S$ and an element of $X\setminus S$. The set of all boundary points of $S$ is called the <em>boundary of $S$</em> and is denoted by $\partial S$.</b></p>
+</div>
+
+<h4>All three, side by side — with the equivalent ball form</h4>
+<table>
+<thead><tr><th style="width:15%">Point type</th><th style="width:31%">Sequence / ball definition</th><th style="width:18%">Collected set</th><th>Test it like this</th></tr></thead>
+<tbody>
+<tr><td><b>Interior<br>point $s$</b></td><td>$s\in S$ and $\exists\,r&gt;0$ with $B_r(s)\subseteq S$</td><td>$\operatorname{int}S$</td><td>Can I draw <em>any</em> ball around $s$ that stays inside $S$? If yes, $s$ is interior.</td></tr>
+<tr><td><b>Limit<br>point $x$</b></td><td>$\exists$ sequence in $S$ with $x_n\to x$<br><span class="small">$\iff$ every $B_r(x)$ meets $S$</span></td><td>$\overline S$ (closure)</td><td>Can points of $S$ get arbitrarily close to $x$? If yes, $x\in\overline S$.</td></tr>
+<tr><td><b>Boundary<br>point $x$</b></td><td>every $B_r(x)$ meets <b>both</b> $S$ and $X\setminus S$</td><td>$\partial S$</td><td>Is $x$ pressed up against both sides at once? Note $x$ <b>need not belong to $S$</b>.</td></tr>
+</tbody>
+</table>
+
+<details class="qa"><summary>Proof that the two forms of "limit point" agree</summary>
+<div class="body">
+<p><b>(⟹)</b> If $x_n\to x$ with $x_n\in S$, then for any $r&gt;0$ some $x_n$ has $d(x_n,x)&lt;r$, so $x_n\in B_r(x)\cap S\ne\emptyset$.</p>
+<p><b>(⟸)</b> If every ball meets $S$, then for each $n$ choose $s_n\in B_{1/n}(x)\cap S$. Then $d(s_n,x)&lt;\tfrac1n$, so $s_n\to x$ with $(s_n)$ in $S$. ∎</p>
+<p class="small"><b>Terminology warning.</b> These notes call $x$ a "limit point" whenever <em>some</em> sequence from $S$ reaches it — which includes every point of $S$ itself, via the constant sequence. Many books reserve "limit point" for <em>accumulation point</em> (every ball meets $S$ in a point <em>other than</em> $x$), so that isolated points don't count. <b>Both conventions give the same $\overline S$.</b> Use your notes' version; just don't be thrown when a video says otherwise.</p>
+</div>
+</details>
+
+<h3><span class="it">#8</span>$\operatorname{int}S\ \subseteq\ S\ \subseteq\ \overline S\ =\ \operatorname{int}S\cup\partial S$</h3>
+
+<div class="box thm">
+<span class="tag">Each piece, justified</span>
+<ul>
+<li><b>$\operatorname{int}S\subseteq S$.</b> By definition an interior point of $S$ is required to be a point <em>of</em> $S$. Free.</li>
+<li><b>$S\subseteq\overline S$.</b> For $s\in S$, the constant sequence $s,s,s,\dots$ lies in $S$ and converges to $s$, so $s\in\overline S$. Free.</li>
+<li><b>$\overline S=\operatorname{int}S\cup\partial S$.</b> This is the real content. ($\supseteq$) $\operatorname{int}S\subseteq S\subseteq\overline S$, and $\partial S\subseteq\overline S$ because a boundary point has points of $S$ in every ball, so by the ball form it is a limit point. ($\subseteq$) Let $x\in\overline S$. If some ball $B_r(x)\subseteq S$ then $x\in\operatorname{int}S$. Otherwise every ball meets $X\setminus S$, and every ball meets $S$ (as $x\in\overline S$), so $x\in\partial S$.</li>
+</ul>
+<p class="small">Two more identities drop out and are worth quoting: $\ \partial S=\overline S\setminus\operatorname{int}S\ $ and $\ \partial S=\overline S\cap\overline{X\setminus S}$.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <ellipse cx="305" cy="126" rx="230" ry="98" fill="#f2f6fa" stroke="#1f5673" stroke-width="2.4"/>
+ <ellipse cx="305" cy="126" rx="166" ry="68" fill="#f7f4ee" stroke="#b07d2b" stroke-width="2" stroke-dasharray="6 4"/>
+ <ellipse cx="305" cy="126" rx="112" ry="44" fill="#eef4ed" stroke="#3f5c3a" stroke-width="2.2" stroke-dasharray="5 4"/>
+ <text x="305" y="132" text-anchor="middle" font-size="16" fill="#2d4429">int S</text>
+ <text x="305" y="82" text-anchor="middle" font-size="14" fill="#8a5a12">S</text>
+ <text x="305" y="46" text-anchor="middle" font-size="15" fill="#1f5673">S̄  (closure)</text>
+ <path d="M112 126 H 190" stroke="#8a3324" stroke-width="2.6"/>
+ <path d="M420 126 H 498" stroke="#8a3324" stroke-width="2.6"/>
+ <text x="305" y="212" text-anchor="middle" font-size="13.5" fill="#8a3324">∂S = the ring between int S and S̄</text>
+ <text x="305" y="238" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">S is open when it reaches the inner dashed edge; closed when it reaches the outer solid edge.</text>
+</svg>
+<figcaption>One picture for items 8–14. Everything else in this section is a way of saying "which edge does $S$ reach?"</figcaption>
+</figure>
+
+<!-- ================================================================= -->
+<h2 id="s7"><span class="num">§7</span>Items 9–14 · The six characterisations</h2>
+
+<p>These six items are all the <em>same two facts</em> phrased three ways each. Learn the table, not six separate statements.</p>
+
+<table>
+<thead><tr><th class="c" style="width:7%">Item</th><th style="width:34%">Statement</th><th>Why it is true, in one line</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>9</b></td><td>$S$ is open $\iff\operatorname{int}S=S$</td><td>$\operatorname{int}S\subseteq S$ always; so $\operatorname{int}S=S$ just says every point of $S$ has a ball inside $S$ — the definition of open.</td></tr>
+<tr><td class="c"><b>10</b></td><td>$S$ is closed $\iff\overline S=S$</td><td>$S\subseteq\overline S$ always; so $\overline S=S$ just says every limit of a sequence from $S$ is in $S$ — the definition of closed.</td></tr>
+<tr><td class="c"><b>11</b></td><td>$\operatorname{int}S$ is the <b>largest</b> open set contained in $S$</td><td>$\operatorname{int}S$ is open; and if $U$ is open with $U\subseteq S$ then each $u\in U$ has $B_r(u)\subseteq U\subseteq S$, so $u\in\operatorname{int}S$. Hence $\operatorname{int}S=\bigcup\{U\text{ open}:U\subseteq S\}$.</td></tr>
+<tr><td class="c"><b>12</b></td><td>$\overline S$ is the <b>smallest</b> closed set containing $S$</td><td>$\overline S$ is closed and contains $S$; and any closed $A\supseteq S$ must contain every limit of sequences from $S$, hence $\overline S\subseteq A$. So $\overline S=\bigcap\{A\text{ closed}:S\subseteq A\}$.</td></tr>
+<tr><td class="c"><b>13</b></td><td>$S$ open $\iff S\cap\partial S=\emptyset$</td><td>$\operatorname{int}S$ and $\partial S$ are disjoint; by item 8, $S\subseteq\operatorname{int}S\cup\partial S$. So $S$ misses $\partial S$ exactly when every point of $S$ is interior.</td></tr>
+<tr><td class="c"><b>14</b></td><td>$S$ closed $\iff\partial S\subseteq S$</td><td>$\overline S=\operatorname{int}S\cup\partial S$ and $\operatorname{int}S\subseteq S$; so $\overline S=S$ exactly when $\partial S\subseteq S$.</td></tr>
+</tbody>
+</table>
+
+<div class="box thm">
+<span class="tag">Why $\operatorname{int}S$ is open and $\overline S$ is closed (items 11–12 need these first)</span>
+<p><b>$\operatorname{int}S$ is open.</b> Let $x\in\operatorname{int}S$, so $B_r(x)\subseteq S$ for some $r&gt;0$. Take any $y\in B_r(x)$. Since $B_r(x)$ is open (item 3), there is $s&gt;0$ with $B_s(y)\subseteq B_r(x)\subseteq S$, so $y\in\operatorname{int}S$. Hence $B_r(x)\subseteq\operatorname{int}S$.</p>
+<p><b>$\overline S$ is closed.</b> Let $(x_n)$ be a sequence in $\overline S$ with $x_n\to x$. Each $x_n$ is a limit of points of $S$, so choose $s_n\in S$ with $d(s_n,x_n)&lt;\tfrac1n$. Then
+$$d(s_n,x)\le d(s_n,x_n)+d(x_n,x)&lt;\tfrac1n+d(x_n,x)\longrightarrow0,$$
+so $(s_n)$ is a sequence <em>in $S$</em> converging to $x$, giving $x\in\overline S$.</p>
+</div>
+
+<div class="checklist">
+<b>The four one-line tests — this is all of items 9–14:</b>
+<table style="margin:8px 0">
+<tbody>
+<tr><td style="width:34%"><b>$S$ is open in $X$</b></td><td>$\iff\operatorname{int}S=S\iff S\cap\partial S=\emptyset$</td></tr>
+<tr><td><b>$S$ is closed in $X$</b></td><td>$\iff\overline S=S\iff\partial S\subseteq S$</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s8"><span class="num">§8</span>Items 15–16 · Dense sets</h2>
+
+<h3><span class="it">#15</span>Definition</h3>
+
+<div class="box def">
+<span class="verbatim">p.19 · Definition 11</span>
+<span class="tag">Verbatim</span>
+<p><b>A subset $S$ of a metric space $X$ is <em>dense in $X$</em> if its closure in $X$ is all of $X$.</b></p>
+<p>"Unwinding this definition gives the following concrete characterization: <b>$S$ is dense in $X$ if for any $x\in X$ there is a sequence of points in $S$ converging to $x$.</b> The idea is that if $S$ is dense in $X$, then points of $X$ can be 'approximated' arbitrarily well by points in $S$."</p>
+</div>
+
+<h3><span class="it">#16</span>$S$ is dense in $X$ $\iff$ $S\cap U\ne\emptyset$ for every nonempty open $U\subseteq X$</h3>
+
+<div class="box thm">
+<span class="verbatim">p.19 · Proposition 11</span>
+<span class="tag">Verbatim statement — proof supplied here</span>
+<p><b>A subset $S$ of a metric space $X$ is dense in $X$ if and only if every nonempty open set in $X$ contains an element of $S$.</b></p>
+<p class="small">The notes state this but defer the proof to a separate handout, so the proof below is supplied.</p>
+<div class="proof">
+<p><b>(⟹)</b> Suppose $\overline S=X$. Let $U\ne\emptyset$ be open and pick $x\in U$; openness gives $r&gt;0$ with $B_r(x)\subseteq U$. Since $x\in X=\overline S$, there is a sequence $(s_n)$ in $S$ with $s_n\to x$, so for large $n$, $d(s_n,x)&lt;r$, i.e. $s_n\in B_r(x)\subseteq U$. Hence $S\cap U\ne\emptyset$.</p>
+<p><b>(⟸)</b> Suppose every nonempty open set meets $S$. Let $x\in X$. For each $n$ the ball $B_{1/n}(x)$ is nonempty (it contains $x$) and open (item 3), so it contains some $s_n\in S$. Then $d(s_n,x)&lt;\tfrac1n$, so $s_n\to x$ and $x\in\overline S$. Hence $\overline S=X$.</p>
+</div>
+</div>
+
+<div class="idea"><b>Two ways to say the same thing.</b> "Dense" means $S$ is <em>everywhere</em>: you cannot carve out any open patch of $X$, however small, that avoids $S$ entirely. Item 15 phrases it with sequences (good for <em>proving</em> a set is dense), item 16 with open sets (good for <em>using</em> denseness).</div>
+
+<!-- ================================================================= -->
+<h2 id="s9"><span class="num">§9</span>Item 17 · The master table — $\operatorname{int}S$, $\overline S$, $\partial S$ in $(\mathbb{R},d_{\text{usual}})$</h2>
+
+<p class="small"><em>"Consider $(\mathbb{R},d_{\text{usual}})$. Find $\operatorname{int}S$, $\overline S$, $\partial S$ for the sets below, and conclude whether they are open, closed, clopen, or neither."</em></p>
+
+<table>
+<thead><tr>
+<th class="c" style="width:5%">#</th><th style="width:17%">$S$</th>
+<th class="c" style="width:12%">$\operatorname{int}S$</th><th class="c" style="width:15%">$\overline S$</th><th class="c" style="width:15%">$\partial S$</th>
+<th class="c" style="width:8%">Open?</th><th class="c" style="width:8%">Closed?</th><th class="c">Verdict</th>
+</tr></thead>
+<tbody>
+<tr><td class="c">i</td><td>$\emptyset$</td><td class="c">$\emptyset$</td><td class="c">$\emptyset$</td><td class="c">$\emptyset$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill both">CLOPEN</span></td></tr>
+<tr><td class="c">ii</td><td>$\left\{1,\tfrac12,\tfrac13,\tfrac14,\dots\right\}$</td><td class="c">$\emptyset$</td><td class="c">$S\cup\{0\}$</td><td class="c">$S\cup\{0\}$</td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="pill nei">NEITHER</span></td></tr>
+<tr><td class="c">iii</td><td>$\mathbb{N}$</td><td class="c">$\emptyset$</td><td class="c">$\mathbb{N}$</td><td class="c">$\mathbb{N}$</td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill no">CLOSED</span></td></tr>
+<tr><td class="c">iii</td><td>$\mathbb{Z}$</td><td class="c">$\emptyset$</td><td class="c">$\mathbb{Z}$</td><td class="c">$\mathbb{Z}$</td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill no">CLOSED</span></td></tr>
+<tr><td class="c">iv</td><td>$\mathbb{Q}$</td><td class="c">$\emptyset$</td><td class="c">$\mathbb{R}$</td><td class="c">$\mathbb{R}$</td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="pill nei">NEITHER</span></td></tr>
+<tr><td class="c">v</td><td>$\mathbb{R}$</td><td class="c">$\mathbb{R}$</td><td class="c">$\mathbb{R}$</td><td class="c">$\emptyset$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill both">CLOPEN</span></td></tr>
+<tr><td class="c">vi</td><td>$(1,\sqrt2\,)$</td><td class="c">$(1,\sqrt2\,)$</td><td class="c">$[1,\sqrt2\,]$</td><td class="c">$\{1,\sqrt2\}$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="pill yes">OPEN</span></td></tr>
+<tr><td class="c">vii</td><td>$[1,\sqrt2\,]$</td><td class="c">$(1,\sqrt2\,)$</td><td class="c">$[1,\sqrt2\,]$</td><td class="c">$\{1,\sqrt2\}$</td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill no">CLOSED</span></td></tr>
+</tbody>
+</table>
+
+<div class="idea"><b>Read the last two rows together.</b> $(1,\sqrt2)$ and $[1,\sqrt2]$ have the <b>same interior, same closure, same boundary</b>. What differs is only whether $S$ itself contains that boundary — and that is precisely what items 13 and 14 measure. The irrationality of $\sqrt2$ is irrelevant here; in $\mathbb{R}$ it behaves like any other real endpoint. (Item 21 is where irrationality starts to matter, because there the ambient space is $\mathbb{Q}$.)</div>
+
+<h4>Justifications, one row at a time</h4>
+
+<div class="box ex">
+<span class="tag">(i) $S=\emptyset$</span>
+<p>There is no point to test, so both "every point is interior" and "every convergent sequence stays inside" hold <b>vacuously</b>. Hence $\operatorname{int}\emptyset=\emptyset$ and $\overline\emptyset=\emptyset$, so $\partial\emptyset=\overline S\setminus\operatorname{int}S=\emptyset$. $\emptyset$ is <b>clopen</b> — this is half of item 19.</p>
+</div>
+
+<div class="box ex">
+<span class="tag">(ii) $S=\left\{\tfrac1n:n\in\mathbb{N}\right\}$</span>
+<p><b>$\operatorname{int}S=\emptyset$.</b> Every ball $(\tfrac1n-r,\tfrac1n+r)$ is an interval, and every interval contains irrational numbers, none of which are in $S$. So no ball fits inside $S$.</p>
+<p><b>$\overline S=S\cup\{0\}$.</b> The sequence $\tfrac1n\in S$ converges to $0$, so $0\in\overline S$. Conversely no other point is reachable: a convergent sequence drawn from $S$ is either eventually constant (limit in $S$) or has terms $\tfrac1{n_k}$ with $n_k\to\infty$ (limit $0$).</p>
+<p><b>$\partial S=\overline S\setminus\operatorname{int}S=S\cup\{0\}$.</b></p>
+<p><b>Verdict.</b> Not open ($\operatorname{int}S\ne S$). Not closed ($0\in\overline S\setminus S$). <b>Neither.</b> Note $S\cup\{0\}$ <em>is</em> closed — adding the one missing limit repairs it.</p>
+</div>
+
+<div class="box ex">
+<span class="tag">(iii) $S=\mathbb{N}$ and $S=\mathbb{Z}$</span>
+<p><b>$\operatorname{int}=\emptyset$</b> for both: any ball around an integer contains non-integers.</p>
+<p><b>$\overline{\mathbb{N}}=\mathbb{N}$, $\overline{\mathbb{Z}}=\mathbb{Z}$.</b> Distinct integers are at distance $\ge1$, so a convergent sequence of integers is <em>eventually constant</em> (take $\epsilon=\tfrac12$ in the Cauchy/convergence condition), and its limit is that constant integer.</p>
+<p><b>$\partial=\mathbb{N}$ resp. $\mathbb{Z}$</b> (closure minus empty interior).</p>
+<p><b>Verdict: closed, not open</b> — for both. A useful reminder that <b>closed does not mean bounded</b>: $\mathbb{Z}$ is closed and unbounded.</p>
+</div>
+
+<div class="box ex">
+<span class="tag">(iv) $S=\mathbb{Q}$ &nbsp;— the most important row</span>
+<p><b>$\operatorname{int}\mathbb{Q}=\emptyset$.</b> Any interval around a rational contains an irrational (density of $\mathbb{R}\setminus\mathbb{Q}$), so no ball fits inside $\mathbb{Q}$.</p>
+<p><b>$\overline{\mathbb{Q}}=\mathbb{R}$.</b> Every real is the limit of a sequence of rationals (item 24 / density of $\mathbb{Q}$).</p>
+<p><b>$\partial\mathbb{Q}=\mathbb{R}\setminus\emptyset=\mathbb{R}$.</b> Every real has both rationals and irrationals in every ball around it.</p>
+<p><b>Verdict: neither.</b> $\mathbb{Q}$ is "everywhere but nowhere thick" — empty interior, full closure. <b>The same three answers hold for $\mathbb{R}\setminus\mathbb{Q}$</b>, by the identical argument with the roles swapped.</p>
+</div>
+
+<div class="box ex">
+<span class="tag">(v) $S=\mathbb{R}$</span>
+<p>Every ball in $\mathbb{R}$ consists of real numbers, so every point is interior: $\operatorname{int}\mathbb{R}=\mathbb{R}$. Every convergent real sequence has its limit in $\mathbb{R}$: $\overline{\mathbb{R}}=\mathbb{R}$. Hence $\partial\mathbb{R}=\emptyset$. <b>Clopen</b> — the other half of item 19.</p>
+</div>
+
+<div class="box ex">
+<span class="tag">(vi) $S=(1,\sqrt2)$ &nbsp;and&nbsp; (vii) $S=[1,\sqrt2]$</span>
+<p><b>$\operatorname{int}=(1,\sqrt2)$ for both.</b> For $x$ strictly between, $r=\min\{x-1,\ \sqrt2-x\}&gt;0$ works (item 2). The endpoints $1$ and $\sqrt2$ are <em>not</em> interior: any ball around $1$ contains numbers $&lt;1$.</p>
+<p><b>$\overline S=[1,\sqrt2]$ for both.</b> Weak inequalities survive limits, so no point outside $[1,\sqrt2]$ is reachable; and both endpoints <em>are</em> reachable, since
+$$x_n=1+\frac{\sqrt2-1}{n+1}\longrightarrow1,\qquad y_n=\sqrt2-\frac{\sqrt2-1}{n+1}\longrightarrow\sqrt2$$
+are sequences lying in $(1,\sqrt2)$.</p>
+<p><b>$\partial=\{1,\sqrt2\}$ for both.</b></p>
+<p><b>Verdicts.</b> (vi) contains none of its boundary ⟹ <b>open</b> (item 13). (vii) contains all of its boundary ⟹ <b>closed</b> (item 14).</p>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s10"><span class="num">§10</span>Items 18–22 · The remaining problems</h2>
+
+<h3><span class="it">#18</span>$S-T$ is open in $(\mathbb{R},d_{\text{usual}})$, where $S=(0,1]$ and $T=\left\{\tfrac1n:n\in\mathbb{N}\right\}$</h3>
+
+<div class="box thm">
+<span class="tag">The key move: identify the set explicitly</span>
+<p>$T$ removes the points $1,\tfrac12,\tfrac13,\tfrac14,\dots$ from $(0,1]$ — note $1\in T$ (take $n=1$), so the right endpoint goes too. What is left is
+$$\boxed{\ S\setminus T=\bigcup_{n=1}^{\infty}\left(\frac{1}{n+1},\ \frac1n\right)\ }$$
+i.e. $\left(\tfrac12,1\right)\cup\left(\tfrac13,\tfrac12\right)\cup\left(\tfrac14,\tfrac13\right)\cup\cdots$</p>
+<div class="proof">
+<p><b>(⊇)</b> Each $\left(\tfrac1{n+1},\tfrac1n\right)$ lies inside $(0,1]$ and contains no point $\tfrac1m$ (the points of $T$ are exactly the endpoints of these intervals, and the intervals are open).</p>
+<p><b>(⊆)</b> Let $x\in S\setminus T$, so $0&lt;x\le1$ and $x\ne\tfrac1m$ for every $m$. Then $x&lt;1$, and since $\tfrac1n\downarrow0$, there is a unique $n$ with $\tfrac1{n+1}&lt;x&lt;\tfrac1n$. Hence $x$ lies in the union.</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Conclusion</span>
+<p>Each $\left(\tfrac1{n+1},\tfrac1n\right)$ is an open interval, hence open in $\mathbb{R}$ (item 2). By <b>item 5(i) — an arbitrary union of open sets is open</b> — the set $S\setminus T$ is open in $\mathbb{R}$. ∎</p>
+<p class="small"><b>Alternative one-liner.</b> Since $1\in T$, we may write $S\setminus T=(0,1)\setminus T=(0,1)\cap\big(\mathbb{R}\setminus(T\cup\{0\})\big)$. Both factors are open — $(0,1)$ by item 2, and $\mathbb{R}\setminus(T\cup\{0\})$ because $T\cup\{0\}$ is closed by item 17(ii) — so this is a <b>finite intersection of two open sets</b>, open by item 5(ii). <br><b>Warning:</b> you may <em>not</em> shortcut this as "$S\cap T^{c}$ with $T^{c}$ open". $\mathbb{R}\setminus T$ is <b>not</b> open: it contains $0$, yet every ball $(-r,r)$ around $0$ contains $\tfrac1n$ for $n&gt;\tfrac1r$, i.e. a point of $T$. You must remove $0$ as well.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 660 130" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M40 70 H 620" stroke="#333" stroke-width="1.3"/>
+ <circle cx="60" cy="70" r="4" fill="#fff" stroke="#8a3324" stroke-width="2"/><text x="54" y="96" font-size="12">0</text>
+ <g stroke="#3f5c3a" stroke-width="5">
+  <path d="M348 70 H 596"/><path d="M240 70 H 336"/><path d="M188 70 H 232"/><path d="M158 70 H 182"/><path d="M138 70 H 154"/><path d="M124 70 H 135"/>
+ </g>
+ <g fill="#8a3324">
+  <circle cx="604" cy="70" r="4.5"/><circle cx="342" cy="70" r="4"/><circle cx="236" cy="70" r="3.6"/>
+  <circle cx="185" cy="70" r="3.3"/><circle cx="156" cy="70" r="3"/><circle cx="136" cy="70" r="2.8"/>
+ </g>
+ <text x="600" y="96" font-size="12" fill="#8a3324">1</text>
+ <text x="336" y="96" font-size="12" fill="#8a3324">1/2</text>
+ <text x="228" y="96" font-size="12" fill="#8a3324">1/3</text>
+ <text x="178" y="96" font-size="11" fill="#8a3324">1/4</text>
+ <text x="330" y="124" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">Red dots = removed points of T. Green = what remains: a union of open intervals.</text>
+</svg>
+<figcaption>Item 18: deleting a sequence of points from $(0,1]$ leaves open gaps.</figcaption>
+</figure>
+
+<h3><span class="it">#19</span>$\emptyset$ and $X$ are clopen in any metric space $(X,d)$</h3>
+
+<div class="box thm">
+<span class="tag">All four checks</span>
+<table style="margin:6px 0">
+<thead><tr><th style="width:14%">Set</th><th style="width:43%">Open?</th><th>Closed?</th></tr></thead>
+<tbody>
+<tr><td><b>$\emptyset$</b></td><td><b>Yes, vacuously.</b> "For every $x\in\emptyset$ there is a ball…" — there is <em>no</em> $x\in\emptyset$ on which to test the condition, so it cannot fail.</td><td><b>Yes, vacuously.</b> There is no sequence in $\emptyset$ to check.</td></tr>
+<tr><td><b>$X$</b></td><td><b>Yes.</b> For any $x\in X$ and any $r&gt;0$, $B_r(x)\subseteq X$ automatically — a ball consists of points of $X$ by definition.</td><td><b>Yes.</b> If $(x_n)$ is a sequence in $X$ converging to $x\in X$, then $x\in X$ trivially — that is part of what "converges in $X$" means.</td></tr>
+</tbody>
+</table>
+<p><b>Consistency check with item 6:</b> $\emptyset$ and $X$ are complements of each other, so "$\emptyset$ open $\iff$ $X$ closed" and "$X$ open $\iff$ $\emptyset$ closed" — the four facts are really two.</p>
+</div>
+
+<div class="idea"><b>On "vacuous truth".</b> A statement "for all $x$ in $S$, …" is automatically <b>true</b> when $S$ is empty, because no $x$ exists to falsify it. Students often think this is a cheat. It is not — it is what "for all" means, and every treatment of topology relies on it.</div>
+
+<h3><span class="it">#20</span>$(0,1]$ is neither open nor closed in $\mathbb{R}$ — find spaces where it is clopen / only closed</h3>
+
+<div class="box warn">
+<span class="tag">First, in $\mathbb{R}$: neither</span>
+<p><b>Not open</b> — no ball around $1$ fits inside (every $(1-r,1+r)$ contains $1+\tfrac r2&gt;1$). <b>Not closed</b> — $x_n=\tfrac1n$ lies in $(0,1]$ and converges to $0\notin(0,1]$.</p>
+<p>The point of this item: <b>that verdict is a fact about the pair $\big((0,1],\mathbb{R}\big)$, not about $(0,1]$ alone.</b> Change the ambient space and the verdict changes.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">(a) A space where $(0,1]$ is CLOPEN</span>
+<p><b>Simplest answer: $X=(0,1]$ itself</b>, with $d_{\text{usual}}$. By item 19, $X$ is clopen in $X$. Done.</p>
+<p><b>A more interesting answer: $X=(0,1]\cup(2,3)$</b>, with $d_{\text{usual}}$.</p>
+<div class="proof">
+<p><b>Open in $X$:</b> let $x\in(0,1]$ and take $r=\min\{x,1\}&gt;0$. Then $B_r(x)\cap X\subseteq(0,2)\cap X=(0,1]$, since $x-r\ge0$ and $x+r\le2$.</p>
+<p><b>Closed in $X$:</b> its complement in $X$ is $(2,3)$, which is open in $X$ (it is an open interval of $\mathbb{R}$ intersected with $X$). By item 6, $(0,1]$ is closed in $X$.</p>
+</div>
+<p class="small">The idea: the "hole" at $0$ and the edge at $1$ both stop being reachable once you delete everything near them from the universe.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">(b) A space where $(0,1]$ is ONLY CLOSED (closed but not open)</span>
+<p><b>Take $X=(0,2)$</b> with $d_{\text{usual}}$.</p>
+<div class="proof">
+<p><b>Closed in $X$:</b> let $(x_n)$ be a sequence in $(0,1]$ with $x_n\to L\in X=(0,2)$. Weak inequalities survive limits, so $L\le1$; and $L&gt;0$ because $L\in(0,2)$. Hence $L\in(0,1]$.</p>
+<p><b>Not open in $X$:</b> at $x=1$, every ball $B_r(1)\cap X=(1-r,1+r)\cap(0,2)$ contains $1+\tfrac r2$ for small $r&gt;0$, which lies in $X$ but not in $(0,1]$.</p>
+</div>
+<p class="small"><b>Another valid answer:</b> $X=\mathbb{R}\setminus\{0\}$. Same reasoning — deleting $0$ makes the set closed, while the edge at $1$ still blocks openness.</p>
+</div>
+
+<h3><span class="it">#21</span>$S=\{x\in\mathbb{Q}:-\sqrt2&lt;x&lt;\sqrt2\}$ in $(\mathbb{Q},d_{\text{usual}})$</h3>
+
+<div class="box thm">
+<span class="tag">Answer: CLOPEN in $\mathbb{Q}$</span>
+<div class="proof">
+<p><b>Closed in $\mathbb{Q}$.</b> Let $(r_n)$ be a sequence in $S$ converging to some $r\in\mathbb{Q}$. Since $-\sqrt2&lt;r_n&lt;\sqrt2$ for all $n$, passing to the limit gives $-\sqrt2\le r\le\sqrt2$. <b>But $r$ is rational and $\pm\sqrt2$ are not</b>, so the inequalities cannot be equalities: $-\sqrt2&lt;r&lt;\sqrt2$, i.e. $r\in S$.</p>
+<p><b>Open in $\mathbb{Q}$.</b> Let $x\in S$ and put
+$$r_x=\min\left\{\frac{\sqrt2-x}{2},\ \frac{x+\sqrt2}{2}\right\}\ &gt;\ 0 .$$
+If $y\in B_{r_x}(x)$ (a ball taken <em>inside $\mathbb{Q}$</em>, so $y$ is rational) then
+$$y&lt;x+r_x\le x+\frac{\sqrt2-x}{2}=\frac{x+\sqrt2}{2}&lt;\sqrt2,\qquad
+y&gt;x-r_x\ge x-\frac{x+\sqrt2}{2}=\frac{x-\sqrt2}{2}&gt;-\sqrt2 .$$
+So $-\sqrt2&lt;y&lt;\sqrt2$ and $y\in\mathbb{Q}$, giving $y\in S$. Hence $B_{r_x}(x)\subseteq S$.</p>
+</div>
+</div>
+
+<div class="idea"><b>The one sentence that makes item 21 work:</b> <em>$\sqrt2$ is not rational, so it is not a point of the space $\mathbb{Q}$.</em> The edge of $S$ has been deleted from the universe — and a set with no reachable edge is both open and closed. Contrast with item 17(vi)–(vii), where the ambient space was $\mathbb{R}$ and the endpoints <em>were</em> present.</div>
+
+<div class="box warn">
+<span class="tag">Same set, ambient space $\mathbb{R}$: NEITHER</span>
+<p><b>Not closed in $\mathbb{R}$:</b> take rationals $r_n\uparrow\sqrt2$; then $r_n\in S$ but $r_n\to\sqrt2\notin S$ ($\sqrt2$ is not rational).</p>
+<p><b>Not open in $\mathbb{R}$:</b> any ball in $\mathbb{R}$ around a point of $S$ is a real interval, which contains irrationals — and those are not in $S$.</p>
+<p>So the identical set of numbers is <b>clopen in $\mathbb{Q}$</b> and <b>neither in $\mathbb{R}$</b>. This is the sharpest illustration in Unit 2 that these words are relative.</p>
+<p class="small"><b>Consequence worth quoting:</b> $\mathbb{Q}$ therefore has a nonempty proper clopen subset, which means $\mathbb{Q}$ is <b>disconnected</b>. $\mathbb{R}$ has none (besides $\emptyset$ and $\mathbb{R}$), which is exactly what "$\mathbb{R}$ is connected" means — the start of Unit 3.</p>
+</div>
+
+<h3><span class="it">#22</span>All open and closed sets in $(X,d_{\text{discrete}})$</h3>
+
+<div class="box thm">
+<span class="tag">Answer: every subset is both</span>
+<p>$$\{\text{open sets}\}=\{\text{closed sets}\}=\mathcal{P}(X)\quad\text{— the power set of }X.$$</p>
+<div class="proof">
+<p><b>Every $S\subseteq X$ is open.</b> Recall the discrete metric $d(x,y)=1$ if $x\ne y$, $0$ if $x=y$. Then for any $s$,
+$$B_{1}(s)=\{y\in X: d(s,y)&lt;1\}=\{y:d(s,y)=0\}=\{s\},$$
+because the only values $d$ takes are $0$ and $1$. So taking $r=1$ gives $B_1(s)=\{s\}\subseteq S$ for every $s\in S$. Hence $S$ is open.</p>
+<p><b>Every $S\subseteq X$ is closed.</b> Its complement $X\setminus S$ is also a subset of $X$, hence open by the above; so $S$ is closed by item 6.</p>
+</div>
+<p class="small"><b>Alternative for closedness, directly:</b> in a discrete space a convergent sequence is <em>eventually constant</em> (apply the definition with $\epsilon=\tfrac12$: $d(x_n,x)&lt;\tfrac12$ forces $d(x_n,x)=0$, i.e. $x_n=x$). So the limit is one of the terms, which lies in $S$.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">Two consequences to quote</span>
+<ul>
+<li><b>Every subset is clopen</b>, so a discrete space with $\ge2$ points is <b>disconnected</b> in the most extreme way possible.</li>
+<li>For any $S$: $\operatorname{int}S=S$, $\overline S=S$, $\partial S=\emptyset$. The bottom row of the item-17 pattern, but with a different metric.</li>
+</ul>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s11"><span class="num">§11</span>Items 23–25 · Density of $\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$</h2>
+
+<div class="idea"><b>These three items are one idea in three costumes.</b> Item 23 is the statement, items 24 and 25 are the two constructions that prove it. Do 24 and 25 first; then 23 is a one-liner.</div>
+
+<h3><span class="it">#24</span>A sequence of rationals converging to any irrational</h3>
+
+<div class="box thm">
+<span class="tag">Theorem &amp; proof</span>
+<p><b>For every irrational $x$ there is a sequence $(r_n)$ of rational numbers with $r_n\to x$.</b></p>
+<div class="proof">
+<p>For each $n\in\mathbb{N}$, the interval $\left(x-\tfrac1n,\ x\right)$ is a nonempty open interval of $\mathbb{R}$. By the <b>density of $\mathbb{Q}$ in $\mathbb{R}$</b> it contains a rational; choose one and call it $r_n$, so
+$$x-\frac1n&lt;r_n&lt;x .$$
+Then $|r_n-x|&lt;\tfrac1n$. Given $\epsilon&gt;0$, the Archimedean property provides $N$ with $\tfrac1N&lt;\epsilon$, and for $n\ge N$,
+$$|r_n-x|&lt;\frac1n\le\frac1N&lt;\epsilon .$$
+Hence $r_n\to x$, with every $r_n\in\mathbb{Q}$.</p>
+</div>
+<p class="small"><b>Concrete version (often preferred by examiners):</b> take the decimal truncations. For $x=\sqrt2=1.41421\dots$, put $r_1=1$, $r_2=1.4$, $r_3=1.41$, $r_4=1.414,\dots$ Each is rational (a terminating decimal is a fraction) and $|r_n-x|&lt;10^{-(n-1)}\to0$.</p>
+</div>
+
+<h3><span class="it">#25</span>A sequence of irrationals converging to any rational</h3>
+
+<div class="box thm">
+<span class="tag">Theorem &amp; proof — an explicit formula, no density needed</span>
+<p><b>For every rational $q$ there is a sequence $(y_n)$ of irrational numbers with $y_n\to q$.</b></p>
+<div class="proof">
+<p>Define
+$$\boxed{\ y_n=q+\frac{\sqrt2}{n}\ },\qquad n\in\mathbb{N}.$$</p>
+<p><b>Each $y_n$ is irrational.</b> Suppose $y_n$ were rational. Then $\dfrac{\sqrt2}{n}=y_n-q$ would be a difference of two rationals, hence rational; multiplying by the rational $n\ne0$ would make $\sqrt2$ rational — contradiction.</p>
+<p><b>$y_n\to q$.</b> $|y_n-q|=\dfrac{\sqrt2}{n}$. Given $\epsilon&gt;0$, choose $N$ with $\tfrac1N&lt;\dfrac{\epsilon}{\sqrt2}$; then for $n\ge N$, $|y_n-q|=\dfrac{\sqrt2}{n}\le\dfrac{\sqrt2}{N}&lt;\epsilon$.</p>
+</div>
+<p class="small">You may instead mimic item 24, choosing $y_n\in(\mathbb{R}\setminus\mathbb{Q})\cap\left(q-\tfrac1n,q\right)$ by density of the irrationals. The explicit formula is shorter and avoids quoting density at all.</p>
+</div>
+
+<h3><span class="it">#23</span>$\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ are dense in $(\mathbb{R},d_{\text{usual}})$</h3>
+
+<div class="box thm">
+<span class="tag">Proof — now a one-liner each</span>
+<p>By item 15, $S$ is dense in $\mathbb{R}$ iff $\overline S=\mathbb{R}$, i.e. iff every real is the limit of a sequence from $S$.</p>
+<div class="proof">
+<p><b>$\mathbb{Q}$ is dense.</b> Let $x\in\mathbb{R}$. If $x$ is irrational, item 24 supplies rationals $r_n\to x$. If $x$ is rational, the constant sequence $x,x,x,\dots$ lies in $\mathbb{Q}$ and converges to $x$. Either way $x\in\overline{\mathbb{Q}}$, so $\overline{\mathbb{Q}}=\mathbb{R}$.</p>
+<p><b>$\mathbb{R}\setminus\mathbb{Q}$ is dense.</b> Let $x\in\mathbb{R}$. If $x$ is rational, item 25 supplies irrationals $y_n\to x$. If $x$ is irrational, take the constant sequence. Either way $x\in\overline{\mathbb{R}\setminus\mathbb{Q}}$, so the closure is $\mathbb{R}$.</p>
+</div>
+<p><b>Via item 16 instead:</b> every nonempty open $U\subseteq\mathbb{R}$ contains an interval $(a,b)$, and every interval contains both a rational and an irrational — so $U$ meets both sets. Same conclusion, no sequences.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">The striking consequence</span>
+<p>$\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ are <b>disjoint</b>, yet <b>both dense</b> in $\mathbb{R}$. Two sets can each be "everywhere" while sharing no point. This is exactly why item 17(iv) came out as
+$$\operatorname{int}\mathbb{Q}=\emptyset\ \text{(nowhere thick)},\qquad \overline{\mathbb{Q}}=\mathbb{R}\ \text{(everywhere)} .$$
+Nearly every strange example in Unit 2 traces back to this single fact.</p>
+</div>
+
+<!-- ================================================================= -->
+<hr class="sep">
+
+<hr class="sep">
+
+<div class="box warn">
+<span class="tag">§12 and §13 — the two topics your summary sheets never mention</span>
+<p>The 25 items of sheet 1 cover syllabus topics <b>1, 2 and 5</b> of Unit 2. Topics <b>3</b> (<em>Discontinuous function on ℝ</em>) and <b>4</b> (<em>The distance from a point to a set</em>) appear on <b>neither summary sheet</b> and <b>nowhere in <code>metric-spaces.pdf</code></b> — yet they are on the syllabus and therefore examinable. The next two sections supply them in full. Nothing else in this document depends on them, so you can read them whenever suits you.</p>
+</div>
+
+<h2 id="s12"><span class="num">§12</span>Syllabus gap A — Discontinuous functions on $\mathbb{R}$ <span class="badge b-gap">on neither sheet</span></h2>
+
+<div class="box warn">
+<span class="tag">Source note — why this section exists</span>
+<p>This is <b>syllabus topic 3 of Unit 2</b>, and it appears in <b>neither of your summary sheets</b> and <b>nowhere in <code>metric-spaces.pdf</code></b> (which jumps straight from open/closed sets to connectedness). It is still examinable, so it is written out here in full, following the standard Goldberg treatment. Everything below is supplied, not quoted.</p>
+</div>
+
+<h3>12.1 &nbsp; One-sided limits, and what "discontinuous at $p$" means</h3>
+
+<div class="box def">
+<span class="tag">Definitions</span>
+<p>Let $f:\mathbb{R}\to\mathbb{R}$ and $p\in\mathbb{R}$.</p>
+<ul>
+<li><b>Right-hand limit:</b> $f(p^+)=\lim_{x\to p^+}f(x)=L$ means: for every $\epsilon&gt;0$ there is $\delta&gt;0$ such that $p&lt;x&lt;p+\delta \Rightarrow |f(x)-L|&lt;\epsilon$.</li>
+<li><b>Left-hand limit:</b> $f(p^-)=\lim_{x\to p^-}f(x)$, defined the same way with $p-\delta&lt;x&lt;p$.</li>
+<li><b>$f$ is continuous at $p$</b> $\iff$ $f(p^-)$ and $f(p^+)$ both exist and $f(p^-)=f(p^+)=f(p)$.</li>
+<li><b>$f$ is discontinuous at $p$</b> $\iff$ that fails. Such a $p$ is a <b>point of discontinuity</b>.</li>
+</ul>
+</div>
+
+<div class="idea"><b>Sequential version (matches Unit 1's machinery):</b> $f$ is continuous at $p$ iff for <em>every</em> sequence $x_n\to p$ we have $f(x_n)\to f(p)$. So to prove <b>discontinuity</b>, you only need to produce <b>one</b> sequence $x_n\to p$ with $f(x_n)\not\to f(p)$ — or two sequences whose images go to different places. This is by far the easiest way to answer these questions.</div>
+
+<h3>12.2 &nbsp; The classification of discontinuities</h3>
+
+<table>
+<thead><tr><th style="width:20%">Type</th><th style="width:26%">Condition</th><th style="width:22%">Standard example</th><th>Comment</th></tr></thead>
+<tbody>
+<tr><td><b>Removable</b></td><td>$f(p^-)=f(p^+)$ both exist and are equal, but $\ne f(p)$ (or $f(p)$ undefined)</td><td>$f(x)=\dfrac{\sin x}{x}$ at $0$ with $f(0)=5$</td><td>Redefining $f$ at the single point $p$ repairs it. A "hole".</td></tr>
+<tr><td><b>Jump</b> (simple, first kind)</td><td>$f(p^-)$ and $f(p^+)$ both exist but $f(p^-)\ne f(p^+)$</td><td>$f(x)=\operatorname{sgn}(x)$ at $0$; $f(x)=\lfloor x\rfloor$ at every integer</td><td>The <b>jump</b> is $f(p^+)-f(p^-)$. Cannot be repaired.</td></tr>
+<tr><td><b>Infinite</b></td><td>A one-sided limit is $+\infty$ or $-\infty$</td><td>$f(x)=\tfrac1x$ at $0$</td><td>A vertical asymptote.</td></tr>
+<tr><td><b>Oscillatory</b> (second kind)</td><td>At least one one-sided limit fails to exist, and not because of $\pm\infty$</td><td>$f(x)=\sin\!\left(\tfrac1x\right)$ at $0$; Dirichlet everywhere</td><td>The graph wobbles without settling.</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <g stroke="#bbb"><path d="M25 120 H 155 M90 40 V 195"/></g>
+  <path d="M25 90 H 86" stroke="#3f5c3a" stroke-width="2.4"/><path d="M94 90 H 155" stroke="#3f5c3a" stroke-width="2.4"/>
+  <circle cx="90" cy="90" r="4.5" fill="#fff" stroke="#3f5c3a" stroke-width="2"/>
+  <circle cx="90" cy="52" r="4.5" fill="#8a3324"/>
+  <text x="90" y="212" text-anchor="middle" font-size="12.5" fill="#2d4429">REMOVABLE</text>
+
+  <g stroke="#bbb"><path d="M190 120 H 320 M255 40 V 195"/></g>
+  <path d="M190 155 H 253" stroke="#b07d2b" stroke-width="2.4"/><path d="M257 78 H 320" stroke="#b07d2b" stroke-width="2.4"/>
+  <circle cx="255" cy="155" r="4" fill="#b07d2b"/><circle cx="255" cy="78" r="4" fill="#fff" stroke="#b07d2b" stroke-width="2"/>
+  <text x="255" y="212" text-anchor="middle" font-size="12.5" fill="#8a5a12">JUMP</text>
+
+  <g stroke="#bbb"><path d="M355 120 H 485 M420 40 V 195"/></g>
+  <path d="M424 46 Q 432 118 484 119" stroke="#1f5673" stroke-width="2.2" fill="none"/>
+  <path d="M356 121 Q 408 122 416 192" stroke="#1f5673" stroke-width="2.2" fill="none"/>
+  <text x="420" y="212" text-anchor="middle" font-size="12.5" fill="#1f5673">INFINITE</text>
+
+  <g stroke="#bbb"><path d="M520 120 H 655 M525 40 V 195"/></g>
+  <path d="M528 120 L 534 62 L 540 178 L 547 66 L 556 172 L 568 72 L 584 166 L 606 80 L 634 158 L 655 96"
+        stroke="#8a3324" stroke-width="2" fill="none"/>
+  <text x="588" y="212" text-anchor="middle" font-size="12.5" fill="#8a3324">OSCILLATORY</text>
+</svg>
+<figcaption>The four types. Removable and jump are "first kind" (both one-sided limits exist); the others are "second kind".</figcaption>
+</figure>
+
+<h3>12.3 &nbsp; The three functions every exam asks about</h3>
+
+<div class="box ex">
+<span class="tag">Example A — the Dirichlet function: discontinuous EVERYWHERE</span>
+<p>$$D(x)=\begin{cases}1 & x\in\mathbb{Q}\\ 0 & x\notin\mathbb{Q}.\end{cases}$$</p>
+<div class="proof">
+<p>Let $p\in\mathbb{R}$ be arbitrary. By density of $\mathbb{Q}$ in $\mathbb{R}$ (Proposition 3, notes p.9) choose rationals $r_n\to p$; by density of $\mathbb{R}\setminus\mathbb{Q}$ choose irrationals $y_n\to p$. Then
+$$D(r_n)=1\to1 \qquad\text{and}\qquad D(y_n)=0\to0.$$
+Two sequences converging to the same $p$ have images converging to different values, so $\lim_{x\to p}D(x)$ does not exist and $D$ cannot be continuous at $p$. Since $p$ was arbitrary, $D$ is discontinuous at every real number. Every discontinuity is <b>oscillatory</b> (second kind). ∎</p>
+</div>
+<p><b>Set of continuity points:</b> $\emptyset$.</p>
+</div>
+
+<div class="box ex">
+<span class="tag">Example B — Thomae's (popcorn/ruler) function: continuous exactly at the irrationals</span>
+<p>$$T(x)=\begin{cases}\dfrac1q & x=\dfrac aq \text{ in lowest terms},\; q&gt;0,\; a\in\mathbb{Z}\\[6pt] 0 & x\notin\mathbb{Q}\end{cases}\qquad(\text{so }T(0)=T(0/1)=1).$$
+<p class="small">To avoid a clash of letters, the point at which we test continuity is called $x_0$ below.</p></p>
+<div class="proof">
+<p><b>Discontinuous at every rational.</b> Let $x_0=\tfrac ab$ in lowest terms, so $T(x_0)=\tfrac1b&gt;0$. Choose irrationals $y_n\to x_0$. Then $T(y_n)=0\to0\ne\tfrac1b=T(x_0)$. So $T$ is not continuous at $x_0$. ✓</p>
+<p><b>Continuous at every irrational.</b> Let $x_0$ be irrational, so $T(x_0)=0$. Let $\epsilon&gt;0$. Choose $N\in\mathbb{N}$ with $\tfrac1N&lt;\epsilon$ (Archimedean property).</p>
+<p>Now here is the key finiteness observation: <b>in the interval $(x_0-1,\,x_0+1)$ there are only finitely many rationals with denominator $\le N$.</b> Indeed, for each fixed $q\in\{1,\dots,N\}$ the rationals with that denominator are spaced $\tfrac1q\ge\tfrac1N$ apart, so at most $2N+1$ of them land in an interval of length $2$; summing over $q=1,\dots,N$ gives a finite list.</p>
+<p>Those finitely many rationals are all $\ne x_0$ (as $x_0$ is irrational), so their distances to $x_0$ are finitely many positive numbers. Let $\delta$ be the smallest of them (and shrink $\delta$ to be $\le1$). Then for $|x-x_0|&lt;\delta$:
+<br>• if $x$ is irrational, $T(x)=0&lt;\epsilon$;
+<br>• if $x=\tfrac aq$ is rational in lowest terms, then $q&gt;N$ (all smaller denominators were excluded by $\delta$), so $T(x)=\tfrac1q&lt;\tfrac1N&lt;\epsilon$.
+<br>Either way $|T(x)-T(x_0)|=T(x)&lt;\epsilon$. Hence $T$ is continuous at $x_0$. ✓ ∎</p>
+</div>
+<p><b>Set of continuity points:</b> $\mathbb{R}\setminus\mathbb{Q}$.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <path d="M50 180 H 620" stroke="#333" stroke-width="1.4"/>
+  <path d="M50 180 V 30" stroke="#333" stroke-width="1.4"/>
+  <text x="34" y="46" font-size="12">1</text><text x="34" y="184" font-size="12">0</text>
+  <text x="50" y="200" text-anchor="middle" font-size="12">0</text>
+  <text x="620" y="200" text-anchor="middle" font-size="12">1</text>
+  <g fill="#8a3324">
+    <circle cx="50" cy="40" r="4"/><circle cx="620" cy="40" r="4"/>
+    <circle cx="335" cy="110" r="3.6"/>
+    <circle cx="240" cy="133" r="3.2"/><circle cx="430" cy="133" r="3.2"/>
+    <circle cx="192" cy="145" r="2.9"/><circle cx="478" cy="145" r="2.9"/>
+    <circle cx="164" cy="152" r="2.6"/><circle cx="278" cy="152" r="2.6"/><circle cx="392" cy="152" r="2.6"/><circle cx="506" cy="152" r="2.6"/>
+    <circle cx="145" cy="157" r="2.3"/><circle cx="525" cy="157" r="2.3"/>
+    <circle cx="131" cy="161" r="2.1"/><circle cx="221" cy="161" r="2.1"/><circle cx="449" cy="161" r="2.1"/><circle cx="539" cy="161" r="2.1"/>
+    <circle cx="121" cy="164" r="1.9"/><circle cx="264" cy="164" r="1.9"/><circle cx="406" cy="164" r="1.9"/><circle cx="549" cy="164" r="1.9"/>
+    <circle cx="112" cy="166" r="1.7"/><circle cx="207" cy="166" r="1.7"/><circle cx="463" cy="166" r="1.7"/><circle cx="558" cy="166" r="1.7"/>
+  </g>
+  <text x="341" y="102" font-size="11" fill="#8a3324">1/2</text>
+  <text x="240" y="126" font-size="11" fill="#8a3324">1/3</text>
+  <text x="430" y="126" font-size="11" fill="#8a3324">2/3</text>
+  <text x="335" y="215" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">Thomae's function: spikes at rationals (height 1/q), zero on the dense set of irrationals.</text>
+</svg>
+<figcaption>Bigger denominator ⟹ smaller spike. Near any irrational, only tiny spikes survive — that is the continuity.</figcaption>
+</figure>
+
+<div class="box ex">
+<span class="tag">Example C — $f(x)=x\,D(x)$: continuous at exactly ONE point</span>
+<p>$$f(x)=\begin{cases}x & x\in\mathbb{Q}\\ 0 & x\notin\mathbb{Q}.\end{cases}$$</p>
+<div class="proof">
+<p><b>Continuous at $0$.</b> For every $x$, $|f(x)-f(0)|=|f(x)|\le|x|$. Given $\epsilon&gt;0$ take $\delta=\epsilon$; then $|x-0|&lt;\delta \Rightarrow |f(x)-f(0)|\le|x|&lt;\epsilon$. ✓</p>
+<p><b>Discontinuous at every $p\ne0$.</b> Take rationals $r_n\to p$: $f(r_n)=r_n\to p$. Take irrationals $y_n\to p$: $f(y_n)=0\to0$. Since $p\ne0$ these limits differ, so $\lim_{x\to p}f(x)$ does not exist. ✓ ∎</p>
+</div>
+</div>
+
+<h3>12.4 &nbsp; Two structural theorems worth quoting</h3>
+
+<div class="box thm">
+<span class="tag">Theorem (monotone functions)</span>
+<p><b>If $f:\mathbb{R}\to\mathbb{R}$ is monotone, then every discontinuity of $f$ is a jump discontinuity, and $f$ has at most countably many discontinuities.</b></p>
+<div class="proof">
+<p><b>Only jumps.</b> Say $f$ is increasing. For any $p$, the set $\{f(x): x&lt;p\}$ is bounded above by $f(p)$, so $f(p^-)=\sup_{x&lt;p}f(x)$ exists; dually $f(p^+)=\inf_{x&gt;p}f(x)$ exists. Both one-sided limits always exist ⟹ any discontinuity is of the first kind, and since $f(p^-)\le f(p)\le f(p^+)$, a discontinuity means $f(p^-)&lt;f(p^+)$: a jump.</p>
+<p><b>At most countably many.</b> At each discontinuity $p$ the open interval $\big(f(p^-),f(p^+)\big)$ is nonempty, and for distinct discontinuities these intervals are pairwise disjoint (monotonicity). Choose a rational in each. That is an injection from the set of discontinuities into $\mathbb{Q}$, which is countable. ∎</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Theorem (the deep one) — why Thomae has no mirror image</span>
+<p><b>For any $f:\mathbb{R}\to\mathbb{R}$, the set of points where $f$ is continuous is a $G_\delta$ set</b> (a countable intersection of open sets). <b>Consequently there is NO function $\mathbb{R}\to\mathbb{R}$ continuous exactly at the rationals</b>, because $\mathbb{Q}$ is not a $G_\delta$ set in $\mathbb{R}$.</p>
+<p class="small">Beyond the syllabus, but a one-line mention shows real understanding: Thomae's function (continuous exactly on the irrationals, a $G_\delta$) exists; its opposite does not.</p>
+</div>
+
+<div class="idea"><b>The link back to sheet 1:</b> every one of these examples runs on <em>one</em> fact from the item-17 table in §9 — <b>$\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ are both dense in $\mathbb{R}$, and both have empty interior.</b> That is why you can always find rationals and irrationals arbitrarily close to any point, and why "$\mathbb{Q}$ vs $\mathbb{R}\setminus\mathbb{Q}$" functions are the standard pathology factory.</div>
+
+<!-- ============================================================ -->
+<h2 id="s13"><span class="num">§13</span>Syllabus gap B — The distance from a point to a set <span class="badge b-gap">on neither sheet</span></h2>
+
+<div class="box warn">
+<span class="tag">Source note — why this section exists</span>
+<p><b>Syllabus topic 4 of Unit 2</b>, and likewise absent from both summary sheets and from <code>metric-spaces.pdf</code>. Examinable; supplied in full below, in the standard Goldberg form.</p>
+</div>
+
+<h3>13.1 &nbsp; Definition</h3>
+
+<div class="box def">
+<span class="tag">Definition</span>
+<p>Let $(X,d)$ be a metric space, $p\in X$, and $A\subseteq X$ nonempty. The <b>distance from $p$ to $A$</b> is
+$$d(p,A) \;:=\; \inf\{\,d(p,a) \;:\; a\in A\,\}.$$
+By convention $d(p,\emptyset)=+\infty$.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">Why <em>infimum</em> and not <em>minimum</em></span>
+<p>The set $\{d(p,a):a\in A\}$ is nonempty and bounded below by $0$, so by the completeness axiom for $\mathbb{R}$ its infimum exists. But a <b>minimum need not</b>: take $X=\mathbb{R}$, $p=0$, $A=(1,2)$. Then $d(0,A)=1$, yet no point of $A$ is at distance exactly $1$ from $0$. Writing "min" here is a common and costly error.</p>
+</div>
+
+<h3>13.2 &nbsp; The four properties you will be asked to prove</h3>
+
+<div class="box thm">
+<span class="tag">Property 1 — non-negativity, and the trivial case</span>
+<p>$d(p,A)\ge0$ always, and if $p\in A$ then $d(p,A)=0$.</p>
+<div class="proof">Every $d(p,a)\ge0$, so the infimum of a set of non-negative numbers is $\ge0$. If $p\in A$, then $d(p,p)=0$ is in the set, so the infimum is $\le0$; combined, it is $0$. ∎</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Property 2 — the characterisation of the closure <span class="badge b-must">key</span></span>
+<p>$$\boxed{\;d(p,A)=0 \iff p\in\overline A.\;}$$</p>
+<div class="proof">
+<p><b>(⟸)</b> Suppose $p\in\overline A$. By Definition 10 there is a sequence $(a_n)$ in $A$ with $a_n\to p$, i.e. $d(p,a_n)\to0$. Hence $\inf_a d(p,a)\le d(p,a_n)\to0$, so $d(p,A)=0$.</p>
+<p><b>(⟹)</b> Suppose $d(p,A)=0$. For each $n$, since $\tfrac1n&gt;0=\inf$, the number $\tfrac1n$ is not a lower bound, so there is $a_n\in A$ with $d(p,a_n)&lt;\tfrac1n$. Then $a_n\to p$, so $p\in\overline A$. ∎</p>
+</div>
+<p><b>Immediate corollary:</b> if $A$ is closed, then $d(p,A)=0 \iff p\in A$. So $d(\cdot,A)$ <em>detects membership</em> of a closed set.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Property 3 — the Lipschitz estimate <span class="badge b-must">key</span></span>
+<p>For all $p,q\in X$:
+$$\big|\,d(p,A)-d(q,A)\,\big| \;\le\; d(p,q).$$</p>
+<div class="proof">
+<p>Let $a\in A$ be arbitrary. By the triangle inequality,
+$$d(p,a)\le d(p,q)+d(q,a).$$
+Since $d(p,A)\le d(p,a)$ (the inf is a lower bound), we get $d(p,A)\le d(p,q)+d(q,a)$ for <em>every</em> $a\in A$. So $d(p,A)-d(p,q)$ is a lower bound for $\{d(q,a):a\in A\}$, and therefore
+$$d(p,A)-d(p,q)\;\le\;\inf_{a\in A} d(q,a)=d(q,A),$$
+i.e. $d(p,A)-d(q,A)\le d(p,q)$. Swapping the roles of $p$ and $q$ gives $d(q,A)-d(p,A)\le d(q,p)=d(p,q)$. Combining the two gives the absolute-value form. ∎</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Property 4 — the payoff</span>
+<p><b>The function $f:X\to\mathbb{R}$, $f(p)=d(p,A)$, is uniformly continuous on $X$.</b></p>
+<div class="proof">
+<p>Let $\epsilon&gt;0$ and take $\delta=\epsilon$. If $d(p,q)&lt;\delta$ then by Property 3,
+$$|f(p)-f(q)|=\big|d(p,A)-d(q,A)\big|\le d(p,q)&lt;\delta=\epsilon.$$
+The <b>same $\delta$ works for every pair $(p,q)$</b>, with no reference to where in $X$ they sit — that is precisely uniform continuity. ∎</p>
+</div>
+<p class="small">Property 3 says $f$ is Lipschitz with constant $1$; Lipschitz $\Rightarrow$ uniformly continuous $\Rightarrow$ continuous.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <path d="M120 170 C 140 90, 250 60, 330 90 C 400 116, 390 178, 300 188 C 220 197, 140 200, 120 170 Z"
+        fill="#eef4ed" stroke="#3f5c3a" stroke-width="2"/>
+  <text x="265" y="150" font-size="17" fill="#2d4429">A</text>
+  <circle cx="500" cy="70" r="4.5" fill="#8a3324"/><text x="510" y="64" font-size="15" fill="#8a3324">p</text>
+  <g stroke="#999" stroke-width="1" stroke-dasharray="3 3">
+    <path d="M500 70 L 300 96"/><path d="M500 70 L 340 130"/><path d="M500 70 L 370 105"/><path d="M500 70 L 320 78"/>
+  </g>
+  <path d="M500 70 L 383 98" stroke="#b07d2b" stroke-width="3"/>
+  <text x="430" y="72" font-size="13" fill="#8a5a12">d(p,A) = inf</text>
+  <circle cx="383" cy="98" r="3.5" fill="#b07d2b"/>
+  <text x="310" y="212" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">Take every distance from p into A; d(p,A) is the greatest lower bound — possibly not attained.</text>
+</svg>
+<figcaption>$d(p,A)$ is an infimum over all of $A$, not a distance to one chosen point.</figcaption>
+</figure>
+
+<h3>13.3 &nbsp; Two standard consequences (bonus marks)</h3>
+
+<div class="box thm">
+<span class="tag">Consequence 1 — separating a point from a closed set</span>
+<p>If $A$ is closed and $p\notin A$, then $d(p,A)&gt;0$, and the ball $B_{d(p,A)}(p)$ misses $A$ entirely.</p>
+<div class="proof">By Property 2, $d(p,A)=0$ would force $p\in\overline A=A$ (as $A$ is closed), contradiction. So $r:=d(p,A)&gt;0$. If some $a\in A$ had $d(p,a)&lt;r$, that would contradict $r$ being a lower bound. Hence $B_r(p)\cap A=\emptyset$. ∎</div>
+<p class="small">This is another proof that the complement of a closed set is open (Theorem 6) — via the distance function instead of sequences.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Consequence 2 — Urysohn-type separating function</span>
+<p>If $A,B$ are disjoint nonempty closed subsets of $X$, then
+$$g(x)=\frac{d(x,A)}{d(x,A)+d(x,B)}$$
+is a continuous function $X\to[0,1]$ with $g\equiv0$ on $A$ and $g\equiv1$ on $B$.</p>
+<div class="proof">The denominator never vanishes: if $d(x,A)+d(x,B)=0$ then both terms are $0$, so by Property 2 $x\in\overline A\cap\overline B=A\cap B=\emptyset$ — impossible. Both numerator and denominator are continuous (Property 4), and quotients of continuous functions with non-vanishing denominator are continuous. For $x\in A$: $d(x,A)=0$ so $g(x)=0$. For $x\in B$: $d(x,B)=0$ so $g(x)=\tfrac{d(x,A)}{d(x,A)}=1$. ∎</div>
+</div>
+
+<div class="box warn">
+<span class="tag">Related definitions you may meet in the same question</span>
+<ul>
+<li><b>Diameter:</b> $\operatorname{diam}(A)=\sup\{d(a,b):a,b\in A\}$. Then $A$ is bounded $\iff$ $\operatorname{diam}(A)&lt;\infty$ — an equivalent form of Definition 4 (notes p.5).</li>
+<li><b>Distance between two sets:</b> $d(A,B)=\inf\{d(a,b):a\in A,\,b\in B\}$. <b>Careful:</b> $d(A,B)=0$ does <em>not</em> imply $A\cap B\ne\emptyset$, even for disjoint <em>closed</em> sets. Example in $\mathbb{R}^2$: $A=\{(x,0)\}$ the $x$-axis and $B=\{(x,e^{x}):x\in\mathbb{R}\}$; both closed, disjoint, yet $d(A,B)=0$. In $\mathbb{R}$: $A=\mathbb{Z}$ and $B=\{n+\tfrac1n : n\ge2\}$ are closed and disjoint with $d(A,B)=0$.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<hr class="sep">
+
+<h2 id="s14"><span class="num">§14</span>Sheet 2 · All 18 answers on one page</h2>
+
+<div class="box u3">
+<span class="tag">The one-sentence version of each half</span>
+<p><b>Connected</b> = cannot be split into two nonempty disjoint open pieces = <b>has no nontrivial clopen subset</b>. In $\mathbb{R}$, connected $\iff$ interval.</p>
+<p><b>Compact</b> = "not too large" = every sequence has a subsequence converging <em>inside</em> = every open cover has a finite subcover. Always $\Rightarrow$ closed + bounded; the converse holds <b>only in $\mathbb{R}^n$</b>.</p>
+</div>
+
+<h4>Table C — connectedness (C1–C7)</h4>
+<table>
+<thead><tr><th class="c" style="width:6%">Item</th><th style="width:34%">What it asks</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>C1</b></td><td>Define disconnected / connected space</td><td>$X$ is <b>disconnected</b> if $X=U\cup V$ with $U,V$ nonempty, disjoint and open in $X$. <b>Connected</b> = not disconnected.</td></tr>
+<tr><td class="c"><b>C2</b></td><td>Disconnected $\iff$ a nontrivial clopen set exists</td><td>True. The splitting piece $U$ <em>is</em> the clopen set, and conversely. <b>This is the test you actually use.</b></td></tr>
+<tr><td class="c"><b>C3</b></td><td>Is $(a,b)$ connected?</td><td><span class="pill yes">YES</span> — but <b>the proof in your notes has a gap</b>; §16 gives the correct one.</td></tr>
+<tr><td class="c"><b>C4</b></td><td>$S\subseteq\mathbb{R}$ connected $\iff$ $S$ is an interval</td><td>True, and "interval" includes unbounded ones ($\mathbb{R}$, $[0,\infty)$, $(-\infty,5)$) and the degenerate $\emptyset$, $\{p\}$.</td></tr>
+<tr><td class="c"><b>C5</b></td><td>Is $(\mathbb{R},d_{\text{usual}})$ connected?</td><td><span class="pill yes">YES</span> — immediate from C4, since $\mathbb{R}$ is an interval.</td></tr>
+<tr><td class="c"><b>C6</b></td><td>Is $(\mathbb{Q},d_{\text{usual}})$ connected?</td><td><span class="pill no">DISCONNECTED</span> — split at any irrational: $\mathbb{Q}=\{q&lt;\sqrt2\}\cup\{q&gt;\sqrt2\}$.</td></tr>
+<tr><td class="c"><b>C7</b></td><td>What about $(X,d_{\text{discrete}})$?</td><td><span class="pill no">DISCONNECTED</span> whenever $|X|\ge2$ (every subset is clopen). <b>Connected only if $X=\emptyset$ or $X$ is a single point.</b></td></tr>
+</tbody>
+</table>
+
+<h4>Table D — compactness (C8–C18)</h4>
+<table>
+<thead><tr><th class="c" style="width:6%">Item</th><th style="width:34%">What it asks</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>C8</b></td><td>Define sequential compactness</td><td>$K$ is compact if <b>every sequence in $K$ has a subsequence converging to a point of $K$.</b> Note: compactness is <b>not</b> relative — unlike open/closed, no ambient space is needed.</td></tr>
+<tr><td class="c"><b>C9</b></td><td>Compact $\Rightarrow$ closed and bounded</td><td>True in every metric space. Closed: a subsequence limit must equal the whole sequence's limit. Bounded: else build $x_n$ with $d(p,x_n)&gt;n$.</td></tr>
+<tr><td class="c"><b>C10</b></td><td>What about $(a,b)\subseteq\mathbb{R}$?</td><td><span class="pill no">NOT compact</span>. Direct: $x_n=a+\tfrac{b-a}{n+1}\to a\notin(a,b)$. Via C9: bounded but not closed in $\mathbb{R}$.</td></tr>
+<tr><td class="c"><b>C11</b></td><td>What about $(\mathbb{R},d_{\text{usual}})$?</td><td><span class="pill no">NOT compact</span>. Direct: $x_n=n$ has no convergent subsequence. Via C9: $\mathbb{R}$ is unbounded.</td></tr>
+<tr><td class="c"><b>C12</b></td><td>Any finite subset of $\mathbb{R}$ is compact</td><td><span class="pill yes">YES</span> — pigeonhole: some value repeats infinitely often, giving a constant subsequence.</td></tr>
+<tr><td class="c"><b>C13</b></td><td>$[a,b]\subseteq\mathbb{R}$ is compact</td><td><span class="pill yes">YES</span> — Bolzano–Weierstrass gives a convergent subsequence; closedness keeps the limit in $[a,b]$.</td></tr>
+<tr><td class="c"><b>C14</b></td><td>Does C13's proof work for <em>any</em> closed &amp; bounded subset of $\mathbb{R}$?</td><td><span class="pill yes">YES</span> — the proof only ever used "bounded" (for B–W) and "closed" (to trap the limit). That gives half of Heine–Borel.</td></tr>
+<tr><td class="c"><b>C15</b></td><td>Is the converse of C9 true in general?</td><td><span class="pill nei">NOT IN GENERAL</span>. <b>Heine–Borel:</b> in $\mathbb{R}^n$ it always holds — compact $\iff$ closed + bounded. <b>But it can fail elsewhere:</b> $E=\{x\in\mathbb{Q}:-\sqrt2&lt;x&lt;\sqrt2\}$ is closed and bounded in $\mathbb{Q}$ yet not compact. The sharp criterion is <b>complete + totally bounded</b>.</td></tr>
+<tr><td class="c"><b>C16</b></td><td>Define covering compactness</td><td>$K$ is compact if <b>every open cover of $K$ has a finite subcover.</b></td></tr>
+<tr><td class="c"><b>C17</b></td><td>Compact $\Rightarrow$ closed and bounded, using C16</td><td>True. Closed: separate $q\notin K$ from each $p\in K$ by balls of radius $\tfrac{d(p,q)}{2}$, take a finite subcover, intersect the $q$-side balls. Bounded: cover by all balls $B_r(p)$, take a finite subcover, take the max radius.</td></tr>
+<tr><td class="c"><b>C18</b></td><td>Are C8 and C16 equivalent?</td><td><b>Yes</b> — sequentially compact $\iff$ covering compact in any metric space. The proof is hard and explicitly <b>outside your course</b>; just quote it.</td></tr>
+</tbody>
+</table>
+
+<div class="box warn">
+<span class="tag">"Which is easier: the proof of C9 or the proof of C17?" — the honest answer is: it splits</span>
+<table style="margin:8px 0">
+<thead><tr><th style="width:24%">To prove</th><th class="c" style="width:26%">Easier with</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><b>compact $\Rightarrow$ closed</b></td><td class="c">C8 — <b>sequences</b></td><td>Three lines: a subsequence limit must equal the full sequence's limit, and it lies in $K$. The covering proof needs a whole ball-separation construction.</td></tr>
+<tr><td><b>compact $\Rightarrow$ bounded</b></td><td class="c">C16 — <b>covers</b></td><td>Cover $K$ by <em>all</em> balls about one point, take a finite subcover, take the largest radius. Much more natural than building an escaping sequence.</td></tr>
+</tbody>
+</table>
+<p><b>Your notes say exactly this</b> (p.26): <em>"proving that a compact set is closed is not as straightforward using the covering characterization… In any event, I hope you agree that proving a compact set is bounded is much more intuitive and simpler using the covering definition."</em> So if the question asks "which is easier", say <b>neither wholesale — closedness favours sequences, boundedness favours covers</b>, and that is precisely why both definitions are kept.</p>
+</div>
+
+<!-- ================================================================= -->
+<h2 id="s15"><span class="num">§15</span>Items C1–C2 · Connected, disconnected, and the clopen test</h2>
+
+<h3><span class="itc">C1</span>Definition</h3>
+
+<div class="box def">
+<span class="verbatim">metric-spaces.pdf, p.21 · Definition 13</span>
+<span class="tag">Verbatim</span>
+<p><b>A metric space $X$ is <em>disconnected</em> if there exist nonempty, disjoint open subsets $U,V\subseteq X$ such that $X=U\cup V$. We say that $X$ is <em>connected</em> if it is not disconnected.</b></p>
+</div>
+
+<div class="idea"><b>The notes' gloss (p.21):</b> "the definition says that $X$ is disconnected if it can be broken up into nonempty open subsets which have nothing in common, while $X$ is connected if it cannot be broken up in this manner. Intuitively, <b>a disconnected space is one which is made up of different 'pieces', while a connected one consists of a single 'piece'.</b>"</div>
+
+<div class="box warn">
+<span class="tag">Four things the definition demands — all four, or it is not a splitting</span>
+<ol>
+<li>$U\ne\emptyset$ and $V\ne\emptyset$ &nbsp;— a "split" into $X$ and $\emptyset$ proves nothing.</li>
+<li>$U\cap V=\emptyset$ &nbsp;— genuinely disjoint.</li>
+<li>Both <b>open in $X$</b> &nbsp;— and openness is relative to $X$, not to any bigger space.</li>
+<li>$U\cup V=X$ &nbsp;— they must exhaust the space.</li>
+</ol>
+<p>To prove a space <b>disconnected</b>, exhibit one such pair. To prove it <b>connected</b>, show no such pair can exist — which is why connectedness proofs are always by contradiction.</p>
+</div>
+
+<h3><span class="itc">C2</span>$(X,d)$ is disconnected $\iff$ $X$ has a nontrivial clopen subset</h3>
+
+<div class="box thm">
+<span class="tag">Statement</span>
+<p>$(X,d)$ is disconnected $\iff$ there exists $A\subseteq X$ that is <b>clopen</b> (open and closed in $X$) with $A\ne\emptyset$ and $A\ne X$.</p>
+<p class="small">"Nontrivial" / "proper and nonempty" both mean: $A$ is neither $\emptyset$ nor all of $X$. Recall $\emptyset$ and $X$ are <em>always</em> clopen (item 19), so they can never witness anything.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof — both directions, and each is two lines</span>
+<div class="proof">
+<p><b>(⟹)</b> Suppose $X=U\cup V$ with $U,V$ nonempty, disjoint, open. Since they are disjoint and cover $X$, $V=X\setminus U$. Now:
+<br>• $U$ is <b>open</b> — given.
+<br>• $U$ is <b>closed</b> — because $X\setminus U=V$ is open, and by item 6 a set is closed exactly when its complement is open.
+<br>So $U$ is clopen. It is nonempty (given), and $U\ne X$ because $V=X\setminus U\ne\emptyset$. So $U$ is a nontrivial clopen set.</p>
+<p><b>(⟸)</b> Suppose $A$ is clopen with $\emptyset\ne A\ne X$. Put $U=A$ and $V=X\setminus A$. Then:
+<br>• $U$ is open — $A$ is open.
+<br>• $V$ is open — $A$ is closed, so by item 6 its complement is open.
+<br>• Both nonempty — $A\ne\emptyset$ gives $U\ne\emptyset$; $A\ne X$ gives $V\ne\emptyset$.
+<br>• Disjoint, and $U\cup V=X$ — by construction.
+<br>So $X$ is disconnected.</p>
+</div>
+</div>
+
+<div class="idea"><b>Why C2 is the item that matters.</b> Definition C1 asks you to hunt for a <em>pair</em> of sets; C2 reduces that to finding a <b>single</b> set with a property you already know how to test from sheet 1. Everything in §16 runs through C2 — and note it means <b>all of your Unit 2 clopen work was secretly connectedness work</b>: item 21 ($\left(-\sqrt2,\sqrt2\right)\cap\mathbb{Q}$ clopen in $\mathbb{Q}$) is precisely why C6 holds, and item 22 (every subset of a discrete space is clopen) is precisely why C7 holds.</div>
+
+<figure>
+<svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <ellipse cx="136" cy="95" rx="58" ry="50" fill="#eef4ed" stroke="#3f5c3a" stroke-width="2" stroke-dasharray="6 4"/>
+ <ellipse cx="290" cy="95" rx="58" ry="50" fill="#f4f1fa" stroke="#5b3a8a" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="136" y="101" text-anchor="middle" font-size="16" fill="#2d4429">U</text>
+ <text x="290" y="101" text-anchor="middle" font-size="16" fill="#5b3a8a">V</text>
+ <text x="211" y="168" text-anchor="middle" font-size="13" fill="#8a3324">DISCONNECTED — X = U ⊔ V, both open, both nonempty</text>
+ <text x="211" y="26" text-anchor="middle" font-size="12.5" fill="#5f5b54">two separate pieces</text>
+
+ <path d="M420 95 C 420 42, 500 28, 556 48 C 612 68, 630 44, 640 92 C 650 140, 560 172, 490 164 C 440 158, 420 130, 420 95 Z"
+   fill="#f2f6fa" stroke="#1f5673" stroke-width="2.4"/>
+ <text x="530" y="101" text-anchor="middle" font-size="16" fill="#1f5673">X</text>
+ <text x="530" y="168" text-anchor="middle" font-size="13" fill="#2d4429">CONNECTED — no such split exists</text>
+ <text x="530" y="26" text-anchor="middle" font-size="12.5" fill="#5f5b54">one single piece</text>
+</svg>
+<figcaption>C1 in a picture. C2 says: a split exists exactly when some nontrivial subset is <em>both</em> open and closed.</figcaption>
+</figure>
+
+<!-- ================================================================= -->
+<h2 id="s16"><span class="num">§16</span>Items C3–C7 · Which spaces are connected</h2>
+
+<h3><span class="itc">C3</span>$(a,b)$ is connected &nbsp;<span class="small">— and your notes' proof of this has a genuine gap</span></h3>
+
+<div class="box thm">
+<span class="verbatim">p.21 · Theorem 7</span>
+<span class="tag">Verbatim statement</span>
+<p><b>Any open interval $(a,b)$ with $a&lt;b$ is connected.</b></p>
+<p class="small">"The condition that $a&lt;b$ is just there to guarantee that $(a,b)$ is not empty."</p>
+</div>
+
+<div class="box warn">
+<span class="tag">⚠ Do not reproduce the notes' proof — it contains an unproved (and false) step</span>
+<p>The proof on p.22 takes $U,V$ nonempty disjoint open subsets of $(a,b)$ and then asserts:</p>
+<p style="padding-left:14px"><em>"Since $b$ is an upper bound of $U$ and of $V$, we know that $\sup U\le b$ and $\sup V\le b$. <b>These supremums cannot both be $b$</b>, so without less [sic] of generality we assume that $x=\sup U&lt;b$."</em></p>
+<p><b>That bolded claim is false.</b> Two disjoint open subsets of $(a,b)$ <em>can</em> both have supremum $b$. In $(0,1)$ take
+$$U=\bigcup_{n\ge1}\left(1-\tfrac{1}{2n},\ 1-\tfrac{1}{2n+1}\right),\qquad V=\bigcup_{n\ge1}\left(1-\tfrac{1}{2n+1},\ 1-\tfrac{1}{2n+2}\right).$$
+Both are open (unions of open intervals), nonempty, and disjoint — they interleave, sharing only endpoints, which are excluded. And
+$$\sup U=\lim_{n\to\infty}\left(1-\tfrac{1}{2n+1}\right)=1=b,\qquad \sup V=\lim_{n\to\infty}\left(1-\tfrac{1}{2n+2}\right)=1=b .$$
+<b>The theorem is still true</b> — this $U\cup V$ misses every breakpoint $1-\tfrac1m$ for $m\ge2$ (the endpoints of both families), and all of $\left(0,\tfrac12\right]$ besides, so it is nowhere near being all of $(0,1)$. It is only the notes' <em>route</em> that breaks. Use the proof below instead; it is the standard one, it has no gap, and it proves C4 and C5 at the same time.</p>
+</div>
+
+<h3><span class="itc">C4</span>$S\subseteq\mathbb{R}$ is connected $\iff$ $S$ is an interval &nbsp;<span class="small">— proves C3 and C5 too</span></h3>
+
+<div class="box def">
+<span class="tag">What "interval" means here</span>
+<p>$S\subseteq\mathbb{R}$ is an <b>interval</b> if
+$$u,v\in S \text{ and } u&lt;w&lt;v \ \Longrightarrow\ w\in S .$$
+In words: <b>$S$ has no gaps.</b> This covers every familiar shape — $(a,b)$, $[a,b]$, $(a,b]$, $[a,b)$, $(-\infty,b)$, $[a,\infty)$, $\mathbb{R}$ — and also the degenerate cases $\emptyset$ and $\{p\}$, which satisfy it vacuously.</p>
+<p class="small">Your sheet's note "<em>it can be any interval, even unbounded</em>" is exactly this point: boundedness is irrelevant to connectedness.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof, direction ⟸ &nbsp;(interval $\Rightarrow$ connected)</span>
+<div class="proof">
+<p>Let $S$ be an interval and suppose, for contradiction, that $S=U\cup V$ with $U,V$ nonempty, disjoint, and open in $S$. Pick $u\in U$ and $v\in V$; relabelling if necessary, assume $u&lt;v$. Since $S$ is an interval and $u,v\in S$,
+$$[u,v]\subseteq S .$$</p>
+<p>Now set
+$$\boxed{\ s=\sup\big(U\cap[u,v]\big)\ }$$
+This exists: the set contains $u$, so it is nonempty, and it is bounded above by $v$. Also $u\le s\le v$, so $s\in[u,v]\subseteq S$. Since $S=U\cup V$, either $s\in U$ or $s\in V$. We rule out both.</p>
+<p><b>Case $s\in U$.</b> Then $s\ne v$ (because $v\in V$ and $U\cap V=\emptyset$), so $s&lt;v$. As $U$ is open in $S$, there is $\delta&gt;0$ with $(s-\delta,s+\delta)\cap S\subseteq U$. Put $\delta'=\tfrac12\min\{\delta,\,v-s\}&gt;0$. Then $s+\delta'\in(s,v)\subseteq[u,v]\subseteq S$ and $|(s+\delta')-s|&lt;\delta$, so $s+\delta'\in U\cap[u,v]$. But $s+\delta'&gt;s=\sup\big(U\cap[u,v]\big)$ — contradiction.</p>
+<p><b>Case $s\in V$.</b> Then $s\ne u$ (because $u\in U$), and $s\ge u$, so $s&gt;u$. As $V$ is open in $S$, there is $\delta&gt;0$ with $(s-\delta,s+\delta)\cap S\subseteq V$. By definition of supremum there is $p\in U\cap[u,v]$ with $s-\delta&lt;p\le s$. That $p$ lies in $(s-\delta,s+\delta)\cap S$, hence in $V$. But $p\in U$ — contradicting $U\cap V=\emptyset$.</p>
+<p>Both cases are impossible, so no such splitting exists and $S$ is connected.</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof, direction ⟹ &nbsp;(connected $\Rightarrow$ interval), by contrapositive</span>
+<div class="proof">
+<p>Suppose $S$ is <b>not</b> an interval. Then there are $u,v\in S$ and some $w\notin S$ with $u&lt;w&lt;v$. Put
+$$U=S\cap(-\infty,w),\qquad V=S\cap(w,\infty).$$
+Both are open in $S$ (intersections of $S$ with open subsets of $\mathbb{R}$). Both are nonempty: $u\in U$, $v\in V$. They are disjoint. And $U\cup V=S$, because the only real excluded from $(-\infty,w)\cup(w,\infty)$ is $w$, and $w\notin S$.</p>
+<p>So $S$ is disconnected. ∎ Hence connected $\Rightarrow$ interval.</p>
+</div>
+</div>
+
+<div class="idea"><b>Why this proof succeeds where the notes' fails.</b> The notes take $\sup U$ over the <em>whole</em> of $U$ — which need not behave, and forces the false "cannot both be $b$" step. This proof takes the supremum over $U\cap[u,v]$, a set that is <b>bounded by construction</b> because $u$ and $v$ were chosen first. That single change is also why it works for <b>unbounded</b> $S$: the notes admit (p.22) that for $\mathbb{R}$ "the above proof completely fails since we may not be able to take $\sup U$ and $\sup V$ as we did" — but $\sup(U\cap[u,v])$ always exists.</div>
+
+<h3><span class="itc">C5</span>$(\mathbb{R},d_{\text{usual}})$ is connected</h3>
+<div class="box thm"><div class="proof">
+<p>$\mathbb{R}$ is an interval (if $u&lt;w&lt;v$ with $u,v\in\mathbb{R}$ then certainly $w\in\mathbb{R}$). By C4, $\mathbb{R}$ is connected. ∎</p>
+</div>
+<p class="small">Equivalently, via C2: the only clopen subsets of $\mathbb{R}$ are $\emptyset$ and $\mathbb{R}$ — which is what the notes announce on p.21 and is the whole reason connectedness was introduced.</p>
+</div>
+
+<h3><span class="itc">C6</span>$(\mathbb{Q},d_{\text{usual}})$ is disconnected</h3>
+
+<div class="box ex">
+<span class="verbatim">p.21 · Example 26</span>
+<span class="tag">Verbatim</span>
+<p><b>$\mathbb{Q}$ is disconnected since we can write $\mathbb{Q}$ as</b>
+$$\mathbb{Q}=\{r\in\mathbb{Q}\mid-\sqrt2&lt;r&lt;\sqrt2\}\cup\{r\in\mathbb{Q}\mid r&lt;-\sqrt2 \text{ or } \sqrt2&lt;r\}.$$
+<b>Each of these sets is open in $\mathbb{Q}$, neither is empty, and they have nothing in common.</b> Replacing $-\sqrt2$ and $\sqrt2$ by any irrational numbers will give other ways of breaking $\mathbb{Q}$ up into nonempty, disjoint open subsets. Taking similar subsets of $\mathbb{R}\setminus\mathbb{Q}$ with $-\sqrt2$ and $\sqrt2$ replaced by rational numbers will show that <b>$\mathbb{R}\setminus\mathbb{Q}$ is disconnected.</b></p>
+</div>
+
+<div class="box thm">
+<span class="tag">The simplest single splitting</span>
+<div class="proof">
+<p>Take
+$$U=\{q\in\mathbb{Q}: q&lt;\sqrt2\},\qquad V=\{q\in\mathbb{Q}: q&gt;\sqrt2\}.$$
+Both are open in $\mathbb{Q}$ (each is $\mathbb{Q}$ intersected with an open ray of $\mathbb{R}$). Both are nonempty ($1\in U$, $2\in V$). They are disjoint. And $U\cup V=\mathbb{Q}$ — because <b>no rational equals $\sqrt2$</b>, so nothing is left out. Hence $\mathbb{Q}$ is disconnected. ∎</p>
+</div>
+<p><b>Via C2 instead:</b> item 21 of sheet 1 showed $S=\left(-\sqrt2,\sqrt2\right)\cap\mathbb{Q}$ is clopen in $\mathbb{Q}$, nonempty, and $\ne\mathbb{Q}$. C2 then gives "disconnected" immediately. <b>Same fact, two sentences.</b></p>
+</div>
+
+<div class="idea"><b>The single reason $\mathbb{Q}$ is disconnected:</b> you can cut it at a point that <em>isn't there</em>. Every irrational is a legal cut site. This is the same one-line observation that made item 21 clopen and (as C15 will show) makes closed-and-bounded fail to imply compact in $\mathbb{Q}$. <b>Three different-looking results, one cause: $\mathbb{Q}$ has holes.</b></div>
+
+<h3><span class="itc">C7</span>What about $(X,d_{\text{discrete}})$?</h3>
+
+<div class="box thm">
+<span class="tag">Answer — it depends only on how many points $X$ has</span>
+<table style="margin:6px 0">
+<thead><tr><th style="width:26%">$X$</th><th class="c" style="width:24%">Connected?</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>$|X|\ge2$</td><td class="c"><span class="pill no">DISCONNECTED</span></td><td>Pick any $p\in X$. Then $X=\{p\}\cup(X\setminus\{p\})$: both open (item 22 — <em>every</em> subset of a discrete space is open), both nonempty, disjoint.</td></tr>
+<tr><td>$X=\{p\}$ &nbsp;(one point)</td><td class="c"><span class="pill yes">CONNECTED</span></td><td>The only subsets are $\emptyset$ and $X$, so no nontrivial clopen set exists (C2). You cannot split a single point into two nonempty pieces.</td></tr>
+<tr><td>$X=\emptyset$</td><td class="c"><span class="pill yes">CONNECTED</span></td><td>Vacuously — there are no nonempty subsets at all.</td></tr>
+</tbody>
+</table>
+<p><b>Via C2, in one line:</b> by item 22 every subset of a discrete space is clopen, so as soon as $X$ has a nonempty proper subset — i.e. as soon as $|X|\ge2$ — a nontrivial clopen set exists and $X$ is disconnected.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">Say the size condition out loud</span>
+<p>A bare "discrete spaces are disconnected" is <b>wrong</b> for $|X|\le1$. Write "<b>disconnected provided $X$ has at least two points</b>". Discrete spaces are the most disconnected objects there are — every single subset is a legal piece — which is the opposite extreme from $\mathbb{R}$, where only $\emptyset$ and $\mathbb{R}$ are.</p>
+</div>
+
+<h4>Connectedness scoreboard</h4>
+<table>
+<thead><tr><th style="width:26%">Space</th><th class="c" style="width:22%">Connected?</th><th>Witness</th></tr></thead>
+<tbody>
+<tr><td>$(\mathbb{R},d_{\text{usual}})$</td><td class="c"><span class="pill yes">YES</span></td><td>An interval (C4). Only clopen subsets are $\emptyset,\mathbb{R}$.</td></tr>
+<tr><td>Any interval: $(a,b)$, $[a,b]$, $(a,b]$, $[a,\infty)$…</td><td class="c"><span class="pill yes">YES</span></td><td>C4 — bounded or not, it makes no difference.</td></tr>
+<tr><td>$\{p\}$, $\emptyset$</td><td class="c"><span class="pill yes">YES</span></td><td>Degenerate intervals; nothing to split.</td></tr>
+<tr><td>$(\mathbb{Q},d_{\text{usual}})$</td><td class="c"><span class="pill no">NO</span></td><td>Cut at $\sqrt2$ (C6).</td></tr>
+<tr><td>$(\mathbb{R}\setminus\mathbb{Q},d_{\text{usual}})$</td><td class="c"><span class="pill no">NO</span></td><td>Cut at any rational (Example 26).</td></tr>
+<tr><td>$(X,d_{\text{discrete}})$, $|X|\ge2$</td><td class="c"><span class="pill no">NO</span></td><td>Every subset is clopen (C7).</td></tr>
+<tr><td>$\mathbb{Z}$ in $\mathbb{R}$</td><td class="c"><span class="pill no">NO</span></td><td>Not an interval — $0,1\in\mathbb{Z}$ but $\tfrac12\notin\mathbb{Z}$. Cut at $\tfrac12$.</td></tr>
+<tr><td>$(0,1)\cup(2,3)$ in $\mathbb{R}$</td><td class="c"><span class="pill no">NO</span></td><td>Not an interval; also visibly two pieces (Example 27).</td></tr>
+</tbody>
+</table>
+
+<!-- ================================================================= -->
+<h2 id="s17"><span class="num">§17</span>Items C8–C15 · Sequential compactness, and Heine–Borel</h2>
+
+<div class="box u3">
+<span class="tag">Your sheet's own framing</span>
+<p style="font-size:1.05rem;text-align:center;margin:6px 0"><b>"In 'some sense' compact spaces are not 'too large'."</b></p>
+<p>Keep that sentence, but sharpen it as you go. Compact will turn out to imply <b>bounded</b> (so: cannot run off to infinity) <em>and</em> <b>closed</b> (so: no escaping through a missing edge). Yet $(a,b)$ is bounded and still not compact — so "not too large" means strictly more than bounded. The notes say it plainly (p.22): <em>"an open interval $(a,b)$ in $\mathbb{R}$ is also bounded and yet will not be compact, so 'large' in the above sense must mean more than simply being bounded."</em></p>
+</div>
+
+<h3><span class="itc">C8</span>Definition — sequential compactness</h3>
+
+<div class="box def">
+<span class="verbatim">p.22 · Definition 14</span>
+<span class="tag">Verbatim</span>
+<p><b>A subset $K$ of a metric space $(X,d)$ is said to be <em>compact</em> if every sequence in $K$ has a convergent subsequence in $K$.</b></p>
+</div>
+
+<div class="box def">
+<span class="verbatim">p.22 · Remark 1</span>
+<span class="tag">Verbatim — and this is the point students miss</span>
+<p>"Since a metric space can always be viewed as a subset of itself, it makes sense to ask whether or not a metric space itself is compact: $(X,d)$ is compact if every sequence in $X$ has a convergent subsequence. The point is that, <b>unlike the definitions of open and closed, compactness is not a relative notion: we do not ask whether or not a space is compact in a larger space, only whether or not a space is itself compact.</b> For instance, we will see shortly that closed intervals $[a,b]$ are compact—yes, these are compact subsets of $\mathbb{R}$, but the point is that $[a,b]$ is compact when viewed as a metric space in its own right, regardless of the fact that it is a subset of $\mathbb{R}$."</p>
+</div>
+
+<div class="box warn">
+<span class="tag">Compact is absolute; open and closed are relative</span>
+<p>All through sheet 1 you had to write "open <b>in $X$</b>". <b>Compactness needs no such phrase.</b> "$[0,1]$ is compact" is a complete, correct sentence. That is a real structural difference, and it is exactly why C9's conclusion has to say "closed and bounded <em>in $X$</em>" while its hypothesis does not.</p>
+<p><b>Two phrases inside the definition that carry all the weight:</b></p>
+<ul>
+<li><b>"every sequence"</b> — one badly behaved sequence kills compactness. That is how C10 and C11 are answered.</li>
+<li><b>"convergent subsequence <em>in $K$</em>"</b> — the limit must land inside $K$. A subsequence converging to a point outside $K$ does not count. That is the whole content of C10 and C15.</li>
+</ul>
+</div>
+
+<h3><span class="itc">C9</span>$K\subseteq X$ compact $\Rightarrow$ $K$ is closed and bounded in $(X,d)$</h3>
+
+<div class="box thm">
+<span class="verbatim">p.23 · Proposition 14</span>
+<span class="tag">Statement verbatim · proof lightly reworded</span>
+<p><b>A compact subset $K$ of a metric space $X$ is closed and bounded in $X$.</b></p>
+<div class="proof">
+<p><b>Closed.</b> Let $(x_n)$ be a sequence in $K$ converging to $x\in X$. We must show $x\in K$. Since $K$ is compact, $(x_n)$ has a subsequence $(x_{n_k})$ converging to some $y\in K$. But since the original sequence converges to $x$, $(x_{n_k})$ also converges to $x$. Hence since limits are unique, $x$ and $y$ must be the same, and since $y\in K$, $x\in K$ as claimed.</p>
+<p><b>Bounded</b> (by contrapositive: not bounded $\Rightarrow$ not compact). Fix $p\in K$. If $K$ is not bounded, then for any radius $r&gt;0$ there is an element of $K$ further than $r$ from $p$; in particular for each $n\in\mathbb{N}$ choose $x_n\in K$ with
+$$d(p,x_n)&gt;n .$$
+The condition $d(p,x_n)&gt;n$ makes <em>every</em> subsequence of $(x_n)$ unbounded, hence divergent (a convergent sequence is bounded). So $(x_n)$ is a sequence in $K$ with no convergent subsequence in $K$, i.e. $K$ is not compact.</p>
+</div>
+</div>
+
+<div class="idea"><b>Two Unit 1 facts are doing the work here.</b> Closedness uses <b>uniqueness of limits</b> (Unit 1 §7.1) — a subsequence cannot converge to two different points. Boundedness uses <b>convergent $\Rightarrow$ bounded</b> (Unit 1 §7.2) in contrapositive form. If either is shaky, revise those first.</div>
+
+<h3><span class="itc">C10</span>What about $(a,b)\subseteq\mathbb{R}$? &nbsp;<span class="small">— NOT compact, two ways</span></h3>
+
+<p class="small">Your sheet says "<em>use the definition &amp; result 9 separately!</em>" — so both arguments are given.</p>
+
+<div class="box thm">
+<span class="tag">Way 1 — straight from the definition (C8)</span>
+<div class="proof">
+<p>Take $x_n=a+\dfrac{b-a}{n+1}$. Each $x_n\in(a,b)$: since $n+1\ge2$ we have $0&lt;\dfrac{b-a}{n+1}\le\dfrac{b-a}{2}&lt;b-a$, so $a&lt;x_n&lt;b$. ✓</p>
+<p>In $\mathbb{R}$, $x_n\to a$. Now let $(x_{n_k})$ be <em>any</em> subsequence. By Unit 1's Proposition 4, a subsequence of a convergent sequence converges to the same limit, so $x_{n_k}\to a$.</p>
+<p>Suppose that subsequence converged to some $L\in(a,b)$. Then in $\mathbb{R}$ it would converge to both $a$ and $L$; by uniqueness of limits $L=a$. But $a\notin(a,b)$ — contradiction.</p>
+<p>So <b>no</b> subsequence converges in $(a,b)$, and $(a,b)$ is not compact.</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Way 2 — via C9 (contrapositive)</span>
+<div class="proof">
+<p>C9 says compact $\Rightarrow$ closed and bounded. Contrapositively, failing either one kills compactness.</p>
+<p>$(a,b)$ is <b>bounded</b> ✓ — it sits inside $B_{b-a+1}(a)$. But $(a,b)$ is <b>not closed in $\mathbb{R}$</b> (sheet 1, item 2: the sequence $a+\tfrac{b-a}{n+1}$ lies in $(a,b)$ and converges to $a\notin(a,b)$).</p>
+<p>Not closed $\Rightarrow$ not compact. ∎</p>
+</div>
+<p class="small"><b>Covering version, for after C16</b> (notes p.25, Example 31): the cover $\left\{\left(a+\tfrac{b-a}{n},\ b-\tfrac{b-a}{n}\right):n\in\mathbb{N}\right\}$ has no finite subcover, since any finite subfamily has a largest $n$ and misses everything near $a$ and $b$.</p>
+</div>
+
+<h3><span class="itc">C11</span>What about $(\mathbb{R},d_{\text{usual}})$? &nbsp;<span class="small">— NOT compact, two ways</span></h3>
+
+<div class="box thm">
+<span class="tag">Way 1 — from the definition</span>
+<div class="proof">
+<p>Take $x_n=n$, i.e. the sequence $1,2,3,4,\dots$ Any subsequence is $x_{n_k}=n_k$ with $n_k\to\infty$, so it is unbounded. An unbounded sequence cannot converge (Unit 1: convergent $\Rightarrow$ bounded). So no subsequence converges, and $\mathbb{R}$ is not compact. ∎</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="tag">Way 2 — via C9</span>
+<div class="proof">
+<p>$\mathbb{R}$ is <b>not bounded</b>: for any $p$ and any $r&gt;0$, the Archimedean property gives an integer $n&gt;p+r$, so $n\notin B_r(p)$. By C9, a compact set must be bounded; $\mathbb{R}$ is not, so $\mathbb{R}$ is not compact. ∎</p>
+</div>
+<p class="small"><b>Covering version</b> (notes p.25): $\{(-n,n):n\in\mathbb{N}\}$ covers $\mathbb{R}$ but no finite subfamily does, since a finite subfamily has a largest $n$ and then $n\notin(-n,n)$.</p>
+</div>
+
+<div class="idea"><b>Notice the contrast.</b> $(a,b)$ fails compactness by being <em>not closed</em>; $\mathbb{R}$ fails by being <em>not bounded</em>. Between them they show that <b>both</b> halves of C9 are genuinely needed — neither condition alone is what compactness is about.</div>
+
+<h3><span class="itc">C12</span>Any finite subset of $(\mathbb{R},d_{\text{usual}})$ is compact</h3>
+
+<div class="box ex">
+<span class="verbatim">p.23 · Example 28</span>
+<span class="tag">Verbatim</span>
+<p><b>Any finite subset $\{x_1,\dots,x_n\}$ of a metric space $X$ is compact.</b> Indeed, pick any sequence in $\{x_1,\dots,x_n\}$. <b>Since there are only finitely many points in this subset but infinitely many terms in the sequence, at least one of the $x_i$ must occur infinitely often in the sequence.</b> The subsequence formed by picking out each occurrence of this term will then be the convergent subsequence in $\{x_1,\dots,x_n\}$ we want.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Written out</span>
+<div class="proof">
+<p>Let $S=\{x_1,\dots,x_m\}$ and let $(a_k)$ be any sequence in $S$. The index set $\mathbb{N}$ is infinite and $S$ has only $m$ elements, so by the <b>pigeonhole principle</b> some $x_i$ satisfies $a_k=x_i$ for infinitely many $k$. Listing those indices $k_1&lt;k_2&lt;\cdots$ gives a subsequence $(a_{k_j})$ that is <b>constant</b>, equal to $x_i$.</p>
+<p>A constant sequence converges to its value (Unit 1, Example 10), so $a_{k_j}\to x_i\in S$. That is a convergent subsequence <em>in $S$</em>, so $S$ is compact. ∎</p>
+</div>
+<p class="small">Also note $\emptyset$ is compact, vacuously. And this is the <b>same pigeonhole move</b> as sheet 1's item 5(iii) — infinitely many terms, finitely many boxes.</p>
+</div>
+
+<h3><span class="itc">C13</span>$[a,b]\subseteq\mathbb{R}$ is compact</h3>
+
+<div class="box thm">
+<span class="verbatim">p.23 · Theorem 8 + Corollary 1</span>
+<span class="tag">Verbatim</span>
+<p><b>Theorem 8 (Bolzano–Weierstrass).</b> Every bounded sequence in $\mathbb{R}$ has a convergent subsequence.</p>
+<p><b>Corollary 1.</b> Any closed interval $[a,b]$ is compact.</p>
+<div class="proof">
+<p>Let $(x_n)$ be any sequence in $[a,b]$. Since $[a,b]$ is bounded, so is the sequence $(x_n)$, so the Bolzano–Weierstrass Theorem implies that this has a subsequence $(x_{n_k})$ converging to some $x\in\mathbb{R}$. Since $[a,b]$ is closed, this limit $x$ is actually in $[a,b]$, so $(x_{n_k})$ converges in $[a,b]$ and hence $[a,b]$ is compact.</p>
+</div>
+</div>
+
+<div class="idea"><b>The two-step shape to memorise:</b> <b>bounded</b> gets you a convergent subsequence (Bolzano–Weierstrass); <b>closed</b> keeps its limit inside. Both hypotheses used exactly once. That shape is the entire proof of C14 as well.</div>
+
+<h3><span class="itc">C14</span>Does C13's proof work for <em>any</em> closed and bounded subset of $\mathbb{R}$? &nbsp;<span class="small">— YES</span></h3>
+
+<div class="box thm">
+<span class="verbatim">p.23</span>
+<span class="tag">The notes answer this explicitly</span>
+<p>"<b>Note that the only important properties of $[a,b]$ which we actually used above were that it is bounded and closed in $\mathbb{R}$. Thus, the same proof works for any closed and bounded subset of $\mathbb{R}$; that is, any closed and bounded subset of $\mathbb{R}$ is also compact.</b>"</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof, in full generality</span>
+<div class="proof">
+<p>Let $K\subseteq\mathbb{R}$ be closed and bounded, and let $(x_n)$ be any sequence in $K$.</p>
+<p><b>Step 1.</b> $K$ is bounded, so $(x_n)$ is a bounded real sequence. By Bolzano–Weierstrass it has a subsequence $(x_{n_k})$ converging to some $x\in\mathbb{R}$.</p>
+<p><b>Step 2.</b> $(x_{n_k})$ is a sequence in $K$ converging to $x\in\mathbb{R}$, and $K$ is closed in $\mathbb{R}$, so $x\in K$.</p>
+<p>Thus every sequence in $K$ has a subsequence converging in $K$: $K$ is compact. ∎</p>
+</div>
+<p><b>What you have just proved</b> is the hard half of Heine–Borel for $n=1$: <b>closed and bounded $\Rightarrow$ compact in $\mathbb{R}$.</b> Combined with C9 (compact $\Rightarrow$ closed and bounded), you get the full equivalence.</p>
+</div>
+
+<h3><span class="itc">C15</span>Is the converse of C9 true in general? &nbsp;<span class="small">— no; guaranteed in $\mathbb{R}^n$, but not in a general metric space</span></h3>
+
+<div class="box thm">
+<span class="verbatim">p.24 · Theorem 9</span>
+<span class="tag">Heine–Borel — verbatim</span>
+<p><b>A subset of $\mathbb{R}^n$ is compact if and only if it is closed and bounded.</b></p>
+<p>$$\boxed{\ \text{In }(\mathbb{R}^n,d_{\text{usual}}):\quad K \text{ compact}\iff K \text{ closed and bounded}\ }$$</p>
+<p class="small">The notes: "This is not too hard to prove, given that we already know this for $n=1$ and that a sequence of points in $\mathbb{R}^n$ converges if and only if each component sequence converges. We omit the proof here."</p>
+</div>
+
+<div class="box warn">
+<span class="verbatim">p.24</span>
+<span class="tag">But it is FALSE in a general metric space</span>
+<p>"The standard warning at this point is that <b>while compact sets are always closed and bounded, it is not true that any closed and bounded subset of a general metric space will be compact. The fact that this is true for $\mathbb{R}^n$ is just one of the many amazing properties of $\mathbb{R}^n$.</b>"</p>
+</div>
+
+<div class="box ex">
+<span class="verbatim">p.24 · Example 30</span>
+<span class="tag">The counterexample — memorise this one</span>
+<p>In $(\mathbb{Q},d_{\text{usual}})$, let
+$$E=\{x\in\mathbb{Q}\;:\;-\sqrt2&lt;x&lt;\sqrt2\}.$$
+Then $E$ is <b>closed in $\mathbb{Q}$</b>, <b>bounded</b>, and <b>not compact</b>.</p>
+<div class="proof">
+<p><b>Bounded.</b> $E\subseteq B_2(0)$, since every element has $|x|&lt;\sqrt2&lt;2$. ✓</p>
+<p><b>Closed in $\mathbb{Q}$.</b> This is exactly sheet 1, item 21: if $(r_n)$ is a sequence in $E$ with $r_n\to r\in\mathbb{Q}$, then $-\sqrt2\le r\le\sqrt2$, and because $r$ is <em>rational</em> while $\pm\sqrt2$ are not, the inequalities are strict, so $r\in E$. ✓</p>
+<p><b>Not compact.</b> Choose rationals $r_n\in E$ with $r_n\to\sqrt2$ in $\mathbb{R}$ (possible by density of $\mathbb{Q}$ — sheet 1, item 24; e.g. the decimal truncations $1,\,1.4,\,1.41,\,1.414,\dots$). Any subsequence also converges to $\sqrt2$ in $\mathbb{R}$. If some subsequence converged to $L\in E\subseteq\mathbb{Q}$, then by uniqueness of limits in $\mathbb{R}$ we would get $L=\sqrt2$, which is not rational — contradiction. So no subsequence converges in $E$, and $E$ is not compact. ∎</p>
+</div>
+</div>
+
+<div class="box u3">
+<span class="tag">Your sheet's intuition question — "what prevents $E$ from being compact even though it is closed and bounded?"</span>
+<p><b>Short answer: $\mathbb{Q}$ has holes. The missing ingredient is completeness.</b></p>
+<p>$E$ is closed <em>in $\mathbb{Q}$</em> only by an accident of bookkeeping: the point its sequences are aiming at, $\sqrt2$, has been <b>deleted from the universe</b>, so no sequence can be caught converging outside $E$ — there is nothing outside for it to converge to. But the sequences are still crowding together exactly as if they had a destination. They are <b>Cauchy with nowhere to land</b>.</p>
+<p>Compactness is a stronger demand: not "no sequence visibly escapes", but "every sequence <b>actually lands</b> somewhere inside". Closedness in $\mathbb{Q}$ cannot deliver that, because $\mathbb{Q}$ itself is incomplete.</p>
+<p><b>The precise statement</b> (worth one line as a bonus): a metric space is compact $\iff$ it is <b>complete and totally bounded</b>. Check $E$ against that:</p>
+<table style="margin:8px 0">
+<thead><tr><th style="width:30%">Property</th><th class="c" style="width:16%">$E$?</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Bounded</td><td class="c"><span class="pill yes">✓</span></td><td>$E\subseteq B_2(0)$.</td></tr>
+<tr><td>Totally bounded</td><td class="c"><span class="pill yes">✓</span></td><td>For any $\epsilon&gt;0$, finitely many $\epsilon$-intervals cover $\left(-\sqrt2,\sqrt2\right)$, hence cover $E$.</td></tr>
+<tr><td><b>Complete</b></td><td class="c"><span class="pill no">✗</span></td><td><b>This is the failure.</b> The truncation sequence is Cauchy in $E$ but has no limit in $E$ (Unit 1, §10(ii)).</td></tr>
+<tr><td>Compact</td><td class="c"><span class="pill no">✗</span></td><td>Completeness is missing, so the characterisation fails.</td></tr>
+</tbody>
+</table>
+<p><b>And that is why $\mathbb{R}^n$ is special:</b> $\mathbb{R}^n$ is complete, so in $\mathbb{R}^n$ "bounded" already upgrades to "totally bounded" and "closed" already upgrades to "complete" — which is exactly Heine–Borel.</p>
+<p class="small"><b>A precision point, in case you are pressed.</b> Do not say "closed + bounded $\Rightarrow$ compact holds <em>only</em> in $\mathbb{R}^n$" — that is too strong. It also holds trivially in any space that is already compact (take $X=[0,1]$: every closed subset of it is compact) and in every finite metric space. The correct statement is: <b>guaranteed in $\mathbb{R}^n$; can fail in a general metric space; the exact condition is complete + totally bounded.</b></p>
+</div>
+
+<h4>Compactness scoreboard</h4>
+<table>
+<thead><tr><th style="width:26%">Set</th><th class="c" style="width:12%">Closed?</th><th class="c" style="width:12%">Bounded?</th><th class="c" style="width:14%">Compact?</th><th>Witness</th></tr></thead>
+<tbody>
+<tr><td>$[a,b]$ in $\mathbb{R}$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill yes">YES</span></td><td>C13 — Bolzano–Weierstrass</td></tr>
+<tr><td>Finite set in $\mathbb{R}$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill yes">YES</span></td><td>C12 — pigeonhole</td></tr>
+<tr><td>$\left\{\tfrac1n\right\}\cup\{0\}$ in $\mathbb{R}$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill yes">YES</span></td><td>Closed + bounded in $\mathbb{R}$ ⟹ C14</td></tr>
+<tr><td>$\left\{\tfrac1n\right\}$ in $\mathbb{R}$</td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill no">NO</span></td><td>$\tfrac1n\to0\notin$ set; no subsequence lands inside</td></tr>
+<tr><td>$(a,b)$ in $\mathbb{R}$</td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill no">NO</span></td><td>C10</td></tr>
+<tr><td>$\mathbb{R}$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="pill no">NO</span></td><td>C11 — $x_n=n$</td></tr>
+<tr><td>$\mathbb{Z}$ in $\mathbb{R}$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="cross">✗</span></td><td class="c"><span class="pill no">NO</span></td><td>Closed but unbounded</td></tr>
+<tr><td>$E=\left(-\sqrt2,\sqrt2\right)\cap\mathbb{Q}$ in $\mathbb{Q}$</td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="tick">✓</span></td><td class="c"><span class="pill no">NO</span></td><td><b>C15 — the key counterexample.</b> Closed + bounded is not enough outside $\mathbb{R}^n$.</td></tr>
+</tbody>
+</table>
+
+<!-- ================================================================= -->
+<h2 id="s18"><span class="num">§18</span>Items C16–C18 · Covering compactness</h2>
+
+<h3><span class="itc">C16</span>Definition — covering compactness</h3>
+
+<div class="box def">
+<span class="verbatim">p.24 · Definition 15</span>
+<span class="tag">Verbatim — the vocabulary first</span>
+<p><b>Let $X$ be a metric space and $S\subseteq X$ a subspace. An <em>open cover</em> of $S$ is a collection $\{U_\alpha\}$ of open subsets of $X$ such that $S$ is contained in their union—meaning that any element of $S$ is in at least one of the $U_\alpha$. A <em>subcover</em> of an open cover $\{U_\alpha\}$ is an open cover $\{V_\beta\}$ of $S$ so that each $V_\beta$ occurs in the collection $\{U_\alpha\}$. An open cover is <em>finite</em> if it contains finitely many sets.</b></p>
+</div>
+
+<div class="box def">
+<span class="verbatim">p.24 · Definition 16</span>
+<span class="tag">Verbatim — the definition itself</span>
+<p><b>A subset $K$ of a metric space $(X,d)$ is said to be <em>compact</em> if every open cover of $K$ has a finite subcover.</b></p>
+</div>
+
+<div class="idea"><b>The notes' interpretation (p.24):</b> "a compact set is one with the property that whenever we cover it by an infinite (even uncountable) number of open sets, there are actually a finite number of those open sets which still do the job. <b>This is now getting closer to what we mean by saying that a compact set is one which is not too 'large', in that questions dealing with an infinite number of open sets covering it can be reduced [sic] one about a finite number</b>… i.e. for compact sets, questions about an infinite number of things can be reduced one about a finite number of things."</div>
+
+<div class="box warn">
+<span class="tag">The quantifier order is where everyone goes wrong</span>
+<p><b>Compact:</b> for <b>EVERY</b> open cover, <b>THERE EXISTS</b> a finite subcover.</p>
+<p><b>NOT compact:</b> there exists <b>ONE</b> open cover with <b>NO</b> finite subcover.</p>
+<p>So to prove <em>not</em> compact you produce a single bad cover — easy. To prove compact you must handle <em>all</em> covers, including ones you cannot picture — hard. That asymmetry is why $[a,b]$ being covering-compact takes real work (the notes sketch it on p.25 via the set $C=\{x\in[a,b]: \text{finitely many } U_\alpha \text{ cover } [a,x]\}$ and explicitly say "this is not something you would be responsible for").</p>
+</div>
+
+<div class="box ex">
+<span class="verbatim">p.25 · Example 31</span>
+<span class="tag">The two bad covers — verbatim, and these are examinable</span>
+<p><b>$\mathbb{R}$ is not compact:</b> "the collection of open intervals of the form $(-n,n)$ for $n\in\mathbb{N}$ give an open cover of $\mathbb{R}$ with no finite subcover."</p>
+<p><b>$(a,b)$ is not compact:</b> "the collection of open intervals of the form
+$$\left(a+\frac{b-a}{n},\ b-\frac{b-a}{n}\right)\quad\text{for } n\in\mathbb{N},$$
+whose endpoints get closer to $a$ and $b$ as $n$ increases, gives an open cover of $(a,b)$ with no finite subcover."</p>
+<div class="proof">
+<p><b>First, note the degenerate cases in the second family.</b> At $n=1$ the interval is $(b,a)=\emptyset$, and at $n=2$ it is $\left(\tfrac{a+b}{2},\tfrac{a+b}{2}\right)=\emptyset$. The first genuine interval is $n=3$. (This does no harm — empty sets are open, and they simply contribute nothing to the cover.)</p>
+<p><b>Why neither family has a finite subcover.</b> In both families the sets are <b>nested and increasing</b> in $n$: $(-n,n)\subseteq(-(n+1),n+1)$, and in the second family the left endpoint decreases while the right endpoint increases. So any finite subfamily has a largest index $N$, and its union is just the single set with index $N$. For $\mathbb{R}$: that union is $(-N,N)$, which misses $N$. For $(a,b)$: that union is $\left(a+\tfrac{b-a}{N},\,b-\tfrac{b-a}{N}\right)$, which misses every point of $(a,b)$ within $\tfrac{b-a}{N}$ of $a$. ∎</p>
+</div>
+</div>
+
+<figure>
+<svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M40 140 H 620" stroke="#333" stroke-width="1.3"/>
+ <circle cx="90" cy="140" r="5" fill="#fff" stroke="#8a3324" stroke-width="2.2"/><text x="84" y="166" font-size="13">a</text>
+ <circle cx="570" cy="140" r="5" fill="#fff" stroke="#8a3324" stroke-width="2.2"/><text x="564" y="166" font-size="13">b</text>
+ <g stroke="#5b3a8a" fill="none" stroke-width="3.4">
+  <path d="M250 44 H 410"/>
+  <path d="M210 66 H 450"/>
+  <path d="M186 88 H 474"/>
+  <path d="M170 110 H 490"/>
+ </g>
+ <text x="424" y="49" font-size="12" fill="#5b3a8a">n = 3</text>
+ <text x="464" y="71" font-size="12" fill="#5b3a8a">n = 4</text>
+ <text x="488" y="93" font-size="12" fill="#5b3a8a">n = 5</text>
+ <text x="504" y="115" font-size="12" fill="#5b3a8a">n = 6</text>
+ <text x="120" y="30" font-size="11.5" fill="#8a3324">n = 1, 2 give ∅</text>
+ <text x="330" y="184" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">Nested and growing — the union of any finite subfamily is its largest member, which never reaches a or b.</text>
+</svg>
+<figcaption>C16: the open cover of $(a,b)$ with no finite subcover.</figcaption>
+</figure>
+
+<h3><span class="itc">C17</span>Compact $\Rightarrow$ closed and bounded, proved from C16</h3>
+
+<div class="box thm">
+<span class="verbatim">p.25 · Proposition 15</span>
+<span class="tag">Statement verbatim · proof as in the notes ($M_r$ written $B_r$)</span>
+<p><b>A compact subset $K$ of a metric space $X$ is closed and bounded in $X$.</b></p>
+<div class="proof">
+<p><b>Closed</b> (by showing $K^{c}$ is open). Let $q\in K^{c}$. For each $p\in K$, let $U_p$ be the ball of radius $\dfrac{d(p,q)}{2}$ around $p$ and let $V_p$ be the ball of radius $\dfrac{d(p,q)}{2}$ around $q$. <b>Notice that these two balls are disjoint from each other.</b> The collection $\{U_p\mid p\in K\}$ is then an open cover of $K$, so it has a finite subcover since $K$ is compact; let $U_{p_1},\dots,U_{p_n}$ be the sets in this finite subcover.</p>
+<p>We claim that $V:=V_{p_1}\cap\cdots\cap V_{p_n}$ is an open set containing $q$ and completely contained in $K^{c}$. Indeed, $V$ is open since the intersection of finitely many open sets is open, and for any $p\in K$, $p\in U_{p_k}$ for some $k$, so $p\notin V_{p_k}$ and hence $p\notin V$ — thus no element of $K$ is in $V$, so $V\subset K^{c}$. Hence $q$ is an interior point of $K^{c}$, and since $q\in K^{c}$ was arbitrary, every point in $K^{c}$ is an interior point. This shows that $K^{c}$ is open as required.</p>
+<p><b>Bounded.</b> Pick any $p\in K$ and consider the collection $\{B_r(p)\mid r&gt;0\}$ of all balls centered at $p$ of any positive radius. This is an open cover of $K$ since the element $q\in K$ is contained in the ball of radius $d(q,p)+1$ around $p$. Since $K$ is compact, this has a finite subcover — let $r_1,\dots,r_n$ be the radii of the balls in this finite subcover, and set $r=\max\{r_1,\dots,r_n\}&gt;0$. Then each of the balls $B_{r_i}(p)$ is contained in the ball $B_r(p)$, and since these balls cover $K$, it follows that $K$ itself is contained in $B_r(p)$. Hence $K$ is bounded.</p>
+</div>
+</div>
+
+<div class="idea"><b>Why $\tfrac{d(p,q)}{2}$ makes the balls disjoint.</b> If some $z$ were in both, then $d(p,q)\le d(p,z)+d(z,q)&lt;\tfrac{d(p,q)}{2}+\tfrac{d(p,q)}{2}=d(p,q)$ — impossible. This is the same separation trick as your lecturer's $\epsilon=\tfrac{d(\ell_1,\ell_2)}{3}$ uniqueness proof in Unit 1 §7.1b. <b>Note it needs $q\notin K$, so $d(p,q)&gt;0$ for every $p\in K$.</b></div>
+
+<div class="box thm">
+<span class="tag">The two proofs of the same proposition, side by side</span>
+<table style="margin:6px 0">
+<thead><tr><th style="width:16%">Claim</th><th style="width:38%">Sequential (C9)</th><th>Covering (C17)</th></tr></thead>
+<tbody>
+<tr><td><b>Closed</b></td><td>Subsequence limit $=$ full limit by uniqueness; it lies in $K$. <b>Three lines.</b></td><td>Ball-separation at radius $\tfrac{d(p,q)}{2}$, finite subcover, intersect the $q$-side balls. <b>A paragraph.</b></td></tr>
+<tr><td><b>Bounded</b></td><td>Contrapositive: build $x_n$ with $d(p,x_n)&gt;n$, every subsequence diverges. <b>Indirect.</b></td><td>Cover by all balls about $p$, take a finite subcover, take the max radius. <b>Direct and natural.</b></td></tr>
+</tbody>
+</table>
+<p><b>The notes' own verdict (p.26):</b> "for certain applications, the sequence characterization of compactness is easier to apply, but for others the covering characterization works better." That is the answer to your sheet's question — see the box in §14.</p>
+</div>
+
+<h3><span class="itc">C18</span>The two definitions C8 and C16 are equivalent</h3>
+
+<div class="box thm">
+<span class="verbatim">p.25 · Theorem 10</span>
+<span class="tag">Verbatim</span>
+<p><b>A subset $K$ of a metric space $X$ is sequentially compact (i.e. satisfies the first definition of compact) if and only if it is covering compact (i.e. satisfies the second definition of compact).</b></p>
+<p>"This is a <b>highly non-obvious and non-trivial theorem, and takes a lot of effort to prove.</b> Actually, one direction (that covering compact implies sequentially compact) is not so hard to prove, but the other is a killer. <b>We will omit the proof here</b>…"</p>
+</div>
+
+<div class="box u3">
+<span class="tag">What to do with C18 in an exam</span>
+<p>Your sheet marks this in red: <b>"proof is way beyond the scope of our course!"</b> So:</p>
+<ul>
+<li><b>Quote it by name</b> and state it precisely. Do not attempt the proof.</li>
+<li><b>Use it freely.</b> Its whole value is licence to switch definitions mid-problem — prove closedness with sequences, boundedness with covers, in the same answer, and cite Theorem 10 to justify calling both "compact".</li>
+<li><b>Know which direction is which:</b> covering $\Rightarrow$ sequential is the easier half; sequential $\Rightarrow$ covering is the hard one.</li>
+<li><b>Note it is metric-space-specific.</b> In general topological spaces the two notions genuinely differ; it is the metric that makes them agree.</li>
+</ul>
+</div>
+
+<div class="idea"><b>The shape of the whole compactness story.</b> Two definitions that look nothing alike (C8 about sequences, C16 about covers) describe exactly the same sets (C18). Both force closed + bounded (C9, C17). In $\mathbb{R}^n$ — and <em>only</em> there among the spaces you have met — the converse holds too (C15, Heine–Borel). Outside $\mathbb{R}^n$, the gap is measured by <b>completeness</b>.</div>
+
+<h2 id="s19"><span class="num">§19</span>Traps, page map, videos, checklist</h2>
+
+<h3>19.1 &nbsp; The eight traps that cost marks</h3>
+<div class="box warn">
+<ol>
+<li><b>Writing "open" without "in $X$".</b> Items 20, 21, 22 exist to punish this.</li>
+<li><b>Treating open and closed as opposites.</b> All four combinations occur — see the item-17 table.</li>
+<li><b>Forgetting that arbitrary intersections of open sets can fail.</b> Quote $\bigcap_n\left(-\tfrac1n,\tfrac1n\right)=\{0\}$.</li>
+<li><b>Forgetting that arbitrary unions of closed sets can fail.</b> Quote $\bigcup_n\left[1+\tfrac1n,2\right]=(1,2]$.</li>
+<li><b>Assuming $\overline{B_r(x)}=\overline B_r(x)$.</b> False in a discrete space (§3).</li>
+<li><b>Claiming closed $\Rightarrow$ bounded.</b> $\mathbb{Z}$ and $[0,\infty)$ are closed and unbounded.</li>
+<li><b>Using one radius for a whole set.</b> In "prove $S$ is open", $r$ may — and usually must — depend on the point.</li>
+<li><b>Proving by picture.</b> Draw to think; write using only the definitions.</li>
+</ol>
+<p><b>And five more for sheet 2:</b></p>
+<ol start="9">
+<li><b>Saying "discrete spaces are disconnected" without the size condition.</b> False if $|X|\le1$ (C7).</li>
+<li><b>Saying "compact in $X$".</b> Compactness is <b>absolute</b> — no ambient space (C8, Remark 1). Only its <em>conclusion</em> "closed and bounded in $X$" is relative.</li>
+<li><b>Claiming closed + bounded $\Rightarrow$ compact.</b> Guaranteed in $\mathbb{R}^n$ (Heine–Borel), but <em>not</em> in a general metric space — quote $E=\left(-\sqrt2,\sqrt2\right)\cap\mathbb{Q}$ in $\mathbb{Q}$ (C15). The sharp criterion is complete + totally bounded.</li>
+<li><b>Reproducing the notes' proof of Theorem 7.</b> Its step "these supremums cannot both be $b$" is false — see §16 for a counterexample and the correct proof.</li>
+<li><b>Getting the cover quantifiers backwards.</b> Compact = <em>every</em> cover has <em>some</em> finite subcover. Not compact = <em>one</em> cover with <em>no</em> finite subcover.</li>
+</ol>
+</div>
+
+<h3>19.2 &nbsp; Negating the definitions</h3>
+<table>
+<thead><tr><th style="width:46%">Statement</th><th>Its negation</th></tr></thead>
+<tbody>
+<tr><td>$U$ open: $\forall x\in U\ \exists r&gt;0:\ B_r(x)\subseteq U$</td><td>$\exists x\in U\ \forall r&gt;0:\ B_r(x)\not\subseteq U$</td></tr>
+<tr><td>$A$ closed: every convergent sequence from $A$ has its limit in $A$</td><td>$\exists$ a sequence in $A$ converging to some $a\in X$ with $a\notin A$</td></tr>
+<tr><td>$x\in\operatorname{int}S$: $\exists r&gt;0:\ B_r(x)\subseteq S$</td><td>$\forall r&gt;0:\ B_r(x)\not\subseteq S$</td></tr>
+<tr><td>$x\in\partial S$: $\forall r&gt;0$, $B_r(x)$ meets $S$ and $X\setminus S$</td><td>$\exists r&gt;0$ with $B_r(x)\subseteq S$ or $B_r(x)\subseteq X\setminus S$</td></tr>
+<tr><td>$S$ dense in $X$: $\overline S=X$</td><td>$\exists x\in X$ and $r&gt;0$ with $B_r(x)\cap S=\emptyset$</td></tr>
+<tr><td>$X$ connected: no splitting $X=U\cup V$ exists</td><td>$\exists$ nonempty disjoint open $U,V$ with $X=U\cup V$ &nbsp;(equivalently: $\exists$ a nontrivial clopen set)</td></tr>
+<tr><td>$K$ compact (sequential): every sequence in $K$ has a subsequence converging in $K$</td><td>$\exists$ a sequence in $K$ <b>no</b> subsequence of which converges to a point of $K$</td></tr>
+<tr><td>$K$ compact (covering): every open cover has a finite subcover</td><td>$\exists$ an open cover of $K$ with <b>no</b> finite subcover</td></tr>
+</tbody>
+</table>
+
+<h3>19.3 &nbsp; Page map — where each item lives in <code>metric-spaces.pdf</code></h3>
+<table>
+<thead><tr><th class="c" style="width:12%">Items</th><th class="c" style="width:14%">Pages</th><th>What is there</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>1, 2</b></td><td class="c"><b>13–15</b></td><td>Definition 9 (p.13); Example 16 (clopen $\emptyset$, $X$); Example 17 ($(a,b)$ open, $[a,b]$ closed); Example 18 (neither converse holds, and the relativity paragraph).</td></tr>
+<tr><td class="c"><b>3</b></td><td class="c"><b>15</b></td><td>Proposition 6 + proof, at the foot of p.15.</td></tr>
+<tr><td class="c"><b>4</b></td><td class="c"><b>16</b></td><td>The closed-ball paragraph at the top of p.16 (statement only — the proof in §3 above is supplied).</td></tr>
+<tr><td class="c"><b>5</b></td><td class="c"><b>16</b></td><td>Theorem 4 + proof; the $\{0\}$ counterexample; Theorem 5 and its counterexample. <span class="small">⚠ see the note below.</span></td></tr>
+<tr><td class="c"><b>6</b></td><td class="c"><b>16–17</b></td><td>Theorem 6 stated at the foot of p.16; full proof of both directions on p.17.</td></tr>
+<tr><td class="c"><b>7, 8</b></td><td class="c"><b>17–20</b></td><td>Definition 10 + Proposition 7 (p.17); Propositions 8, 9, 10 (p.18); Definition 12 (p.19); the identities at the end of p.20.</td></tr>
+<tr><td class="c"><b>9–14</b></td><td class="c"><b>17–20</b></td><td>Proposition 7 (p.17) covers items 9–10; Propositions 9–10 (p.18) cover items 11–12; Proposition 12 + Lemma 1 (p.20) cover items 13–14.</td></tr>
+<tr><td class="c"><b>15, 16</b></td><td class="c"><b>19</b></td><td>Definition 11, Example 23 ($\mathbb{Q}$ dense), Proposition 11, Example 24 (Weierstrass approximation).</td></tr>
+<tr><td class="c"><b>17, 22</b></td><td class="c"><b>17, 19</b></td><td>Example 20 (p.17) is item 22 exactly; Example 22 (p.19) gives the $\mathbb{Q}$ row of item 17.</td></tr>
+<tr><td class="c"><b>21</b></td><td class="c"><b>15</b></td><td>Example 19 — the $\mathbb{Q}$ half verbatim. The $\mathbb{R}$ half is set as an exercise there and worked in §10 above.</td></tr>
+<tr><td class="c"><b>23–25</b></td><td class="c"><b>9–10, 19</b></td><td>Proposition 3 (pp.9–10) is items 24 and 25; Definition 11 and Example 23 (p.19) are item 23.</td></tr>
+<tr><td class="c"><b>19</b></td><td class="c"><b>14</b></td><td><b>Example 16</b> — $\emptyset$ and $X$ are clopen in any $(X,d)$, with the vacuous-truth argument spelled out.</td></tr>
+<tr><td class="c"><b>18, 20</b></td><td class="c"><span class="pill nei">not in notes</span></td><td>Constructed problems, fully worked in §10 above. <span class="small">(Item 20's opening claim is close to Example 18, p.15, where the notes note that $(2,3]$ is neither open nor closed in $\mathbb{R}$.)</span></td></tr>
+</tbody>
+</table>
+
+<h4>The two syllabus-gap topics</h4>
+<table>
+<thead><tr><th class="c" style="width:12%">Section</th><th class="c" style="width:14%">Pages</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>§12</b></td><td class="c"><span class="pill no">nowhere</span></td><td><em>Discontinuous function on ℝ</em> — Unit 2 syllabus topic 3. Absent from <code>metric-spaces.pdf</code> and from both sheets. §12 is written from scratch on the standard Goldberg treatment.</td></tr>
+<tr><td class="c"><b>§13</b></td><td class="c"><span class="pill no">nowhere</span></td><td><em>The distance from a point to a set</em> — Unit 2 syllabus topic 4. Same situation; §13 supplies it in full.</td></tr>
+</tbody>
+</table>
+
+<h4>Sheet 2 — connectedness &amp; compactness</h4>
+<table>
+<thead><tr><th class="c" style="width:12%">Items</th><th class="c" style="width:14%">Pages</th><th>What is there</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>C1, C2</b></td><td class="c"><b>21</b></td><td>Heading "<b>Connectedness</b>", the clopen discussion, and <b>Definition 13</b>. <span class="small">(C2 itself is not stated as a numbered result — the notes derive it informally in the opening paragraph. §15 proves it properly.)</span></td></tr>
+<tr><td class="c"><b>C3</b></td><td class="c"><b>21–22</b></td><td><b>Theorem 7</b> stated at the foot of p.21, proof on p.22. <b>⚠ the proof has a gap — see §16.</b></td></tr>
+<tr><td class="c"><b>C4, C5</b></td><td class="c"><b>22</b></td><td>The remark that "any interval… is connected" and that $\mathbb{R}$ is connected but "the above proof completely fails". <b>Neither is proved in the notes</b> — both are proved in §16.</td></tr>
+<tr><td class="c"><b>C6</b></td><td class="c"><b>21</b></td><td><b>Example 26</b> — the $\pm\sqrt2$ splitting of $\mathbb{Q}$, plus the remark that $\mathbb{R}\setminus\mathbb{Q}$ is disconnected too.</td></tr>
+<tr><td class="c"><b>C7</b></td><td class="c"><b>17, 21</b></td><td>Not stated directly. Combine <b>Example 20</b> (p.17: every subset of a discrete space is clopen) with C2. Worked in §16.</td></tr>
+<tr><td class="c"><b>—</b></td><td class="c"><b>21</b></td><td><b>Example 27</b> — two disjoint open disks in $\mathbb{R}^2$: the picture that makes "disconnected" look like its name.</td></tr>
+<tr><td class="c"><b>C8</b></td><td class="c"><b>22</b></td><td>Heading "<b>Compactness</b>", the "not too large" discussion, <b>Definition 14</b>, and <b>Remark 1</b> (compactness is not relative). <span class="badge b-must">read Remark 1</span></td></tr>
+<tr><td class="c"><b>C12</b></td><td class="c"><b>23</b></td><td><b>Example 28</b> — finite sets are compact, by pigeonhole.</td></tr>
+<tr><td class="c"><b>C13</b></td><td class="c"><b>23</b></td><td><b>Theorem 8</b> (Bolzano–Weierstrass) and <b>Corollary 1</b> + proof.</td></tr>
+<tr><td class="c"><b>C14</b></td><td class="c"><b>23</b></td><td>The paragraph right after Corollary 1 — "the same proof works for any closed and bounded subset of $\mathbb{R}$".</td></tr>
+<tr><td class="c"><b>C10, C11</b></td><td class="c"><b>23, 25</b></td><td><b>Example 29</b> (p.23) for the sequence arguments; <b>Example 31</b> (p.25) for the open covers with no finite subcover.</td></tr>
+<tr><td class="c"><b>C9</b></td><td class="c"><b>23–24</b></td><td><b>Proposition 14</b> + full proof. <span class="badge b-must">write this out</span></td></tr>
+<tr><td class="c"><b>C15</b></td><td class="c"><b>24</b></td><td><b>Theorem 9</b> (Heine–Borel), the "standard warning" that it fails in general, and <b>Example 30</b> — the $\mathbb{Q}$ counterexample. <span class="badge b-must">core</span></td></tr>
+<tr><td class="c"><b>C16</b></td><td class="c"><b>24</b></td><td>Heading "<b>(Covering) Compactness</b>" → <b>Definitions 15 and 16</b>, plus the "infinite reduces to finite" interpretation.</td></tr>
+<tr><td class="c"><b>C18</b></td><td class="c"><b>25</b></td><td><b>Theorem 10</b> and the note that the proof is omitted.</td></tr>
+<tr><td class="c"><b>C17</b></td><td class="c"><b>25–26</b></td><td><b>Proposition 15</b> + proof, then the p.26 discussion of which characterisation is easier for which half. <span class="badge b-must">answers your sheet's question</span></td></tr>
+<tr><td class="c"><b>—</b></td><td class="c"><b>25</b></td><td>The sketch that $[a,b]$ is <em>covering</em> compact (via $C=\{x:\text{finitely many }U_\alpha\text{ cover }[a,x]\}$). The notes say explicitly: <b>"this is not something you would be responsible for."</b></td></tr>
+</tbody>
+</table>
+
+<div class="box u3">
+<span class="tag">Where this leaves Unit 3</span>
+<p>Sheet 2 covers notes <b>pp. 21–26</b>. The rest of Unit 3 lives at <b>pp. 27–32</b>: continuity (Definition 17, the $\epsilon$–$\delta$ Theorem 11, the preimage Theorem 12), then continuous functions on compact and connected spaces (Theorems 13–14), the Extreme Value Theorem, and uniform continuity (Definition 18, Theorem 15). <b>None of that is on either sheet yet</b> — expect a third summary.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">⚠ Typo in <code>metric-spaces.pdf</code>, p.16 — correct this in your copy</span>
+<p>Discussing Theorem 5, the notes write that $\bigcup_n\left[-1+\tfrac1n,\ 1-\tfrac1n\right]=(-1,1)$, "<b>which is not open in $\mathbb{R}$</b>". That is a slip: $(-1,1)$ <b>is</b> open. It should read "<b>which is not <em>closed</em> in $\mathbb{R}$</b>" — the whole point being that an infinite union of closed sets need not be closed. Pencil in the correction.</p>
+</div>
+
+<h3>19.4 &nbsp; Videos, mapped to the summary items</h3>
+<p class="small">All links verified live. <span class="badge b-in">IN</span> Indian exam-oriented · <span class="badge b-uni">UNI</span> university course · <span class="badge b-must">MUST</span> don't skip.</p>
+
+<div class="box ex" style="border-left-color:#3f5c3a;background:#fff">
+<div class="vid"><span class="n">1.</span> <a href="https://www.youtube.com/watch?v=z6bOTG22rxk">Open sets in a metric space (M,d), with examples</a> <span class="badge b-uni">UNI</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Dr. Bevin Maultsby · <b>items 1, 2</b></span></div>
+<div class="vid"><span class="n">2.</span> <a href="https://www.youtube.com/watch?v=y8VzAnG7L8A">Closed sets in a metric space</a> <span class="badge b-uni">UNI</span> &nbsp;<span class="ch">— Dr. Bevin Maultsby · <b>items 1, 2</b></span></div>
+<div class="vid"><span class="n">3.</span> <a href="https://www.youtube.com/watch?v=4-qd8ElFVAg">The Open Ball in a Metric Space X is Open in X</a> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— The Math Sorcerer · <b>item 3</b>, with the $s=r-d(x,y)$ construction</span></div>
+<div class="vid"><span class="n">4.</span> <a href="https://www.youtube.com/watch?v=aEy0xDBIiO4">Metric Spaces | Lecture 29 | Every Open Ball is an Open Set</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— Ranjan Khatu · <b>item 3</b>, exam format</span></div>
+<div class="vid"><span class="n">5.</span> <a href="https://www.youtube.com/watch?v=QC2n_Y2XJDM">Open Balls, Closed Balls and Spheres</a> &nbsp;<span class="ch">— Elliot Nicholson · <b>item 4</b>, and the $&lt;$ vs $\le$ distinction</span></div>
+<div class="vid"><span class="n">6.</span> <a href="https://www.youtube.com/watch?v=5tiKwVmEglA">Proof for Unions and Intersections of Open Sets</a> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Wrath of Math · <b>items 5(i), 5(ii)</b> with the $r=\min$ step</span></div>
+<div class="vid"><span class="n">7.</span> <a href="https://www.youtube.com/watch?v=oba5IxGBU_I">Arbitrary union of closed sets and intersection of open sets</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Mathmania Academy · <b>both ★ counterexamples in item 5</b></span></div>
+<div class="vid"><span class="n">8.</span> <a href="https://www.youtube.com/watch?v=_ykpFKKUHvc">Arbitrary union of open sets is open || Finite intersection of open sets is open</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— Dr Upasana P Taneja · <b>item 5</b></span></div>
+<div class="vid"><span class="n">9.</span> <a href="https://www.youtube.com/watch?v=Yn9nJnv6OQU">A Set is Closed if and only if its Complement is Open</a> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— The Math Sorcerer · <b>item 6</b> exactly</span></div>
+<div class="vid"><span class="n">10.</span> <a href="https://www.youtube.com/watch?v=5S-pp19nzNs">Set is Closed iff its Complement is Open (Hindi)</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— Ravina Tutorial · <b>item 6</b></span></div>
+<div class="vid"><span class="n">11.</span> <a href="https://www.youtube.com/watch?v=jhAI_irtA3M">Topology Definitions: Closure, Boundary, Interior</a> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Mu Prime Math · <b>items 7, 8, 11, 12</b> in one video</span></div>
+<div class="vid"><span class="n">12.</span> <a href="https://www.youtube.com/watch?v=0XgQJjCldMY">Interior, Exterior and Boundary points in Metric Space</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— Prof. A. K. Pathak · <b>items 7, 13, 14</b>, worked examples</span></div>
+<div class="vid"><span class="n">13.</span> <a href="https://www.youtube.com/watch?v=_3ffgxm_MRs">Closure of a set</a> <span class="badge b-uni">UNI</span> &nbsp;<span class="ch">— Dr. Bevin Maultsby · <b>items 10, 12</b></span></div>
+<div class="vid"><span class="n">14.</span> <a href="https://www.youtube.com/watch?v=Hv26w4vtLOA">Real Analysis 8 — Interior and Closure of a Set</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— Tech4Trends · <b>items 7–17</b> in one sitting, incl. dense sets</span></div>
+<div class="vid"><span class="n">15.</span> <a href="https://www.youtube.com/watch?v=oA4faCGo3h0">Dense and nowhere dense set with examples: ℤ nowhere dense, ℚ dense in ℝ</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Digambar Nimbalkar · <b>items 15, 17(iii), 17(iv), 23</b></span></div>
+<div class="vid"><span class="n">16.</span> <a href="https://www.youtube.com/watch?v=drSZWL6Xeo8">Dense set definition &amp; theorems | Nowhere Dense set</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— Santosh Mam · <b>items 15, 16</b></span></div>
+<div class="vid"><span class="n">17.</span> <a href="https://www.youtube.com/watch?v=KFVKPs-hdj8">Open and Closed Sphere in Discrete Metric Space</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— The Analysis Lab · <b>item 22</b></span></div>
+<div class="vid"><span class="n">18.</span> <a href="https://www.youtube.com/watch?v=Mh1noyFVNVg">A Set is Closed iff it Contains Limit Points</a> &nbsp;<span class="ch">— Wrath of Math · <b>items 7, 10</b></span></div>
+<div class="vid"><span class="n">19.</span> <a href="https://www.youtube.com/watch?v=dzOmLaaWtiM">Mod-05 Lec-24 Continuous Functions on a Metric Space</a> <span class="badge b-in">IN</span> <span class="badge b-uni">UNI</span> &nbsp;<span class="ch">— NPTEL, Prof. S. H. Kulkarni, IIT Madras · <b>why Unit 2 exists</b>: continuity via preimages of open sets</span></div>
+</div>
+
+<h4 style="margin-top:18px">Sheet 2 — connectedness (C1–C7)</h4>
+<div class="box ex" style="border-left-color:#5b3a8a;background:#fff">
+<div class="vid"><span class="n">20.</span> <a href="https://www.youtube.com/watch?v=cHT0EfWv7FI">Connectedness — Lecture 2 — Disconnected and Connected Metric Spaces</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Ranjan Khatu · <b>C1</b>, in the same exam format as his Unit 1–2 playlists</span></div>
+<div class="vid"><span class="n">21.</span> <a href="https://www.youtube.com/watch?v=B5AC7CSW78A">Metric space is disconnected iff there exists a set which is both open &amp; closed (Hindi)</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Ravina Tutorial · <b>C2 exactly</b> — the clopen test, both directions</span></div>
+<div class="vid"><span class="n">22.</span> <a href="https://www.youtube.com/watch?v=mdCU7TlZupI">A visual understanding of connected sets in $\mathbb{R}^n$</a> &nbsp;<span class="ch">— Joshua Helston · the intuition behind C1; matches Example 27's two-disks picture</span></div>
+<div class="vid"><span class="n">23.</span> <a href="https://www.youtube.com/watch?v=R6kiK5NZDMI">In $(\mathbb{R},U)$ a subset $A$ of $\mathbb{R}$ is connected iff it is an interval</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Divita Sharma · <b>C3, C4, C5 in one video.</b> Watch this instead of relying on the notes' flawed Theorem 7 proof</span></div>
+<div class="vid"><span class="n">24.</span> <a href="https://www.youtube.com/watch?v=wZQ3zPEz0ZQ">Mod-06 Lec-27 Connected Sets</a> <span class="badge b-in">IN</span> <span class="badge b-uni">UNI</span> &nbsp;<span class="ch">— NPTEL, IIT · the rigorous treatment of C1–C5; syllabus-standard</span></div>
+</div>
+
+<h4 style="margin-top:14px">Sheet 2 — compactness (C8–C18)</h4>
+<div class="box ex" style="border-left-color:#5b3a8a;background:#fff">
+<div class="vid"><span class="n">25.</span> <a href="https://www.youtube.com/watch?v=cvM2mFW5hdo">Compact Sets are Closed and Bounded</a> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Mohamed Omar · <b>C9</b>, and a primer for Heine–Borel</span></div>
+<div class="vid"><span class="n">26.</span> <a href="https://www.youtube.com/watch?v=pVu0p8MrPRI">Converse of Heine–Borel: Every Compact Subset of $\mathbb{R}$ is Closed and Bounded (Hindi)</a> <span class="badge b-in">IN</span> &nbsp;<span class="ch">— Learn Math Easily · <b>C9</b> in Indian exam format</span></div>
+<div class="vid"><span class="n">27.</span> <a href="https://www.youtube.com/watch?v=YN0M4hgh_xk">Heine–Borel Theorem — Closed &amp; Bounded set is Compact</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Dr. Gajendra Purohit · <b>C14 and C15</b>, the hard half of Heine–Borel</span></div>
+<div class="vid"><span class="n">28.</span> <a href="https://www.youtube.com/watch?v=ljG4OBA5j3s">Compact, Closed, and Bounded: The Heine–Borel Theorem</a> <span class="badge b-uni">UNI</span> &nbsp;<span class="ch">— Matthew Salomone · <b>C15</b>, with real attention to <em>why</em> $\mathbb{R}^n$ is special</span></div>
+<div class="vid"><span class="n">29.</span> <a href="https://www.youtube.com/watch?v=onRI37DdBu4">Compact Sets and Open Covers, Real Analysis II</a> <span class="badge b-uni">UNI</span> <span class="badge b-must">MUST</span> &nbsp;<span class="ch">— Dr. Bevin Maultsby · <b>C16</b>, same course whose open/closed videos you already have</span></div>
+<div class="vid"><span class="n">30.</span> <a href="https://www.youtube.com/watch?v=dAz9ax-bjzU">Open Covers, Finite Subcovers, and Compact Sets</a> &nbsp;<span class="ch">— Wrath of Math · <b>C16</b>, and drills the quantifier order that trips everyone up</span></div>
+<div class="vid"><span class="n">31.</span> <a href="https://www.youtube.com/watch?v=S8pzkAbxNPg">Compact iff Sequentially Compact — full proof</a> <span class="badge b-uni">UNI</span> &nbsp;<span class="ch">— Dr. Bevin Maultsby · <b>C18</b>. Your sheet says the proof is out of scope, so watch this only for interest</span></div>
+
+<h4 style="margin-top:18px">The two syllabus-gap topics (§12 and §13)</h4>
+<h3>Sheet-gap A · Discontinuous functions on $\mathbb{R}$ <span class="small">(<b>on neither sheet</b> — see §12)</span></h3>
+<div class="box ex" style="border-left-color:#3d3277;background:#fff">
+<div class="vid"><span class="n">32.</span> <a href="https://www.youtube.com/watch?v=1eoL-JtKJOw">Three Types of Discontinuities in Functions</a><br><span class="ch">turksvids — the gentlest possible start: removable, jump, infinite.</span></div>
+<div class="vid"><span class="n">33.</span> <a href="https://www.youtube.com/watch?v=G3ugnSj7BqU">Types of Discontinuity | Removable, Jump, Asymptotic/Infinite | Basic Calculus</a><br><span class="ch">Prof D — same three with more worked examples.</span></div>
+<div class="vid"><span class="n">34.</span> <a href="https://www.youtube.com/watch?v=C9zkgXw3uLg">How to Classify Continuity and Discontinuity RJOI Removable Jump Oscillating Infinite</a> <span class="badge b-must">MUST</span><br><span class="ch">maths gotserved — <b>includes oscillatory</b>, so this is the one that matches the full §12.2 table.</span></div>
+<div class="vid"><span class="n">35.</span> <a href="https://www.youtube.com/watch?v=YDFSDopjklg">The Dirichlet Function is Nowhere Continuous - Advanced Calculus Proof</a> <span class="badge b-must">MUST</span><br><span class="ch">The Math Sorcerer — Example A of §12.3, proof and all.</span></div>
+<div class="vid"><span class="n">36.</span> <a href="https://www.youtube.com/watch?v=mpPhg92QFgE">upsc maths optional | Dirichlet function is nowhere continuous | real analysis 2006 solutions | part 46</a> <span class="badge b-in">IN</span><br><span class="ch">MathPress — written as an Indian exam answer, which is what you want on paper.</span></div>
+<div class="vid"><span class="n">37.</span> <a href="https://www.youtube.com/watch?v=uRluS4KwXu8">Dirichlet Invented this Function to Prove a Point</a><br><span class="ch">Dr. Will Wood — the history and the motivation. Watch for context, not technique.</span></div>
+<div class="vid"><span class="n">38.</span> <a href="https://www.youtube.com/watch?v=zJRWt8xD7Fg">THOMAE FUNCTION - continuity and discontinuity criterion</a> <span class="badge b-must">MUST</span><br><span class="ch">Souvik Chatterjee — the full proof of Example B, including the finitely-many-denominators step.</span></div>
+<div class="vid"><span class="n">39.</span> <a href="https://www.youtube.com/watch?v=sJaGRweOCD4">Thomae's Function</a><br><span class="ch">Adam Glesser — a second, more leisurely walkthrough.</span></div>
+<div class="vid"><span class="n">40.</span> <a href="https://www.youtube.com/watch?v=HeIU5lLtHyQ">Thomae Function</a><br><span class="ch">Douglas Harder.</span></div>
+<div class="vid"><span class="n">41.</span> <a href="https://www.youtube.com/watch?v=SnDr0_y_0sM">Thomae's Function: Discontinuous at an INFINITE Number of Points, And Continuous at EVEN MORE</a><br><span class="ch">CrazierDog 34 — good visual intuition for the shrinking spikes.</span></div>
+</div>
+
+<h3>Sheet-gap B · Distance from a point to a set <span class="small">(<b>on neither sheet</b> — see §13)</span></h3>
+<div class="box ex" style="border-left-color:#3d3277;background:#fff">
+<div class="vid"><span class="n">42.</span> <a href="https://www.youtube.com/watch?v=GjY6hU_0QRg">Lecture-16 | Distance between a point and a Set | Metric Space</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span><br><span class="ch">The Analysis Lab — the definition $d(p,A)=\inf\{d(p,a)\}$ with worked examples. <b>The single best match for syllabus topic 4.</b></span></div>
+<div class="vid"><span class="n">43.</span> <a href="https://www.youtube.com/watch?v=_gTHOq7SPgU">Distance from a point to a set is Lipschitz</a> <span class="badge b-must">MUST</span><br><span class="ch">Andrew McCrady — Properties 3 and 4 of §13.2, i.e. $|d(p,A)-d(q,A)|\le d(p,q)$ and uniform continuity.</span></div>
+<div class="vid"><span class="n">44.</span> <a href="https://www.youtube.com/watch?v=rq5LQh65KWg">Definition of the Diameter of a Bounded Subset of a Metric Space</a><br><span class="ch">The Math Sorcerer — the companion notion mentioned at the end of §13.3.</span></div>
+</div>
+
+
+</div>
+
+<h3>19.5 &nbsp; Self-test — 33 questions covering every section, no notes</h3>
+<div class="checklist">
+<ol>
+<li>State Definition 9 (both halves) from memory. <span class="small">(item 1)</span></li>
+<li>Prove $(a,b)$ open, $[a,b]$ closed, $(a,b]$ neither. <span class="small">(item 2)</span></li>
+<li>Prove $B_r(x)$ is open, constructing $s=r-d(x,y)$. <span class="small">(item 3)</span></li>
+<li>Prove the closed ball is closed, and give the discrete-space example where it differs from $\overline{B_r(x)}$. <span class="small">(item 4)</span></li>
+<li>Prove all four parts of item 5 and give <b>both</b> star counterexamples with full verification. <span class="small">(item 5)</span></li>
+<li>Prove item 6 in both directions, including the $\tfrac1n$ construction. <span class="small">(item 6)</span></li>
+<li>State the three point-types, in sequence form <b>and</b> ball form. <span class="small">(item 7)</span></li>
+<li>Prove $\overline S=\operatorname{int}S\cup\partial S$. <span class="small">(item 8)</span></li>
+<li>Give the four one-line tests for open/closed. <span class="small">(items 9, 10, 13, 14)</span></li>
+<li>Prove $\operatorname{int}S$ is the largest open subset, $\overline S$ the smallest closed superset. <span class="small">(items 11, 12)</span></li>
+<li>State denseness both ways and prove they agree. <span class="small">(items 15, 16)</span></li>
+<li>Reproduce the entire item-17 table from scratch, with reasons. <span class="small">(item 17)</span></li>
+<li>Write $S\setminus T$ as an explicit union of open intervals. <span class="small">(item 18)</span></li>
+<li>Explain vacuous truth and prove $\emptyset$, $X$ are clopen. <span class="small">(item 19)</span></li>
+<li>Produce a space where $(0,1]$ is clopen, and one where it is only closed. <span class="small">(item 20)</span></li>
+<li>Prove $S$ is clopen in $\mathbb{Q}$ and neither in $\mathbb{R}$ — same set. <span class="small">(item 21)</span></li>
+<li>Prove every subset of a discrete space is clopen. <span class="small">(item 22)</span></li>
+<li>Construct rationals $\to$ irrational and irrationals $\to$ rational, then deduce both density statements. <span class="small">(items 23, 24, 25)</span></li>
+</ol>
+<p style="margin-top:12px"><b>The two syllabus-gap topics (§12, §13) — on no sheet, still examinable:</b></p>
+<ol start="19">
+<li>Classify the four types of discontinuity, and give an example of each. <span class="small">(§12.2)</span></li>
+<li>Prove the Dirichlet function is nowhere continuous; prove Thomae's function is continuous exactly at the irrationals. <span class="small">(§12.3)</span></li>
+<li>Define $d(p,A)$; explain why it is an infimum and not a minimum. <span class="small">(§13.1)</span></li>
+<li>Prove $d(p,A)=0\iff p\in\overline A$, the Lipschitz estimate $|d(p,A)-d(q,A)|\le d(p,q)$, and that $p\mapsto d(p,A)$ is uniformly continuous. <span class="small">(§13.2)</span></li>
+</ol>
+<p style="margin-top:12px"><b>Sheet 2 — connectedness &amp; compactness:</b></p>
+<ol start="23">
+<li>State Definition 13 and prove the clopen criterion, both directions. <span class="small">(C1, C2)</span></li>
+<li>Prove $S\subseteq\mathbb{R}$ is connected $\iff$ $S$ is an interval — using $\sup\big(U\cap[u,v]\big)$, not $\sup U$. Deduce $(a,b)$ and $\mathbb{R}$. <span class="small">(C3, C4, C5)</span></li>
+<li>Split $\mathbb{Q}$ at $\sqrt2$; explain in one sentence why a discrete space with $\ge2$ points is disconnected. <span class="small">(C6, C7)</span></li>
+<li>State Definition 14 <b>and Remark 1</b> (compactness is absolute). <span class="small">(C8)</span></li>
+<li>Prove compact $\Rightarrow$ closed and bounded, sequentially. <span class="small">(C9)</span></li>
+<li>Show $(a,b)$ and $\mathbb{R}$ are not compact — <b>both</b> from the definition and via C9. <span class="small">(C10, C11)</span></li>
+<li>Prove finite sets are compact, and $[a,b]$ is compact via Bolzano–Weierstrass; then show the same proof works for <em>any</em> closed and bounded $K\subseteq\mathbb{R}$. <span class="small">(C12, C13, C14)</span></li>
+<li>State Heine–Borel; then give the $\mathbb{Q}$ counterexample showing closed + bounded $\not\Rightarrow$ compact, and name the missing ingredient. <span class="small">(C15)</span></li>
+<li>State Definitions 15–16; write the two bad open covers for $\mathbb{R}$ and for $(a,b)$. <span class="small">(C16)</span></li>
+<li>Prove compact $\Rightarrow$ closed and bounded by covers, and say which half each characterisation does better. <span class="small">(C17)</span></li>
+<li>State Theorem 10 and say which direction is the hard one. <span class="small">(C18)</span></li>
+</ol>
+</div>
+
+<hr class="sep">
+
+<h2 id="s20"><span class="num">§20</span>Your class notes ↔ this document</h2>
+
+<p class="small">Two files feed this section: page 1 of <code>Real analysis.pdf</code> (called <b>N-1</b>) and all six pages of <code>WhatsApp Scan 2026-08-13</code> (called <b>W-1 … W-6</b>). Your notebook carries dates, so this doubles as a <b>lecture-by-lecture record of how far the course has actually gone</b>.</p>
+
+<h3>20.1 &nbsp; Lecture-by-lecture map</h3>
+
+<table>
+<thead><tr><th class="c" style="width:9%">Page</th><th class="c" style="width:10%">Dated</th><th style="width:34%">Covered in class</th><th class="c" style="width:11%">This doc</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>N-1</b><br>top</td><td class="c">05/08/26</td><td>Open set definition; closed set definition; $(1,2)$ and $[1,2]$; $a_n=1+\tfrac1n$; Sandwich argument for $1\le x\le2$; $[1,2)$ neither; $2-\tfrac1n$; clopen $\emptyset,\mathbb{R}$; $\mathbb{R}^2$ open/closed blobs; $(x_n,y_n)\to(x,y)$</td><td class="c">§2, §2</td><td>Definitions match Definition 9 word for word. <b>Two slips</b> — see §20.2.</td></tr>
+<tr><td class="c"><b>N-1</b><br>bottom</td><td class="c">06/08/26</td><td>Open set restated; $\mathbb{R}^2$ ball picture; $(1,2)$ with $r=\min\{|x-1|,|2-x|\}$; $B_\delta(x)\subseteq B_r(P)$ with $\delta=r-d(p,x)$</td><td class="c">§2, <b>§3</b></td><td>$\delta=r-d(p,x)$ is <b>Proposition 6</b> exactly — see §2.</td></tr>
+<tr><td class="c"><b>W-1</b></td><td class="c">—</td><td>Closed set restated; $(1,2)$ "not eligible"; $[1,2]$ not open in $(\mathbb{R},d)$ but <b>open in $[1,2]$ itself</b>; <b>$S=[-\sqrt2,\sqrt2]\cap\mathbb{Q}$</b>, check open/closed in (i) $(\mathbb{R},d)$ and (ii) $(\mathbb{Q},d)$; $r=\tfrac{\sqrt2-x}{2}$</td><td class="c">§2, <b>§10</b></td><td>Part (ii) = Example 19 verbatim; <b>part (i) = the drop-down in §10</b>.</td></tr>
+<tr><td class="c"><b>W-2</b></td><td class="c">—</td><td>$r=\min\{r_1,\dots,r_n\}$ for finite intersections; $r=\inf\{1,\tfrac12,\tfrac13,\dots\}=0$; $U_n=\left(-\tfrac1n,\tfrac1n\right)$, $\bigcap U_n=\{0\}$; <b>$A_1\cup\cdots\cup A_n$ closed by pigeonhole</b>; $\bigcup\left[1+\tfrac1n,2\right]=(1,2]$; $\bigcap_{\alpha\in I}A_\alpha$ closed</td><td class="c">§4, §4,<br><b>§4</b>, <b>§4</b></td><td>The pigeonhole proof and the $(1,2]$ example are in §4 of this document. One sign error — see §20.2.</td></tr>
+<tr><td class="c"><b>W-3</b></td><td class="c">10/08/26</td><td>"$U$ is open in $X$ iff $X\setminus U$ is closed in $X$"; <b>Part 1</b> open ⟹ complement closed, by contradiction with $B_\epsilon(\ell)\subseteq U$</td><td class="c"><b>§5</b></td><td class="c"><span class="pill yes">exact</span><br><span class="small">= Theorem 6 (⟹)</span></td></tr>
+<tr><td class="c"><b>W-4</b></td><td class="c">10/08/26</td><td>Converse: assume $\forall r&gt;0,\ B_r(P)\not\subseteq U$; build $x_n$ with $d(x_n,P)&lt;\tfrac1n$ from $r=1,\tfrac12,\dots,\tfrac1n$; conclude $x_n\to P$; then interior / limit / boundary points; closure of $(1,2)$ is $[1,2]$; "smallest closed set containing an open set"</td><td class="c"><b>§5</b>, §6,<br>§7, §9</td><td class="c"><span class="pill yes">exact</span><br><span class="small">= Theorem 6 (⟸)</span></td></tr>
+<tr><td class="c"><b>W-5</b></td><td class="c">13/08/26</td><td>$\operatorname{int}S$, $\overline S$, $\partial S$ defined (sequence <b>and</b> ball forms); the chain $\operatorname{int}S\subseteq S\subseteq\overline S=S\cup\partial S$; largest open contained / smallest closed containing; "$S$ open iff $\operatorname{int}S=S$, $S$ closed iff $\overline S=S$"; $\operatorname{int}\mathbb{Q}$, $\overline{\mathbb{Q}}$, $\partial\mathbb{Q}$ posed</td><td class="c">§6, §7,<br>§6, <b>§6</b></td><td>He writes $\overline S=S\cup\partial S$; §6 gives the sharper $\overline S=\operatorname{int}S\cup\partial S$. Both are true — the second is stronger because $\operatorname{int}S\subseteq S$.</td></tr>
+<tr><td class="c"><b>W-6</b></td><td class="c">13/08/26</td><td>Answers: $\operatorname{int}\mathbb{Q}=\emptyset$, $\overline{\mathbb{Q}}=\mathbb{R}$, $\partial\mathbb{Q}=\mathbb{R}$; theorem "for any irrational $r$, $\exists$ a rational sequence $\to r$" (H/W); <b>"Dense" set</b>; $\mathbb{Q}$ is dense in $\mathbb{R}$</td><td class="c">§9, §8</td><td>All three values match the §9 table. The H/W theorem is Proposition 3, notes p.9.</td></tr>
+</tbody>
+</table>
+
+<div class="box lec">
+<span class="tag">How far the course has actually reached</span>
+<p>Your last dated page is <b>13/08/26 (W-6)</b>, stopping just after the definition of a <b>dense set</b>. Measured against the five syllabus topics:</p>
+<table style="margin:8px 0">
+<thead><tr><th style="width:36%">Syllabus topic</th><th class="c" style="width:18%">Status</th><th>Where you are</th></tr></thead>
+<tbody>
+<tr><td><b>Open sets</b></td><td class="c"><span class="pill yes">DONE</span></td><td>N-1, W-1 — including Proposition 6 and the clopen example.</td></tr>
+<tr><td><b>Closed sets</b></td><td class="c"><span class="pill yes">DONE</span></td><td>N-1, W-1, W-3, W-4 — including Theorem 6 both ways.</td></tr>
+<tr><td><b>More about open sets</b></td><td class="c"><span class="pill yes">DONE</span></td><td>W-2, W-4, W-5, W-6 — unions/intersections, interior, closure, boundary, dense. <b>Proposition 11 (dense ⟺ every nonempty open set meets $S$) and the Weierstrass Approximation Theorem have not appeared yet</b> — §8 has both.</td></tr>
+<tr><td><b>Discontinuous function on R</b></td><td class="c"><span class="pill no">NOT YET</span></td><td>No trace in any page. <b>§12</b> has it in full.</td></tr>
+<tr><td><b>Distance from a point to a set</b></td><td class="c"><span class="pill no">NOT YET</span></td><td>No trace in any page. <b>§13</b> has it in full.</td></tr>
+</tbody>
+</table>
+<p><b>So roughly three of the five topics are done.</b> The two remaining ones are the two that <code>metric-spaces.pdf</code> also omits — which is why §12 and §13 of this document were written from scratch. Expect them in the next lectures; you can read those sections ahead of time and they will make sense with nothing further.</p>
+</div>
+
+<h3>20.2 &nbsp; Slips in the notes — correct these in your copy</h3>
+
+<table class="errata">
+<thead><tr><th class="c" style="width:8%">Page</th><th style="width:28%">As written</th><th style="width:26%">Should be</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>N-1</b><br><span class="small">(twice)</span></td><td class="f">"if for any $p\in V$, $\exists\,r&gt;0$ s.t. $B_r(p)\subseteq U$"</td><td class="f">"if for any $p\in \mathbf{U}$ …"</td><td>No set $V$ exists in the definition. As written the definition of <em>open</em> is vacuous. This is the single most-quoted definition in Unit 2 — fix it.</td></tr>
+<tr><td class="c"><b>W-2</b></td><td class="f">$\displaystyle\bigcup_{n\in\mathbb{N}}\left[1-\tfrac1n,\,2\right]\longrightarrow(1,2]$</td><td class="f">$\displaystyle\bigcup_{n\in\mathbb{N}}\left[1+\tfrac1n,\,2\right]=(1,2]$</td><td><b>Sign error.</b> With $1-\tfrac1n$ the $n=1$ term is $[0,2]$, so the union is $[0,2]$ — which is <em>closed</em>, destroying the counterexample. Your own sketch (ticks at $1$, $1.5$, $2$) confirms the intended set is $1+\tfrac1n$. See §4b.</td></tr>
+<tr><td class="c"><b>N-1</b></td><td class="f">"$1\le x\le2$ by <b>Sandwich thm</b>"</td><td class="f">by the <b>order-limit theorem</b></td><td>Squeeze/sandwich needs two convergent sequences with a common limit trapping a third. Here you have constant bounds $1\le a_n\le2$ and pass to the limit — a different, easier fact. Likely accepted by name in an Indian paper, but if asked to <em>prove</em> it, use §2's drop-down.</td></tr>
+<tr><td class="c"><b>N-1</b></td><td class="f">$r=\dfrac{|x-1|}{2}$ &nbsp;for $(1,2)$</td><td class="f">$r=\min\{|x-1|,\,|2-x|\}$</td><td>Halving the distance to one endpoint does not protect the other. At $x=1.9$ it gives $B_{0.45}(1.9)=(1.45,2.35)\not\subseteq(1,2)$. The $\min$ formula is written just below it on the same page, so this looks like a first attempt — make sure you revise from the corrected line. See §2.</td></tr>
+<tr><td class="c"><b>W-1</b></td><td class="f">$S=\left[-\sqrt2,\sqrt2\right]\cap\mathbb{Q}$</td><td class="c"><span class="pill yes">not an error</span></td><td><b>This one is fine.</b> Square brackets and round brackets give the same set here, because $\pm\sqrt2\notin\mathbb{Q}$. Listed only so you do not panic when the PDF writes it differently. See §10.</td></tr>
+</tbody>
+</table>
+
+<h3>20.3 &nbsp; Method differences — his vs the PDF's (both correct)</h3>
+
+<table>
+<thead><tr><th style="width:26%">Result</th><th style="width:30%">Lecturer's method</th><th style="width:26%"><code>metric-spaces.pdf</code></th><th class="c">Write which?</th></tr></thead>
+<tbody>
+<tr><td><b>Finite union of closed sets is closed</b></td><td><b>Pigeonhole</b> + subsequence + Proposition 4 (W-2)</td><td>Not proved — "try this on your own"</td><td class="c"><b>His</b><br><span class="small">§4</span></td></tr>
+<tr><td><b>Infinite union of closed sets can fail</b></td><td>$\bigcup\left[1+\tfrac1n,2\right]=(1,2]$ (W-2)</td><td>$\bigcup\left[-1+\tfrac1n,1-\tfrac1n\right]=(-1,1)$ (p.16)</td><td class="c">Either<br><span class="small">§4, §4</span></td></tr>
+<tr><td><b>$(a,b)$ is open</b></td><td>$r=\min\{|x-1|,|2-x|\}$ on $(1,2)$ (N-1)</td><td>$r=\min\{x-a,b-x\}$ on $(a,b)$ (p.14)</td><td class="c">Match the question</td></tr>
+<tr><td><b>$S$ open in $\mathbb{Q}$</b></td><td>$r=\tfrac{\sqrt2-x}{2}$ (W-1)</td><td>$\epsilon=\min\{\sqrt2-r,\,r+\sqrt2\}$ (p.15)</td><td class="c">Two-sided version<br><span class="small">§10</span></td></tr>
+<tr><td><b>Limit point</b></td><td>Sequence form <b>and</b> ball form $B_r(x)\cap S\ne\emptyset$ (W-5)</td><td>Sequence form only (Definition 10, p.17)</td><td class="c">Either<br><span class="small">§6</span></td></tr>
+<tr><td><b>Arbitrary intersection of closed sets</b></td><td>Direct with sequences (W-2)</td><td>Not proved — left as practice</td><td class="c">Proof B<br><span class="small">§4</span></td></tr>
+</tbody>
+</table>
+
+<div class="box thm">
+<span class="tag">Bottom line</span>
+<p>Your class notes and <code>metric-spaces.pdf</code> agree on <b>every definition and every theorem statement</b> in Unit 2. The differences are all in <em>which proof gets shown</em>, and in two places your lecturer is more generous than the PDF — he proves the finite-union theorem that the PDF leaves as an exercise, and he gives the ball characterisation of limit points that the PDF omits. Both are now in this document.</p>
+</div>
+
+<p class="small" style="text-align:center;margin-top:26px">
+<b>Sources for §20:</b> <code>Real analysis.pdf</code> p.1 and <code>WhatsApp Scan 2026-08-13 at 11.40.14.pdf</code> pp.1–6 (handwritten class notes, sessions dated 05/08/26, 06/08/26, 10/08/26 and 13/08/26), read against <code>metric-spaces.pdf</code> pp. 13–20 and <code>21MAC211T_Syllabus.pdf</code>.
+</p>
+
+
+<hr class="sep">
+<p class="small" style="text-align:center">
+Built for <b>21MAC211T Real Analysis</b> · Structured on <b>both</b> summary sheets — <code>Summary_open,closed,dense.pdf</code> (items 1–25, <b>Unit 2</b>) and <code>Summary_Connectedness &amp; Compactness.pdf</code> (items C1–C18, <b>Unit 3</b>) — cross-referenced to <code>metric-spaces.pdf</code> pp. 13–26 and <code>21MAC211T_Syllabus.pdf</code>.<br>
+Text in <b>bold inside "verbatim" boxes</b> is quoted directly from <code>metric-spaces.pdf</code>. Everything else — plain-English explanations, the supplied proofs, all worked answers to items 17–25, every table and diagram — is added scaffolding.<br>
+<b>This file is self-contained</b> — everything for Unit 2, plus the connectedness and compactness half of Unit 3. Nothing else needs to be open beside it.
+</p>
+
+</div>
+</body>
+</html>

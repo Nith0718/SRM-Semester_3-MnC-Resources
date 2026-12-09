@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAOS Units 3 &amp; 4 — 2-Hour Sprint (Version 3)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1b1c1f; --dim:#5a5f68; --line:#e2dfd6;
+  --accent:#8a3412; --accent2:#0d5b47; --blue:#1d4f91; --code:#f2f0e9;
+  --def:#0d5b47; --ex:#9a6b06; --exam:#1d4f91; --warn:#a1281e; --mem:#6b2f8f; --ana:#3d6b1f;
+  --defbg:#eef7f3; --exbg:#fdf6e3; --exambg:#eef3fb; --warnbg:#fcefed; --membg:#f6effa; --anabg:#f1f7ea;
+  --sh:0 1px 2px rgba(0,0,0,.05);
+  --navw:300px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131418; --panel:#1b1d22; --ink:#e9e7e2; --dim:#a0a6af; --line:#2e3138;
+    --accent:#f0a06a; --accent2:#5fd6b4; --blue:#8ab4f8; --code:#22252e;
+    --def:#5fd6b4; --ex:#e8c06a; --exam:#8ab4f8; --warn:#f28b82; --mem:#d7aefb; --ana:#a8d98a;
+    --defbg:#16261f; --exbg:#2a2414; --exambg:#172133; --warnbg:#2c1715; --membg:#24182c; --anabg:#1b2614;
+    --sh:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#131418; --panel:#1b1d22; --ink:#e9e7e2; --dim:#a0a6af; --line:#2e3138;
+    --accent:#f0a06a; --accent2:#5fd6b4; --blue:#8ab4f8; --code:#22252e;
+    --def:#5fd6b4; --ex:#e8c06a; --exam:#8ab4f8; --warn:#f28b82; --mem:#d7aefb; --ana:#a8d98a;
+    --defbg:#16261f; --exbg:#2a2414; --exambg:#172133; --warnbg:#2c1715; --membg:#24182c; --anabg:#1b2614;
+    --sh:0 1px 2px rgba(0,0,0,.4); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+/* ---------- top bar ---------- */
+#bar{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+#bar .ttl{font-weight:700;font-size:14px;color:var(--accent);margin-right:auto;white-space:nowrap}
+#bar input{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink);width:min(260px,52vw)}
+#bar button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink);cursor:pointer}
+#bar button:hover{border-color:var(--accent)}
+#hits{font-size:12.5px;color:var(--dim);min-width:64px}
+#navbtn{display:none}
+/* ---------- layout ---------- */
+#wrap{display:flex;align-items:flex-start}
+#nav{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;width:var(--navw);flex:0 0 var(--navw);
+  border-right:1px solid var(--line);background:var(--panel);padding:14px 12px 40px;font-size:13.5px}
+#nav h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#nav ol{list-style:none;margin:0;padding:0}
+#nav li{margin:1px 0}
+#nav li.l2 a{padding-left:16px;font-size:13px;color:var(--dim)}
+#nav li.l1>a{font-weight:650;margin-top:8px}
+#nav a{display:block;padding:3px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+#nav a:hover{background:var(--code)}
+#nav a.on{background:var(--code);color:var(--accent)}
+main{flex:1;min-width:0;max-width:980px;margin:0 auto;padding:22px 26px 120px}
+@media (max-width:980px){
+  #navbtn{display:inline-block}
+  #nav{position:fixed;left:0;top:52px;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:var(--sh);width:min(330px,88vw)}
+  #nav.open{transform:none}
+  main{padding:16px 16px 100px}
+}
+/* ---------- type ---------- */
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:.2em 0 .3em}
+h2.part{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--accent);
+  border-radius:9px;padding:12px 16px;margin:56px 0 10px}
+:root[data-theme="dark"] h2.part{color:#131418}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2.part{color:#131418}}
+h2{font-size:25px;line-height:1.25;margin:46px 0 8px;padding-top:12px;border-top:2px solid var(--accent);letter-spacing:-.01em}
+h3{font-size:20px;margin:34px 0 6px;letter-spacing:-.005em;color:var(--ink)}
+h4{font-size:16.5px;margin:22px 0 4px;color:var(--accent2)}
+h5{font-size:15px;margin:16px 0 2px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+p{margin:.55em 0}
+ul,ol{margin:.45em 0 .75em;padding-left:1.4em}
+li{margin:.25em 0}
+li>ul,li>ol{margin:.2em 0}
+b,strong{font-weight:650}
+a{color:var(--blue)}
+small,.sm{font-size:13.5px;color:var(--dim)}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);
+  border:1px solid var(--line);border-radius:5px;padding:0 4px}
+pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;background:var(--code);
+  border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre}
+pre code{background:none;border:none;padding:0;font-size:inherit}
+/* ---------- boxes ---------- */
+.box{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:12px 16px;margin:16px 0;background:var(--panel)}
+.box>.lbl{display:block;font-size:11.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.box.def{border-left-color:var(--def);background:var(--defbg)} .box.def>.lbl{color:var(--def)}
+.box.ana{border-left-color:var(--ana);background:var(--anabg)} .box.ana>.lbl{color:var(--ana)}
+.box.ex{border-left-color:var(--ex);background:var(--exbg)} .box.ex>.lbl{color:var(--ex)}
+.box.exam{border-left-color:var(--exam);background:var(--exambg)} .box.exam>.lbl{color:var(--exam)}
+.box.warn{border-left-color:var(--warn);background:var(--warnbg)} .box.warn>.lbl{color:var(--warn)}
+.box.mem{border-left-color:var(--mem);background:var(--membg)} .box.mem>.lbl{color:var(--mem)}
+.box.chk{border-left-color:var(--accent)} .box.chk>.lbl{color:var(--accent)}
+.box.kw{border-left-color:var(--dim)} .box.kw>.lbl{color:var(--dim)}
+.box.src{border-left-color:var(--accent2)} .box.src>.lbl{color:var(--accent2)}
+.box.note{border-left-color:var(--blue)} .box.note>.lbl{color:var(--blue)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:38px;margin:.5em 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+:root[data-theme="dark"] .steps>li::before{color:#131418}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .steps>li::before{color:#131418}}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:5px;
+  padding:1px 7px;vertical-align:2px;border:1px solid var(--line);color:var(--dim);background:var(--code)}
+.tag.tb{color:var(--accent2);border-color:var(--accent2)}
+.tag.gen{color:var(--mem);border-color:var(--mem)}
+.tag.short{color:var(--ex);border-color:var(--ex)}
+.tag.long{color:var(--exam);border-color:var(--exam)}
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tw table{min-width:560px}
+th,td{border-bottom:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:650;font-size:13.5px}
+tr:last-child td{border-bottom:none}
+td.c,th.c{text-align:center}
+/* ---------- collapsibles ---------- */
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--panel)}
+details>summary{cursor:pointer;padding:9px 14px;font-weight:600;font-size:14.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--accent)}
+details[open]>summary::before{content:"▾ "}
+details>.in{padding:2px 16px 12px;border-top:1px solid var(--line)}
+/* ---------- diagrams ---------- */
+.fig{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 12px 8px;overflow-x:auto}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto;color:var(--ink)}
+.fig figcaption,.fig .cap{font-size:13.5px;color:var(--dim);text-align:center;margin-top:6px}
+svg .n{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
+svg .n2{fill:var(--defbg);stroke:var(--def);stroke-width:1.6}
+svg .n3{fill:var(--exambg);stroke:var(--exam);stroke-width:1.6}
+svg .n4{fill:var(--warnbg);stroke:var(--warn);stroke-width:1.6}
+svg .n5{fill:var(--exbg);stroke:var(--ex);stroke-width:1.6}
+svg .t{fill:var(--ink);font:14px -apple-system,Segoe UI,Arial,sans-serif}
+svg .ts{fill:var(--dim);font:12px -apple-system,Segoe UI,Arial,sans-serif}
+svg .tb{fill:var(--ink);font:600 14px -apple-system,Segoe UI,Arial,sans-serif}
+svg .a{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .ad{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+svg .ar{stroke:var(--warn);stroke-width:2;fill:none}
+svg .ag{stroke:var(--def);stroke-width:2;fill:none}
+svg .dot{fill:var(--ink)}
+/* ---------- gantt ---------- */
+.gantt{margin:14px 0 6px;overflow-x:auto}
+.gbar{display:flex;min-width:480px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.gcell{border-right:1.5px solid var(--ink);text-align:center;font-weight:650;font-size:13.5px;padding:8px 0;min-width:22px;
+  white-space:nowrap;overflow:hidden}
+.gcell:last-child{border-right:none}
+.gcell.idle{background:repeating-linear-gradient(45deg,var(--code),var(--code) 5px,var(--panel) 5px,var(--panel) 10px);color:var(--dim);font-weight:500}
+.gticks{position:relative;height:20px;min-width:480px;font-size:12px;color:var(--dim)}
+.gticks span{position:absolute;transform:translateX(-50%)}
+.gticks span:first-child{transform:none}
+.gticks span:last-child{transform:translateX(-100%)}
+.g0{background:#f6e2d6}.g1{background:#d8ece4}.g2{background:#dde6f5}.g3{background:#f3e8c9}.g4{background:#eadcf1}.g5{background:#e2efd4}.g6{background:#f2d9d6}.g7{background:#d9e9ef}
+:root[data-theme="dark"] .gcell:not(.idle){background:var(--code)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gcell:not(.idle){background:var(--code)!important}}
+/* ---------- misc ---------- */
+.cover{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 28px;box-shadow:var(--sh);margin:6px 0 24px}
+.cover .kick{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:750}
+.cover .sub{color:var(--dim);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12.5px;border:1px solid var(--line);background:var(--code);border-radius:999px;padding:4px 11px;color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+mark.hit{background:#ffe066;color:#000;border-radius:2px;padding:0 1px}
+mark.hit.cur{background:#ff9632;outline:2px solid #ff9632}
+#top{position:fixed;right:18px;bottom:18px;z-index:60;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:999px;padding:9px 14px;font-size:13px;box-shadow:var(--sh);text-decoration:none}
+.ok{color:var(--def);font-weight:700}.no{color:var(--warn);font-weight:700}
+.pg{font-size:12.5px;color:var(--dim);margin:4px 0 0}
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--panel:#fff;--code:#f3f3f3}
+  #bar,#nav,#top{display:none!important}
+  #wrap{display:block}
+  main{max-width:none;padding:0}
+  body{font-size:11pt;background:#fff;color:#000}
+  details{border:none}
+  details>summary{display:block;padding:6px 0 2px;font-weight:600}
+  details>summary::before{content:""}
+  .tq details>summary{display:none}
+  details>.in{border-top:none}
+  details>.in{border:none;padding:0}
+  h2,h3,h4{page-break-after:avoid;break-after:avoid}
+  .fig,pre,.gantt,tr,.lbl{page-break-inside:avoid;break-inside:avoid}
+  .lbl{break-after:avoid}
+  h2.part{page-break-before:always;break-before:page;color:#fff}
+  a{color:#000;text-decoration:none}
+}
+.tq{border-left:3px solid var(--accent2);padding:2px 0 2px 14px;margin:20px 0;break-inside:auto}
+.tq>h4{margin:0 0 4px;font-size:15.5px}
+.tq>.q{margin:4px 0 6px}
+.tq .fm{font-size:13.5px;border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+.tq .fm b{color:var(--accent2)}
+.box.qr{border-left-color:var(--mem);background:var(--membg)} .box.qr>.lbl{color:var(--mem)}
+.box.qr ul{margin:4px 0 4px 18px;padding:0} .box.qr li{margin:3px 0}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 7px;margin-right:6px;border:1px solid}
+.badge.core{color:var(--accent2);border-color:var(--accent2)} .badge.sup{color:var(--dim);border-color:var(--dim)}
+.topic{font-size:13px;color:var(--dim);margin:2px 0 8px}
+.easy{background:var(--anabg);border-radius:8px;padding:8px 12px;margin:10px 0}
+.ea{margin:12px 0 4px;color:var(--exam);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase}
+.min{font-size:12px;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+p.rem{background:var(--membg);border-left:4px solid var(--mem);border-radius:8px;padding:7px 12px;margin:8px 0 22px}
+p.draw{font-size:14px;color:var(--ex);margin:8px 0 2px}
+.sched td:nth-child(3){white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="navbtn" type="button" aria-label="Open contents">☰ Contents</button>
+  <span class="ttl">CAOS Units 3 &amp; 4 · 2-Hour Sprint (v3)</span>
+  <input id="q" type="search" placeholder="Search the compendium…" aria-label="Search">
+  <button id="prev" type="button" title="Previous match">↑</button>
+  <button id="next" type="button" title="Next match">↓</button>
+  <span id="hits"></span>
+  <button id="expand" type="button" title="Open or close every answer">Open all answers</button>
+</div>
+<div id="wrap">
+<nav id="nav" aria-label="Table of contents"><h4>Contents</h4><ol id="toc"><li class="l1"><a href="#plan">Your 2-hour plan</a></li><li class="l1"><a href="#v3-vocab">Block 1 · Survival vocabulary (10 min)</a></li><li class="l1"><a href="#v3-u3">Block 2 · Unit 3 — Process Management (40 min)</a></li><li class="l2"><a href="#s3-1">3.1 Process Concept ~3 min</a></li><li class="l2"><a href="#s3-2">3.2 Process Scheduling ~3 min</a></li><li class="l2"><a href="#s3-3">3.3 Operations on Processes ~2 min</a></li><li class="l2"><a href="#s3-4">3.4 Interprocess Communication ~3 min</a></li><li class="l2"><a href="#s3-5">3.5 Communication in Client–Server Systems: sockets and RPC ~2 min</a></li><li class="l2"><a href="#s3-6">3.6 Threads: Multicore Programming ~2 min</a></li><li class="l2"><a href="#s3-7">3.7 Multithreading Models ~2 min</a></li><li class="l2"><a href="#s3-8">3.8 Thread Libraries ~1 min</a></li><li class="l2"><a href="#s3-9">3.9 Implicit Threading ~2 min</a></li><li class="l2"><a href="#s3-10">3.10 Threading Issues ~2 min</a></li><li class="l2"><a href="#s3-11">3.11 Process Synchronization: Race Condition and the Critical-Section Problem ~3 min</a></li><li class="l2"><a href="#s3-12">3.12 Peterson's Solution ~2 min</a></li><li class="l2"><a href="#s3-13">3.13 Synchronization Hardware ~2 min</a></li><li class="l2"><a href="#s3-14">3.14 Mutex Locks ~1 min</a></li><li class="l2"><a href="#s3-15">3.15 Semaphores ~3 min</a></li><li class="l2"><a href="#s3-16">3.16 Classic Problems of Synchronization ~4 min</a></li><li class="l2"><a href="#s3-17">3.17 Monitors, plus liveness: deadlock, starvation, priority inversion and priority inheritance ~3 min</a></li><li class="l1"><a href="#v3-u4">Block 3 · Unit 4 — CPU Scheduling and Deadlocks (35 min)</a></li><li class="l2"><a href="#s4-1">4.1 CPU Scheduling: Basic Concepts ~3 min</a></li><li class="l2"><a href="#s4-2">4.2 Scheduling Criteria ~2 min</a></li><li class="l2"><a href="#s4-3">4.3 Scheduling Algorithms ~7 min</a></li><li class="l2"><a href="#s4-4">4.4 Thread Scheduling: PCS vs SCS ~1 min</a></li><li class="l2"><a href="#s4-5">4.5 Multiple-Processor Scheduling ~3 min</a></li><li class="l2"><a href="#s4-6">4.6 Real-Time CPU Scheduling ~4 min</a></li><li class="l2"><a href="#s4-7">4.7 Deadlocks: System Model ~2 min</a></li><li class="l2"><a href="#s4-8">4.8 Deadlock Characterization ~3 min</a></li><li class="l2"><a href="#s4-9">4.9 Methods for Handling Deadlocks ~1 min</a></li><li class="l2"><a href="#s4-10">4.10 Deadlock Prevention ~2 min</a></li><li class="l2"><a href="#s4-11">4.11 Deadlock Avoidance ~4 min</a></li><li class="l2"><a href="#s4-12">4.12 Deadlock Detection ~2 min</a></li><li class="l2"><a href="#s4-13">4.13 Recovery from Deadlock ~1 min</a></li><li class="l1"><a href="#v3-num">Block 4 · Numerical drills (20 min)</a></li><li class="l2"><a href="#n-sched">Drill 1 · CPU-scheduling Gantt charts ~8 min</a></li><li class="l2"><a href="#n-bank">Drill 2 · Banker's algorithm ~7 min</a></li><li class="l2"><a href="#n-detect">Drill 3 · Deadlock detection ~2 min</a></li><li class="l2"><a href="#n-other">Drill 4 · Three quick formulas ~3 min</a></li><li class="l1"><a href="#v3-diag">Block 5 · Must-draw diagrams (10 min)</a></li><li class="l1"><a href="#v3-final">Block 6 · Last 5 minutes</a></li><li class="l2"><a href="#f-values">Formulas and values to write from memory</a></li><li class="l2"><a href="#f-mistakes">12 mistakes that cost marks</a></li><li class="l2"><a href="#f-likely">Most likely questions — and where the answer is</a></li></ol></nav>
+<main id="main">
+<section class="cover" id="cover">
+  <div class="kick">21CSC211J &middot; Computer Architecture and Operating Systems &middot; Units 3 &amp; 4 &middot; Version 3</div>
+  <h1>CAOS Units 3 &amp; 4 — The 2-Hour Exam Sprint</h1>
+  <p class="sub">All 30 syllabus topics of <b>Unit 3 — Process Management</b> and <b>Unit 4 — CPU Scheduling and Deadlocks</b>, cut down to what you need to write good exam answers, in a timed plan that fits into two hours. For a beginner.</p>
+  <div class="chips">
+    <span class="chip">Textbook: Silberschatz, Galvin &amp; Gagne — <i>Operating System Concepts</i>, 10th ed.</span>
+    <span class="chip">Theory only — no programs</span>
+    <span class="chip">Numericals from the textbook, verified</span>
+  </div>
+</section>
+
+<h2 id="plan">Your 2-hour plan</h2>
+<p>Work through the blocks in order and tick each one off. Times are targets: if a block runs over, keep moving — finishing every block matters more than perfecting one.</p>
+<div class="tw"><table class="sched">
+<tr><th>✓</th><th>Block</th><th>Time</th><th>What to do</th></tr>
+<tr><td><input type="checkbox" aria-label="Block 1"></td><td><a href="#v3-vocab">1 · Survival vocabulary</a></td><td>10 min</td><td>Learn the 14 words every answer uses.</td></tr>
+<tr><td><input type="checkbox" aria-label="Block 2"></td><td><a href="#v3-u3">2 · Unit 3 topics</a></td><td>40 min</td><td>17 syllabus topics. For each: read the simple meaning, read the exam answer once carefully, then say the "Remember" line aloud without looking.</td></tr>
+<tr><td><input type="checkbox" aria-label="Block 3"></td><td><a href="#v3-u4">3 · Unit 4 topics</a></td><td>35 min</td><td>13 syllabus topics, same method.</td></tr>
+<tr><td><input type="checkbox" aria-label="Block 4"></td><td><a href="#v3-num">4 · Numerical drills</a></td><td>20 min</td><td>Learn the step-by-step methods for Gantt charts and the banker's algorithm; check each worked textbook example.</td></tr>
+<tr><td><input type="checkbox" aria-label="Block 5"></td><td><a href="#v3-diag">5 · Must-draw diagrams</a></td><td>10 min</td><td>Look at each diagram for 30 seconds, then sketch the state diagram and a resource-allocation graph from memory.</td></tr>
+<tr><td><input type="checkbox" aria-label="Block 6"></td><td><a href="#v3-final">6 · Last 5 minutes</a></td><td>5 min</td><td>Formulas, initial values and the mistakes that cost marks.</td></tr>
+<tr><td></td><td><b>Total</b></td><td><b>120 min</b></td><td></td></tr>
+</table></div>
+<div class="box note"><span class="lbl">Be realistic about two hours</span>
+<ul>
+<li>This version gives you an exam-ready answer for <b>every</b> syllabus topic and the methods for the numericals. It does not give the full explanations, worked examples and practice questions of Version 2.</li>
+<li>Short answers: write the <b>definition</b> plus 2–3 bullets. Long answers: definition, all the bullets, the diagram from the "Draw" line, and one example.</li>
+<li>Use <b>Open all answers</b> (top bar) and the search box if you want to jump to a word.</li>
+</ul></div>
+
+<h2 class="part" id="v3-vocab">Block 1 · Survival vocabulary (10 min)</h2>
+<div class="tw"><table>
+<tr><th>Word</th><th>Meaning in one line</th></tr>
+<tr><td><b>CPU / core</b></td><td>The part that executes instructions. A multicore chip has several cores, each able to run one thing at a time.</td></tr>
+<tr><td><b>Operating system (OS) / kernel</b></td><td>Software that manages the hardware and decides which program runs; the kernel is its always-running core.</td></tr>
+<tr><td><b>Program vs process</b></td><td>A program is a file on disk (passive); a process is a program that is running (active).</td></tr>
+<tr><td><b>Thread</b></td><td>One stream of execution inside a process; threads of a process share its memory.</td></tr>
+<tr><td><b>Register / program counter (PC)</b></td><td>Tiny storage inside the CPU; the PC holds the address of the next instruction.</td></tr>
+<tr><td><b>Interrupt / timer interrupt</b></td><td>A hardware signal that stops the CPU and runs the kernel; the timer one lets the OS take the CPU back from a running program.</td></tr>
+<tr><td><b>System call</b></td><td>A program's request to the kernel for a service (create a process, read a file, send a message).</td></tr>
+<tr><td><b>I/O</b></td><td>Input/output — disk, keyboard, network. Very slow compared with the CPU, so processes often wait for it.</td></tr>
+<tr><td><b>Ready queue / waiting</b></td><td>Processes ready to run wait in the ready queue; a process waiting for I/O is in the waiting state.</td></tr>
+<tr><td><b>Context switch</b></td><td>Saving one process's state and loading another's so the CPU can switch between them.</td></tr>
+<tr><td><b>Preemption</b></td><td>Taking the CPU (or a resource) away from a process before it gives it up.</td></tr>
+<tr><td><b>Atomic</b></td><td>Happens completely or not at all, with nothing able to interrupt it halfway.</td></tr>
+<tr><td><b>Shared data / race</b></td><td>Data used by several processes; if they update it at the same time the result can be wrong.</td></tr>
+<tr><td><b>Resource / instance</b></td><td>Anything a process needs (printer, file, lock); "instances" are identical copies of one resource type.</td></tr>
+</table></div>
+<p class="rem"><b>Remember:</b> notation — P<sub>1</sub>, P<sub>2</sub> are processes, T<sub>0</sub>, T<sub>1</sub> are threads, R<sub>1</sub> is a resource type; times are in milliseconds (ms).</p>
+
+<h2 class="part" id="v3-u3">Block 2 · Unit 3 — Process Management (40 min)</h2>
+
+<h3 id="s3-1" data-toc>3.1 Process Concept <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A program is a file of instructions on disk; a <b>process</b> is that program loaded into memory and running. The OS keeps a record for each process so it can pause and resume it.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>process</b> is a <b>program in execution</b>: an <i>active</i> entity with a program counter and resources, whereas a program is a <i>passive</i> file on disk.</p>
+<ul>
+<li><b>Memory layout:</b> text (code); data (global variables); heap (dynamic memory, grows upward); stack (function-call records, grows downward).</li>
+<li><b>Five states:</b> new (being created); ready (waiting for a processor); running; waiting (for I/O or another event); terminated.</li>
+<li><b>Six transitions:</b> new→ready (admitted); ready→running (scheduler dispatch); running→ready (interrupt, e.g. time slice ends); running→waiting (I/O or event wait); waiting→ready (I/O or event completion); running→terminated (exit).</li>
+<li>There is no waiting→running and no ready→waiting arrow; only one process runs on a core at a time.</li>
+<li><b>Process control block (PCB):</b> the OS's per-process record holding process state, program counter, CPU registers, CPU-scheduling information, memory-management information, accounting information and I/O status information.</li>
+</ul>
+<p class="draw"><b>Draw:</b> the five-state diagram with its six labelled arrows.</p>
+</div>
+<p class="rem"><b>Remember:</b> waiting returns to ready, never to running. PCB mnemonic: Some People Really Should Make Accurate Invoices (State, Program counter, Registers, Scheduling, Memory, Accounting, I/O).</p>
+
+<h3 id="s3-2" data-toc>3.2 Process Scheduling <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Scheduling decides which ready process gets the CPU next, keeping the CPU busy (<b>multiprogramming</b>) and responses quick (<b>time sharing</b>). Every switch costs time.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>The <b>process scheduler</b> selects an available process to run on a core. The <b>degree of multiprogramming</b> is the number of processes in memory.</p>
+<ul>
+<li><b>Queues:</b> the ready queue holds processes waiting for the CPU; each event (e.g. a disk) has a wait queue. A running process moves to a wait queue on an I/O request, child wait or interrupt wait, or back to the ready queue when its time slice expires.</li>
+<li><b>I/O-bound</b> processes spend more time on I/O than computing; <b>CPU-bound</b> processes the reverse. A good mix keeps CPU and devices busy.</li>
+<li><b>Context switch:</b> a <b>state save</b> of the running process into its PCB and a <b>state restore</b> of the next process from its PCB. Steps: interrupt or system call → save old context → scheduler picks next → restore its context → resume.</li>
+<li>Switch time is <b>pure overhead</b> (no useful work); it depends on memory speed, number of registers and special instructions.</li>
+</ul>
+<div class="tw"><table>
+<tr><th></th><th>Long-term (job)</th><th>Short-term (CPU)</th><th>Medium-term</th></tr>
+<tr><td>Job</td><td>Loads jobs into memory; controls the degree of multiprogramming</td><td>Picks the next ready process</td><td>Swaps processes out of memory and back in</td></tr>
+<tr><td>Speed</td><td>Infrequent (minutes)</td><td>Very frequent (at least every ~100 ms); must be fast</td><td>Occasional, when memory is over-committed</td></tr>
+</table></div>
+<p class="draw"><b>Draw:</b> the queueing diagram (ready queue → CPU with four return paths) and the P0–OS–P1 context-switch timeline.</p>
+</div>
+<p class="rem"><b>Remember:</b> long-term = admit to memory; short-term = who runs now; medium-term = swapping.</p>
+
+<h3 id="s3-3" data-toc>3.3 Operations on Processes <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A <b>parent</b> process creates <b>children</b>, which later end. Zombies and orphans are the leftovers when parent and child do not finish in step.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Processes form a <b>tree</b>; each has a unique <b>process identifier (pid)</b>. On Linux, systemd (pid 1) is the root of all user processes.</p>
+<ul>
+<li><b>At creation:</b> the child's resources come from the OS or a subset of the parent's; the parent runs concurrently or waits; the child duplicates the parent or has a new program loaded.</li>
+<li><b>UNIX:</b> fork() creates a copy of the parent (returns 0 in the child, the child's pid in the parent); exec() replaces the process's memory with a new program; wait() makes the parent wait for the child. <b>Windows:</b> CreateProcess() creates the child and loads a program in one call.</li>
+<li><b>Termination:</b> exit() returns a status and the OS reclaims resources. A parent may terminate a child that overuses resources or is no longer needed, or when the parent itself exits (cascading termination).</li>
+<li><b>Zombie:</b> the child has terminated but the parent has not yet called wait(); its process-table entry remains. <b>Orphan:</b> the parent terminated without calling wait(); init (systemd on Linux) adopts it.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a process tree rooted at systemd.</p>
+</div>
+<p class="rem"><b>Remember:</b> zombie = the child died first and was not waited for; orphan = the parent died first.</p>
+
+<h3 id="s3-4" data-toc>3.4 Interprocess Communication <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Processes have private memory, so cooperating ones need OS help to exchange data: <b>interprocess communication (IPC)</b>, through shared memory or message passing.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>cooperating</b> process can affect or be affected by other processes; <b>IPC</b> lets cooperating processes exchange data (reasons: information sharing, computation speedup, modularity).</p>
+<ul>
+<li><b>Producer–consumer:</b> the producer fills a shared buffer that the consumer empties. In a bounded buffer the producer waits when it is full and the consumer when it is empty. A circular array with <i>in</i> and <i>out</i> is empty when in == out and full when (in + 1) mod BUFFER_SIZE == out, so it holds at most BUFFER_SIZE − 1 items.</li>
+<li><b>Naming:</b> direct (each process names the other; one link between exactly two) or indirect (mailboxes/ports; a link exists only if a mailbox is shared; more than two may share it).</li>
+<li><b>Synchronization:</b> send and receive are blocking (synchronous) or nonblocking (asynchronous); both blocking is a rendezvous.</li>
+<li><b>Buffering:</b> zero capacity (sender blocks until received), bounded (blocks only when full), unbounded (never blocks).</li>
+<li><b>Pipes:</b> an ordinary pipe is unidirectional, needs a parent–child relationship and lasts only while the processes communicate; a named pipe is bidirectional, needs no parent–child relationship and persists after the processes finish.</li>
+</ul>
+<div class="tw"><table>
+<tr><th></th><th>Shared memory</th><th>Message passing</th></tr>
+<tr><td>Kernel</td><td>Only sets up the region</td><td>Every send/receive is a system call</td></tr>
+<tr><td>Speed</td><td>Faster</td><td>Slower</td></tr>
+<tr><td>Conflicts</td><td>Processes avoid simultaneous writes themselves</td><td>None to avoid; good for small data and distributed systems</td></tr>
+</table></div>
+<p class="draw"><b>Draw:</b> (a) a shared region between processes A and B; (b) A sending to a kernel message queue and B receiving from it.</p>
+</div>
+<p class="rem"><b>Remember:</b> message-passing design = N-S-B (Naming, Synchronization, Buffering).</p>
+
+<h3 id="s3-5" data-toc>3.5 Communication in Client–Server Systems: sockets and RPC <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Across a network, a <b>socket</b> is the endpoint two programs talk through, and a <b>remote procedure call (RPC)</b> lets one run a function on another machine as if it were local.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>socket</b> is an endpoint for communication, identified by an <b>IP address concatenated with a port number</b>. An <b>RPC</b> lets a client invoke a procedure on a remote host as it would invoke one locally.</p>
+<ul>
+<li><b>Sockets:</b> well-known ports are below 1024 (HTTP 80, ssh 22); clients get a port above 1024; 127.0.0.1 is loopback; TCP is connection-oriented, UDP connectionless. They carry only an unstructured byte stream, so they are low level.</li>
+<li><b>RPC working:</b> the client calls a local <b>stub</b>; the stub <b>marshals</b> the parameters (packages them for the network) and sends the message to the server's port; the server stub unmarshals them, runs the procedure and returns the result.</li>
+<li><b>Data representation:</b> big-endian and little-endian machines differ, so XDR (external data representation) is used.</li>
+<li><b>Semantics:</b> <i>at most once</i> — timestamps let the server ignore duplicates; <i>exactly once</i> — at most once plus an ACK, with the client resending until it arrives.</li>
+<li><b>Binding:</b> a fixed port compiled into the call, or dynamic lookup through a <b>matchmaker</b> (rendezvous) daemon.</li>
+</ul>
+<p class="draw"><b>Draw:</b> client → client stub → network → server stub → procedure, and back.</p>
+</div>
+<p class="rem"><b>Remember:</b> socket = IP + port; RPC = stub + marshalling + XDR.</p>
+
+<h3 id="s3-6" data-toc>3.6 Threads: Multicore Programming <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A <b>thread</b> is a separate stream of execution inside a process; threads share the process's code and data but each follows its own steps, so one program can do several things at once and use several cores.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>thread</b> is a basic unit of CPU utilization: a <b>thread ID</b>, <b>program counter</b>, <b>register set</b> and <b>stack</b>. It shares code, data and OS resources (open files, signals) with the process's other threads.</p>
+<ul>
+<li><b>Benefits (RRES):</b> Responsiveness; Resource sharing; Economy (cheaper to create and switch than processes); Scalability (parallel on several cores).</li>
+<li><b>Concurrency:</b> more than one task makes progress (interleaving on one core). <b>Parallelism:</b> more than one task runs at the same instant (needs several cores).</li>
+<li><b>Challenges:</b> identifying tasks, balance, data splitting, data dependency, testing and debugging. <b>Data parallelism</b> runs the same operation on subsets of the same data; <b>task parallelism</b> runs different operations on different cores.</li>
+<li><b>Amdahl's law:</b> speedup ≤ 1 / (S + (1 − S) / N), where S is the serial fraction and N the number of cores; the limit as N grows is 1/S. Example: 75% parallel (S = 0.25) gives 1.6 on 2 cores and at most 4.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a single-threaded and a multithreaded process: shared code, data and files; separate registers, PC and stack per thread.</p>
+</div>
+<p class="rem"><b>Remember:</b> RRES; in Amdahl's law S is the <i>serial</i> part.</p>
+
+<h3 id="s3-7" data-toc>3.7 Multithreading Models <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Programs make user threads, but only the OS schedules <b>kernel threads</b>. A model says how user threads map onto kernel threads.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p><b>User threads</b> are managed in user space without kernel support; <b>kernel threads</b> are managed by the OS. The common mappings are many-to-one, one-to-one and many-to-many.</p>
+<div class="tw"><table>
+<tr><th>Model</th><th>Strength</th><th>Weakness</th></tr>
+<tr><td>Many-to-one</td><td>Efficient (managed in user space)</td><td>One blocking call blocks the whole process; no parallelism on multicore</td></tr>
+<tr><td>One-to-one</td><td>More concurrency; runs in parallel (Linux, Windows)</td><td>Each user thread needs a kernel thread, which can burden the system</td></tr>
+<tr><td>Many-to-many</td><td>Many user threads on an equal or smaller number of kernel threads; parallel; a block does not stop the process</td><td>Difficult to implement</td></tr>
+<tr><td>Two-level</td><td>Many-to-many plus binding a user thread to one kernel thread</td><td>Same complexity</td></tr>
+</table></div>
+<p class="draw"><b>Draw:</b> a row of user-thread circles above kernel-thread circles, with the mapping lines, for each model.</p>
+</div>
+<p class="rem"><b>Remember:</b> many-to-one means one blocks, all block; most systems use one-to-one.</p>
+
+<h3 id="s3-8" data-toc>3.8 Thread Libraries <span class="min">~1 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A thread library is the toolkit a programmer calls to create and manage threads.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>thread library</b> provides the programmer with an <b>API</b> for creating and managing threads.</p>
+<ul>
+<li><b>Implementation:</b> in user space (library calls are ordinary function calls) or as a kernel-level library (calls become system calls).</li>
+<li><b>Three libraries:</b> Pthreads (POSIX standard IEEE 1003.1c, a specification not an implementation; pthread_create() and pthread_join()); Windows threads (kernel-level); Java threads (built on the host OS's library).</li>
+<li><b>Asynchronous threading:</b> the parent resumes after creating a child and both run independently. <b>Synchronous threading</b> (fork–join): the parent waits for all children to finish.</li>
+</ul>
+</div>
+<p class="rem"><b>Remember:</b> synchronous means the parent waits.</p>
+
+<h3 id="s3-9" data-toc>3.9 Implicit Threading <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Instead of hand-managing many threads, compilers and run-time libraries create and manage them; the developer only marks tasks that can run in parallel.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p><b>Implicit threading</b> transfers the creation and management of threads from developers to compilers and run-time libraries.</p>
+<ul>
+<li><b>Thread pool:</b> threads created at start-up wait in a pool; a request is handed to a free thread, which then returns to the pool (the request is queued if none is free).</li>
+<li><b>Benefits:</b> faster than creating a thread per request; limits the number of threads; separates the task from its mechanics (e.g. delayed or periodic execution).</li>
+<li><b>Fork–join:</b> the parent forks children, waits for them to join, then combines results.</li>
+<li><b>OpenMP:</b> compiler directives marking parallel regions (C, C++, FORTRAN). <b>Grand Central Dispatch</b> (Apple): tasks go on serial or concurrent dispatch queues served by a thread pool. <b>Intel TBB:</b> a C++ template library with a task scheduler.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a request queue feeding a pool of worker threads.</p>
+</div>
+<p class="rem"><b>Remember:</b> pool = create once, reuse.</p>
+
+<h3 id="s3-10" data-toc>3.10 Threading Issues <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Threads share one process, so fork, signals and cancellation need special rules.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Threading raises five issues.</p>
+<ul>
+<li><b>fork() and exec():</b> fork() may duplicate all threads or only the calling one; if exec() follows immediately only the caller need be copied, since exec() replaces the whole process.</li>
+<li><b>Signals:</b> a signal is generated, delivered, then handled by a default or user-defined handler. Synchronous signals (e.g. division by zero) go to the causing process; asynchronous ones (e.g. Ctrl+C) come from outside. In a multithreaded process delivery may be to the thread concerned, to all threads, to certain threads, or to one designated thread.</li>
+<li><b>Cancellation:</b> ending a target thread early. <i>Asynchronous</i>: immediately, risking inconsistent shared data or unreleased resources. <i>Deferred</i>: the target checks at cancellation points and ends safely; preferred and the Pthreads default.</li>
+<li><b>Thread-local storage (TLS):</b> a per-thread copy of data (e.g. a transaction ID), visible across function calls unlike local variables.</li>
+<li><b>Scheduler activations:</b> the kernel gives the application <b>lightweight processes (LWPs)</b>, each appearing as a virtual processor attached to a kernel thread, and informs the thread library of events (e.g. a thread about to block) by <b>upcalls</b>.</li>
+</ul>
+<p class="draw"><b>Draw:</b> user thread → LWP → kernel thread.</p>
+</div>
+<p class="rem"><b>Remember:</b> deferred cancellation is the safe one.</p>
+
+<h3 id="s3-11" data-toc>3.11 Process Synchronization: Race Condition and the Critical-Section Problem <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> If processes update the same data and their steps interleave, the result depends on timing: a <b>race condition</b>. The <b>critical-section problem</b> is making sure only one process at a time uses the shared data.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>race condition</b> is a situation where several processes access and manipulate the same data concurrently and the outcome depends on the order of access. A <b>critical section</b> is code that accesses shared data; the <b>critical-section problem</b> is to design a protocol so that when one process is in its critical section, no other is.</p>
+<ul>
+<li><b>Example:</b> count = 5; the producer runs count++ and the consumer count−−, each a load, modify, store. If both load 5, the producer stores 6 and the consumer stores 4, so the result is 4 (or 6), not 5. It happens even on one core, since a timer interrupt can switch processes between instructions.</li>
+<li><b>Structure:</b> entry section, critical section, exit section, remainder section.</li>
+<li><b>Mutual exclusion:</b> only one process is in its critical section.</li>
+<li><b>Progress:</b> if the critical section is free and some processes want in, only those not in their remainder sections decide who enters next, and the decision cannot be postponed indefinitely.</li>
+<li><b>Bounded waiting:</b> there is a limit on how many times others may enter after a process requests entry and before it is granted.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a loop of four boxes: entry, critical, exit, remainder.</p>
+</div>
+<p class="rem"><b>Remember:</b> M-P-B = Mutual exclusion (safety), Progress (no needless blocking), Bounded waiting (no starvation).</p>
+
+<h3 id="s3-12" data-toc>3.12 Peterson's Solution <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A software-only way for two processes to take turns: <b>flag</b> variables say "I want in" and a <b>turn</b> variable says "after you".</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p><b>Peterson's solution</b> solves the critical-section problem for two processes P<sub>i</sub> and P<sub>j</sub>. They share int turn and boolean flag[2]; flag[i] = true means P<sub>i</sub> is ready to enter.</p>
+<ul>
+<li><b>Working:</b> P<sub>i</sub> executes flag[i] = true; turn = j; then waits while flag[j] is true and turn == j. On exit it sets flag[i] = false. If both arrive together, the last write to turn wins, so that process waits.</li>
+<li><b>Proof.</b> Mutual exclusion: both inside would need flag[0] and flag[1] true and turn equal to both 0 and 1, impossible. Progress: P<sub>i</sub> waits only while P<sub>j</sub> wants in and has the turn; otherwise it enters. Bounded waiting: P<sub>i</sub> enters after at most one entry by P<sub>j</sub>, which must set turn = i to re-enter.</li>
+<li><b>Limits:</b> two processes only; busy waiting; and the compiler or CPU may reorder flag[i] = true and turn = j so both enter at once, so it is not guaranteed on modern hardware.</li>
+</ul>
+</div>
+<p class="rem"><b>Remember:</b> flag = "I want in", turn = "after you"; the last to say "after you" waits.</p>
+
+<h3 id="s3-13" data-toc>3.13 Synchronization Hardware <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Processors reorder instructions, so software tricks can fail. Hardware therefore provides <b>atomic</b> (uninterruptible) operations on which locks and semaphores are built.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Hardware support means <b>memory barriers</b>, atomic <b>instructions</b> and <b>atomic variables</b>. An atomic instruction runs as one uninterruptible unit; simultaneous ones on different cores run in some arbitrary order.</p>
+<ul>
+<li><b>Memory barrier (fence):</b> forces all loads and stores before it to complete before any later ones, so changes become visible to other processors and reordering is prevented (needed under weakly ordered memory models).</li>
+<li><b>test_and_set():</b> atomically returns the old value of a boolean and sets it true. The lock starts false; a process loops while the call returns true; on exit, lock = false.</li>
+<li><b>compare_and_swap():</b> atomically sets *value to new_value only if *value equals expected, and returns the original value. The lock starts 0; a process loops until compare_and_swap(lock, 0, 1) returns 0; on exit, lock = 0.</li>
+<li>These simple locks give mutual exclusion but <b>not bounded waiting</b>; a waiting[n] array with cyclic hand-over gives bounded waiting within n − 1 turns.</li>
+<li><b>Atomic variable:</b> an atomic update of an integer or boolean (built on compare_and_swap), ideal for counters but not a cure for every race.</li>
+</ul>
+</div>
+<p class="rem"><b>Remember:</b> atomic = all-or-nothing; simple test_and_set / compare_and_swap locks: mutual exclusion yes, bounded waiting no.</p>
+
+<h3 id="s3-14" data-toc>3.14 Mutex Locks <span class="min">~1 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A <b>mutex</b> lock is a single key to the critical section: take it on entry, return it on exit.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>mutex lock</b> protects a critical section: a process must <b>acquire()</b> the lock before entering and <b>release()</b> it on exit. A boolean <i>available</i> records the state, and both calls must be atomic.</p>
+<ul>
+<li><b>Busy waiting:</b> a process that cannot get the lock loops in acquire(); such a mutex is a <b>spinlock</b>.</li>
+<li><b>Disadvantage:</b> wastes CPU cycles (bad on one core). <b>Advantage:</b> no context switch.</li>
+<li>Sleeping costs two context switches, so spinlocks suit locks held for less than that: short critical sections on multicore systems.</li>
+</ul>
+</div>
+<p class="rem"><b>Remember:</b> a spinlock is a mutex that spins; good on multicore for short holds.</p>
+
+<h3 id="s3-15" data-toc>3.15 Semaphores <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A semaphore is a counter of keys: wait() takes one (waiting if none is left), signal() returns one.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>semaphore</b> S is an integer accessed, apart from initialization, only through two atomic operations: <b>wait()</b> (P), which waits while S ≤ 0 then decrements S, and <b>signal()</b> (V), which increments S.</p>
+<div class="tw"><table>
+<tr><th></th><th>Counting semaphore</th><th>Binary semaphore</th></tr>
+<tr><td>Values</td><td>Unrestricted integer range</td><td>Only 0 and 1</td></tr>
+<tr><td>Use</td><td>Resource with a finite number of instances; initialized to that number</td><td>Acts like a mutex lock</td></tr>
+</table></div>
+<ul>
+<li><b>Ordering:</b> with synch = 0, P1 runs S1 then signal(synch); P2 runs wait(synch) then S2, so S2 follows S1.</li>
+<li><b>Blocking implementation:</b> each semaphore has a value and a waiting list. wait() decrements; if the value goes negative, the process joins the list and sleeps. signal() increments; if the value is still ≤ 0, a waiting process is woken (wakeup()) and moved to the ready queue. A negative value's magnitude is the number of waiting processes.</li>
+<li><b>Misuse:</b> swapped signal and wait lets several processes in; signal replaced by wait blocks forever; omitting either breaks mutual exclusion or blocks.</li>
+</ul>
+</div>
+<p class="rem"><b>Remember:</b> −3 means three processes waiting; a mutex semaphore starts at 1, an ordering semaphore at 0.</p>
+
+<h3 id="s3-16" data-toc>3.16 Classic Problems of Synchronization <span class="min">~4 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Three standard puzzles test every synchronization tool; examiners expect the semaphores and their <b>initial values</b>.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<div class="tw"><table>
+<tr><th>Problem</th><th>Shared data and initial values</th><th>Hazard</th></tr>
+<tr><td>Bounded buffer</td><td>mutex = 1; empty = n; full = 0</td><td>Deadlock if waits are reversed</td></tr>
+<tr><td>Readers–writers (first)</td><td>rw_mutex = 1; mutex = 1; read_count = 0</td><td>Writers may starve</td></tr>
+<tr><td>Dining philosophers</td><td>chopstick[5], each = 1</td><td>Deadlock if all take the left one</td></tr>
+</table></div>
+<ul>
+<li><b>Bounded buffer:</b> the producer does wait(empty); wait(mutex); add item; signal(mutex); signal(full). The consumer does wait(full); wait(mutex); remove item; signal(mutex); signal(empty). mutex gives exclusive access, empty counts free slots, full counts filled ones. Waiting on mutex before empty can deadlock.</li>
+<li><b>Readers–writers:</b> writers need exclusive access; readers may share. rw_mutex serves writers plus the first reader in and last reader out (locking writers out); mutex protects read_count, the number of current readers. Readers keep entering while any reader is reading, so writers may starve. In the second variation a waiting writer goes first and readers may starve.</li>
+<li><b>Dining philosophers:</b> five philosophers, five chopsticks, two needed each, picked up one at a time. With a semaphore per chopstick, if all take the left one, all wait forever: deadlock.</li>
+<li><b>Remedies:</b> at most four seated; pick up both only if both are available; odd philosophers take left first, even philosophers right first.</li>
+<li><b>Monitor solution:</b> state[i] (THINKING, HUNGRY, EATING) and a condition self[i]; a philosopher eats only if neither neighbour is eating, and putdown tests both neighbours. Deadlock-free, but starvation is still possible.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a round table with philosophers P0–P4 and chopsticks c0–c4.</p>
+</div>
+<p class="rem"><b>Remember:</b> initial values carry the marks: 1 / n / 0 for the buffer; 1 / 1 / 0 for readers–writers; chopsticks all 1.</p>
+
+<h3 id="s3-17" data-toc>3.17 Monitors, plus liveness: deadlock, starvation, priority inversion and priority inheritance <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A <b>monitor</b> is a protected module where the language itself lets one process in at a time, avoiding wait/signal mistakes. <b>Liveness</b> means the system keeps progressing; deadlock, starvation and priority inversion are ways it fails.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A <b>monitor</b> is an abstract data type with shared variables, programmer-defined operations and initialization code, providing <b>mutual exclusion</b>: only one process at a time is active inside.</p>
+<ul>
+<li><b>Condition variables:</b> x.wait() suspends the caller until another process calls x.signal(), which resumes exactly one waiter and does nothing if none waits; a semaphore's signal() is always remembered.</li>
+<li><b>Signal-and-wait:</b> the signaller waits while the resumed process runs. <b>Signal-and-continue:</b> the signaller carries on and the resumed process waits (its condition may no longer hold).</li>
+<li><b>Liveness failure</b> is waiting indefinitely. <b>Deadlock:</b> every process in a set waits for an event only another in the set can cause (P0: wait(S), wait(Q); P1: wait(Q), wait(S); S = Q = 1). <b>Starvation:</b> indefinite blocking, e.g. a semaphore queue served last-in first-out.</li>
+<li><b>Priority inversion:</b> with priorities L &lt; M &lt; H, H waits for a resource held by L while M preempts L, so M delays H (needs three or more priority levels). <b>Priority inheritance:</b> L temporarily takes H's priority until it releases the resource, so H runs next, as in the Mars Pathfinder fix.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a monitor box (entry queue, shared data, condition queues x and y, operations); and an H/M/L timeline with M running while H is blocked.</p>
+</div>
+<p class="rem"><b>Remember:</b> a monitor's signal is lost if no one waits, a semaphore's signal is kept; inheritance lets the low-priority holder borrow H's priority.</p>
+
+<h2 class="part" id="v3-u4">Block 3 · Unit 4 — CPU Scheduling and Deadlocks (35 min)</h2>
+
+<h3 id="s4-1" data-toc>4.1 CPU Scheduling: Basic Concepts <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A core runs one process at a time; when it must wait (usually for I/O), the OS gives the core to another ready process instead of idling. Choosing that process is CPU scheduling.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>When the CPU becomes idle, the CPU (short-term) scheduler selects a process from the ready queue and allocates the CPU to it, so some process is always running (maximum utilization).</p>
+<ul>
+<li><b>CPU–I/O burst cycle:</b> execution alternates CPU bursts (computing) and I/O bursts (waiting). Most CPU bursts are short: I/O-bound programs have many short ones, CPU-bound programs a few long ones.</li>
+<li><b>Four decision points:</b> (1) running → waiting (I/O request); (2) running → ready (interrupt); (3) waiting → ready (I/O completion); (4) termination. At 1 and 4 there is no choice.</li>
+<li><b>Nonpreemptive:</b> decisions only at 1 and 4; a process keeps the CPU until it terminates or blocks. <b>Preemptive:</b> also at 2 and 3, so the CPU can be taken away (timer interrupt, higher-priority arrival); risks race conditions and complicates kernel design. Modern OSs are preemptive.</li>
+<li><b>Dispatcher:</b> gives control of the CPU to the process the scheduler selected. Three jobs: (1) switch context; (2) switch to user mode; (3) jump to the proper location in the user program. <b>Dispatch latency</b> is the time to stop one process and start another; it must be tiny because it occurs at every switch.</li>
+</ul>
+<p class="draw"><b>Draw:</b> P0 running → save state to PCB0 → load state from PCB1 → P1 running, with dispatch latency marked across the gap.</p>
+</div>
+<p class="rem"><b>Remember:</b> the scheduler <i>chooses</i>, the dispatcher <i>hands over</i>; nonpreemptive means decisions only at points 1 and 4.</p>
+
+<h3 id="s4-2" data-toc>4.2 Scheduling Criteria <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Yardsticks for calling one scheduling method "better": keep the CPU busy, finish many jobs, make users wait little.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Scheduling criteria are the measures used to compare CPU-scheduling algorithms.</p>
+<ul>
+<li><b>CPU utilization</b> (maximize): keep the CPU as busy as possible; about 40% (light load) to 90% (heavy load) in a real system.</li>
+<li><b>Throughput</b> (maximize): processes completed per time unit.</li>
+<li><b>Turnaround time</b> (minimize): submission to completion; time waiting in the ready queue + executing + doing I/O.</li>
+<li><b>Waiting time</b> (minimize): total time in the ready queue, the only part scheduling changes.</li>
+<li><b>Response time</b> (minimize): submission to the <i>first</i> response, not finished output; vital for interactive systems.</li>
+<li><b>Formulas:</b> TAT = CT − AT; WT = TAT − BT; RT = first run − AT (CT completion, AT arrival, BT burst time); usually averaged.</li>
+</ul></div>
+<p class="rem"><b>Remember:</b> "UT up, TWR down" — Utilization and Throughput maximized; Turnaround, Waiting, Response minimized.</p>
+
+<h3 id="s4-3" data-toc>4.3 Scheduling Algorithms <span class="min">~7 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A scheduling algorithm is the rule for picking which waiting process gets the CPU next: oldest first, shortest first, take turns, or most important first. Different rules give very different waiting times.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A CPU-scheduling algorithm decides which ready process is allocated the CPU.</p>
+<ul>
+<li><b>FCFS:</b> the first process to request the CPU gets it; FIFO queue; nonpreemptive. Simple, no starvation, but average waiting time is often long. <b>Convoy effect:</b> short I/O-bound processes queue behind one long CPU-bound process, leaving the CPU and I/O devices alternately idle.</li>
+<li><b>SJF:</b> the CPU goes to the process with the smallest <i>next CPU burst</i> (ties by FCFS). <b>Provably optimal</b>: minimum average waiting time. The next burst cannot be known, so it is predicted by <b>exponential averaging</b>: <b>τ<sub>n+1</sub> = α t<sub>n</sub> + (1 − α) τ<sub>n</sub></b>, where t<sub>n</sub> is the latest actual burst, τ<sub>n</sub> the earlier prediction and 0 ≤ α ≤ 1 (commonly ½). α = 0 ignores recent behaviour; α = 1 uses only the last burst.</li>
+<li><b>SRTF:</b> preemptive SJF; a new arrival whose burst is shorter than the running process's <i>remaining</i> time preempts it.</li>
+<li><b>Round-Robin (RR):</b> FCFS plus preemption, for time sharing. Each process gets at most one <b>time quantum</b> q (typically 10–100 ms) from a circular FIFO queue; a shorter burst releases the CPU voluntarily, otherwise a timer interrupt sends it to the tail. No process waits more than (n − 1) × q. <b>Quantum:</b> very large q makes RR behave like FCFS; very small q causes excessive context switching; q should far exceed the context-switch time; <b>80% of CPU bursts should be shorter than q</b>.</li>
+<li><b>Priority:</b> the CPU goes to the highest priority (textbook: lower number = higher priority); preemptive or nonpreemptive; priorities are set internally (e.g. time limits, memory needs) or externally (e.g. importance). <b>Problem:</b> starvation. <b>Solution: aging</b>, gradually raising the priority of long-waiting processes.</li>
+<li><b>Multilevel queue (MLQ):</b> the ready queue is split into separate queues (e.g. foreground and background); each process is <b>permanently</b> assigned to one, and each queue has its own algorithm (RR foreground, FCFS background). Between queues: fixed-priority preemption or time slices (e.g. 80% foreground, 20% background). Low overhead, but inflexible; lower queues may starve.</li>
+<li><b>Multilevel feedback queue (MLFQ):</b> processes <b>move between queues</b>. Heavy CPU users are demoted, leaving I/O-bound and interactive processes on top; long waiters are promoted (aging), so no starvation. <b>Example:</b> queue 0 (quantum 8 ms) → unfinished goes to queue 1 (quantum 16 ms) → unfinished goes to queue 2 (FCFS); a queue runs only when all higher ones are empty. <b>Five parameters:</b> (1) number of queues; (2) algorithm per queue; (3) method to upgrade; (4) method to demote; (5) method to pick a new process's queue. Most general, most complex.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Algorithm</th><th>Preemptive?</th><th>Rule</th><th>Starvation?</th><th>Strength</th><th>Weakness</th></tr>
+<tr><td>FCFS</td><td>No</td><td>Earliest arrival</td><td>No</td><td>Simple</td><td>Convoy effect</td></tr>
+<tr><td>SJF</td><td>No</td><td>Smallest next burst</td><td>Possible (a priority case)</td><td>Optimal average wait</td><td>Needs prediction</td></tr>
+<tr><td>SRTF</td><td>Yes</td><td>Smallest remaining time</td><td>Possible (as SJF)</td><td>Short jobs fast</td><td>Needs prediction</td></tr>
+<tr><td>RR</td><td>Yes</td><td>One quantum each, in turn</td><td>No</td><td>Good response</td><td>Quantum choice</td></tr>
+<tr><td>Priority</td><td>Either</td><td>Highest priority</td><td>Yes (aging)</td><td>Reflects importance</td><td>Starvation</td></tr>
+<tr><td>MLQ</td><td>Yes</td><td>Fixed queue per type</td><td>Yes (low queues)</td><td>Low overhead</td><td>Inflexible</td></tr>
+<tr><td>MLFQ</td><td>Yes</td><td>Demote and promote</td><td>No (aging)</td><td>Favours short jobs</td><td>Complex to tune</td></tr>
+</table></div>
+<p class="draw"><b>Draw:</b> a Gantt chart per algorithm; for MLFQ, queue 0 (8 ms) → queue 1 (16 ms) → queue 2 (FCFS) with an aging arrow back up.</p>
+</div>
+<p class="rem"><b>Remember:</b> SJF is optimal but must predict; RR with a huge quantum is FCFS; priority starves and aging cures it; MLFQ = 8 ms, 16 ms, FCFS.</p>
+
+<h3 id="s4-4" data-toc>4.4 Thread Scheduling: PCS vs SCS <span class="min">~1 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Threads also take turns: either the program's own thread library picks among its threads, or the OS picks among all threads on the machine.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Modern OSs schedule kernel-level threads. User-level threads, managed by a thread library, must be mapped to a kernel thread (via a lightweight process, LWP) to run.</p>
+<ul>
+<li><b>Process-contention scope (PCS):</b> the thread library schedules user threads onto available LWPs; threads compete only with others of the <i>same process</i>; used by many-to-one and many-to-many models; usually by programmer-set priority (preemption, but no time-slicing guarantee among equals).</li>
+<li><b>System-contention scope (SCS):</b> the kernel decides which kernel thread runs on a CPU; <i>all threads in the system</i> compete. One-to-one systems such as Windows and Linux use only SCS.</li>
+</ul>
+<p class="draw"><b>Draw:</b> user threads → (PCS: library) → LWPs → (SCS: kernel) → CPU.</p>
+</div>
+<p class="rem"><b>Remember:</b> PCS = library picks within one process; SCS = kernel picks across the whole system.</p>
+
+<h3 id="s4-5" data-toc>4.5 Multiple-Processor Scheduling <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> With several processors the scheduler decides not only who runs next but <i>where</i>, keeping all busy without moving threads so often that each processor's cache (fast memory of recently used data) is wasted.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Scheduling threads across several CPUs (multicore, multithreaded cores, NUMA, heterogeneous) to share load.</p>
+<ul>
+<li><b>AMP vs SMP:</b> in asymmetric multiprocessing one master server handles all scheduling and I/O while the others run user code: simple, but a bottleneck. In symmetric multiprocessing each processor schedules itself: the standard approach.</li>
+<li><b>Ready queues:</b> one common queue (races, lock contention) or a private queue per core (most common; good cache use; needs load balancing).</li>
+<li><b>Multithreaded cores:</b> a memory stall (waiting for memory) is hidden by giving each core two or more hardware threads and switching when one stalls; each appears as a logical CPU. Called chip multithreading or Intel hyper-threading. Two levels: the OS picks software threads; the core picks hardware threads.</li>
+<li><b>Load balancing</b> (needed with per-core queues): <b>push migration</b>, where a periodic task moves threads from overloaded to less busy cores; <b>pull migration</b>, where an idle core takes a waiting thread from a busy one. Often both are used.</li>
+<li><b>Processor affinity:</b> a thread's data sits in its core's cache (warm cache), so the OS avoids migrating it. <b>Soft affinity:</b> the OS tries but does not guarantee. <b>Hard affinity:</b> the process specifies the processors it may use. Load balancing works against affinity.</li>
+<li><b>NUMA:</b> each CPU has local memory it reaches faster than other CPUs' memory; a NUMA-aware scheduler keeps a thread's memory near its CPU.</li>
+<li><b>Heterogeneous (HMP):</b> same instruction set, different speed and power. ARM <b>big.LITTLE</b>: big cores (fast, power-hungry, short interactive work) plus LITTLE cores (efficient, long background work). Not AMP: any task runs on any core; the aim is power saving.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a common ready queue feeding all cores beside a private queue per core.</p>
+</div>
+<p class="rem"><b>Remember:</b> load balancing moves threads, affinity keeps them put; they pull in opposite directions.</p>
+
+<h3 id="s4-6" data-toc>4.6 Real-Time CPU Scheduling <span class="min">~4 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Real-time work (airbag, pacemaker) must finish before a deadline, not just soon, so the scheduler must give guarantees rather than good averages.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p><b>Soft real-time</b> systems give critical processes preference but no guarantee of when they run. <b>Hard real-time</b> systems require a task to be serviced by its deadline; service after it equals no service.</p>
+<ul>
+<li><b>Interrupt latency:</b> from an interrupt arriving at the CPU to the start of its service routine; it must be bounded. <b>Dispatch latency:</b> time for the dispatcher to stop one process and start another; kept low by preemptive kernels. Conflict phase: preempt kernel processes and release resources held by low-priority processes; then dispatch.</li>
+<li><b>Model:</b> a priority-based preemptive scheduler (alone, only soft real-time). Hard real-time tasks are periodic with processing time t, deadline d and period p, <b>0 ≤ t ≤ d ≤ p</b>. <b>Admission control</b> admits a task that announces its deadline (guaranteeing completion) or rejects it.</li>
+<li><b>Rate-monotonic (RM):</b> static priorities with preemption; the shorter the period, the higher the priority; optimal among static-priority algorithms. Utilization bound <b>N(2<sup>1/N</sup> − 1)</b>: about <b>83%</b> for two tasks, approaching about <b>69%</b>. Within the bound, schedulability is guaranteed; beyond it, not.</li>
+<li><b>Earliest-deadline-first (EDF):</b> dynamic priorities; the earlier the deadline, the higher the priority. In theory it reaches <b>100%</b> utilization (not in practice: context-switch and interrupt costs). EDF can schedule sets that RM cannot.</li>
+<li><b>Proportional share:</b> T shares in total; N shares give N/T of processor time; admission control refuses requests beyond the shares left.</li>
+</ul>
+<div class="tw"><table>
+<tr><th></th><th>Rate-monotonic</th><th>EDF</th></tr>
+<tr><td>Priority</td><td>Static, fixed by period</td><td>Dynamic, by nearest deadline</td></tr>
+<tr><td>Task model</td><td>Periodic, same burst each time</td><td>Any task announcing a deadline</td></tr>
+<tr><td>Max utilization</td><td>N(2<sup>1/N</sup> − 1): 83% (two) to 69%</td><td>Up to 100% in theory</td></tr>
+<tr><td>Weakness</td><td>Misses deadlines at high load</td><td>Priorities change; 100% unreachable in practice</td></tr>
+</table></div>
+<p class="draw"><b>Draw:</b> a timeline: event → interrupt processing → conflicts → dispatch → real-time process runs; dispatch latency spans conflicts plus dispatch.</p>
+</div>
+<p class="rem"><b>Remember:</b> RM = static, shorter period first, limit about 69%; EDF = dynamic, earliest deadline first, up to 100%.</p>
+
+<h3 id="s4-7" data-toc>4.7 Deadlocks: System Model <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A deadlock is a permanent standoff: each thread in a group holds something and waits for something another holds, so none can move, like two cars meeting on a one-lane bridge.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A system has a finite number of resources divided into types, each with identical instances. A set of threads is <b>deadlocked</b> when every thread in the set is waiting for an event that only another thread in the set can cause; the events are resource acquisition and release.</p>
+<ul>
+<li>Resources include CPUs, files and network interfaces; mutex locks and semaphores too (the commonest source today).</li>
+<li><b>Sequence of use:</b> request → use → release. If a request cannot be granted at once, the thread waits.</li>
+<li><b>Example:</b> two threads take two mutex locks in opposite orders; each holds one and waits forever for the other. It appears only under certain timings.</li>
+<li><b>Livelock:</b> threads are not blocked but keep retrying an action that fails (cure: retry at random times). <b>Starvation:</b> one thread waits indefinitely while the system progresses (cure: aging).</li>
+</ul></div>
+<p class="rem"><b>Remember:</b> deadlock = all blocked, waiting on each other; livelock = all busy, going nowhere.</p>
+
+<h3 id="s4-8" data-toc>4.8 Deadlock Characterization <span class="min">~3 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A deadlock needs four conditions at once. A resource-allocation graph shows who holds and who waits, so a loop (cycle) of arrows is easy to spot.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>A deadlock can arise only if all four conditions hold <b>simultaneously</b>:</p>
+<ol>
+<li><b>Mutual exclusion:</b> at least one resource is held in a nonsharable mode, usable by one thread at a time.</li>
+<li><b>Hold and wait:</b> a thread holds at least one resource and waits for more held by other threads.</li>
+<li><b>No preemption:</b> a resource is released only voluntarily by its holder, after it finishes its task.</li>
+<li><b>Circular wait:</b> threads {T<sub>0</sub>, …, T<sub>n</sub>} exist where T<sub>0</sub> waits for a resource held by T<sub>1</sub>, T<sub>1</sub> for T<sub>2</sub>, …, T<sub>n</sub> for T<sub>0</sub>.</li>
+</ol>
+<ul>
+<li><b>Resource-allocation graph (RAG):</b> directed graph; threads are circles, resource types are rectangles with one dot per instance. <b>Request edge</b> T<sub>i</sub> → R<sub>j</sub> (into the rectangle): T<sub>i</sub> is waiting for R<sub>j</sub>. <b>Assignment edge</b> R<sub>j</sub> → T<sub>i</sub> (out of a dot): an instance is allocated to T<sub>i</sub>.</li>
+<li><b>Cycle rules:</b> no cycle means no deadlock. A cycle with one instance per resource type means deadlock (necessary and sufficient). A cycle with several instances per type means deadlock is possible but not certain (necessary, not sufficient).</li>
+</ul>
+<p class="draw"><b>Draw:</b> a RAG with three threads and resource boxes with dots, then add one request edge that closes a cycle.</p>
+</div>
+<p class="rem"><b>Remember:</b> "My Hostel Needs Cleaning" = Mutual exclusion, Hold and wait, No preemption, Circular wait; all four together, each necessary but not sufficient alone.</p>
+
+<h3 id="s4-9" data-toc>4.9 Methods for Handling Deadlocks <span class="min">~1 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Four ways to treat deadlocks: pretend they never happen, make them impossible by design, check each request so the system never gets close, or let them happen and fix them.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Deadlocks are handled in one of four ways:</p>
+<ul>
+<li><b>Ignore:</b> assume deadlocks never occur; developers deal with them. Used by most OSs, including Linux and Windows: cheap, and deadlocks are infrequent.</li>
+<li><b>Prevent:</b> ensure at least one of the four necessary conditions cannot hold.</li>
+<li><b>Avoid:</b> given advance information (maximum needs), the OS grants a request only if the system stays in a safe state (banker's algorithm).</li>
+<li><b>Detect and recover:</b> allow deadlocks, detect them, then recover; used by databases.</li>
+</ul></div>
+<p class="rem"><b>Remember:</b> Ignore, Prevent, Avoid, Detect; prevention and avoidance guarantee no deadlock, detection does not.</p>
+
+<h3 id="s4-10" data-toc>4.10 Deadlock Prevention <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A deadlock needs all four conditions, so making even one impossible rules deadlock out.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Deadlock prevention ensures that at least one of the four necessary conditions cannot hold.</p>
+<ul>
+<li><b>Mutual exclusion:</b> make resources sharable where possible (read-only files). Generally impossible: some resources, such as mutex locks, are nonsharable.</li>
+<li><b>Hold and wait:</b> a thread must not hold one resource while requesting another: request all resources before starting, or request only when holding none. Drawbacks: low utilization and starvation.</li>
+<li><b>No preemption:</b> if a thread holding resources requests an unavailable one, all it holds are preempted and it restarts only when it can regain old and new ones. Works only for resources whose state can be saved and restored (CPU registers, database transactions), not locks or semaphores.</li>
+<li><b>Circular wait:</b> impose a total ordering F on all resource types and require requests in increasing order of F; a cycle would need F(R<sub>0</sub>) &lt; … &lt; F(R<sub>0</sub>), a contradiction. The <b>most practical</b> method, but programmers must follow the order, and dynamically acquired locks can still deadlock.</li>
+<li>Side effects: lower device utilization and throughput.</li>
+</ul></div>
+<p class="rem"><b>Remember:</b> break one of M-H-N-C; circular wait by resource ordering is the practical choice.</p>
+
+<h3 id="s4-11" data-toc>4.11 Deadlock Avoidance <span class="min">~4 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Each thread declares its maximum needs in advance, and the OS grants a request only if everyone can still finish safely, like a banker who never lends so much cash that he cannot satisfy all customers.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Each thread declares its maximum need of every resource type; on each request the OS examines the resource-allocation state and grants it only if the system stays in a <b>safe state</b>.</p>
+<ul>
+<li><b>Safe state:</b> the system can give each thread its maximum in some order and still avoid deadlock, i.e. a <b>safe sequence</b> &lt;T<sub>1</sub>, …, T<sub>n</sub>&gt; exists in which each T<sub>i</sub>'s remaining needs can be met by the available resources plus those held by all earlier T<sub>j</sub>. Otherwise the state is <b>unsafe</b>.</li>
+<li>Safe is not deadlocked; deadlocked states are unsafe; an unsafe state only <i>may</i> lead to deadlock. Avoidance keeps the system always safe, so a thread may wait even when a resource is free.</li>
+<li><b>Single instance per type, RAG algorithm:</b> add a dashed <b>claim edge</b> T<sub>i</sub> → R<sub>j</sub> (T<sub>i</sub> may request R<sub>j</sub> later). Grant a request only if turning it into an assignment edge forms no cycle (claim edges included); cycle detection costs order n².</li>
+<li><b>Banker's algorithm</b> (several instances; n threads, m types): <b>Available</b> (length m); <b>Max</b>, <b>Allocation</b> and <b>Need</b> (n × m); <b>Need = Max − Allocation</b>.</li>
+<li><b>Limits:</b> maximum needs must be known in advance, threads and resources fixed, and it is costly.</li>
+</ul>
+<p><b>Safety algorithm</b> (order m × n²):</p>
+<ol>
+<li>Set Work equal to Available and mark every thread unfinished (Finish = false).</li>
+<li>Find an unfinished thread i with Need<sub>i</sub> ≤ Work. If none exists, go to step 4.</li>
+<li>Add that thread's Allocation<sub>i</sub> to Work, mark it finished, and return to step 2.</li>
+<li>If every thread is finished, the state is safe (the order chosen is the safe sequence); otherwise unsafe.</li>
+</ol>
+<p><b>Resource-request algorithm</b> for Request<sub>i</sub>:</p>
+<ol>
+<li>If Request<sub>i</sub> ≤ Need<sub>i</sub>, continue; otherwise error (maximum claim exceeded).</li>
+<li>If Request<sub>i</sub> ≤ Available, continue; otherwise T<sub>i</sub> must wait.</li>
+<li>Pretend to allocate: subtract Request<sub>i</sub> from Available and Need<sub>i</sub>, add it to Allocation<sub>i</sub>. Run the safety algorithm: safe, then grant; unsafe, then T<sub>i</sub> waits and the old state is restored.</li>
+</ol>
+<p class="draw"><b>Draw:</b> a RAG with dashed claim edges and the assignment edge that would close a cycle (unsafe).</p>
+</div>
+<p class="rem"><b>Remember:</b> Need = Max − Allocation; a finishing thread returns its Allocation (not Need) to Work; compare every resource type.</p>
+
+<h3 id="s4-12" data-toc>4.12 Deadlock Detection <span class="min">~2 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> A system that neither prevents nor avoids deadlock must notice one after it happens, by checking who waits for whom.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Detection examines the system state to determine whether a deadlock has occurred; it is paired with recovery.</p>
+<ul>
+<li><b>Single instance per type, wait-for graph:</b> remove the resource nodes from the RAG and collapse the edges. T<sub>i</sub> → T<sub>j</sub> means T<sub>i</sub> waits for T<sub>j</sub> to release a resource it needs. A deadlock exists if and only if the graph has a cycle; cycle detection is O(n²).</li>
+<li><b>Several instances:</b> use Available, Allocation and Request (n × m; Request[i][j] = k means T<sub>i</sub> asks for k more instances of R<sub>j</sub>).</li>
+</ul>
+<p><b>Detection algorithm</b> (order m × n²):</p>
+<ol>
+<li>Set Work equal to Available. Mark thread i unfinished if its Allocation is nonzero, otherwise finished.</li>
+<li>Find an unfinished thread i with Request<sub>i</sub> ≤ Work. If none exists, go to step 4.</li>
+<li>Add Allocation<sub>i</sub> to Work, mark it finished, and return to step 2. (Optimistic: it assumes T<sub>i</sub> needs nothing more and will return everything; if wrong, the next run finds the deadlock.)</li>
+<li>Any thread still unfinished is deadlocked.</li>
+</ol>
+<ul>
+<li><b>Key difference:</b> detection compares <b>Request</b> (asked for now) with Work; the banker's safety algorithm compares <b>Need</b> (future worst case).</li>
+<li><b>When to invoke</b> depends on how often deadlocks occur and how many threads they affect: at every request that cannot be granted at once (finds the culprit, but heavy overhead), or periodically, e.g. <b>once per hour</b> or <b>when CPU utilization drops below 40%</b>.</li>
+</ul>
+<p class="draw"><b>Draw:</b> a RAG of three threads in a ring and its wait-for graph (cycle T<sub>1</sub> → T<sub>2</sub> → T<sub>3</sub> → T<sub>1</sub>).</p>
+</div>
+<p class="rem"><b>Remember:</b> wait-for graph for single instances; Request (not Need) against Work for several.</p>
+
+<h3 id="s4-13" data-toc>4.13 Recovery from Deadlock <span class="min">~1 min</span></h3>
+<p class="easy"><b>Simple meaning.</b> Once found, a deadlock is broken by stopping processes or taking resources back, at least cost.</p>
+<div class="box exam"><span class="lbl">Exam answer</span>
+<p>Recovery breaks a detected deadlock by informing the operator, or automatically by terminating processes or preempting resources.</p>
+<ul>
+<li><b>Abort all deadlocked processes:</b> surely breaks it, but at great expense: partial computations are discarded.</li>
+<li><b>Abort one at a time</b> until the cycle disappears: considerable overhead, since detection reruns after each abort.</li>
+<li><b>Victim factors</b> (minimum cost): priority; time computed and time still needed; number and types of resources used; more resources needed; number of processes to terminate.</li>
+<li><b>Resource preemption</b> takes resources from some processes for others until the cycle is broken. Issues: (1) <b>victim</b> selection to minimize cost; (2) <b>rollback</b>: a process that loses a resource must return to a safe state and restart (simplest: total rollback); (3) <b>starvation</b>: the same process may always be chosen; solved by counting rollbacks in the cost factor.</li>
+</ul></div>
+<p class="rem"><b>Remember:</b> termination factors P-T-R-M-N (Priority, Time, Resources used, More needed, Number to terminate); preemption issues V-R-S (Victim, Rollback, Starvation).</p>
+
+<h2 class="part" id="v3-num">Block 4 · Numerical drills (20 min)</h2>
+<p>Numericals are the most reliable marks: the method never changes. All examples below are from the textbook and were checked by computer simulation.</p>
+
+<h3 id="n-sched" data-toc>Drill 1 · CPU-scheduling Gantt charts <span class="min">~8 min</span></h3>
+<div class="box exam"><span class="lbl">Method (memorize)</span>
+<ol>
+<li>Copy the table. State the priority convention given in the question (the textbook uses <b>low number = high priority</b>; some questions say the opposite).</li>
+<li>At each decision point, list the processes that have <b>arrived and not finished</b>; pick one by the algorithm's rule. Nobody there → draw an <b>idle</b> block.</li>
+<li>Preemptive algorithms (SRTF, preemptive priority, RR): re-decide at every arrival, and for RR when the quantum ends (the preempted process goes to the <b>tail</b> of the queue).</li>
+<li>Draw the Gantt chart with the time under <b>every</b> boundary.</li>
+<li>Table: CT (completion), <b>TAT = CT − AT</b>, <b>WT = TAT − BT</b>; then the averages.</li>
+</ol></div>
+<p><b>Textbook Exercise 5.4.</b> All arrive at 0 in order P1…P5. Bursts 2, 1, 8, 4, 5; priorities 2, 1, 4, 2, 3 (<b>larger number = higher priority</b> in this question).</p>
+<p><b>FCFS</b> (arrival order)</p><div class="gantt" role="img" aria-label="Gantt chart: P1:0-2 P2:2-3 P3:3-11 P4:11-15 P5:15-20"><div class="gbar"><div class="gcell g1" style="width:10.0000%">P<sub>1</sub></div><div class="gcell g2" style="width:5.0000%">P<sub>2</sub></div><div class="gcell g3" style="width:40.0000%">P<sub>3</sub></div><div class="gcell g4" style="width:20.0000%">P<sub>4</sub></div><div class="gcell g5" style="width:25.0000%">P<sub>5</sub></div></div><div class="gticks"><span style="left:0.0000%">0</span><span style="left:10.0000%">2</span><span style="left:15.0000%">3</span><span style="left:55.0000%">11</span><span style="left:75.0000%">15</span><span style="left:100.0000%">20</span></div></div>
+<p><b>SJF</b> (shortest burst first: 1, 2, 4, 5, 8)</p><div class="gantt" role="img" aria-label="Gantt chart: P2:0-1 P1:1-3 P4:3-7 P5:7-12 P3:12-20"><div class="gbar"><div class="gcell g2" style="width:5.0000%">P<sub>2</sub></div><div class="gcell g1" style="width:10.0000%">P<sub>1</sub></div><div class="gcell g4" style="width:20.0000%">P<sub>4</sub></div><div class="gcell g5" style="width:25.0000%">P<sub>5</sub></div><div class="gcell g3" style="width:40.0000%">P<sub>3</sub></div></div><div class="gticks"><span style="left:0.0000%">0</span><span style="left:5.0000%">1</span><span style="left:15.0000%">3</span><span style="left:35.0000%">7</span><span style="left:60.0000%">12</span><span style="left:100.0000%">20</span></div></div>
+<p><b>Nonpreemptive priority</b> (4, 3, then the two 2s in arrival order, then 1)</p><div class="gantt" role="img" aria-label="Gantt chart: P3:0-8 P5:8-13 P1:13-15 P4:15-19 P2:19-20"><div class="gbar"><div class="gcell g3" style="width:40.0000%">P<sub>3</sub></div><div class="gcell g5" style="width:25.0000%">P<sub>5</sub></div><div class="gcell g1" style="width:10.0000%">P<sub>1</sub></div><div class="gcell g4" style="width:20.0000%">P<sub>4</sub></div><div class="gcell g2" style="width:5.0000%">P<sub>2</sub></div></div><div class="gticks"><span style="left:0.0000%">0</span><span style="left:40.0000%">8</span><span style="left:65.0000%">13</span><span style="left:75.0000%">15</span><span style="left:95.0000%">19</span><span style="left:100.0000%">20</span></div></div>
+<p><b>Round-robin, quantum 2</b></p><div class="gantt" role="img" aria-label="Gantt chart: P1:0-2 P2:2-3 P3:3-5 P4:5-7 P5:7-9 P3:9-11 P4:11-13 P5:13-15 P3:15-17 P5:17-18 P3:18-20"><div class="gbar"><div class="gcell g1" style="width:10.0000%">P<sub>1</sub></div><div class="gcell g2" style="width:5.0000%">P<sub>2</sub></div><div class="gcell g3" style="width:10.0000%">P<sub>3</sub></div><div class="gcell g4" style="width:10.0000%">P<sub>4</sub></div><div class="gcell g5" style="width:10.0000%">P<sub>5</sub></div><div class="gcell g3" style="width:10.0000%">P<sub>3</sub></div><div class="gcell g4" style="width:10.0000%">P<sub>4</sub></div><div class="gcell g5" style="width:10.0000%">P<sub>5</sub></div><div class="gcell g3" style="width:10.0000%">P<sub>3</sub></div><div class="gcell g5" style="width:5.0000%">P<sub>5</sub></div><div class="gcell g3" style="width:10.0000%">P<sub>3</sub></div></div><div class="gticks"><span style="left:0.0000%">0</span><span style="left:10.0000%">2</span><span style="left:15.0000%">3</span><span style="left:25.0000%">5</span><span style="left:35.0000%">7</span><span style="left:45.0000%">9</span><span style="left:55.0000%">11</span><span style="left:65.0000%">13</span><span style="left:75.0000%">15</span><span style="left:85.0000%">17</span><span style="left:90.0000%">18</span><span style="left:100.0000%">20</span></div></div>
+<div class="tw"><table>
+<tr><th rowspan="2">Process</th><th colspan="4">Turnaround time</th><th colspan="4">Waiting time</th></tr>
+<tr><th>FCFS</th><th>SJF</th><th>Pri</th><th>RR</th><th>FCFS</th><th>SJF</th><th>Pri</th><th>RR</th></tr>
+<tr><td>P1</td><td>2</td><td>3</td><td>15</td><td>2</td><td>0</td><td>1</td><td>13</td><td>0</td></tr>
+<tr><td>P2</td><td>3</td><td>1</td><td>20</td><td>3</td><td>2</td><td>0</td><td>19</td><td>2</td></tr>
+<tr><td>P3</td><td>11</td><td>20</td><td>8</td><td>20</td><td>3</td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>P4</td><td>15</td><td>7</td><td>19</td><td>13</td><td>11</td><td>3</td><td>15</td><td>9</td></tr>
+<tr><td>P5</td><td>20</td><td>12</td><td>13</td><td>18</td><td>15</td><td>7</td><td>8</td><td>13</td></tr>
+<tr><td><b>Average</b></td><td>10.2</td><td>8.6</td><td>15.0</td><td>11.2</td><td>6.2</td><td><b>4.6</b></td><td>11.0</td><td>7.2</td></tr>
+</table></div>
+<p>SJF gives the minimum average waiting time — as theory says (SJF is optimal).</p>
+<p><b>With arrival times — SRTF (textbook §5.3 example).</b> P1 (arrives 0, burst 8), P2 (1, 4), P3 (2, 9), P4 (3, 5). At time 1, P2's 4 is less than P1's remaining 7, so P1 is preempted.</p>
+<div class="gantt" role="img" aria-label="Gantt chart: P1:0-1 P2:1-5 P4:5-10 P1:10-17 P3:17-26"><div class="gbar"><div class="gcell g1" style="width:3.8462%">P<sub>1</sub></div><div class="gcell g2" style="width:15.3846%">P<sub>2</sub></div><div class="gcell g4" style="width:19.2308%">P<sub>4</sub></div><div class="gcell g1" style="width:26.9231%">P<sub>1</sub></div><div class="gcell g3" style="width:34.6154%">P<sub>3</sub></div></div><div class="gticks"><span style="left:0.0000%">0</span><span style="left:3.8462%">1</span><span style="left:19.2308%">5</span><span style="left:38.4615%">10</span><span style="left:65.3846%">17</span><span style="left:100.0000%">26</span></div></div>
+<p>Waiting: P1 = 9, P2 = 0, P3 = 15, P4 = 2 → average <b>6.5 ms</b> (nonpreemptive SJF on the same data: 7.75 ms).</p>
+<p class="rem"><b>Remember:</b> always show idle time; a process arriving at the same instant a quantum ends usually joins the queue before the preempted process — state your assumption.</p>
+
+<h3 id="n-bank" data-toc>Drill 2 · Banker's algorithm <span class="min">~7 min</span></h3>
+<div class="box exam"><span class="lbl">Method (memorize)</span>
+<ol>
+<li><b>Need = Max − Allocation</b> for every thread.</li>
+<li><b>Safety:</b> Work = Available. Repeatedly pick an unfinished thread whose Need ≤ Work (every component); add its <b>Allocation</b> to Work; mark it finished. All finished → safe; write the order as the safe sequence.</li>
+<li><b>Request</b> from T<sub>i</sub>: check Request ≤ Need<sub>i</sub> (else error) and Request ≤ Available (else wait). <b>Pretend</b>: Available −= Request, Allocation<sub>i</sub> += Request, Need<sub>i</sub> −= Request. Run safety: safe → grant; unsafe → wait (restore).</li>
+</ol></div>
+<p><b>Textbook example (§8.6.3).</b> Resources A = 10, B = 5, C = 7 instances. Available = (3, 3, 2).</p>
+<div class="tw"><table>
+<tr><th>Thread</th><th>Allocation A B C</th><th>Max A B C</th><th>Need A B C</th></tr>
+<tr><td>T0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr>
+<tr><td>T1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr>
+<tr><td>T2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr>
+<tr><td>T3</td><td>2 1 1</td><td>2 2 2</td><td>0 1 1</td></tr>
+<tr><td>T4</td><td>0 0 2</td><td>4 3 3</td><td>4 3 1</td></tr>
+</table></div>
+<p><b>Safety:</b> Work (3,3,2) → T1 (1,2,2 ✓) → (5,3,2) → T3 (0,1,1 ✓) → (7,4,3) → T4 (4,3,1 ✓) → (7,4,5) → T2 (6,0,0 ✓) → (10,4,7) → T0 (7,4,3 ✓) → (10,5,7). <b>Safe: &lt;T1, T3, T4, T2, T0&gt;</b>.</p>
+<p><b>T1 requests (1,0,2):</b> ≤ Need (1,2,2) ✓, ≤ Available ✓. Pretend → Available (2,3,0), Need<sub>1</sub> (0,2,0). Safety finds &lt;T1, T3, T4, T0, T2&gt; → <b>grant</b>.</p>
+<p><b>Then T0 requests (0,2,0):</b> available, but after pretending Available = (2,1,0) and no thread's Need fits → <b>unsafe → deny</b>.</p>
+
+<h3 id="n-detect" data-toc>Drill 3 · Deadlock detection <span class="min">~2 min</span></h3>
+<p>Same steps as safety, but compare <b>Request</b> (not Need) with Work, and threads holding nothing start as finished. Unfinished at the end = deadlocked.</p>
+<p><b>Textbook example (§8.7.2):</b> Allocation T0 (0,1,0), T1 (2,0,0), T2 (3,0,3), T3 (2,1,1), T4 (0,0,2); Request T0 (0,0,0), T1 (2,0,2), T2 (0,0,0), T3 (1,0,0), T4 (0,0,2); Available (0,0,0). Order &lt;T0, T2, T3, T1, T4&gt; finishes everyone → <b>no deadlock</b>. If T2 then requests one more C, only T0 can finish → <b>T1, T2, T3, T4 are deadlocked</b>.</p>
+
+<h3 id="n-other" data-toc>Drill 4 · Three quick formulas <span class="min">~3 min</span></h3>
+<ul>
+<li><b>Amdahl's law:</b> speedup ≤ 1 / (S + (1 − S)/N). Textbook Practice 4.2: 60% parallel → S = 0.4 → 2 cores: 1/0.7 ≈ <b>1.43</b>; 4 cores: 1/0.55 ≈ <b>1.82</b>.</li>
+<li><b>Exponential averaging:</b> τ<sub>n+1</sub> = α t<sub>n</sub> + (1 − α) τ<sub>n</sub>. Textbook: α = ½, τ<sub>0</sub> = 10, first burst 6 → τ<sub>1</sub> = 3 + 5 = <b>8</b>; next burst 4 → τ<sub>2</sub> = 2 + 4 = <b>6</b>.</li>
+<li><b>Real-time check:</b> utilization U = Σ t<sub>i</sub>/p<sub>i</sub>. Rate-monotonic is guaranteed if U ≤ N(2<sup>1/N</sup> − 1) (≈ 0.83 for 2 tasks). Textbook: P1 (p 50, t 25), P2 (p 80, t 35) → U ≈ 0.94 &gt; 0.83. RM misses P2's deadline at 80; EDF meets all deadlines:</li>
+</ul>
+<p><b>RM</b></p><div class="gantt" role="img" aria-label="Gantt chart: P1:0-25 P2:25-50 P1:50-75 P2:75-85"><div class="gbar"><div class="gcell g1" style="width:29.4118%">P<sub>1</sub></div><div class="gcell g2" style="width:29.4118%">P<sub>2</sub></div><div class="gcell g1" style="width:29.4118%">P<sub>1</sub></div><div class="gcell g2" style="width:11.7647%">P<sub>2</sub></div></div><div class="gticks"><span style="left:0.0000%">0</span><span style="left:29.4118%">25</span><span style="left:58.8235%">50</span><span style="left:88.2353%">75</span><span style="left:100.0000%">85</span></div></div>
+<p><b>EDF</b></p><div class="gantt" role="img" aria-label="Gantt chart: P1:0-25 P2:25-60 P1:60-85 P2:85-100 P1:100-125 P2:125-145 idle:145-150"><div class="gbar"><div class="gcell g1" style="width:16.6667%">P<sub>1</sub></div><div class="gcell g2" style="width:23.3333%">P<sub>2</sub></div><div class="gcell g1" style="width:16.6667%">P<sub>1</sub></div><div class="gcell g2" style="width:10.0000%">P<sub>2</sub></div><div class="gcell g1" style="width:16.6667%">P<sub>1</sub></div><div class="gcell g2" style="width:13.3333%">P<sub>2</sub></div><div class="gcell idle" style="width:3.3333%">idle</div></div><div class="gticks"><span style="left:0.0000%">0</span><span style="left:16.6667%">25</span><span style="left:40.0000%">60</span><span style="left:56.6667%">85</span><span style="left:66.6667%">100</span><span style="left:83.3333%">125</span><span style="left:96.6667%">145</span><span style="left:100.0000%">150</span></div></div>
+<p class="rem"><b>Remember:</b> in Amdahl S is the <i>serial</i> part; in the banker's algorithm a finishing thread returns its <i>Allocation</i>; the RM bound is sufficient, not necessary — above it, draw the chart.</p>
+
+<h2 class="part" id="v3-diag">Block 5 · Must-draw diagrams (10 min)</h2>
+<p>Each of these can appear as "explain with a neat diagram". Look at each for about 30 seconds, read its labels, then close the page and sketch the process state diagram and a resource-allocation graph from memory. Keep exam sketches small and label every arrow.</p>
+<figure class="fig">
+<svg viewBox="0 0 620 250" width="620" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-ex1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<ellipse class="n" cx="70" cy="50" rx="50" ry="22"/><text class="t" x="70" y="55" text-anchor="middle">new</text>
+<ellipse class="n2" cx="200" cy="130" rx="55" ry="24"/><text class="t" x="200" y="135" text-anchor="middle">ready</text>
+<ellipse class="n3" cx="420" cy="130" rx="60" ry="24"/><text class="t" x="420" y="135" text-anchor="middle">running</text>
+<ellipse class="n5" cx="310" cy="220" rx="58" ry="22"/><text class="t" x="310" y="225" text-anchor="middle">waiting</text>
+<ellipse class="n4" cx="550" cy="50" rx="58" ry="22"/><text class="t" x="550" y="55" text-anchor="middle">terminated</text>
+<line class="a" x1="100" y1="67" x2="168" y2="110" marker-end="url(#m-ex1)"/><text class="ts" x="95" y="100">admitted</text>
+<path class="a" d="M245,116 Q310,80 368,116" marker-end="url(#m-ex1)"/><text class="ts" x="310" y="84" text-anchor="middle">scheduler dispatch</text>
+<path class="a" d="M370,142 Q310,168 250,142" marker-end="url(#m-ex1)"/><text class="ts" x="310" y="172" text-anchor="middle">interrupt</text>
+<line class="a" x1="440" y1="153" x2="352" y2="204" marker-end="url(#m-ex1)"/><text class="ts" x="420" y="196">I/O or event wait</text>
+<line class="a" x1="266" y1="205" x2="208" y2="154" marker-end="url(#m-ex1)"/><text class="ts" x="96" y="186">I/O or event completion</text>
+<line class="a" x1="455" y1="111" x2="515" y2="68" marker-end="url(#m-ex1)"/><text class="ts" x="492" y="104">exit</text>
+</svg>
+<figcaption>Process state diagram — waiting goes back to ready.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 760 470" width="760" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-cs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text class="tb" x="120" y="22" text-anchor="middle">process P0</text><text class="tb" x="380" y="22" text-anchor="middle">operating system</text><text class="tb" x="640" y="22" text-anchor="middle">process P1</text>
+<rect class="n5" x="105" y="34" width="30" height="76"/><text class="ts" x="145" y="76">executing</text>
+<line class="a" x1="135" y1="110" x2="290" y2="128" marker-end="url(#m-cs)"/><text class="ts" x="175" y="132">interrupt or system call</text>
+<rect class="n" x="290" y="120" width="180" height="34"/><text class="t" x="380" y="142" text-anchor="middle">save state into PCB0</text>
+<text class="dot" x="380" y="172" text-anchor="middle">⋮</text>
+<rect class="n" x="290" y="180" width="180" height="34"/><text class="t" x="380" y="202" text-anchor="middle">reload state from PCB1</text>
+<line class="a" x1="470" y1="214" x2="625" y2="232" marker-end="url(#m-cs)"/>
+<rect class="n5" x="625" y="232" width="30" height="76"/><text class="ts" x="560" y="270">executing</text>
+<line class="a" x1="625" y1="308" x2="470" y2="326" marker-end="url(#m-cs)"/><text class="ts" x="490" y="340">interrupt or system call</text>
+<rect class="n" x="290" y="318" width="180" height="34"/><text class="t" x="380" y="340" text-anchor="middle">save state into PCB1</text>
+<text class="dot" x="380" y="370" text-anchor="middle">⋮</text>
+<rect class="n" x="290" y="378" width="180" height="34"/><text class="t" x="380" y="400" text-anchor="middle">reload state from PCB0</text>
+<line class="a" x1="290" y1="412" x2="135" y2="430" marker-end="url(#m-cs)"/>
+<rect class="n5" x="105" y="430" width="30" height="34"/><text class="ts" x="145" y="452">executing</text>
+<line class="ad" x1="120" y1="112" x2="120" y2="428"/><text class="ts" x="66" y="270" text-anchor="middle">idle</text>
+<line class="ad" x1="640" y1="34" x2="640" y2="230"/><line class="ad" x1="640" y1="310" x2="640" y2="464"/><text class="ts" x="690" y="140" text-anchor="middle">idle</text><text class="ts" x="690" y="390" text-anchor="middle">idle</text>
+</svg>
+<figcaption>Context switch — save into PCB0, reload from PCB1; the gap is pure overhead.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 760 330" width="760" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-ipc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text class="tb" x="185" y="20" text-anchor="middle">(a) Shared memory</text>
+<rect class="n" x="60" y="34" width="250" height="250"/>
+<rect class="n3" x="90" y="50" width="190" height="40"/><text class="t" x="185" y="76" text-anchor="middle">process A</text>
+<rect class="n2" x="90" y="110" width="190" height="44"/><text class="tb" x="185" y="137" text-anchor="middle">shared memory</text>
+<rect class="n3" x="90" y="174" width="190" height="40"/><text class="t" x="185" y="200" text-anchor="middle">process B</text>
+<rect class="n5" x="90" y="234" width="190" height="36"/><text class="t" x="185" y="257" text-anchor="middle">kernel</text>
+<line class="a" x1="150" y1="90" x2="150" y2="108" marker-end="url(#m-ipc)"/><text class="ts" x="158" y="103">write</text>
+<line class="a" x1="220" y1="156" x2="220" y2="172" marker-end="url(#m-ipc)"/><text class="ts" x="228" y="168">read</text>
+<text class="tb" x="575" y="20" text-anchor="middle">(b) Message passing</text>
+<rect class="n" x="450" y="34" width="250" height="250"/>
+<rect class="n3" x="480" y="50" width="190" height="40"/><text class="t" x="575" y="76" text-anchor="middle">process A</text>
+<rect class="n3" x="480" y="120" width="190" height="40"/><text class="t" x="575" y="146" text-anchor="middle">process B</text>
+<rect class="n5" x="480" y="200" width="190" height="70"/><text class="t" x="575" y="222" text-anchor="middle">kernel</text>
+<rect class="n2" x="510" y="232" width="130" height="28"/><text class="ts" x="575" y="251" text-anchor="middle">message queue</text>
+<path class="a" d="M495,90 L495,240 L508,240" marker-end="url(#m-ipc)"/><text class="ts" x="470" y="178" text-anchor="end">send</text>
+<path class="a" d="M642,246 L655,246 L655,162" marker-end="url(#m-ipc)"/><text class="ts" x="662" y="190">receive</text>
+<text class="ts" x="380" y="310" text-anchor="middle">In (a) the kernel is involved only when the shared region is set up; in (b) every message passes through the kernel.</text>
+</svg>
+<figcaption>IPC: (a) shared memory, (b) message passing.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 720 260" width="720" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-ex2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text class="tb" x="125" y="18" text-anchor="middle">client</text><text class="tb" x="590" y="18" text-anchor="middle">server</text>
+<rect class="n3" x="20" y="30" width="210" height="30"/><text class="ts" x="125" y="50" text-anchor="middle">user calls the procedure</text>
+<rect class="n3" x="20" y="80" width="210" height="30"/><text class="ts" x="125" y="100" text-anchor="middle">client stub marshals parameters</text>
+<rect class="n" x="20" y="130" width="210" height="30"/><text class="ts" x="125" y="150" text-anchor="middle">kernel sends the message</text>
+<rect class="n3" x="20" y="210" width="210" height="30"/><text class="ts" x="125" y="230" text-anchor="middle">stub returns result to user</text>
+<rect class="n5" x="485" y="60" width="210" height="30"/><text class="ts" x="590" y="80" text-anchor="middle">matchmaker returns port P</text>
+<rect class="n2" x="485" y="125" width="210" height="30"/><text class="ts" x="590" y="145" text-anchor="middle">daemon on port P receives</text>
+<rect class="n2" x="485" y="185" width="210" height="30"/><text class="ts" x="590" y="205" text-anchor="middle">server stub unmarshals, executes</text>
+<line class="a" x1="125" y1="60" x2="125" y2="78" marker-end="url(#m-ex2)"/><line class="a" x1="125" y1="110" x2="125" y2="128" marker-end="url(#m-ex2)"/>
+<line class="ad" x1="230" y1="136" x2="483" y2="80" marker-end="url(#m-ex2)"/><text class="ts" x="330" y="96" text-anchor="middle">1. ask matchmaker for port</text>
+<line class="ad" x1="485" y1="86" x2="232" y2="142" marker-end="url(#m-ex2)"/>
+<line class="a" x1="230" y1="152" x2="483" y2="140" marker-end="url(#m-ex2)"/><text class="ts" x="380" y="164" text-anchor="middle">2. RPC message to port P</text>
+<line class="a" x1="590" y1="155" x2="590" y2="183" marker-end="url(#m-ex2)"/>
+<line class="a" x1="485" y1="205" x2="232" y2="224" marker-end="url(#m-ex2)"/><text class="ts" x="370" y="232" text-anchor="middle">3. reply with result</text>
+</svg>
+<figcaption>RPC with a matchmaker.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 810 250" width="810" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text class="tb" x="95" y="18" text-anchor="middle">many-to-one</text>
+<circle class="n3" cx="40" cy="50" r="13"/><circle class="n3" cx="80" cy="50" r="13"/><circle class="n3" cx="120" cy="50" r="13"/><circle class="n3" cx="160" cy="50" r="13"/>
+<line class="a" x1="40" y1="63" x2="98" y2="160"/><line class="a" x1="80" y1="63" x2="99" y2="160"/><line class="a" x1="120" y1="63" x2="101" y2="160"/><line class="a" x1="160" y1="63" x2="102" y2="160"/>
+<circle class="n5" cx="100" cy="175" r="15"/><text class="ts" x="100" y="208" text-anchor="middle">1 kernel thread</text>
+<text class="tb" x="300" y="18" text-anchor="middle">one-to-one</text>
+<circle class="n3" cx="240" cy="50" r="13"/><circle class="n3" cx="280" cy="50" r="13"/><circle class="n3" cx="320" cy="50" r="13"/><circle class="n3" cx="360" cy="50" r="13"/>
+<line class="a" x1="240" y1="63" x2="240" y2="160"/><line class="a" x1="280" y1="63" x2="280" y2="160"/><line class="a" x1="320" y1="63" x2="320" y2="160"/><line class="a" x1="360" y1="63" x2="360" y2="160"/>
+<circle class="n5" cx="240" cy="175" r="15"/><circle class="n5" cx="280" cy="175" r="15"/><circle class="n5" cx="320" cy="175" r="15"/><circle class="n5" cx="360" cy="175" r="15"/>
+<text class="tb" x="500" y="18" text-anchor="middle">many-to-many</text>
+<circle class="n3" cx="440" cy="50" r="13"/><circle class="n3" cx="480" cy="50" r="13"/><circle class="n3" cx="520" cy="50" r="13"/><circle class="n3" cx="560" cy="50" r="13"/>
+<circle class="n5" cx="460" cy="175" r="15"/><circle class="n5" cx="500" cy="175" r="15"/><circle class="n5" cx="540" cy="175" r="15"/>
+<line class="a" x1="440" y1="63" x2="460" y2="160"/><line class="a" x1="440" y1="63" x2="500" y2="160"/><line class="a" x1="480" y1="63" x2="460" y2="160"/><line class="a" x1="480" y1="63" x2="540" y2="160"/>
+<line class="a" x1="520" y1="63" x2="500" y2="160"/><line class="a" x1="560" y1="63" x2="540" y2="160"/><line class="a" x1="560" y1="63" x2="500" y2="160"/>
+<text class="tb" x="690" y="18" text-anchor="middle">two-level</text>
+<circle class="n3" cx="630" cy="50" r="13"/><circle class="n3" cx="665" cy="50" r="13"/><circle class="n3" cx="700" cy="50" r="13"/><circle class="n3" cx="745" cy="50" r="13"/>
+<circle class="n5" cx="645" cy="175" r="15"/><circle class="n5" cx="690" cy="175" r="15"/><circle class="n5" cx="745" cy="175" r="15"/>
+<line class="a" x1="630" y1="63" x2="645" y2="160"/><line class="a" x1="630" y1="63" x2="690" y2="160"/><line class="a" x1="665" y1="63" x2="645" y2="160"/><line class="a" x1="700" y1="63" x2="690" y2="160"/>
+<line class="a" x1="745" y1="63" x2="745" y2="160" style="stroke-width:3"/><text class="ts" x="752" y="115">bound</text>
+<text class="ts" x="390" y="240" text-anchor="middle">top row: user threads (user space) · bottom row: kernel threads (kernel space)</text>
+</svg>
+<figcaption>Multithreading models.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 430 260" width="430" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-csp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text class="t" x="20" y="22">while (true) {</text>
+<rect class="n3" x="60" y="34" width="220" height="36"/><text class="t" x="170" y="57" text-anchor="middle">entry section</text>
+<rect class="n4" x="60" y="82" width="220" height="36"/><text class="t" x="170" y="105" text-anchor="middle">critical section</text>
+<rect class="n3" x="60" y="130" width="220" height="36"/><text class="t" x="170" y="153" text-anchor="middle">exit section</text>
+<rect class="n" x="60" y="178" width="220" height="36"/><text class="t" x="170" y="201" text-anchor="middle">remainder section</text>
+<text class="t" x="20" y="240">}</text>
+<path class="a" d="M280,196 H330 V52 H286" marker-end="url(#m-csp)"/>
+<text class="ts" x="338" y="56">ask permission</text><text class="ts" x="290" y="104">shared data used</text><text class="ts" x="290" y="152">give up permission</text>
+</svg>
+<figcaption>Critical-section structure: entry, critical, exit, remainder.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 600 330" width="600" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-mon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text class="tb" x="20" y="30">entry queue</text>
+<rect class="n3" x="20" y="40" width="26" height="26"/><rect class="n3" x="50" y="40" width="26" height="26"/><rect class="n3" x="80" y="40" width="26" height="26"/>
+<line class="a" x1="110" y1="53" x2="168" y2="80" marker-end="url(#m-mon)"/>
+<rect class="n" x="170" y="60" width="300" height="250" rx="16"/>
+<rect class="n5" x="200" y="80" width="240" height="44"/><text class="t" x="320" y="107" text-anchor="middle">shared data</text>
+<text class="tb" x="200" y="150">condition variables</text>
+<text class="t" x="200" y="176">x</text><text class="t" x="200" y="206">y</text>
+<rect class="n2" x="480" y="160" width="24" height="24"/><rect class="n2" x="508" y="160" width="24" height="24"/>
+<line class="ad" x1="220" y1="172" x2="476" y2="172"/>
+<rect class="n2" x="480" y="192" width="24" height="24"/>
+<line class="ad" x1="220" y1="204" x2="476" y2="204"/>
+<text class="ts" x="490" y="236">queues for x, y</text>
+<rect class="n" x="200" y="226" width="240" height="34"/><text class="t" x="320" y="248" text-anchor="middle">operations (functions)</text>
+<rect class="n" x="200" y="266" width="240" height="34"/><text class="t" x="320" y="288" text-anchor="middle">initialization code</text>
+</svg>
+<figcaption>Monitor with condition variables.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 560 330" width="560" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-rag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+<marker id="m-ragr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#a1281e"/></marker></defs>
+<rect class="n5" x="110" y="30" width="80" height="44"/><circle class="dot" cx="150" cy="52" r="5"/><text class="tb" x="100" y="26" text-anchor="end">R1</text>
+<rect class="n5" x="370" y="30" width="80" height="44"/><circle class="dot" cx="410" cy="52" r="5"/><text class="tb" x="462" y="26">R3</text>
+<circle class="n3" cx="80" cy="170" r="24"/><text class="t" x="80" y="175" text-anchor="middle">T1</text>
+<circle class="n3" cx="280" cy="170" r="24"/><text class="t" x="280" y="175" text-anchor="middle">T2</text>
+<circle class="n3" cx="480" cy="170" r="24"/><text class="t" x="480" y="175" text-anchor="middle">T3</text>
+<rect class="n5" x="110" y="270" width="80" height="44"/><circle class="dot" cx="135" cy="292" r="5"/><circle class="dot" cx="165" cy="292" r="5"/><text class="tb" x="100" y="326" text-anchor="end">R2</text>
+<rect class="n5" x="370" y="270" width="80" height="44"/><circle class="dot" cx="390" cy="292" r="5"/><circle class="dot" cx="410" cy="292" r="5"/><circle class="dot" cx="430" cy="292" r="5"/><text class="tb" x="462" y="326">R4</text>
+<line class="a" x1="90" y1="148" x2="128" y2="77" marker-end="url(#m-rag)"/>
+<line class="a" x1="150" y1="52" x2="262" y2="154" marker-end="url(#m-rag)"/>
+<line class="a" x1="298" y1="154" x2="388" y2="77" marker-end="url(#m-rag)"/>
+<line class="a" x1="410" y1="52" x2="468" y2="149" marker-end="url(#m-rag)"/>
+<line class="a" x1="135" y1="292" x2="90" y2="192" marker-end="url(#m-rag)"/>
+<line class="a" x1="165" y1="292" x2="263" y2="188" marker-end="url(#m-rag)"/>
+<path class="ar" d="M462,186 Q340,320 194,300" marker-end="url(#m-ragr)" style="stroke-dasharray:6 4"/>
+<text class="ts" x="225" y="258" style="fill:#a1281e">T3 → R2 (added)</text>
+</svg>
+<figcaption>Resource-allocation graph; the red request edge closes a cycle → deadlock.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 640 230" width="640" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m-wfg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<text class="tb" x="150" y="18" text-anchor="middle">(a) resource-allocation graph</text>
+<circle class="n3" cx="50" cy="60" r="20"/><text class="t" x="50" y="65" text-anchor="middle">T1</text>
+<rect class="n5" x="120" y="42" width="44" height="36"/><circle class="dot" cx="142" cy="60" r="4"/><text class="ts" x="142" y="36" text-anchor="middle">Ra</text>
+<circle class="n3" cx="240" cy="60" r="20"/><text class="t" x="240" y="65" text-anchor="middle">T2</text>
+<rect class="n5" x="218" y="132" width="44" height="36"/><circle class="dot" cx="240" cy="150" r="4"/><text class="ts" x="276" y="155">Rb</text>
+<circle class="n3" cx="142" cy="200" r="20"/><text class="t" x="142" y="205" text-anchor="middle">T3</text>
+<rect class="n5" x="28" y="132" width="44" height="36"/><circle class="dot" cx="50" cy="150" r="4"/><text class="ts" x="14" y="155" text-anchor="end">Rc</text>
+<line class="a" x1="70" y1="60" x2="118" y2="60" marker-end="url(#m-wfg)"/>
+<line class="a" x1="142" y1="60" x2="218" y2="60" marker-end="url(#m-wfg)"/>
+<line class="a" x1="240" y1="80" x2="240" y2="130" marker-end="url(#m-wfg)"/>
+<line class="a" x1="240" y1="150" x2="160" y2="191" marker-end="url(#m-wfg)"/>
+<line class="a" x1="124" y1="191" x2="72" y2="162" marker-end="url(#m-wfg)"/>
+<line class="a" x1="50" y1="150" x2="50" y2="82" marker-end="url(#m-wfg)"/>
+<text class="tb" x="480" y="18" text-anchor="middle">(b) corresponding wait-for graph</text>
+<circle class="n3" cx="400" cy="70" r="20"/><text class="t" x="400" y="75" text-anchor="middle">T1</text>
+<circle class="n3" cx="560" cy="70" r="20"/><text class="t" x="560" y="75" text-anchor="middle">T2</text>
+<circle class="n3" cx="480" cy="190" r="20"/><text class="t" x="480" y="195" text-anchor="middle">T3</text>
+<line class="a" x1="420" y1="70" x2="538" y2="70" marker-end="url(#m-wfg)"/>
+<line class="a" x1="549" y1="87" x2="492" y2="172" marker-end="url(#m-wfg)"/>
+<line class="a" x1="468" y1="172" x2="412" y2="88" marker-end="url(#m-wfg)"/>
+<text class="ts" x="480" y="225" text-anchor="middle">cycle T1 → T2 → T3 → T1 ⇒ deadlock</text>
+</svg>
+<figcaption>Wait-for graph: remove resource nodes; a cycle means deadlock.</figcaption>
+</figure>
+
+<h2 class="part" id="v3-final">Block 6 · Last 5 minutes</h2>
+
+<h3 id="f-values" data-toc>Formulas and values to write from memory</h3>
+<div class="tw"><table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Turnaround / waiting / response time</td><td>TAT = CT − AT · WT = TAT − BT · RT = first run − AT</td></tr>
+<tr><td>Exponential averaging</td><td>τ<sub>n+1</sub> = α t<sub>n</sub> + (1 − α) τ<sub>n</sub></td></tr>
+<tr><td>Amdahl's law</td><td>speedup ≤ 1 / (S + (1 − S)/N); limit 1/S</td></tr>
+<tr><td>Rate-monotonic bound</td><td>N(2<sup>1/N</sup> − 1): ≈ 83% for 2 tasks, → 69%; EDF up to 100%</td></tr>
+<tr><td>Bounded buffer</td><td>mutex = 1, empty = n, full = 0</td></tr>
+<tr><td>First readers–writers</td><td>rw_mutex = 1, mutex = 1, read_count = 0 (writers may starve)</td></tr>
+<tr><td>Dining philosophers</td><td>chopstick[5], each = 1 (can deadlock)</td></tr>
+<tr><td>Ordering semaphore (S1 before S2)</td><td>synch = 0</td></tr>
+<tr><td>Spinlock worth it if held for less than</td><td>two context switches</td></tr>
+<tr><td>Round-robin quantum</td><td>10–100 ms; 80% of CPU bursts shorter than the quantum</td></tr>
+<tr><td>Textbook MLFQ</td><td>8 ms → 16 ms → FCFS</td></tr>
+<tr><td>Banker's</td><td>Need = Max − Allocation; safety and detection cost m × n²</td></tr>
+<tr><td>Detection run</td><td>e.g. once per hour, or when CPU utilization drops below 40%</td></tr>
+</table></div>
+
+<h3 id="f-mistakes" data-toc>12 mistakes that cost marks</h3>
+<ol>
+<li>Arrow from <b>waiting → running</b> in the state diagram (it must go waiting → <b>ready</b>).</li>
+<li>Calling a <b>zombie</b> an orphan (zombie = finished, not waited for; orphan = parent gone).</li>
+<li>Saying threads share their <b>stack</b> (each thread has its own stack and registers).</li>
+<li>Using the parallel fraction as <b>S</b> in Amdahl's law (S is the serial fraction).</li>
+<li>Mixing up <b>progress</b> and <b>bounded waiting</b>.</li>
+<li>Saying the simple test_and_set lock gives bounded waiting (it does not).</li>
+<li>Writing wait(mutex) <b>before</b> wait(empty) in the producer (can deadlock).</li>
+<li>Saying readers starve in the <b>first</b> readers–writers problem (writers do).</li>
+<li>Gantt chart without <b>idle</b> time or without times under every boundary.</li>
+<li>"Deadlock if <b>any</b> condition holds" — all <b>four</b> must hold together.</li>
+<li>"A cycle always means deadlock" — only when every resource in it has <b>one instance</b>.</li>
+<li>In the banker's algorithm, adding <b>Need</b> instead of <b>Allocation</b> to Work, or skipping the two request checks.</li>
+</ol>
+
+<h3 id="f-likely" data-toc>Most likely questions — and where the answer is</h3>
+<div class="tw"><table>
+<tr><th>Question</th><th>Go to</th></tr>
+<tr><td>Explain the process state diagram and the PCB</td><td><a href="#s3-1">3.1</a></td></tr>
+<tr><td>Compare long-, short- and medium-term schedulers; explain context switching</td><td><a href="#s3-2">3.2</a></td></tr>
+<tr><td>Shared memory vs message passing; pipes</td><td><a href="#s3-4">3.4</a></td></tr>
+<tr><td>Explain RPC</td><td><a href="#s3-5">3.5</a></td></tr>
+<tr><td>Multithreading models with diagrams; threading issues</td><td><a href="#s3-7">3.7</a>, <a href="#s3-10">3.10</a></td></tr>
+<tr><td>Critical-section problem and its requirements; Peterson's solution</td><td><a href="#s3-11">3.11</a>, <a href="#s3-12">3.12</a></td></tr>
+<tr><td>Semaphores; bounded buffer / readers–writers / dining philosophers</td><td><a href="#s3-15">3.15</a>, <a href="#s3-16">3.16</a></td></tr>
+<tr><td>Monitors; priority inversion</td><td><a href="#s3-17">3.17</a></td></tr>
+<tr><td>Gantt-chart numerical (FCFS, SJF, SRTF, RR, priority)</td><td><a href="#n-sched">Drill 1</a>, <a href="#s4-3">4.3</a></td></tr>
+<tr><td>MLQ vs MLFQ; multiprocessor scheduling issues</td><td><a href="#s4-3">4.3</a>, <a href="#s4-5">4.5</a></td></tr>
+<tr><td>Rate-monotonic vs EDF</td><td><a href="#s4-6">4.6</a>, <a href="#n-other">Drill 4</a></td></tr>
+<tr><td>Deadlock conditions with a resource-allocation graph</td><td><a href="#s4-8">4.8</a></td></tr>
+<tr><td>Deadlock prevention</td><td><a href="#s4-10">4.10</a></td></tr>
+<tr><td>Banker's algorithm numerical</td><td><a href="#n-bank">Drill 2</a>, <a href="#s4-11">4.11</a></td></tr>
+<tr><td>Deadlock detection and recovery</td><td><a href="#s4-12">4.12</a>, <a href="#s4-13">4.13</a>, <a href="#n-detect">Drill 3</a></td></tr>
+</table></div>
+<p class="sm">"Most likely" is a judgement from the syllabus and the textbook's end-of-chapter questions, not from past papers (none were available). Any syllabus topic can be asked.</p>
+
+</main>
+</div>
+<a id="top" href="#cover">↑ Top</a>
+<script>
+(function(){
+  var main=document.getElementById('main'), q=document.getElementById('q'), hitsEl=document.getElementById('hits');
+  var marks=[], cur=-1, timer=null, lastTerm='';
+  function clearMarks(){
+    var ms=main.querySelectorAll('mark.hit');
+    for(var i=0;i<ms.length;i++){var m=ms[i],p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+    marks=[];cur=-1;hitsEl.textContent='';
+  }
+  function search(term){
+    clearMarks();
+    term=term.trim(); lastTerm=term; if(term.length<2) return;
+    var low=term.toLowerCase(), walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var pn=n.parentNode, p=pn.nodeName; if(p==='SCRIPT'||p==='STYLE'||p==='MARK') return NodeFilter.FILTER_REJECT;
+      if(pn.namespaceURI==='http://www.w3.org/2000/svg') return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.toLowerCase().indexOf(low)>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    var nodes=[],n; while((n=walker.nextNode())) nodes.push(n);
+    for(var i=0;i<nodes.length && marks.length<3000;i++){
+      var node=nodes[i], text=node.nodeValue, lt=text.toLowerCase(), idx=0, frag=document.createDocumentFragment(), pos;
+      while((pos=lt.indexOf(low,idx))>=0){
+        frag.appendChild(document.createTextNode(text.slice(idx,pos)));
+        var mk=document.createElement('mark'); mk.className='hit'; mk.textContent=text.slice(pos,pos+term.length);
+        frag.appendChild(mk); marks.push(mk); idx=pos+term.length;
+      }
+      frag.appendChild(document.createTextNode(text.slice(idx)));
+      node.parentNode.replaceChild(frag,node);
+    }
+    if(marks.length){ go(0); } else { hitsEl.textContent='0 found'; }
+  }
+  function go(i){
+    if(!marks.length) return;
+    if(cur>=0 && marks[cur]) marks[cur].classList.remove('cur');
+    cur=(i+marks.length)%marks.length;
+    var m=marks[cur], d=m.parentNode;
+    while(d && d!==main){ if(d.nodeName==='DETAILS') d.open=true; d=d.parentNode; }
+    m.classList.add('cur'); m.scrollIntoView({block:'center'});
+    hitsEl.textContent=(cur+1)+' / '+marks.length;
+  }
+  q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){search(q.value);},250);});
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); clearTimeout(timer); if(marks.length && q.value.trim()===lastTerm) go(cur+(e.shiftKey?-1:1)); else search(q.value);}});
+  document.getElementById('next').onclick=function(){go(cur+1);};
+  document.getElementById('prev').onclick=function(){go(cur-1);};
+  var ex=document.getElementById('expand'), open=false;
+  ex.onclick=function(){open=!open; var ds=main.querySelectorAll('details'); for(var i=0;i<ds.length;i++) ds[i].open=open;
+    ex.textContent=open?'Close all answers':'Open all answers';};
+  var nav=document.getElementById('nav');
+  document.getElementById('navbtn').onclick=function(){nav.classList.toggle('open');};
+  nav.addEventListener('click',function(e){ if(e.target.nodeName==='A' && window.innerWidth<=980) nav.classList.remove('open'); });
+  window.addEventListener('beforeprint',function(){var ds=main.querySelectorAll('details');for(var i=0;i<ds.length;i++)ds[i].open=true;});
+  // highlight current section in TOC
+  var links=nav.querySelectorAll('a'), map={};
+  for(var i=0;i<links.length;i++){map[links[i].getAttribute('href').slice(1)]=links[i];}
+  var heads=main.querySelectorAll('h2[id],h3[id]'), last=null;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=map[e.target.id];
+      if(a){if(last)last.classList.remove('on');a.classList.add('on');last=a;}}});},{rootMargin:'-60px 0px -70% 0px'});
+    for(var j=0;j<heads.length;j++) io.observe(heads[j]);
+  }
+})();
+</script>
+</body>
+</html>

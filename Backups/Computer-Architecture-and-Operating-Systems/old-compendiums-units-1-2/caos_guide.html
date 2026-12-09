@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21CSC221J — Computer Architecture and Operating System</title>
+<style>
+:root{--bg:#fcfbf8;--panel:#fff;--ink:#1a1b1e;--dim:#5d626b;--line:#e5e2da;
+ --accent:#8f3312;--accent2:#0e5a46;--code:#f3f1ea;--hi:#fff5d8;--sh:0 1px 2px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141519;--panel:#1b1d22;--ink:#e8e6e1;--dim:#9ba1aa;--line:#2c2f36;
+ --accent:#f0a06a;--accent2:#5fd6b4;--code:#222530;--hi:#33301f;--sh:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#141519;--panel:#1b1d22;--ink:#e8e6e1;--dim:#9ba1aa;--line:#2c2f36;
+ --accent:#f0a06a;--accent2:#5fd6b4;--code:#222530;--hi:#33301f;--sh:0 1px 2px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:940px;margin:0 auto;padding:26px 18px 80px}
+header.mast{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;box-shadow:var(--sh);margin-bottom:20px}
+.mast .kick{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{margin:.32em 0 .18em;font-size:clamp(22px,3.6vw,31px);line-height:1.2;letter-spacing:-.02em;border:none;padding:0}
+.mast .sub{color:var(--ink);font-size:15px;margin:0 0 10px;font-weight:500}
+.mast .byline{color:var(--dim);font-size:13px;margin:0}
+h1{font-size:24px;margin:40px 0 6px;padding-top:16px;border-top:2px solid var(--accent);letter-spacing:-.015em}
+h1.part{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:11px 16px;margin:44px 0 10px;font-size:20px;letter-spacing:.01em}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1.part{color:#141519}}
+:root[data-theme="dark"] h1.part{color:#141519}
+h2{font-size:19.5px;margin:30px 0 4px;letter-spacing:-.01em;color:var(--ink)}
+h3{font-size:16.5px;margin:22px 0 3px;color:var(--accent2)}
+h4{font-size:15px;margin:16px 0 3px}
+p{margin:.5em 0}
+ul,ol{margin:.45em 0 .7em;padding-left:1.4em}
+li{margin:.24em 0}
+li>ul,li>ol{margin:.2em 0}
+strong{font-weight:650}
+em{font-style:italic;color:var(--dim)}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:650;font-size:13px;letter-spacing:.02em}
+tr:last-child td{border-bottom:none}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13.5px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:13px 15px;overflow-x:auto;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;margin:12px 0}
+pre code{background:none;border:none;padding:0;font-size:inherit}
+blockquote{border-left:3px solid var(--accent2);margin:12px 0;padding:6px 14px;color:var(--dim);background:var(--panel);border-radius:0 8px 8px 0}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--sh);margin:20px 0 8px}
+nav.toc>h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.11em;color:var(--dim)}
+nav.toc ul{list-style:none;padding-left:0;margin:0;font-size:14.5px}
+nav.toc ul ul{padding-left:1.1em;font-size:13.8px;border-left:1px solid var(--line);margin-left:.3em}
+nav.toc li{margin:.16em 0}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+nav.toc a:hover{border-bottom-color:var(--accent)}
+nav.toc>ul>li>a{font-weight:650}
+.pgbreak{height:1px;background:var(--line);margin:34px 0;position:relative}
+.note{background:var(--hi);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+.note b{color:var(--accent)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--panel);border:1px solid var(--line);
+ border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;color:var(--ink);box-shadow:var(--sh)}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+@media print{
+ body{background:#fff}
+ .top{display:none}
+ .tw,nav.toc,header.mast,.note{box-shadow:none}
+ h1.part{background:none;color:#000;border-top:3px solid #000;border-radius:0;padding:8px 0}
+ .pgbreak{page-break-after:always;height:0;background:none;margin:0}
+ h1,h2,h3{page-break-after:avoid} table,pre{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<header class="mast">
+  <div class="kick">Exam-Prep Guide</div>
+  <h1>21CSC221J — Computer Architecture and Operating System</h1>
+  <p class="sub">Complete Exam-Prep Guide: Unit 1 (Computer Architecture) &amp; Unit 2 (Introduction to Operating Systems)</p>
+  <p class="byline">Prepared for Roh — SRM Institute of Science and Technology, B.Tech CS &middot; Academic Year 2026–2027 (Odd Semester)</p>
+</header>
+
+<nav class="toc">
+<h3>Contents</h3>
+<div class="toc">
+<ul>
+<li><a href="#how-to-use-this-guide">How to Use This Guide</a><ul>
+<li><a href="#course-outcomes-this-guide-covers">Course Outcomes This Guide Covers</a></li>
+</ul>
+</li>
+<li><a href="#part-a-unit-1-computer-architecture">PART A — UNIT 1: COMPUTER ARCHITECTURE</a><ul>
+<li><a href="#1-machine-instructions-the-building-blocks">1. Machine Instructions — The Building Blocks</a><ul>
+<li><a href="#11-elements-of-a-machine-instruction">1.1 Elements of a Machine Instruction</a></li>
+<li><a href="#12-opcodes">1.2 Opcodes</a></li>
+<li><a href="#13-instruction-types">1.3 Instruction Types</a></li>
+<li><a href="#14-instruction-set-is-design-issues">1.4 Instruction Set (IS) Design Issues</a></li>
+</ul>
+</li>
+<li><a href="#2-addressing-modes">2. Addressing Modes</a></li>
+<li><a href="#3-cisc-vs-risc">3. CISC vs RISC</a><ul>
+<li><a href="#31-cisc-complex-instruction-set-computer">3.1 CISC — Complex Instruction Set Computer</a></li>
+<li><a href="#32-risc-reduced-instruction-set-computer">3.2 RISC — Reduced Instruction Set Computer</a></li>
+<li><a href="#33-side-by-side-comparison">3.3 Side-by-Side Comparison</a></li>
+<li><a href="#34-a-glimpse-of-a-risc-instruction-set-for-recognition-not-memorization">3.4 A Glimpse of a RISC Instruction Set (for recognition, not memorization)</a></li>
+</ul>
+</li>
+<li><a href="#4-parallel-computing-architecture">4. Parallel Computing Architecture</a><ul>
+<li><a href="#41-flynns-taxonomy-processor-organizations">4.1 Flynn's Taxonomy (Processor Organizations)</a></li>
+<li><a href="#42-levels-of-parallelism-architecture-level">4.2 Levels of Parallelism (Architecture-Level)</a></li>
+</ul>
+</li>
+<li><a href="#5-distributed-computing-architecture">5. Distributed Computing Architecture</a><ul>
+<li><a href="#51-why-distributed-computing">5.1 Why Distributed Computing?</a></li>
+<li><a href="#52-how-it-works">5.2 How It Works</a></li>
+<li><a href="#53-types-of-distributed-architectures">5.3 Types of Distributed Architectures</a></li>
+</ul>
+</li>
+<li><a href="#6-inputoutput-io-interface">6. Input/Output (I/O) Interface</a><ul>
+<li><a href="#61-why-io-modules-exist">6.1 Why I/O Modules Exist</a></li>
+<li><a href="#62-functions-of-an-io-module">6.2 Functions of an I/O Module</a></li>
+<li><a href="#63-structure-of-an-io-module">6.3 Structure of an I/O Module</a></li>
+<li><a href="#64-io-techniques-high-yield">6.4 I/O Techniques (High-Yield!)</a></li>
+</ul>
+</li>
+<li><a href="#7-embedded-systems">7. Embedded Systems</a><ul>
+<li><a href="#71-what-is-an-embedded-system">7.1 What Is an Embedded System?</a></li>
+<li><a href="#72-elements-of-an-embedded-system">7.2 Elements of an Embedded System</a></li>
+<li><a href="#73-embedded-operating-systems">7.3 Embedded Operating Systems</a></li>
+<li><a href="#74-types-of-processors">7.4 Types of Processors</a></li>
+<li><a href="#75-deeply-embedded-systems">7.5 Deeply Embedded Systems</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#part-b-unit-2-introduction-to-operating-systems">PART B — UNIT 2: INTRODUCTION TO OPERATING SYSTEMS</a><ul>
+<li><a href="#1-what-is-an-operating-system">1. What Is an Operating System?</a></li>
+<li><a href="#2-system-boot-the-very-first-steps">2. System Boot — The Very First Steps</a></li>
+<li><a href="#3-operating-system-services">3. Operating-System Services</a></li>
+<li><a href="#4-operating-system-operations">4. Operating-System Operations</a><ul>
+<li><a href="#41-dual-mode-operation-user-mode-vs-kernel-mode">4.1 Dual Mode Operation — User Mode vs Kernel Mode</a></li>
+</ul>
+</li>
+<li><a href="#5-process-management">5. Process Management</a></li>
+<li><a href="#6-memory-management">6. Memory Management</a></li>
+<li><a href="#7-storage-management">7. Storage Management</a></li>
+<li><a href="#8-protection-and-security">8. Protection and Security</a></li>
+<li><a href="#9-kernel-data-structures">9. Kernel Data Structures</a></li>
+<li><a href="#10-computing-environments">10. Computing Environments</a></li>
+<li><a href="#11-open-source-operating-systems">11. Open-Source Operating Systems</a></li>
+<li><a href="#12-user-and-operating-system-interface">12. User and Operating-System Interface</a><ul>
+<li><a href="#121-command-interpreters-cli">12.1 Command Interpreters (CLI)</a></li>
+<li><a href="#122-graphical-user-interface-gui">12.2 Graphical User Interface (GUI)</a></li>
+<li><a href="#123-touch-screen-interface">12.3 Touch-Screen Interface</a></li>
+</ul>
+</li>
+<li><a href="#13-system-calls">13. System Calls</a><ul>
+<li><a href="#131-application-programming-interfaces-apis">13.1 Application Programming Interfaces (APIs)</a></li>
+<li><a href="#132-a-typical-system-call-sequence-example">13.2 A Typical System-Call Sequence — Example</a></li>
+<li><a href="#133-system-call-parameter-passing">13.3 System-Call Parameter Passing</a></li>
+<li><a href="#134-types-of-system-calls">13.4 Types of System Calls</a></li>
+<li><a href="#135-windows-vs-unix-system-call-naming">13.5 Windows vs UNIX — System Call Naming</a></li>
+</ul>
+</li>
+<li><a href="#14-system-programs">14. System Programs</a></li>
+<li><a href="#15-operating-system-design-and-implementation">15. Operating-System Design and Implementation</a></li>
+<li><a href="#16-operating-system-structure">16. Operating-System Structure</a><ul>
+<li><a href="#161-real-world-hybrid-examples">16.1 Real-World Hybrid Examples</a></li>
+</ul>
+</li>
+<li><a href="#17-operating-system-debugging">17. Operating-System Debugging</a></li>
+<li><a href="#18-operating-system-generation">18. Operating-System Generation</a><ul>
+<li><a href="#181-concretely-building-a-linux-system">18.1 Concretely — Building a Linux System</a></li>
+</ul>
+</li>
+<li><a href="#19-system-boot-detailed">19. System Boot (Detailed)</a><ul>
+<li><a href="#191-bios-vs-uefi">19.1 BIOS vs UEFI</a></li>
+<li><a href="#192-grub">19.2 GRUB</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#part-c-quick-revision-cheat-sheet">PART C — QUICK-REVISION CHEAT SHEET</a></li>
+<li><a href="#part-d-solved-sample-assessment-questions">PART D — SOLVED SAMPLE ASSESSMENT QUESTIONS</a><ul>
+<li><a href="#q1-a-computer-system-uses-a-32-bit-address-to-identify-memory-locations-calculate-the-maximum-number-of-distinct-memory-locations-that-can-be-addressed-and-explain-its-implication-for-the-systems-memory-capacity-5-marks">Q1. A computer system uses a 32-bit address to identify memory locations. Calculate the maximum number of distinct memory locations that can be addressed and explain its implication for the system's memory capacity. (5 Marks)</a></li>
+<li><a href="#q2-a-developer-needs-to-select-a-processor-architecture-for-a-system-apply-the-characteristics-of-risc-and-cisc-architectures-and-justify-your-decision-5-marks">Q2. A developer needs to select a processor architecture for a system. Apply the characteristics of RISC and CISC architectures and justify your decision. (5 Marks)</a></li>
+<li><a href="#q3-a-computer-system-is-running-several-applications-simultaneously-one-needs-to-create-a-new-process-another-needs-to-access-a-file-another-needs-to-communicate-with-another-process-running-on-the-same-system-identify-the-mechanisms-or-system-calls-required-for-each-of-these-tasks-and-explain-how-each-would-be-used-to-accomplish-the-required-tasks-5-marks">Q3. A computer system is running several applications simultaneously; one needs to create a new process, another needs to access a file, another needs to communicate with another process running on the same system. Identify the mechanisms or system calls required for each of these tasks and explain how each would be used to accomplish the required tasks. (5 Marks)</a></li>
+<li><a href="#q4-a-mobile-application-needs-to-be-developed-for-smartphones-considering-android-and-ios-compare-android-and-ios-system-features-and-recommend-one-of-them-for-development-providing-appropriate-reasons-5-marks">Q4. A mobile application needs to be developed for smartphones considering Android and iOS. Compare Android and iOS system features and recommend one of them for development, providing appropriate reasons. (5 Marks)</a></li>
+<li><a href="#q5-a-university-server-is-used-simultaneously-by-students-faculty-and-staff-with-several-applications-executing-concurrently-and-many-devices-connected">Q5. A university server is used simultaneously by students, faculty, and staff, with several applications executing concurrently and many devices connected.</a><ul>
+<li><a href="#a-identify-and-apply-suitable-operating-system-services-for-such-an-environment-4-marks">a) Identify and apply suitable operating-system services for such an environment. (4 Marks)</a></li>
+<li><a href="#b-analyze-how-process-management-memory-management-work-together-to-provide-efficient-system-operation-4-marks">b) Analyze how process management, memory management work together to provide efficient system operation. (4 Marks)</a></li>
+<li><a href="#c-analyze-two-situations-where-a-user-level-program-requires-ossystem-call-intervention-and-explain-how-the-os-and-system-calls-are-involved-marks-as-allotted">c) Analyze two situations where a user-level program requires OS/system-call intervention, and explain how the OS and system calls are involved. (Marks as allotted)</a></li>
+</ul>
+</li>
+<li><a href="#q6-a-company-is-deploying-an-open-source-operating-system-across-various-hardware-configurations-some-systems-fail-to-boot-properly-others-experience-performance-and-device-access-problems">Q6. A company is deploying an open-source operating system across various hardware configurations. Some systems fail to boot properly; others experience performance and device-access problems.</a><ul>
+<li><a href="#a-apply-your-knowledge-of-the-system-boot-process-to-explain-the-sequence-from-system-startup-to-loading-the-os-kernel-4-marks">a) Apply your knowledge of the system boot process to explain the sequence from system startup to loading the OS kernel. (4 Marks)</a></li>
+<li><a href="#b-analyze-how-os-structure-system-calls-and-kernel-data-structures-can-be-used-to-identify-and-resolve-the-reported-problems-marks-as-allotted">b) Analyze how OS structure, system calls, and kernel data structures can be used to identify and resolve the reported problems. (Marks as allotted)</a></li>
+<li><a href="#c-recommend-suitable-os-debugging-and-configuration-approaches-so-the-os-works-reliably-across-different-hardware-configurations">c) Recommend suitable OS debugging and configuration approaches so the OS works reliably across different hardware configurations.</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#part-e-solved-worksheet-21csc221j-worksheet">PART E — SOLVED WORKSHEET (21CSC221J Worksheet)</a><ul>
+<li><a href="#q1-convert-from-decimal-to-binary-octal-and-hexadecimal">Q1. Convert from Decimal to Binary, Octal, and Hexadecimal</a></li>
+<li><a href="#q2-convert-from-binary-to-octal-and-hexadecimal">Q2. Convert from Binary to Octal and Hexadecimal</a></li>
+<li><a href="#q3-base-conversions">Q3. Base Conversions</a></li>
+<li><a href="#q4-distinguish-between-the-clientserver-and-peer-to-peer-models-of-distributed-systems">Q4. Distinguish between the Client–Server and Peer-to-Peer models of distributed systems</a></li>
+<li><a href="#q5-how-are-ios-and-android-similar-how-are-they-different">Q5. How are iOS and Android similar? How are they different?</a></li>
+<li><a href="#q6-rank-the-following-storage-systems-from-slowest-to-fastest">Q6. Rank the following storage systems from slowest to fastest</a></li>
+</ul>
+</li>
+<li><a href="#part-f-recommended-resources">PART F — RECOMMENDED RESOURCES</a><ul>
+<li><a href="#your-official-course-resources-from-classroom-use-these-first">Your Official Course Resources (from Classroom — use these first)</a></li>
+<li><a href="#supplementary-reading-for-extra-clarity-on-the-highest-yield-topics">Supplementary Reading (for extra clarity on the highest-yield topics)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+</nav>
+
+<div class="pgbreak"></div>
+
+<h1 id="how-to-use-this-guide">How to Use This Guide</h1>
+<p>This guide is built directly from your course materials — the Unit 1 and Unit 2 slide decks, the CAOS worksheet, and the sample assessment questions your faculty (Vijaya K) shared on Classroom — so the coverage, depth, and terminology match exactly what your assessment will test. The professor's own note said the assessment "will follow a similar pattern and difficulty level" to the sample questions and will test <strong>application and analysis</strong>, not just recall — so every topic below is followed by a short "why it matters / how it's tested" note, and the sample and worksheet questions are fully solved at the end.</p>
+<p><strong>Suggested last-day plan (if the exam is tomorrow):</strong></p>
+<ol>
+<li>Read Part A (Unit 1) top to bottom once — 45–60 minutes. Focus on the comparison tables (RISC vs CISC, Flynn's taxonomy, I/O techniques).</li>
+<li>Read Part B (Unit 2) top to bottom once — 60–75 minutes. Focus on OS services, system calls, and OS structures.</li>
+<li>Work through Part D and Part E (solved sample questions and worksheet) — these are the exact style of questions you'll face.</li>
+<li>Use Part F (quick-revision cheat sheet) for a final 10-minute scan right before the exam.</li>
+</ol>
+<h2 id="course-outcomes-this-guide-covers">Course Outcomes This Guide Covers</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CO-1</td>
+<td>Understand the basic architecture of operating systems</td>
+</tr>
+<tr>
+<td>CO-2</td>
+<td>Use the appropriate concepts of operating systems for resource utilization</td>
+</tr>
+<tr>
+<td>CO-3</td>
+<td>Choose the relevant process and thread concepts for solving synchronization problems</td>
+</tr>
+<tr>
+<td>CO-4</td>
+<td>Exemplify different types of scheduling algorithms and deadlock mechanism</td>
+</tr>
+<tr>
+<td>CO-5</td>
+<td>Design algorithms used in management of memory, file and I/O and select the appropriate one</td>
+</tr>
+</tbody>
+</table></div>
+<p>Units 1 and 2 build the foundation for CO-1 and CO-2 in particular: Unit 1 gives you the hardware/architecture vocabulary (RISC/CISC, parallelism, I/O, embedded systems) and Unit 2 gives you the OS concepts (services, system calls, structure) that the rest of the course (process management, memory management, scheduling) will build on.</p>
+<div class="pgbreak"></div>
+
+<h1 id="part-a-unit-1-computer-architecture" class="part">PART A — UNIT 1: COMPUTER ARCHITECTURE</h1>
+<p><strong>Topics:</strong> CISC, RISC, Parallel Computer Architecture, Distributed Computer Architecture, I/O Interface, Embedded Systems.</p>
+<h2 id="1-machine-instructions-the-building-blocks">1. Machine Instructions — The Building Blocks</h2>
+<p>Every task a computer performs eventually breaks down into <strong>machine instructions</strong> — the most basic commands a CPU can execute. Understanding their anatomy is the foundation for understanding RISC vs CISC later.</p>
+<h3 id="11-elements-of-a-machine-instruction">1.1 Elements of a Machine Instruction</h3>
+<p>A machine instruction typically has four logical elements:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operation Code (Opcode)</strong></td>
+<td>Specifies <em>what</em> operation to perform (add, subtract, load, etc.)</td>
+</tr>
+<tr>
+<td><strong>Source Operand Reference</strong></td>
+<td>One or two operands that are <em>inputs</em> to the operation</td>
+</tr>
+<tr>
+<td><strong>Result Operand Reference</strong></td>
+<td>Where the <em>result</em> of the operation is stored</td>
+</tr>
+<tr>
+<td><strong>Next Instruction Reference</strong></td>
+<td>Tells the CPU which instruction to fetch next (usually implicit — handled by the Program Counter)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A classic 16-bit instruction format looks like this:</p>
+<pre><code>| 4 bits  |     6 bits       |     6 bits       |
+| Opcode  | Operand reference| Operand reference|
+|&lt;-------------------- 16 bits -------------------&gt;|
+</code></pre>
+<p><strong>Why it matters:</strong> Questions may ask you to compute how many opcodes or operands can be represented given a fixed instruction width — e.g., a 4-bit opcode field allows 2⁴ = 16 distinct operations.</p>
+<h3 id="12-opcodes">1.2 Opcodes</h3>
+<p>Opcodes are represented using <strong>mnemonics</strong> — short abbreviations that indicate the operation, e.g., <code>ADD</code>, <code>SUB</code>, <code>MUL</code>, <code>DIV</code>, <code>LOAD</code>, <code>STOR</code>.</p>
+<ul>
+<li>Symbolic form: <code>ADD A, B</code> (A, B are registers) or <code>ADD A, X</code> (X is a memory location).</li>
+<li>Every symbolic opcode maps to a <strong>fixed binary representation</strong> that the CPU decodes.</li>
+</ul>
+<p><strong>Worked example — high-level statement to machine instructions:</strong>
+To execute <code>X = X + Y</code> at the machine level (assume address of X = 256, address of Y = 512), three instructions are needed:</p>
+<ol>
+<li><code>LOAD</code> — load the contents of address 256 into a register.</li>
+<li><code>ADD</code> — add the contents of address 512 to that register.</li>
+<li><code>STORE</code> — store the register's contents back at address 256.</li>
+</ol>
+<p>This example is important because it's exactly the kind of "trace the execution" question examiners like to ask.</p>
+<h3 id="13-instruction-types">1.3 Instruction Types</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Processing</strong></td>
+<td>Arithmetic and logic instructions (ADD, AND, SHIFT, etc.)</td>
+</tr>
+<tr>
+<td><strong>Data Storage</strong></td>
+<td>Movement of data into/out of registers and/or memory</td>
+</tr>
+<tr>
+<td><strong>Data Movement</strong></td>
+<td>I/O instructions (moving data to/from peripheral devices)</td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td>Test-and-branch instructions (conditional/unconditional jumps)</td>
+</tr>
+</tbody>
+</table></div>
+<p>An instruction can be <strong>one-address, two-address, three-address</strong>, or even <strong>four-address</strong> (if the next-instruction address is explicitly specified). In most modern architectures, the next-instruction address is <strong>implicit</strong> — held in the Program Counter (PC), so you don't need a 4th address field.</p>
+<p>Some architectures break this norm — e.g., <strong>ARM's multiple load/store instruction</strong> can specify up to <strong>17 register operands</strong> in a single instruction.</p>
+<h3 id="14-instruction-set-is-design-issues">1.4 Instruction Set (IS) Design Issues</h3>
+<p>When designing an instruction set, architects must decide on:</p>
+<ul>
+<li><strong>Operation repertoire</strong> — how many and which operations to support</li>
+<li><strong>Data types</strong> — what types of data the instructions operate on (integers, floats, characters, etc.)</li>
+<li><strong>Instruction format</strong> — length, number of fields, field sizes</li>
+<li><strong>Registers</strong> — how many, and how they can be referenced from instructions</li>
+<li><strong>Addressing</strong> — how operand locations are specified (see next section)</li>
+</ul>
+<p>These five design issues are exactly the axis along which RISC and CISC differ — keep them in mind while reading Section 2.</p>
+<h2 id="2-addressing-modes">2. Addressing Modes</h2>
+<p>An <strong>addressing mode</strong> is the technique used to specify <em>where</em> an operand is located. This is one of the highest-yield topics — expect a direct question ("explain any 4 addressing modes with examples") or an applied one.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How the operand is found</th>
+<th>Example use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immediate</strong></td>
+<td>The operand value is contained <em>within</em> the instruction itself</td>
+<td><code>ADD R1, #5</code> → adds the literal value 5</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>The instruction contains the <em>memory address</em> of the operand</td>
+<td><code>ADD R1, 200</code> → operand is at memory location 200</td>
+</tr>
+<tr>
+<td><strong>Indirect</strong></td>
+<td>The instruction contains the address of a memory location that itself <em>contains the address</em> of the operand (double dereference)</td>
+<td>Useful for pointers</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>The operand is held in a <em>register</em>, named in the instruction</td>
+<td><code>ADD R1, R2</code></td>
+</tr>
+<tr>
+<td><strong>Register Indirect</strong></td>
+<td>The instruction names a register that <em>holds the address</em> of the operand (in memory)</td>
+<td>Similar to indirect, but via a register instead of memory</td>
+</tr>
+<tr>
+<td><strong>Displacement</strong> (3 sub-types below)</td>
+<td>Combines a register value with an explicit address/offset</td>
+<td>—</td>
+</tr>
+<tr>
+<td>↳ Relative addressing</td>
+<td>Displacement is added to the <strong>Program Counter</strong></td>
+<td>Used for branch instructions</td>
+</tr>
+<tr>
+<td>↳ Base-register addressing</td>
+<td>Displacement is added to the contents of a <strong>base register</strong></td>
+<td>Used for arrays/records base + offset</td>
+</tr>
+<tr>
+<td>↳ Indexing</td>
+<td>Displacement (index) is added to a register used to "step through" an array</td>
+<td>Looping over array elements</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>Operand is implicitly at the <strong>top of the stack</strong> — no address field needed at all</td>
+<td>Push/Pop operations</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Memory trick:</strong> <em>Immediate</em> = value is right there. <em>Direct</em> = one hop to memory. <em>Indirect</em> = two hops (pointer to a pointer). <em>Register (indirect)</em> = same idea but using a register instead of a memory cell as the first hop. <em>Displacement</em> = base + offset. <em>Stack</em> = "implicit," nothing to name.</p>
+<h2 id="3-cisc-vs-risc">3. CISC vs RISC</h2>
+<p>This is the single most exam-tested topic in Unit 1 (it appears directly in the sample question set: <em>"Apply the characteristics of RISC and CISC architectures and justify your decision"</em>).</p>
+<h3 id="31-cisc-complex-instruction-set-computer">3.1 CISC — Complex Instruction Set Computer</h3>
+<ul>
+<li>A computer with a <strong>large number of instructions</strong> and complex constructs.</li>
+<li>Goal: <strong>simplify compilation</strong> and let <em>one machine instruction do the work of one high-level-language statement.</em></li>
+<li><strong>Variable-length instructions</strong>; instructions can directly manipulate operands residing in memory (not just registers).</li>
+<li><strong>Large variety of addressing modes.</strong></li>
+<li>Examples: <strong>DEC VAX, IBM 370, Motorola, Intel (x86), Zilog 8080.</strong></li>
+</ul>
+<h3 id="32-risc-reduced-instruction-set-computer">3.2 RISC — Reduced Instruction Set Computer</h3>
+<ul>
+<li><strong>Relatively few instructions</strong>, and <strong>relatively few addressing modes</strong>.</li>
+<li>Memory access is <strong>limited to LOAD and STORE instructions only</strong> — every other operation works purely on registers ("load–store architecture").</li>
+<li><strong>Fixed-length</strong>, easily decodable instruction format.</li>
+<li><strong>Single-cycle instruction execution</strong>; instructions pipeline efficiently.</li>
+<li><strong>Hardwired control</strong> (not microcoded) and a <strong>large number of registers</strong> (to minimize memory traffic).</li>
+</ul>
+<h3 id="33-side-by-side-comparison">3.3 Side-by-Side Comparison</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>CISC</th>
+<th>RISC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instruction set size</td>
+<td>Large, many complex instructions</td>
+<td>Small, simple instructions</td>
+</tr>
+<tr>
+<td>Instruction length</td>
+<td>Variable</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>Execution time per instruction</td>
+<td>Multiple clock cycles</td>
+<td>Mostly single clock cycle</td>
+</tr>
+<tr>
+<td>Addressing modes</td>
+<td>Many (5–20+)</td>
+<td>Few</td>
+</tr>
+<tr>
+<td>Memory access</td>
+<td>Instructions can operate directly on memory</td>
+<td>Only LOAD/STORE touch memory; rest operate on registers</td>
+</tr>
+<tr>
+<td>Registers</td>
+<td>Fewer general-purpose registers</td>
+<td>Large number of registers</td>
+</tr>
+<tr>
+<td>Control unit</td>
+<td>Microprogrammed (mostly)</td>
+<td>Hardwired</td>
+</tr>
+<tr>
+<td>Code size</td>
+<td>Smaller (one instruction ≈ one HLL statement)</td>
+<td>Larger (more instructions needed)</td>
+</tr>
+<tr>
+<td>Pipelining</td>
+<td>Harder to pipeline efficiently (variable-length, complex instructions)</td>
+<td>Easy, efficient pipelining</td>
+</tr>
+<tr>
+<td>Power consumption</td>
+<td>Higher</td>
+<td>Lower — well suited to mobile/embedded</td>
+</tr>
+<tr>
+<td>Design/hardware complexity</td>
+<td>Complex hardware, simpler compiler</td>
+<td>Simple hardware, more work pushed to the compiler</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Intel x86, IBM 370, VAX</td>
+<td>ARM, MIPS, RISC-V, SPARC, older PowerPC</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How examiners phrase this topic (from your sample paper):</strong> <em>"A developer needs to select a processor architecture ... Apply the characteristics of RISC and CISC and justify your decision."</em> → The trick is that there's no single "correct" architecture; you must <strong>justify based on the scenario</strong> (e.g., a battery-powered mobile/embedded device → RISC for power efficiency and simple, fast pipelines; a general-purpose desktop needing broad legacy software compatibility → CISC/x86 for backward compatibility and compact code). See the fully solved version in Part D, Q2.</p>
+<h3 id="34-a-glimpse-of-a-risc-instruction-set-for-recognition-not-memorization">3.4 A Glimpse of a RISC Instruction Set (for recognition, not memorization)</h3>
+<p>Your slides show a sample RISC ISA table with three instruction categories — you should be able to <em>recognize</em> the category of a given instruction, not memorize every opcode:</p>
+<ul>
+<li><strong>Data manipulation instructions:</strong> <code>ADD, ADDC, SUB, SUBC, SUBR, SUBCR, AND, OR, XOR, SLL, SRL, SRA</code> — all register-to-register arithmetic/logic.</li>
+<li><strong>Data transfer instructions:</strong> <code>LDL, LDSU, LDSS, LDBU, LDBS, LDHI, STL, STS, STB, GETPSW, PUTPSW</code> — all LOAD/STORE variants (confirms the RISC "load–store only" rule).</li>
+<li><strong>Program control instructions:</strong> <code>JMP, JMPR, CALL, CALLR, RET, CALLINT, RETINT, GTLPC</code> — branches, calls, returns, and interrupt handling, mostly manipulating the Program Counter (PC).</li>
+</ul>
+<h2 id="4-parallel-computing-architecture">4. Parallel Computing Architecture</h2>
+<h3 id="41-flynns-taxonomy-processor-organizations">4.1 Flynn's Taxonomy (Processor Organizations)</h3>
+<p>Computers are classified by how many <strong>instruction streams (IS)</strong> and <strong>data streams (DS)</strong> they can process simultaneously:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Full form</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SISD</strong></td>
+<td>Single Instruction, Single Data</td>
+<td>Classic uniprocessor — one instruction operates on one data item at a time</td>
+<td>A traditional single-core CPU</td>
+</tr>
+<tr>
+<td><strong>SIMD</strong></td>
+<td>Single Instruction, Multiple Data</td>
+<td>One instruction is broadcast to many processing units, each operating on <em>different</em> data simultaneously</td>
+<td>Vector processors, array processors, GPUs</td>
+</tr>
+<tr>
+<td><strong>MISD</strong></td>
+<td>Multiple Instruction, Single Data</td>
+<td>Multiple instruction streams operate on the <em>same</em> data stream (rare in practice)</td>
+<td>Fault-tolerant/redundant systems</td>
+</tr>
+<tr>
+<td><strong>MIMD</strong></td>
+<td>Multiple Instruction, Multiple Data</td>
+<td>Multiple autonomous processors, each executing different instructions on different data</td>
+<td>Multicore CPUs, computer clusters</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MIMD further splits into:</strong></p>
+<ul>
+<li><strong>Shared memory (tightly coupled):</strong></li>
+<li><strong>SMP — Symmetric Multiprocessor:</strong> All processors share one main memory equally and access it in the same amount of time.</li>
+<li><strong>NUMA — Non-Uniform Memory Access:</strong> Memory is physically distributed, but logically shared; access time depends on <em>which</em> memory bank a processor is accessing.</li>
+<li><strong>Distributed memory (loosely coupled):</strong></li>
+<li><strong>Clusters:</strong> Independent computers (each with its own memory) networked together to act as one system.</li>
+</ul>
+<h3 id="42-levels-of-parallelism-architecture-level">4.2 Levels of Parallelism (Architecture-Level)</h3>
+<ul>
+<li><strong>Bit-level parallelism:</strong> Increasing processor "word size" (e.g., 8-bit → 32-bit → 64-bit) so more bits are processed per operation.</li>
+<li><strong>Instruction-level parallelism (ILP):</strong> Overlapping the execution of multiple instructions (pipelining, superscalar execution).</li>
+<li><strong>Task-level parallelism:</strong> Different, independent tasks/threads run concurrently — potentially on different processors, as in a shared-memory or shared-bus multiprocessor system (<code>Processor–Processor–Processor–Processor</code> all connected to one shared <code>Memory</code> bus).</li>
+</ul>
+<p><strong>Why it matters:</strong> A question might describe a scenario ("a server handles 500 requests concurrently...") and ask you to identify which Flynn class and/or which parallelism level best explains the setup.</p>
+<h2 id="5-distributed-computing-architecture">5. Distributed Computing Architecture</h2>
+<h3 id="51-why-distributed-computing">5.1 Why Distributed Computing?</h3>
+<ul>
+<li><strong>Easy scalability:</strong> Just add more computers to the network as demand grows; nodes can connect/disconnect as needed.</li>
+<li><strong>Redundancy:</strong> Multiple machines can provide the <em>same</em> service — if one node goes down, others keep the service running (fault tolerance / high availability).</li>
+</ul>
+<h3 id="52-how-it-works">5.2 How It Works</h3>
+<ol>
+<li><strong>Task distribution</strong> — the workload is split across nodes.</li>
+<li><strong>Parallel execution</strong> — nodes work on their portion simultaneously.</li>
+<li><strong>Communication</strong> — nodes exchange data/status over the network.</li>
+<li><strong>Aggregation of results</strong> — partial results are combined into the final output.</li>
+<li><strong>Fault tolerance</strong> — the system keeps functioning even if individual nodes fail.</li>
+</ol>
+<h3 id="53-types-of-distributed-architectures">5.3 Types of Distributed Architectures</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Client–Server</strong></td>
+<td>Centralized server(s) provide services; clients request them. Clear role separation.</td>
+</tr>
+<tr>
+<td><strong>N-tier</strong></td>
+<td>The client–server model is split further into layers (e.g., presentation tier, application/logic tier, data tier) for better separation of concerns and scalability.</td>
+</tr>
+<tr>
+<td><strong>Peer-to-Peer (P2P)</strong></td>
+<td>No fixed client/server role — every node ("peer") can act as both provider and consumer of resources. Decentralized.</td>
+</tr>
+<tr>
+<td><strong>Scale-out architecture</strong></td>
+<td>Capacity is increased by adding more (often commodity) machines horizontally, rather than upgrading one machine ("scale-up").</td>
+</tr>
+<tr>
+<td><strong>Distributed shared memory</strong></td>
+<td>Physically separate memories are made to appear as a single shared address space to the programmer.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A full <strong>Client–Server vs Peer-to-Peer</strong> comparison (as asked in your worksheet, Q4) is solved in Part E.</p>
+<h2 id="6-inputoutput-io-interface">6. Input/Output (I/O) Interface</h2>
+<h3 id="61-why-io-modules-exist">6.1 Why I/O Modules Exist</h3>
+<p>The CPU cannot talk to keyboards, disks, or printers directly at the speed/format they use — an <strong>I/O module</strong> sits between the system bus and peripheral devices to bridge this gap. Each I/O module interfaces to the system bus (or central switch) and controls one or more peripheral devices.</p>
+<h3 id="62-functions-of-an-io-module">6.2 Functions of an I/O Module</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Control and timing</strong></td>
+<td>Coordinates the flow of data between CPU/memory and external devices</td>
+</tr>
+<tr>
+<td><strong>Processor communication</strong></td>
+<td>Handles command decoding, data exchange, status reporting, and address recognition with the CPU</td>
+</tr>
+<tr>
+<td><strong>Device communication</strong></td>
+<td>Handles the command, status, and data exchange specific to the attached peripheral</td>
+</tr>
+<tr>
+<td><strong>Data buffering</strong></td>
+<td>Temporarily holds data because peripheral speeds differ wildly from CPU/memory speeds</td>
+</tr>
+<tr>
+<td><strong>Error detection</strong></td>
+<td>Detects and reports malfunctions (e.g., mechanical/electrical faults, transmission errors)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-structure-of-an-io-module">6.3 Structure of an I/O Module</h3>
+<p>An I/O module internally contains:</p>
+<ul>
+<li><strong>Data registers</strong> and <strong>Status/Control registers</strong> — connected to the system's <em>data lines</em>.</li>
+<li><strong>I/O logic</strong> — connected to the <em>address lines</em> and <em>control lines</em>, and internally to the registers.</li>
+<li><strong>External device interface logic</strong> (one per attached device) — exposes <strong>Data, Status, and Control</strong> lines outward to the actual peripheral.</li>
+</ul>
+<h3 id="64-io-techniques-high-yield">6.4 I/O Techniques (High-Yield!)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>How it works</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Programmed I/O</strong></td>
+<td>The CPU issues an I/O command and then <em>polls</em>/busy-waits, repeatedly checking the device's status until the operation completes — all data transfer passes through the processor</td>
+<td>Simple, but wastes CPU cycles busy-waiting</td>
+</tr>
+<tr>
+<td><strong>Interrupt-driven I/O</strong></td>
+<td>The CPU issues the command and continues other work; the device <em>interrupts</em> the CPU when it's ready, and the transfer (still through the processor) happens then</td>
+<td>Frees the CPU from busy-waiting, but every word transferred still needs CPU intervention</td>
+</tr>
+<tr>
+<td><strong>Direct Memory Access (DMA)</strong></td>
+<td>A DMA controller transfers data <strong>directly between the device and memory</strong>, without the CPU being involved in each individual transfer; the CPU is only interrupted once (at the start/end)</td>
+<td>Most efficient for bulk transfers (disks, network) — minimal CPU involvement</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Exam angle:</strong> Given a scenario ("a device needs to transfer large blocks of data with minimal CPU overhead"), you should be able to recommend <strong>DMA</strong> and justify why (removes the CPU from the per-word transfer loop).</p>
+<h2 id="7-embedded-systems">7. Embedded Systems</h2>
+<h3 id="71-what-is-an-embedded-system">7.1 What Is an Embedded System?</h3>
+<p>The use of <strong>electronics and software within a product</strong> designed for a specific function — as opposed to a general-purpose computer. Examples: cell phones, digital cameras, video cameras, calculators, microwave ovens, home security systems, washing machines, lighting systems, thermostats, printers, automotive systems, and various sensors/actuators in automated systems.</p>
+<h3 id="72-elements-of-an-embedded-system">7.2 Elements of an Embedded System</h3>
+<p>A typical embedded system is built around a <strong>processor</strong>, connected to:</p>
+<ul>
+<li><strong>Custom logic</strong> (application-specific hardware)</li>
+<li><strong>Memory</strong></li>
+<li><strong>Human interface</strong> — can be as simple as a flashing light, as complex as real-time robotic vision, or entirely absent</li>
+<li><strong>Diagnostic port</strong> — used to diagnose the system being controlled</li>
+<li><strong>A/D conversion</strong> — fed by <strong>sensors</strong> (reads the physical/analog world)</li>
+<li><strong>D/A conversion</strong> — drives <strong>actuators/indicators</strong> (acts on the physical world)</li>
+</ul>
+<p>Embedded systems are heavily <strong>optimized</strong> for energy consumption, code size, execution time, weight/dimensions, and cost — very different priorities from a general-purpose PC.</p>
+<p><strong>Note:</strong> IoT (Internet of Things) is primarily driven by deeply embedded devices.</p>
+<h3 id="73-embedded-operating-systems">7.3 Embedded Operating Systems</h3>
+<p>Two design approaches:</p>
+<ol>
+<li>Take an <strong>existing OS</strong> and adapt/strip it down for the embedded application.</li>
+<li><strong>Design and implement a new OS</strong> intended solely for embedded use (minimal, real-time-capable).</li>
+</ol>
+<h3 id="74-types-of-processors">7.4 Types of Processors</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Application processors</strong></td>
+<td>General-purpose in nature</td>
+<td>Smartphone SoC</td>
+</tr>
+<tr>
+<td><strong>Dedicated processors</strong></td>
+<td>Meant to handle one, or a small number of, specific tasks required by the host device</td>
+<td>Microcontroller in a washing machine</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="75-deeply-embedded-systems">7.5 Deeply Embedded Systems</h3>
+<p><strong>Dedicated, single-purpose devices</strong> that: (1) detect something in the environment, (2) perform a basic level of processing, and (3) act on the results. These are typically the smallest, most resource-constrained class of embedded devices — and the primary drivers of IoT.</p>
+<div class="pgbreak"></div>
+
+<h1 id="part-b-unit-2-introduction-to-operating-systems" class="part">PART B — UNIT 2: INTRODUCTION TO OPERATING SYSTEMS</h1>
+<p><strong>Topics:</strong> OS Structure &amp; Operations, Process/Memory/Storage Management, Protection &amp; Security, Kernel Data Structures, Computing Environments, Open-Source OS, OS Services, User/OS Interface, System Calls (and types), System Programs, OS Design &amp; Implementation, OS Debugging, OS Generation, System Boot.</p>
+<h2 id="1-what-is-an-operating-system">1. What Is an Operating System?</h2>
+<p>An <strong>operating system (OS)</strong> is software that <strong>manages computer hardware</strong> and acts as an <strong>intermediary</strong> between the user (and user programs) and the hardware. Its two central goals:</p>
+<ol>
+<li>Provide an environment where a user can execute programs <strong>conveniently and efficiently</strong>.</li>
+<li>Manage hardware resources fairly and safely across possibly many competing programs.</li>
+</ol>
+<p>At the heart of every OS sits <strong>one program that runs at all times</strong> — the <strong>kernel</strong>. Everything else (utilities, shells, system programs) is technically not "the OS" in the strictest sense, though colloquially we call the whole package "the operating system."</p>
+<h2 id="2-system-boot-the-very-first-steps">2. System Boot — The Very First Steps</h2>
+<p>For a computer to start running, it needs an <strong>initial program</strong> to execute — this is stored in <strong>firmware</strong> on the hardware itself.</p>
+<ul>
+<li>This program, the <strong>bootstrap program</strong> (or <strong>boot loader</strong>), initializes <em>everything</em>: CPU registers, device controllers, memory contents.</li>
+<li>Its job is to <strong>locate the operating-system kernel and load it into memory</strong>, then start it executing.</li>
+<li>A <strong>trap</strong> is a software-generated interrupt, caused either by an error, or by a program deliberately requesting an OS service — this request is performed via a <strong>system call</strong> (see Section 12).</li>
+</ul>
+<p><em>(A more detailed, end-to-end version of the boot sequence — including BIOS/UEFI and GRUB — is in Section 18.)</em></p>
+<h2 id="3-operating-system-services">3. Operating-System Services</h2>
+<p>Every OS offers a standard set of services to both users and programs:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>What it provides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User interface</strong></td>
+<td>GUI, touch screen, or command-line — the means by which users interact with the system</td>
+</tr>
+<tr>
+<td><strong>Program execution</strong></td>
+<td>Load a program into memory and run it, handle normal/abnormal termination</td>
+</tr>
+<tr>
+<td><strong>I/O operations</strong></td>
+<td>Since user programs can't access I/O devices directly (for efficiency and protection), the OS must provide this service</td>
+</tr>
+<tr>
+<td><strong>File-system manipulation</strong></td>
+<td>Create/delete/read/write files and directories, search, list, permissions</td>
+</tr>
+<tr>
+<td><strong>Communications</strong></td>
+<td>Exchange of information between processes — on the same computer, or over a network (via shared memory or message passing)</td>
+</tr>
+<tr>
+<td><strong>Error detection</strong></td>
+<td>Constantly monitor for errors in CPU/memory hardware, I/O devices, or user programs, and respond appropriately</td>
+</tr>
+<tr>
+<td><strong>Resource allocation</strong></td>
+<td>Allocate resources (CPU cycles, memory, storage, I/O devices) fairly among multiple users/jobs</td>
+</tr>
+<tr>
+<td><strong>Logging (accounting)</strong></td>
+<td>Track which users use how much and what kind of resources</td>
+</tr>
+<tr>
+<td><strong>Protection and security</strong></td>
+<td>Ensure controlled access to system resources, and defend against unauthorized access</td>
+</tr>
+</tbody>
+</table></div>
+<p>These services sit on top of hardware and below the user, and they are exposed to programs through a <strong>system-call interface</strong>, and to users through <strong>shells/GUI/touch interfaces</strong> that themselves are built using system calls.</p>
+<h2 id="4-operating-system-operations">4. Operating-System Operations</h2>
+<p>Modern OSes are built around several core mechanisms working together:</p>
+<ul>
+<li><strong>Multiprogramming:</strong> Keeping multiple jobs (processes) in memory simultaneously so the CPU always has something to execute — maximizes CPU utilization.</li>
+<li><strong>Multitasking (time-sharing):</strong> A logical extension of multiprogramming where the CPU rapidly switches between jobs, giving <strong>fast response time</strong> to interactive users.</li>
+<li><strong>Memory management, CPU scheduling, process scheduling, disk storage</strong> — the core resource-management subsystems, each covered in the sections below.</li>
+</ul>
+<h3 id="41-dual-mode-operation-user-mode-vs-kernel-mode">4.1 Dual Mode Operation — User Mode vs Kernel Mode</h3>
+<p>To protect the OS and other programs from a malfunctioning (or malicious) program, hardware provides at least two modes, tracked by a <strong>mode bit</strong>:</p>
+<ul>
+<li><strong>User mode</strong> (mode bit = 1): where user application code executes.</li>
+<li><strong>Kernel mode</strong> (mode bit = 0): where the OS kernel executes, with unrestricted hardware access.</li>
+</ul>
+<p><strong>Sequence when a user process needs an OS service:</strong></p>
+<ol>
+<li>User process is executing normally (user mode).</li>
+<li>It calls a <strong>system call</strong>.</li>
+<li>This triggers a <strong>trap</strong> (mode bit switches to 0 → kernel mode).</li>
+<li>The kernel executes the requested system call.</li>
+<li>Control <strong>returns</strong> to the user process (mode bit switches back to 1 → user mode).</li>
+</ol>
+<p>This user-mode/kernel-mode boundary, enforced through traps and system calls, is <em>the</em> fundamental protection mechanism of every modern OS — expect this to underpin several "analyze how the OS ensures safe operation" questions.</p>
+<h2 id="5-process-management">5. Process Management</h2>
+<p>A <strong>process</strong> is a program in execution, and it needs resources — CPU time, memory, files, and I/O devices — to accomplish its task. The OS is responsible for:</p>
+<ul>
+<li><strong>Creating and deleting</strong> both user and system processes.</li>
+<li><strong>Scheduling</strong> processes and threads on the CPU(s).</li>
+<li><strong>Suspending and resuming</strong> processes.</li>
+<li>Providing mechanisms for <strong>process synchronization</strong> (coordinating access to shared resources).</li>
+<li>Providing mechanisms for <strong>process communication</strong> (IPC).</li>
+</ul>
+<h2 id="6-memory-management">6. Memory Management</h2>
+<p>The OS must:</p>
+<ul>
+<li><strong>Keep track</strong> of which parts of memory are currently in use, and by which process.</li>
+<li><strong>Allocate and deallocate</strong> memory space as processes need it.</li>
+<li><strong>Decide which processes/data to move into and out of memory</strong> (relevant for virtual memory / swapping).</li>
+</ul>
+<h2 id="7-storage-management">7. Storage Management</h2>
+<p>Covers the management of secondary/persistent storage:</p>
+<ul>
+<li><strong>Mounting and unmounting</strong> file systems.</li>
+<li><strong>Free-space management</strong> — tracking which blocks/space is available.</li>
+<li><strong>Storage allocation</strong> — deciding how files are laid out on disk.</li>
+<li><strong>Disk scheduling</strong> — the order in which disk I/O requests are serviced.</li>
+<li><strong>Partitioning.</strong></li>
+<li><strong>Protection</strong> of stored data.</li>
+</ul>
+<h2 id="8-protection-and-security">8. Protection and Security</h2>
+<ul>
+<li><strong>Protection:</strong> Mechanisms that <strong>control the access</strong> of processes or users to the resources defined by the system (e.g., device-control registers should never be directly accessible to ordinary users).</li>
+<li><strong>Security:</strong> Defending the system from <strong>external and internal attacks</strong> (malware, unauthorized access, denial-of-service, etc.).</li>
+<li>Key concepts: <strong>User identifier (UID), Group identifier (GID), Privilege escalation</strong> (a process temporarily/permanently gaining higher privileges than its owner should normally have — a major security concern).</li>
+</ul>
+<p><strong>Distinction to remember:</strong> <em>Protection</em> is about "who is allowed to do what" (an internal control mechanism); <em>Security</em> is about "defending against threats" (a broader concern that includes protection as one of its tools).</p>
+<h2 id="9-kernel-data-structures">9. Kernel Data Structures</h2>
+<p>The OS kernel itself is a large piece of software and relies on well-known data structures to manage its internal bookkeeping (e.g., tracking processes, free memory blocks, open files):</p>
+<ul>
+<li><strong>Lists</strong> — singly linked, doubly linked, circularly linked (e.g., the list of ready processes).</li>
+<li><strong>Stacks</strong> — LIFO structures (e.g., function-call stack, interrupt stack).</li>
+<li><strong>Queues</strong> — FIFO structures (e.g., the ready queue, device queues).</li>
+<li><strong>Trees</strong> — hierarchical structures (e.g., file-system directory trees).</li>
+<li><strong>Hash functions and maps</strong> — fast lookup structures (e.g., mapping file names to inodes).</li>
+<li><strong>Bitmaps</strong> — a bit per resource unit, indicating free/used (e.g., tracking free disk blocks or free memory frames).</li>
+</ul>
+<h2 id="10-computing-environments">10. Computing Environments</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Traditional computing</strong></td>
+<td>Network computers and wireless networks — the "classic" desktop/server/network model</td>
+</tr>
+<tr>
+<td><strong>Mobile computing</strong></td>
+<td>Smartphones, tablets — resource-constrained, battery-aware</td>
+</tr>
+<tr>
+<td><strong>Client–Server computing</strong></td>
+<td>Centralized servers responding to distributed client requests</td>
+</tr>
+<tr>
+<td><strong>Peer-to-Peer computing</strong></td>
+<td>Nodes act as both client and server</td>
+</tr>
+<tr>
+<td><strong>Cloud computing</strong></td>
+<td>Delivers computing (storage, processing, applications) as a service over the internet, typically via <strong>virtual machines</strong>, behind a <strong>load balancer</strong> and <strong>firewall</strong>, exposed through a <strong>cloud customer interface</strong></td>
+</tr>
+<tr>
+<td><strong>Real-Time Embedded Systems</strong></td>
+<td>Systems with strict timing constraints — often running specialized, minimal OSes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-open-source-operating-systems">11. Open-Source Operating Systems</h2>
+<ul>
+<li><strong>Value:</strong> Lets students use the actual <strong>source code as a learning tool</strong>, and fosters diversity of implementations.</li>
+<li>Example tools/platforms: <strong>VirtualBox</strong> (VMM tool), <strong>QEMU</strong>, <strong>OpenSolaris → illumos</strong>.</li>
+<li>Useful sites for discovery: <code>freshmeat.net</code>, <code>distrowatch.com</code>.</li>
+</ul>
+<h2 id="12-user-and-operating-system-interface">12. User and Operating-System Interface</h2>
+<h3 id="121-command-interpreters-cli">12.1 Command Interpreters (CLI)</h3>
+<ul>
+<li>A special program that runs when a process/session is initiated; it reads and executes user-specified commands (e.g., file manipulation).</li>
+<li>Some OSes provide <strong>multiple shells</strong> to choose from — e.g., Linux offers <strong>C shell, Bourne-Again shell (bash), Korn shell</strong>, plus third-party and user-written shells.</li>
+<li>Internally, a shell's commands are either <strong>built directly into the shell's code</strong>, or implemented via <strong>system calls</strong> to the kernel.</li>
+</ul>
+<h3 id="122-graphical-user-interface-gui">12.2 Graphical User Interface (GUI)</h3>
+<ul>
+<li>Uses <strong>icons</strong> to represent programs, files, directories, and system functions.</li>
+<li>Mouse clicks/movement invoke programs, select files, or open menus.</li>
+</ul>
+<h3 id="123-touch-screen-interface">12.3 Touch-Screen Interface</h3>
+<ul>
+<li>Users interact via <strong>gestures</strong> made directly on the screen (e.g., a "springboard" of app icons, as popularized by smartphones).</li>
+</ul>
+<h2 id="13-system-calls">13. System Calls</h2>
+<p>A <strong>system call</strong> is the <strong>programming interface</strong> to the services made available by an operating system — it is literally the only sanctioned way for a user program to ask the kernel to do something on its behalf (allocate memory, do file I/O, create a process, etc.).</p>
+<h3 id="131-application-programming-interfaces-apis">13.1 Application Programming Interfaces (APIs)</h3>
+<p>Rather than invoking raw system calls directly, programmers typically use a higher-level <strong>API</strong>:</p>
+<ul>
+<li><strong>Windows API</strong></li>
+<li><strong>POSIX API</strong> (used by UNIX, Linux, and macOS)</li>
+<li><strong>Java API</strong> (for programs running on the JVM)</li>
+</ul>
+<p>Each OS gives its own internal <em>name</em> to each system call — e.g., the Windows API function <code>CreateProcess()</code> internally invokes the (Windows) system call <code>NTCreateProcess()</code>. The <strong>run-time support system</strong> (a layer between an API and the actual system-call interface) manages this translation.</p>
+<h3 id="132-a-typical-system-call-sequence-example">13.2 A Typical System-Call Sequence — Example</h3>
+<p>Consider a program that copies data from a <strong>source file</strong> to a <strong>destination file</strong>. The system-call sequence looks like:</p>
+<pre><code>Acquire input file name        (write prompt to screen, accept input)
+Acquire output file name       (write prompt to screen, accept input)
+Open the input file            (if file doesn't exist, abort)
+Create output file             (if file already exists, abort)
+LOOP:
+    Read from input file
+    Write to output file
+UNTIL read fails
+Close output file
+Write completion message to screen
+Terminate normally
+</code></pre>
+<p>Note that even something as "simple" as copying a file involves numerous individual system calls (open, read, write, close) hidden underneath a single high-level operation.</p>
+<h3 id="133-system-call-parameter-passing">13.3 System-Call Parameter Passing</h3>
+<p>How does a program hand parameters (e.g., which file to open) over to the kernel during a system call? Three common approaches:</p>
+<ol>
+<li><strong>Pass in registers</strong> — simplest, but limited by the number of available registers.</li>
+<li><strong>Place in a block (table) in memory</strong> — the <em>address</em> of the block is passed in a register; the block itself holds all the parameters. (Used by Linux and Solaris.)</li>
+<li><strong>Pass using a stack</strong> — parameters are pushed onto the stack by the program and popped off by the OS.</li>
+</ol>
+<h3 id="134-types-of-system-calls">13.4 Types of System Calls</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Purpose</th>
+<th>Example operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Process control</strong></td>
+<td>Manage the lifecycle of processes</td>
+<td>create, terminate, load, execute, get/set process attributes, wait/signal event, allocate/free memory</td>
+</tr>
+<tr>
+<td><strong>File management</strong></td>
+<td>Manage files</td>
+<td>create, delete, open, close, read, write, reposition, get/set file attributes</td>
+</tr>
+<tr>
+<td><strong>Device management</strong></td>
+<td>Manage I/O devices</td>
+<td>request/release device, read, write, reposition, get/set device attributes, attach/detach devices</td>
+</tr>
+<tr>
+<td><strong>Information maintenance</strong></td>
+<td>Exchange info between program and OS</td>
+<td>get/set time/date, get/set system data, get/set process/file/device attributes</td>
+</tr>
+<tr>
+<td><strong>Communications</strong></td>
+<td>Inter-process/inter-machine communication</td>
+<td>create/delete communication connection, send/receive messages, transfer status info, attach/detach remote devices</td>
+</tr>
+<tr>
+<td><strong>Protection</strong></td>
+<td>Access control</td>
+<td>get/set file permissions</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="135-windows-vs-unix-system-call-naming">13.5 Windows vs UNIX — System Call Naming</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Windows</th>
+<th>Unix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process control</td>
+<td><code>CreateProcess()</code>, <code>ExitProcess()</code>, <code>WaitForSingleObject()</code></td>
+<td><code>fork()</code>, <code>exit()</code>, <code>wait()</code></td>
+</tr>
+<tr>
+<td>File management</td>
+<td><code>CreateFile()</code>, <code>ReadFile()</code>, <code>WriteFile()</code>, <code>CloseHandle()</code></td>
+<td><code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code></td>
+</tr>
+<tr>
+<td>Device management</td>
+<td><code>SetConsoleMode()</code>, <code>ReadConsole()</code>, <code>WriteConsole()</code></td>
+<td><code>ioctl()</code>, <code>read()</code>, <code>write()</code></td>
+</tr>
+<tr>
+<td>Information maintenance</td>
+<td><code>GetCurrentProcessID()</code>, <code>SetTimer()</code>, <code>Sleep()</code></td>
+<td><code>getpid()</code>, <code>alarm()</code>, <code>sleep()</code></td>
+</tr>
+<tr>
+<td>Communications</td>
+<td><code>CreatePipe()</code>, <code>CreateFileMapping()</code>, <code>MapViewOfFile()</code></td>
+<td><code>pipe()</code>, <code>shm_open()</code>, <code>mmap()</code></td>
+</tr>
+<tr>
+<td>Protection</td>
+<td><code>SetFileSecurity()</code>, <code>InitializeSecurityDescriptor()</code>, <code>SetSecurityDescriptorGroup()</code></td>
+<td><code>chmod()</code>, <code>umask()</code>, <code>chown()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>This table is extremely exam-relevant</strong> — your sample question 3 ("identify the mechanisms or system calls required" for creating a process, accessing a file, and inter-process communication) maps directly onto the three columns <strong>Process control</strong>, <strong>File management</strong>, and <strong>Communications</strong> above. See the fully solved answer in Part D, Q3.</p>
+<h2 id="14-system-programs">14. System Programs</h2>
+<p>System programs provide a convenient environment for program development and execution — they sit "above" the OS kernel but are still considered part of the overall system software package.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples of what it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File management</strong></td>
+<td>Create, delete, copy, rename, print, list, and generally manipulate files/directories</td>
+</tr>
+<tr>
+<td><strong>Status information</strong></td>
+<td>Date, time, available memory/disk space, number of users, performance/logging/debugging info</td>
+</tr>
+<tr>
+<td><strong>File modification</strong></td>
+<td>Text editors</td>
+</tr>
+<tr>
+<td><strong>Programming-language support</strong></td>
+<td>Compilers, assemblers, debuggers, interpreters</td>
+</tr>
+<tr>
+<td><strong>Program loading and execution</strong></td>
+<td>Absolute loaders, relocatable loaders, linkage editors, overlay loaders</td>
+</tr>
+<tr>
+<td><strong>Communications</strong></td>
+<td>Virtual connections among processes, users, and computer systems</td>
+</tr>
+<tr>
+<td><strong>Background services</strong></td>
+<td>System processes launched at boot time and left running (a.k.a. <strong>daemons</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="15-operating-system-design-and-implementation">15. Operating-System Design and Implementation</h2>
+<ul>
+<li><strong>Design goals:</strong> must balance sometimes-conflicting requirements — e.g., user goals (convenient, easy to learn, reliable, fast) vs system goals (easy to design/implement/maintain, efficient, flexible).</li>
+<li><strong>Mechanisms vs Policies:</strong> a <strong>mechanism</strong> determines <em>how</em> to do something; a <strong>policy</strong> decides <em>what</em> will be done. Separating the two (mechanism in the kernel, policy configurable/replaceable) gives flexibility — e.g., the <em>mechanism</em> for timer-based interrupts is fixed, but the <em>policy</em> of how long a time-slice lasts can be changed.</li>
+<li><strong>Implementation languages:</strong> historically <strong>assembly language</strong> (for speed and hardware control); modern kernels are largely written in <strong>C/C++</strong> for portability, with small performance-critical parts still in assembly.</li>
+</ul>
+<h2 id="16-operating-system-structure">16. Operating-System Structure</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Idea</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monolithic</strong></td>
+<td>The entire OS runs as a single program in kernel mode; all components (file systems, schedulers, drivers, memory manager) are tightly interconnected</td>
+<td>Fast (no overhead crossing boundaries), but hard to maintain/extend safely</td>
+</tr>
+<tr>
+<td><strong>Layered</strong></td>
+<td>The OS is divided into layers (layer 0 = hardware, layer N = user interface); each layer only uses services of the layer directly below it</td>
+<td>Cleaner design and easier debugging, but can add performance overhead</td>
+</tr>
+<tr>
+<td><strong>Microkernel</strong></td>
+<td>Moves as much as possible <em>out</em> of the kernel into <strong>user-space</strong> processes; the kernel itself provides only minimal services (e.g., basic IPC, memory management, low-level process scheduling); other services (file systems, device drivers) run as user processes that communicate via <strong>message passing</strong></td>
+<td>Easier to extend and more robust (a crashing service doesn't crash the kernel), but message-passing overhead can hurt performance</td>
+</tr>
+<tr>
+<td><strong>Modules</strong></td>
+<td>Most modern OSes use a kernel with a set of core components plus <strong>dynamically loadable modules</strong> (similar in spirit to layers, but a module can call any other module directly, giving more flexibility than a strict layered approach)</td>
+<td>Good middle ground — flexible without full microkernel overhead</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>Combines elements of the above — e.g., a monolithic-ish kernel with some microkernel-inspired IPC structure</td>
+<td>Used by most real-world OSes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="161-real-world-hybrid-examples">16.1 Real-World Hybrid Examples</h3>
+<ul>
+<li><strong>macOS / iOS:</strong> Built on <strong>Darwin</strong>, whose kernel is <strong>XNU</strong> — a <em>hybrid</em> combining the <strong>Mach microkernel</strong> (handling memory management, IPC, scheduling — via <code>Mach traps</code>) with <strong>BSD</strong> (POSIX) system calls (handling file systems, networking, and more Unix-like behavior), plus <code>iokit</code>/<code>kexts</code> for device drivers. On top of Darwin sit the <strong>core frameworks</strong>, <strong>application frameworks</strong>, and the <strong>user-experience layer</strong>, with <strong>applications</strong> at the very top.</li>
+<li><strong>Android:</strong> Built on the <strong>Linux kernel</strong> at the base, with <strong>Bionic</strong> (Android's C library) above it, then a <strong>Hardware Abstraction Layer (HAL)</strong>, then <strong>native libraries</strong> (SQLite, OpenGL, WebKit, SSL, media framework, surface manager) alongside the <strong>ART virtual machine</strong> (Android Runtime — executes app bytecode) and <strong>JNI</strong> (Java Native Interface, letting Java code call native libraries), topped by the <strong>Android frameworks</strong> and finally <strong>applications</strong>.</li>
+</ul>
+<p><em>(A full compare/contrast of iOS vs Android — as asked in your worksheet, Q5 — is solved in Part E.)</em></p>
+<h2 id="17-operating-system-debugging">17. Operating-System Debugging</h2>
+<p>Debugging an OS (or diagnosing problems in a deployed OS) generally involves:</p>
+<ul>
+<li><strong>Failure analysis</strong> — investigating crash dumps/logs after a failure to determine root cause.</li>
+<li><strong>Performance monitoring and tuning</strong> — watching resource usage (CPU, memory, I/O, scheduler behavior) to find bottlenecks.</li>
+<li><strong>Tracing</strong> — recording a detailed, timestamped log of system events/calls as they happen, to reconstruct exactly what occurred.</li>
+<li><strong>BCC (BPF Compiler Collection)</strong> — a real toolset (built on the Linux kernel's eBPF technology) offering utilities like <code>execsnoop</code>, <code>opensnoop</code>, <code>biotop</code>, <code>tcptop</code>, <code>offcputime</code>, etc., to observe system behavior live, at very low overhead, across virtually every kernel subsystem (VFS, sockets, TCP/UDP, schedulers, virtual memory, device drivers).</li>
+</ul>
+<h2 id="18-operating-system-generation">18. Operating-System Generation</h2>
+<p>Turning OS source code into a running, installed system on a specific machine follows five broad steps:</p>
+<ol>
+<li><strong>Write</strong> the operating system source code (or obtain previously written source code).</li>
+<li><strong>Configure</strong> the OS for the specific system it will run on.</li>
+<li><strong>Compile</strong> the operating system.</li>
+<li><strong>Install</strong> the operating system.</li>
+<li><strong>Boot</strong> the computer with its new operating system.</li>
+</ol>
+<h3 id="181-concretely-building-a-linux-system">18.1 Concretely — Building a Linux System</h3>
+<ol>
+<li>Download the Linux <strong>source code</strong> from <code>kernel.org</code>.</li>
+<li><strong>Configure</strong> the kernel using <code>make menuconfig</code> → produces the <code>.config</code> file.</li>
+<li><strong>Compile the kernel</strong> using <code>make</code> → produces <code>vmlinuz</code> (the compressed kernel image), based on the <code>.config</code> parameters.</li>
+<li><strong>Compile the kernel modules</strong> using <code>make modules</code> (also driven by <code>.config</code>).</li>
+<li><strong>Install the kernel modules</strong> using <code>make modules_install</code>.</li>
+<li><strong>Install the new kernel</strong> using <code>make install</code>.</li>
+</ol>
+<h2 id="19-system-boot-detailed">19. System Boot (Detailed)</h2>
+<p><strong>Booting</strong> = the process of starting a computer by loading the kernel. The general sequence:</p>
+<ol>
+<li>A small program — the <strong>bootstrap program / boot loader</strong> — locates the kernel.</li>
+<li>The <strong>kernel is loaded into memory</strong> and started.</li>
+<li>The <strong>kernel initializes hardware.</strong></li>
+<li>The <strong>root file system is mounted.</strong></li>
+</ol>
+<h3 id="191-bios-vs-uefi">19.1 BIOS vs UEFI</h3>
+<ul>
+<li><strong>BIOS</strong> (Basic Input/Output System) — the traditional firmware standard; runs in a very limited (16-bit, real-mode) environment and hands off to a boot loader once it finds a bootable device.</li>
+<li><strong>UEFI</strong> (Unified Extensible Firmware Interface) — the modern replacement for BIOS; supports larger disks, faster boot, more security features (e.g., Secure Boot), and a richer pre-OS environment.</li>
+</ul>
+<h3 id="192-grub">19.2 GRUB</h3>
+<p><strong>GRUB</strong> (GRand Unified Bootloader) is a widely used <strong>boot loader</strong>, especially on Linux systems — it is the program that, after BIOS/UEFI hands off control, actually locates and loads the selected operating-system kernel into memory (and can offer a menu when multiple OSes/kernels are installed).</p>
+<div class="pgbreak"></div>
+
+<h1 id="part-c-quick-revision-cheat-sheet" class="part">PART C — QUICK-REVISION CHEAT SHEET</h1>
+<p><em>(Use this for a fast last-minute scan. Every line below is explained in full in Parts A and B.)</em></p>
+<p><strong>Unit 1</strong></p>
+<ul>
+<li>Instruction = Opcode + Source operand(s) + Result operand + (implicit) next-instruction reference.</li>
+<li>8 addressing modes to name: Immediate, Direct, Indirect, Register, Register Indirect, Displacement (Relative / Base-register / Indexing), Stack.</li>
+<li><strong>CISC</strong> = many complex, variable-length instructions, memory-to-memory ops, many addressing modes (Intel, IBM 370, VAX). <strong>RISC</strong> = few, simple, fixed-length instructions, load/store-only memory access, many registers, hardwired control, easy pipelining (ARM, MIPS, RISC-V).</li>
+<li><strong>Flynn's taxonomy:</strong> SISD (uniprocessor) / SIMD (vector, array, GPU) / MISD (rare) / MIMD (shared memory: SMP, NUMA; distributed memory: clusters).</li>
+<li>Parallelism levels: <strong>bit-level, instruction-level (ILP), task-level.</strong></li>
+<li>Distributed computing types: <strong>client–server, N-tier, peer-to-peer, scale-out, distributed shared memory.</strong></li>
+<li>I/O module functions: <strong>control/timing, processor comm., device comm., data buffering, error detection.</strong></li>
+<li>I/O techniques: <strong>Programmed I/O (CPU busy-waits), Interrupt-driven I/O (CPU notified), DMA (device ↔ memory directly, minimal CPU involvement).</strong></li>
+<li>Embedded system elements: processor + custom logic + memory + human interface + diagnostic port + A/D (sensors) + D/A (actuators). Optimized for energy, code size, execution time, weight, cost.</li>
+</ul>
+<p><strong>Unit 2</strong></p>
+<ul>
+<li>OS = software managing hardware; kernel = the one program always running.</li>
+<li>Boot = bootstrap program → loads kernel → kernel initializes hardware → mounts root FS. (BIOS/UEFI → GRUB → kernel.)</li>
+<li>OS services: user interface, program execution, I/O ops, file-system manipulation, communications, error detection, resource allocation, logging, protection &amp; security.</li>
+<li>Dual-mode operation: <strong>user mode (bit=1)</strong> ↔ <strong>kernel mode (bit=0)</strong>, transition via <strong>trap</strong> on a system call.</li>
+<li>Process management vs Memory management vs Storage management — know what each is responsible for.</li>
+<li>Protection = access control (who can do what); Security = defense against attacks.</li>
+<li>Kernel data structures: lists, stacks, queues, trees, hash maps, bitmaps.</li>
+<li>Computing environments: traditional, mobile, client–server, P2P, <strong>cloud</strong> (firewall → load balancer → VMs/storage/cloud mgmt services), real-time embedded.</li>
+<li>User/OS interface: CLI (shells), GUI (icons), touch (gestures).</li>
+<li>System call = interface to OS services; exposed via <strong>APIs</strong> (Windows API, POSIX, Java). Parameters passed via <strong>registers, a memory block/table, or a stack.</strong></li>
+<li><strong>6 types of system calls:</strong> process control, file management, device management, information maintenance, communications, protection.</li>
+<li>System programs: file mgmt, status info, file modification (editors), language support (compilers/debuggers), program loading/execution (loaders/linkers), communications, background services (daemons).</li>
+<li>OS structures: <strong>Monolithic, Layered, Microkernel, Modules, Hybrid</strong> (macOS/iOS = Darwin/XNU hybrid; Android = Linux kernel + HAL + ART).</li>
+<li>OS debugging: failure analysis, performance monitoring, tracing, BCC/eBPF tools.</li>
+<li>OS generation: write → configure → compile → install → boot.</li>
+</ul>
+<div class="pgbreak"></div>
+
+<h1 id="part-d-solved-sample-assessment-questions" class="part">PART D — SOLVED SAMPLE ASSESSMENT QUESTIONS</h1>
+<p><em>(These are your faculty's own sample questions for Units 1 &amp; 2 — the real assessment "will follow a similar pattern and difficulty level." Model answers below.)</em></p>
+<h2 id="q1-a-computer-system-uses-a-32-bit-address-to-identify-memory-locations-calculate-the-maximum-number-of-distinct-memory-locations-that-can-be-addressed-and-explain-its-implication-for-the-systems-memory-capacity-5-marks">Q1. A computer system uses a 32-bit address to identify memory locations. Calculate the maximum number of distinct memory locations that can be addressed and explain its implication for the system's memory capacity. (5 Marks)</h2>
+<p><strong>Answer:</strong>
+With an address bus width of <em>n</em> bits, the number of distinct addresses that can be represented is 2ⁿ, because each of the <em>n</em> bits can independently be 0 or 1.</p>
+<p>For n = 32:
+Maximum addressable locations = 2³² = <strong>4,294,967,296 locations (≈ 4.29 billion)</strong>.</p>
+<p><strong>Implication for memory capacity:</strong> If each address refers to one byte (the standard convention — "byte-addressable memory"), then the system can address a maximum of 2³² bytes = 4,294,967,296 bytes = <strong>4 GB (gigabytes) of memory</strong>. This is precisely why classic 32-bit operating systems/CPUs (e.g., 32-bit Windows) are capped at addressing 4 GB of RAM (in practice, often less, since some of that address space is reserved for hardware/I/O). To address more than 4 GB, the system must move to a wider address bus — e.g., a 64-bit architecture, which can theoretically address 2⁶⁴ bytes, an enormously larger space.</p>
+<h2 id="q2-a-developer-needs-to-select-a-processor-architecture-for-a-system-apply-the-characteristics-of-risc-and-cisc-architectures-and-justify-your-decision-5-marks">Q2. A developer needs to select a processor architecture for a system. Apply the characteristics of RISC and CISC architectures and justify your decision. (5 Marks)</h2>
+<p><strong>Answer:</strong>
+There is no universally "correct" choice — the right architecture depends on the target application, so a good answer <em>applies</em> the RISC/CISC characteristics to justify a specific recommendation. Two representative scenarios:</p>
+<p><strong>Scenario A — a battery-powered mobile/embedded device (e.g., smartphone, IoT sensor):</strong>
+Recommend <strong>RISC</strong>. Justification: RISC's simple, fixed-length, single-cycle instructions and hardwired control require simpler, smaller hardware, which directly translates into <strong>lower power consumption</strong> — critical for battery life. RISC's efficient pipelining also gives good performance per watt. This is precisely why ARM (a RISC architecture) dominates mobile and embedded devices.</p>
+<p><strong>Scenario B — a general-purpose desktop/server needing broad legacy-software compatibility:</strong>
+Recommend <strong>CISC</strong>. Justification: CISC's rich, complex instruction set lets a single instruction do the work of several RISC instructions, giving <strong>more compact code</strong> and easier support for high-level-language constructs directly in hardware. Decades of existing x86 (CISC) software gives strong <strong>backward compatibility</strong>, which matters far more than raw power efficiency in this context.</p>
+<p><strong>General justification structure to use in the exam:</strong> <em>"I would choose [RISC/CISC] because [2–3 CISC/RISC characteristics from Part A, Section 3] directly satisfy [the specific requirement in the scenario — power, compatibility, code size, execution speed]."</em></p>
+<h2 id="q3-a-computer-system-is-running-several-applications-simultaneously-one-needs-to-create-a-new-process-another-needs-to-access-a-file-another-needs-to-communicate-with-another-process-running-on-the-same-system-identify-the-mechanisms-or-system-calls-required-for-each-of-these-tasks-and-explain-how-each-would-be-used-to-accomplish-the-required-tasks-5-marks">Q3. A computer system is running several applications simultaneously; one needs to create a new process, another needs to access a file, another needs to communicate with another process running on the same system. Identify the mechanisms or system calls required for each of these tasks and explain how each would be used to accomplish the required tasks. (5 Marks)</h2>
+<p><strong>Answer:</strong> Each of the three tasks maps onto one of the standard <strong>types of system calls</strong>:</p>
+<ol>
+<li>
+<p><strong>Creating a new process → Process Control system calls.</strong>
+   In Unix/Linux, the process would use <code>fork()</code> to create a new (child) process as a copy of itself, typically followed by <code>exec()</code> to load and run a new program image in that child, and the parent may use <code>wait()</code> to pause until the child finishes. In Windows, the equivalent is <code>CreateProcess()</code>. This lets the OS allocate a new Process Control Block, assign a PID, and schedule the new process on the CPU.</p>
+</li>
+<li>
+<p><strong>Accessing a file → File Management system calls.</strong>
+   The application would call <code>open()</code> to get a handle/descriptor to the target file (with the OS checking permissions), then <code>read()</code> and/or <code>write()</code> to transfer data, and finally <code>close()</code> to release the file handle. In Windows, the equivalents are <code>CreateFile()</code>, <code>ReadFile()</code>/<code>WriteFile()</code>, and <code>CloseHandle()</code>.</p>
+</li>
+<li>
+<p><strong>Communicating with another process on the same system → Communication system calls (IPC).</strong>
+   The processes would use an <strong>inter-process communication (IPC)</strong> system call — e.g., <code>pipe()</code> (Unix) to create a unidirectional data channel between the two processes, or <code>shm_open()</code>/<code>mmap()</code> (Unix) for shared memory, or the Windows equivalents <code>CreatePipe()</code> / <code>CreateFileMapping()</code> + <code>MapViewOfFile()</code>. This lets one process send data or signals to the other in a controlled, OS-mediated way, without either process directly accessing the other's private memory.</p>
+</li>
+</ol>
+<p>In every case, the user program cannot perform these actions directly on the hardware — it must <strong>trap into kernel mode via the relevant system call</strong>, and the OS performs the privileged operation on the program's behalf before returning control (see Part B, Section 4.1).</p>
+<h2 id="q4-a-mobile-application-needs-to-be-developed-for-smartphones-considering-android-and-ios-compare-android-and-ios-system-features-and-recommend-one-of-them-for-development-providing-appropriate-reasons-5-marks">Q4. A mobile application needs to be developed for smartphones considering Android and iOS. Compare Android and iOS system features and recommend one of them for development, providing appropriate reasons. (5 Marks)</h2>
+<p><strong>Answer:</strong> <em>(A full similarities/differences answer for this exact question is solved as Part E, Q5 — treat that answer as the comparison base.)</em> For the recommendation:</p>
+<ul>
+<li><strong>Choose Android if:</strong> the priority is <strong>wider device/market reach</strong> (Android runs on hardware from many manufacturers worldwide, especially in price-sensitive markets), the team wants <strong>more development flexibility</strong> (open-source AOSP, multiple app-store/distribution options, less restrictive app-review process), and the app needs deep <strong>hardware/OS-level customization</strong>.</li>
+<li><strong>Choose iOS if:</strong> the priority is <strong>monetization from a smaller but higher-spending user base</strong>, <strong>consistent hardware/software behavior</strong> (fewer device variants to test against, since Apple controls both hardware and software), and the team can benefit from Apple's <strong>tighter, more curated App Store ecosystem</strong> and strong build-in privacy/security features.</li>
+</ul>
+<p>A strong exam answer states a clear pick <strong>and ties it back to specific architectural facts</strong> — e.g., "I recommend Android for this application because it needs to reach budget Android-dominant markets, and because Android's open Linux-kernel-based architecture (Part B, §16.1) makes it easier to integrate with a wide range of third-party hardware peripherals."</p>
+<h2 id="q5-a-university-server-is-used-simultaneously-by-students-faculty-and-staff-with-several-applications-executing-concurrently-and-many-devices-connected">Q5. A university server is used simultaneously by students, faculty, and staff, with several applications executing concurrently and many devices connected.</h2>
+<h3 id="a-identify-and-apply-suitable-operating-system-services-for-such-an-environment-4-marks">a) Identify and apply suitable operating-system services for such an environment. (4 Marks)</h3>
+<p><strong>Answer:</strong> This is a <strong>multi-user, multiprogrammed, networked environment</strong>, so the most relevant OS services (Part B, §3) are:</p>
+<ul>
+<li><strong>Resource allocation</strong> — fairly dividing CPU time, memory, and storage among many concurrent student/faculty/staff jobs.</li>
+<li><strong>Protection and security</strong> — since many different users share one machine, the OS must isolate each user's processes/files from others, using <strong>user identifiers (UIDs)</strong> and <strong>group identifiers (GIDs)</strong> (Part B, §8) so, e.g., a student cannot read a faculty member's private files.</li>
+<li><strong>Communications</strong> — since many devices are connected (over a network), the OS's networking/communication services let processes on different machines (or different user sessions) exchange data.</li>
+<li><strong>I/O operations &amp; file-system manipulation</strong> — every connected device and every user's files must be safely and efficiently accessed through the OS, not directly.</li>
+<li><strong>Logging/accounting</strong> — tracking usage per user is common on shared university servers (e.g., disk quotas, CPU-time accounting).</li>
+</ul>
+<h3 id="b-analyze-how-process-management-memory-management-work-together-to-provide-efficient-system-operation-4-marks">b) Analyze how process management, memory management work together to provide efficient system operation. (4 Marks)</h3>
+<p><strong>Answer:</strong> Process management and memory management are tightly coupled:</p>
+<ul>
+<li><strong>Process management</strong> (Part B, §5) decides <em>which</em> processes run and <em>when</em>, via <strong>CPU scheduling</strong>. On a shared university server, dozens of student/faculty processes must be interleaved fairly and responsively.</li>
+<li>For each of those processes to actually execute, <strong>memory management</strong> (Part B, §6) must have already allocated it the memory it needs, and must <strong>track which parts of memory belong to which process</strong> so processes don't corrupt each other's data.</li>
+<li>The two subsystems <strong>cooperate during context switching</strong>: when the CPU scheduler (part of process management) decides to switch from Process A to Process B, memory management must ensure Process B's memory (page tables, etc.) is correctly mapped in before it runs, and may need to <strong>move some of Process A's data out of memory</strong> (swap it out) if physical memory is oversubscribed — directly reflecting the "deciding which processes/data to move into and out of memory" duty from Part B, §6.</li>
+<li>Together, this cooperation means the server can support <strong>far more concurrent users than it has physical memory or CPU cores for</strong>, by efficiently time-multiplexing the CPU and space-multiplexing memory — which is exactly the multiprogramming/multitasking goal from Part B, §4.</li>
+</ul>
+<h3 id="c-analyze-two-situations-where-a-user-level-program-requires-ossystem-call-intervention-and-explain-how-the-os-and-system-calls-are-involved-marks-as-allotted">c) Analyze two situations where a user-level program requires OS/system-call intervention, and explain how the OS and system calls are involved. (Marks as allotted)</h3>
+<p><strong>Answer:</strong> Two concrete situations on this university server:</p>
+<ol>
+<li><strong>A student's program tries to open and read a course file.</strong> The program cannot access the disk directly (for both protection and hardware-abstraction reasons), so it issues an <code>open()</code> system call, causing a <strong>trap</strong> into kernel mode (Part B, §4.1). The OS checks file permissions (protection), locates the file via the file system, and returns a file descriptor; subsequent <code>read()</code> calls repeat this trap-based pattern to fetch data.</li>
+<li><strong>A faculty member's application needs more memory</strong> (e.g., to load a large dataset) than it was initially allocated. It cannot simply "grab" more memory — it must request it via a <strong>memory-allocation system call</strong> (Part B, §13.4 — grouped under Process Control: "allocate and free memory"). This traps into the kernel, which consults the memory manager to see if free memory is available (or whether some other process's memory needs to be swapped out first) before granting the request.</li>
+</ol>
+<p>In both cases, the pattern is identical: <strong>user mode → system call → trap → kernel mode executes the privileged operation → return to user mode</strong> — this is the core protection/service mechanism of every modern OS.</p>
+<h2 id="q6-a-company-is-deploying-an-open-source-operating-system-across-various-hardware-configurations-some-systems-fail-to-boot-properly-others-experience-performance-and-device-access-problems">Q6. A company is deploying an open-source operating system across various hardware configurations. Some systems fail to boot properly; others experience performance and device-access problems.</h2>
+<h3 id="a-apply-your-knowledge-of-the-system-boot-process-to-explain-the-sequence-from-system-startup-to-loading-the-os-kernel-4-marks">a) Apply your knowledge of the system boot process to explain the sequence from system startup to loading the OS kernel. (4 Marks)</h3>
+<p><strong>Answer:</strong> (Full detail in Part B, §19) The sequence is:</p>
+<ol>
+<li>Power-on triggers the firmware — either legacy <strong>BIOS</strong> or modern <strong>UEFI</strong> — which performs basic hardware checks (POST) and then looks for a bootable device.</li>
+<li>Control passes to a <strong>boot loader</strong> (e.g., <strong>GRUB</strong> on most open-source Linux systems), which is the "bootstrap program" that knows how to locate the OS kernel.</li>
+<li>The boot loader <strong>loads the kernel image into memory</strong> and transfers execution to it.</li>
+<li>The kernel <strong>initializes hardware</strong> — probing and configuring CPU registers, device controllers, and memory.</li>
+<li>The kernel <strong>mounts the root file system</strong>, after which it can load the remaining system services and eventually present a login prompt / GUI.</li>
+</ol>
+<p><strong>Diagnosing "some systems fail to boot":</strong> boot failures on heterogeneous hardware are most often due to (a) firmware mismatches (a system expecting UEFI but configured for legacy BIOS boot, or vice versa), or (b) the boot loader/kernel lacking the correct drivers/configuration for that machine's specific hardware during the "kernel initializes hardware" step.</p>
+<h3 id="b-analyze-how-os-structure-system-calls-and-kernel-data-structures-can-be-used-to-identify-and-resolve-the-reported-problems-marks-as-allotted">b) Analyze how OS structure, system calls, and kernel data structures can be used to identify and resolve the reported problems. (Marks as allotted)</h3>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>OS structure (Part B, §16):</strong> If the OS uses a <strong>modular</strong> structure, device-specific problems can often be resolved by loading/unloading the relevant <strong>kernel module</strong> (e.g., a specific device driver) without needing to rebuild or reboot the entire kernel — this is far more practical for diagnosing device-access problems across varied hardware than a rigid monolithic design would allow.</li>
+<li><strong>System calls:</strong> Device-access problems frequently show up as failing <strong>device management system calls</strong> (Part B §13.4 — request/release device, read/write, get/set device attributes). Tracing which system call is failing (and its returned error code) pinpoints whether the issue is a missing driver, a permissions problem, or a hardware-detection failure.</li>
+<li><strong>Kernel data structures (Part B, §9):</strong> The kernel maintains structures such as device queues and hash maps/tables mapping device IDs to driver handlers; inspecting these (e.g., via kernel debugging tools) can reveal whether a device was ever correctly registered/detected in the first place — a very common root cause of "some devices don't work on some hardware."</li>
+</ul>
+<h3 id="c-recommend-suitable-os-debugging-and-configuration-approaches-so-the-os-works-reliably-across-different-hardware-configurations">c) Recommend suitable OS debugging and configuration approaches so the OS works reliably across different hardware configurations.</h3>
+<p><strong>Answer:</strong> (Building on Part B, §17)</p>
+<ul>
+<li>Use <strong>tracing tools</strong> (e.g., <strong>BCC/eBPF</strong>-based utilities like <code>execsnoop</code>, <code>opensnoop</code>, <code>biotop</code>) to observe, at low overhead, exactly which system calls and drivers are invoked (and where they fail) during boot and device access on each problematic machine.</li>
+<li>Perform <strong>failure analysis</strong> on boot/kernel logs from each affected machine to identify recurring patterns (e.g., always the same missing driver, or always the same firmware type).</li>
+<li>Use <strong>performance monitoring</strong> to catch configurations where the system <em>does</em> boot but performs poorly, correlating slow device access with specific hardware/driver combinations.</li>
+<li>At a configuration level, standardize on either <strong>BIOS or UEFI boot mode consistently</strong> across the fleet, ensure the kernel is <strong>configured/compiled (Part B, §18) with the correct driver modules</strong> for the full range of target hardware, and consider a <strong>hybrid/modular OS structure</strong> so hardware-specific drivers can be added without re-engineering the whole kernel.</li>
+</ul>
+<div class="pgbreak"></div>
+
+<h1 id="part-e-solved-worksheet-21csc221j-worksheet" class="part">PART E — SOLVED WORKSHEET (21CSC221J Worksheet)</h1>
+<h2 id="q1-convert-from-decimal-to-binary-octal-and-hexadecimal">Q1. Convert from Decimal to Binary, Octal, and Hexadecimal</h2>
+<p><strong>a) 750.75</strong></p>
+<p><em>Integer part (750), divide by 2 repeatedly and read remainders bottom-to-top:</em></p>
+<p>750→375(r0)→187(r1)→93(r1)→46(r1)→23(r0)→11(r1)→5(r1)→2(r1)→1(r0)→0(r1)</p>
+<p>Binary integer part = <strong>1011101110</strong></p>
+<p><em>Fractional part (0.75), multiply by 2 repeatedly, read integer parts top-to-bottom:</em>
+0.75×2=1.5→1; 0.5×2=1.0→1 (terminates exactly)</p>
+<p>Binary fractional part = <strong>.11</strong></p>
+<p>So <strong>750.75 (decimal) = 1011101110.11 (binary)</strong></p>
+<ul>
+<li><strong>Octal:</strong> group binary in 3s from the point → <code>001 011 101 110 . 110</code> → <strong>1356.6₈</strong></li>
+<li><strong>Hex:</strong> group binary in 4s from the point → <code>0010 1110 1110 . 1100</code> → <strong>2EE.C₁₆</strong></li>
+</ul>
+<p><em>(Cross-check: 2×256 + 14×16 + 14 = 750 ✓; and the octal 1356₈ = 1×512+3×64+5×8+6 = 750 ✓)</em></p>
+<p><strong>b) 1245</strong></p>
+<p>Repeated division by 2: 1245→622(r1)→311(r0)→155(r1)→77(r1)→38(r1)→19(r0)→9(r1)→4(r1)→2(r0)→1(r0)→0(r1)</p>
+<p><strong>Binary = 10011011101</strong> (verify: 1024+128+64+16+8+4+1 = 1245 ✓)</p>
+<ul>
+<li><strong>Octal:</strong> divide by 8 repeatedly → 1245→155(r5)→19(r3)→2(r3)→0(r2) → <strong>2335₈</strong> (verify: 2×512+3×64+3×8+5 = 1245 ✓)</li>
+<li><strong>Hex:</strong> divide by 16 repeatedly → 1245→77(r13=D)→4(r13=D)→0(r4) → <strong>4DD₁₆</strong> (verify: 4×256+13×16+13 = 1245 ✓)</li>
+</ul>
+<p><strong>c) 22345</strong></p>
+<p>Repeated division by 2 gives <strong>Binary = 101011101001001</strong> (15 bits)</p>
+<ul>
+<li><strong>Octal:</strong> group in 3s → <code>101 011 101 001 001</code> → <strong>53511₈</strong></li>
+<li><strong>Hex:</strong> group in 4s (pad to 16 bits: <code>0101 0111 0100 1001</code>) → <strong>5749₁₆</strong></li>
+</ul>
+<p><em>(Cross-check via octal: 5×4096+3×512+5×64+1×8+1 = 20480+1536+320+8+1 = 22345 ✓; via hex: 5×4096+7×256+4×16+9 = 20480+1792+64+9 = 22345 ✓)</em></p>
+<p><strong>d) 876.36</strong></p>
+<p><em>Integer part (876):</em> repeated ÷2 → <strong>Binary = 1101101100</strong> (verify: 512+256+64+32+8+4 = 876 ✓)</p>
+<p><em>Fractional part (0.36)</em> — this does <strong>not</strong> terminate exactly in binary (0.36 is not a sum of negative powers of 2), so we compute an 8-bit approximation:
+0.36×2=0.72→0; 0.72×2=1.44→1; 0.44×2=0.88→0; 0.88×2=1.76→1; 0.76×2=1.52→1; 0.52×2=1.04→1; 0.04×2=0.08→0; 0.08×2=0.16→0</p>
+<p>Binary fractional part ≈ <strong>.01011100</strong> (repeating/non-terminating; shown to 8 places)</p>
+<p>So <strong>876.36 ≈ 1101101100.01011100 (binary)</strong></p>
+<ul>
+<li><strong>Octal integer part:</strong> 876÷8 repeatedly → <strong>1554₈</strong> (verify: 512+320+40+4 = 876 ✓). Fractional (0.36×8=2.88→2, 0.88×8=7.04→7, 0.04×8=0.32→0, 0.32×8=2.56→2) ≈ <strong>.2702₈</strong> (non-terminating, shown to 4 places)</li>
+<li><strong>Hex integer part:</strong> 876÷16 repeatedly → <strong>36C₁₆</strong> (verify: 768+96+12 = 876 ✓). Fractional (0.36×16=5.76→5, 0.76×16=12.16→C, 0.16×16=2.56→2, 0.56×16=8.96→8) ≈ <strong>.5C28₁₆</strong> (non-terminating, shown to 4 places)</li>
+</ul>
+<p>So <strong>876.36 ≈ 1554.2702₈ ≈ 36C.5C28₁₆</strong> <em>(note: the fraction is inherently non-terminating in base 2, 8, and 16 — these are close approximations, which is the expected/acceptable answer for this kind of conversion problem).</em></p>
+<h2 id="q2-convert-from-binary-to-octal-and-hexadecimal">Q2. Convert from Binary to Octal and Hexadecimal</h2>
+<p><strong>a) 101101011011</strong> (12 bits)</p>
+<ul>
+<li>Octal (group of 3): <code>101 101 011 011</code> → <strong>5533₈</strong></li>
+<li>Hex (group of 4): <code>1011 0101 1011</code> → <strong>B5B₁₆</strong></li>
+</ul>
+<p><strong>b) 1010111110000</strong> (13 bits; decimal value = 5616, used to cross-check below)</p>
+<ul>
+<li>Octal (pad to 15 bits <code>001010111110000</code>, group of 3): <code>001 010 111 110 000</code> → <strong>12760₈</strong></li>
+<li>Hex (pad to 16 bits <code>0001010111110000</code>, group of 4): <code>0001 0101 1111 0000</code> → <strong>15F0₁₆</strong></li>
+<li><em>Cross-check:</em> 12760₈ = 4096+1024+448+48 = 5616 ✓; 15F0₁₆ = 4096+1280+240 = 5616 ✓</li>
+</ul>
+<p><strong>c) 101101111100001</strong> (15 bits; decimal value = 23521)</p>
+<ul>
+<li>Octal (group of 3): <code>101 101 111 100 001</code> → <strong>55741₈</strong></li>
+<li>Hex (pad to 16 bits <code>0101101111100001</code>, group of 4): <code>0101 1011 1110 0001</code> → <strong>5BE1₁₆</strong></li>
+<li><em>Cross-check:</em> 55741₈ = 20480+2560+448+32+1 = 23521 ✓; 5BE1₁₆ = 20480+2816+224+1 = 23521 ✓</li>
+</ul>
+<p><strong>d) 101110110110111</strong> (15 bits; decimal value = 23991)</p>
+<ul>
+<li>Octal (group of 3): <code>101 110 110 110 111</code> → <strong>56667₈</strong></li>
+<li>Hex (pad to 16 bits <code>0101110110110111</code>, group of 4): <code>0101 1101 1011 0111</code> → <strong>5DB7₁₆</strong></li>
+<li><em>Cross-check:</em> 56667₈ = 20480+3072+384+48+7 = 23991 ✓; 5DB7₁₆ = 20480+3328+176+7 = 23991 ✓</li>
+</ul>
+<h2 id="q3-base-conversions">Q3. Base Conversions</h2>
+<p><strong>a) 54₈ to base 5</strong>
+Step 1 — octal → decimal: 5×8 + 4 = <strong>44</strong>
+Step 2 — decimal → base 5: 44÷5=8(r4); 8÷5=1(r3); 1÷5=0(r1) → <strong>134₅</strong>
+<em>(check: 1×25+3×5+4 = 44 ✓)</em></p>
+<p><strong>b) 312₄ to base 7</strong>
+Step 1 — base4 → decimal: 3×16 + 1×4 + 2×1 = <strong>54</strong>
+Step 2 — decimal → base 7: 54÷7=7(r5); 7÷7=1(r0); 1÷7=0(r1) → <strong>105₇</strong>
+<em>(check: 1×49+0×7+5 = 54 ✓)</em></p>
+<p><strong>c) 520₆ to base 7</strong>
+Step 1 — base6 → decimal: 5×36 + 2×6 + 0×1 = <strong>192</strong>
+Step 2 — decimal → base 7: 192÷7=27(r3); 27÷7=3(r6); 3÷7=0(r3) → <strong>363₇</strong>
+<em>(check: 3×49+6×7+3 = 192 ✓)</em></p>
+<p><strong>d) 12212₃ to base 9</strong>
+Step 1 — base3 → decimal: 1×81+2×27+2×9+1×3+2×1 = 81+54+18+3+2 = <strong>158</strong>
+Step 2 — decimal → base 9: 158÷9=17(r5); 17÷9=1(r8); 1÷9=0(r1) → <strong>185₉</strong>
+<em>(check: 1×81+8×9+5 = 158 ✓)</em></p>
+<h2 id="q4-distinguish-between-the-clientserver-and-peer-to-peer-models-of-distributed-systems">Q4. Distinguish between the Client–Server and Peer-to-Peer models of distributed systems</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Client–Server</th>
+<th>Peer-to-Peer (P2P)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Role separation</strong></td>
+<td>Strict: a <strong>server</strong> provides services; a <strong>client</strong> requests them. Roles don't change.</td>
+<td>No fixed roles — every <strong>peer</strong> can act as both client and server simultaneously.</td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td><strong>Centralized</strong> — the server is the well-known, addressable point of control.</td>
+<td><strong>Decentralized</strong> — no single controlling node.</td>
+</tr>
+<tr>
+<td><strong>Scalability</strong></td>
+<td>Limited by server capacity; scaling usually means upgrading/clustering the server side.</td>
+<td>Scales naturally as more peers join, since each new peer adds both demand <em>and</em> supply of resources.</td>
+</tr>
+<tr>
+<td><strong>Single point of failure</strong></td>
+<td>Yes — if the server goes down, all clients lose service.</td>
+<td>No single point of failure — the system degrades gracefully as individual peers leave.</td>
+</tr>
+<tr>
+<td><strong>Coupling</strong></td>
+<td>Clients depend heavily on server availability.</td>
+<td>Peers connect/disconnect dynamically and loosely.</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>Web servers, database servers, email servers</td>
+<td>BitTorrent, blockchain networks, early Skype</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In one line:</strong> Client–server is a centralized, role-fixed model built around a dedicated service provider, while peer-to-peer is a decentralized model where every participant shares both the burden and the benefit of providing the service.</p>
+<h2 id="q5-how-are-ios-and-android-similar-how-are-they-different">Q5. How are iOS and Android similar? How are they different?</h2>
+<p><strong>Similarities:</strong></p>
+<ul>
+<li>Both are <strong>mobile operating systems</strong> built around a <strong>layered architecture</strong> with a kernel at the base, supporting frameworks in the middle, and applications on top (Part B, §16.1).</li>
+<li>Both support <strong>touch-screen interfaces</strong> (Part B, §12.3) as the primary mode of interaction.</li>
+<li>Both provide an <strong>application-store distribution model</strong>, application <strong>sandboxing</strong> for security, and battery-aware <strong>background-process restrictions</strong>.</li>
+<li>Both provide rich <strong>developer frameworks/APIs</strong> for building applications, and both support common mobile computing needs — networking, multimedia, sensors, notifications.</li>
+</ul>
+<p><strong>Differences:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>iOS</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kernel</strong></td>
+<td><strong>Darwin/XNU</strong> — a hybrid kernel combining the <strong>Mach microkernel</strong> with <strong>BSD (POSIX)</strong></td>
+<td><strong>Linux kernel</strong> (monolithic, modified)</td>
+</tr>
+<tr>
+<td><strong>Source model</strong></td>
+<td><strong>Closed-source/proprietary</strong>, runs only on Apple hardware</td>
+<td><strong>Open-source (AOSP)</strong>, runs on hardware from many manufacturers</td>
+</tr>
+<tr>
+<td><strong>App language/runtime</strong></td>
+<td>Swift/Objective-C, compiled ahead-of-time to native code via Cocoa Touch frameworks</td>
+<td>Java/Kotlin, running as bytecode on the <strong>ART</strong> (Android Runtime) virtual machine, with <strong>JNI</strong> bridging to native libraries</td>
+</tr>
+<tr>
+<td><strong>Memory management (apps)</strong></td>
+<td>Traditionally Automatic Reference Counting (ARC) at compile time</td>
+<td>Managed <strong>garbage collection</strong> in ART</td>
+</tr>
+<tr>
+<td><strong>Hardware Abstraction</strong></td>
+<td>Tightly integrated — Apple controls both hardware and software</td>
+<td>Explicit <strong>Hardware Abstraction Layer (HAL)</strong> so the same OS runs across many different vendors' hardware</td>
+</tr>
+<tr>
+<td><strong>Distribution</strong></td>
+<td>Primarily the <strong>Apple App Store</strong> only</td>
+<td><strong>Google Play</strong> plus multiple third-party stores, and sideloading is possible</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Full architecture diagrams for both are in Part B, §16.1.)</em></p>
+<h2 id="q6-rank-the-following-storage-systems-from-slowest-to-fastest">Q6. Rank the following storage systems from slowest to fastest</h2>
+<p>Based on the standard <strong>memory/storage hierarchy</strong> (speed increases, capacity/persistence trade-off decreases, as you move up the hierarchy):</p>
+<ol>
+<li><strong>Magnetic tapes</strong> (slowest — sequential access, used for backups/archival)</li>
+<li><strong>Optical disk</strong> (e.g., CD/DVD/Blu-ray)</li>
+<li><strong>Hard-disk drives</strong> (magnetic, mechanical, random access but still relatively slow)</li>
+<li><strong>Nonvolatile memory</strong> (flash/SSD — solid-state, no moving parts, much faster than HDD)</li>
+<li><strong>Main memory</strong> (RAM — volatile, directly addressable by the CPU)</li>
+<li><strong>Cache</strong> (small, very fast memory sitting between the CPU and main memory)</li>
+<li><strong>Registers</strong> (fastest — physically located inside the CPU itself)</li>
+</ol>
+<p><strong>Slowest → Fastest:</strong> Magnetic tapes → Optical disk → Hard-disk drives → Nonvolatile memory (SSD) → Main memory → Cache → Registers.</p>
+<p><em>(Intuition: this order also mirrors decreasing capacity and increasing cost-per-byte — registers are minuscule but sit right beside the ALU, while tape libraries hold enormous amounts of data but must be mechanically wound to the right position before any byte can be read.)</em></p>
+<div class="pgbreak"></div>
+
+<h1 id="part-f-recommended-resources" class="part">PART F — RECOMMENDED RESOURCES</h1>
+<h2 id="your-official-course-resources-from-classroom-use-these-first">Your Official Course Resources (from Classroom — use these first)</h2>
+<ul>
+<li><strong>Abraham Silberschatz, Peter B. Galvin, Greg Gagne — <em>Operating System Concepts</em>, 10th Edition (Wiley)</strong> — the primary reference for all of Unit 2; your slide deck follows its structure and terminology almost exactly (OS services, system calls, OS structure diagrams).</li>
+<li><strong>William Stallings — <em>Computer Organization and Architecture: Designing for Performance</em>, 11th Edition (Pearson)</strong> — the primary reference for Unit 1 (instruction sets, RISC/CISC, I/O, parallel organization diagrams).</li>
+<li><strong>Morris Mano — <em>Computer System Architecture</em>, 3rd Edition</strong> — good alternative explanation style for instruction formats and addressing modes.</li>
+<li>The <strong>CAOS Worksheet</strong>, <strong>CAOS Assignment-1 Sample Questions</strong>, and <strong>Practice Exercise list</strong> your faculty shared on Classroom — solved in full in Parts D and E of this guide.</li>
+</ul>
+<h2 id="supplementary-reading-for-extra-clarity-on-the-highest-yield-topics">Supplementary Reading (for extra clarity on the highest-yield topics)</h2>
+<div class="note"><b>Note added during conversion:</b> the source file <code>caos_guide.md</code> ends here &mdash; this section has a heading but no content in the original. Nothing was lost in the conversion.</div>
+
+<footer>
+<p>Converted from <code>caos_guide.md</code>. Content unchanged &mdash; only formatting, navigation and print styling were added. Use your browser&rsquo;s Print &rarr; Save as PDF if you want a PDF copy; page breaks are already set at the original <code>\newpage</code> positions.</p>
+</footer>
+
+</div>
+<a class="top" href="#top">&uarr; Top</a>
+</body>
+</html>

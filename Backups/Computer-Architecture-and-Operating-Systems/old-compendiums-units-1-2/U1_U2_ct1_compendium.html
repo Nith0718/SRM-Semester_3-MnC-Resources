@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT-1 Speed Compendium</title>
+<style>
+:root{
+  --bg:#fdfcfa; --panel:#fff; --ink:#17181b; --dim:#616670;
+  --line:#e6e3db; --red:#a3320f; --grn:#0d5c47; --hi:#fff4d4; --code:#f3f1ea;
+  --sh:0 1px 2px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131418; --panel:#1a1c21; --ink:#e8e6e1; --dim:#9aa0a9;
+  --line:#2b2e35; --red:#f2a273; --grn:#5fd6b4; --hi:#332f1e; --code:#212430;
+  --sh:0 1px 2px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  --bg:#131418; --panel:#1a1c21; --ink:#e8e6e1; --dim:#9aa0a9;
+  --line:#2b2e35; --red:#f2a273; --grn:#5fd6b4; --hi:#332f1e; --code:#212430;
+  --sh:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:15.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:920px;margin:0 auto;padding:22px 16px 70px}
+header.m{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--sh);margin-bottom:18px}
+.k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{margin:.3em 0 .15em;font-size:clamp(23px,4vw,31px);line-height:1.15;letter-spacing:-.02em}
+.sub{color:var(--dim);font-size:14px;margin:0}
+h2{font-size:20px;margin:34px 0 2px;padding-top:12px;border-top:2px solid var(--red);letter-spacing:-.01em}
+h2 .n{color:var(--red)}
+h3{font-size:16.5px;margin:22px 0 3px;letter-spacing:-.005em}
+h4{font-size:14px;margin:14px 0 3px;color:var(--grn);text-transform:uppercase;letter-spacing:.06em}
+p{margin:.4em 0}
+ul,ol{margin:.35em 0 .55em;padding-left:1.25em}
+li{margin:.18em 0}
+b{font-weight:650}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:13px 0;box-shadow:var(--sh)}
+.d{border-left:3px solid var(--grn);padding:9px 13px;margin:11px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.d .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grn);font-weight:700}
+.e{background:var(--hi);border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:11px 0}
+.e .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:700}
+.tb{overflow-x:auto;margin:11px 0;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:650;font-size:12.5px}
+tr:last-child td{border-bottom:none}
+code{background:var(--code);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:13px;
+ font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;
+ font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.42;margin:10px 0}
+pre code{background:none;border:none;padding:0}
+.ref{display:inline-block;font-size:12px;color:var(--dim);background:var(--code);border:1px solid var(--line);
+ border-radius:5px;padding:1px 7px;margin:5px 5px 0 0}
+.qa{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:16px 0;box-shadow:var(--sh);overflow:hidden}
+.qa .q{background:var(--code);padding:11px 15px;border-bottom:1px solid var(--line)}
+.qa .q .l{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--red);font-weight:700}
+.qa .q p{margin:.25em 0 0;font-weight:600;font-size:14.5px}
+.qa .a{padding:12px 15px}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 17px;box-shadow:var(--sh);margin:16px 0}
+nav h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+nav ol{columns:2;column-gap:26px;padding-left:1.1em;margin:0;font-size:14px}
+@media(max-width:620px){nav ol{columns:1}}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:var(--red)}
+.sm{font-size:13px;color:var(--dim)}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+ background:var(--red);color:#fff;border-radius:4px;padding:1px 7px;vertical-align:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#131418}}
+:root[data-theme="dark"] .pill{color:#131418}
+.clock{display:inline-block;font-size:12px;font-weight:700;color:var(--grn);background:var(--code);
+ border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+@media print{body{background:#fff}.c,.qa,nav,header.m{box-shadow:none}h2,h3{page-break-after:avoid}.qa{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="w">
+
+<header class="m">
+  <div class="k">21CSC211J &middot; CT&#8209;1 &middot; Speed Compendium</div>
+  <h1>Unit 1 + Unit 2 — everything, nothing extra</h1>
+  <p class="sub">Built for a single sitting under 3 hours. Same coverage as the full compendium: every syllabus topic, all 10 answer keys, all book pages — just said in fewer words.</p>
+</header>
+
+<div class="c">
+<h4>Your 3&#8209;hour plan</h4>
+<div class="tb"><table>
+<tr><th>Clock</th><th>Section</th><th>Actual length</th></tr>
+<tr><td><b>0:00</b></td><td>Syllabus — know what is in scope</td><td>2 min</td></tr>
+<tr><td><b>0:02</b></td><td><b>Unit 1</b> — straight through, don&#8217;t stop to memorise</td><td>47 min</td></tr>
+<tr><td><b>0:50</b></td><td><b>Unit 2</b> — straight through. Most of the paper comes from here</td><td>53 min</td></tr>
+<tr><td><b>1:45</b></td><td><b>The 10 answers</b> — cover each answer, try it, then read it</td><td>40 min</td></tr>
+<tr><td><b>2:25</b></td><td><b>Cheat Sheet</b>, twice</td><td>14 min</td></tr>
+<tr><td><b>2:40</b></td><td>Buffer — reread whatever felt shaky</td><td>20 min</td></tr>
+</table></div>
+<p class="sm">These are measured, not guessed: <b>2 h 40 min of reading</b>, leaving ~20 minutes of slack in a 3&#8209;hour window.<br>
+<b>If you have less than 3 hours:</b> go <b>Unit 2 → answers → cheat sheet</b>, in that order, and read only the <b>bold text</b> in Unit 1. That path is about 1 h 50 min.<br>
+<b>If you have less than 1 hour:</b> answers → cheat sheet. Nothing else.</p>
+</div>
+
+<nav>
+<h3>Contents</h3>
+<ol>
+<li><a href="#syl">Syllabus</a></li>
+<li><a href="#u1">Unit 1 — Introduction</a></li>
+<li><a href="#u2">Unit 2 — OS and Management</a></li>
+<li><a href="#ans">Answer Key — 10 questions</a></li>
+<li><a href="#pg">Book pages</a></li>
+<li><a href="#ch">Cheat Sheet</a></li>
+</ol>
+</nav>
+
+<!-- SYLLABUS -->
+<h2 id="syl"><span class="n">0</span> Syllabus <span class="clock">5 min</span></h2>
+<div class="c">
+<p><b>21CSC211J — Computer Architecture and Operating Systems.</b> Professional Core, L&#8209;T&#8209;P&#8209;C 3&#8209;0&#8209;2&#8209;4.</p>
+<p><span class="pill">Unit 1</span> <b>Introduction (15 hrs).</b> Number System · Basics of Computer Components · Hardware and Software elements · Embedded systems · Types of Memory Models · Computer&#8209;System Organization · Computer&#8209;System Architecture — CISC/RISC · Parallel Computing Architecture · Distributed Computing Architecture · Input/Output Interface · Memory Hierarchy.</p>
+<p><span class="pill">Unit 2</span> <b>Operating System and Management (15 hrs).</b> OS Structure · OS Operations · Process Management · Memory Management · Storage Management · Protection and Security · Kernel Data Structures · Computing Environments · Open&#8209;Source OS · OS Services · User and OS Interface · System Calls · Types of System Calls · System Programs · OS Design and Implementation · OS Structure · OS Debugging · OS Generation · System Boot.</p>
+<p class="sm"><b>Books:</b> Silberschatz, <i>Operating System Concepts</i> 10e (2018) — covers <b>all of Unit 2</b> (just Chapters 1 and 2) and half of Unit 1. Stallings, <i>Computer Organization and Architecture</i> 11e Global (2022) — the hardware half of Unit 1.<br>
+<b>Note:</b> the syllabus prints &ldquo;SISC&#8209;RISC&rdquo;. That is a typo for <b>CISC&#8209;RISC</b>.<br>
+<b>Paper style:</b> the test is 30% Remember, 70% Understand — so every question is a scenario. Never write only a definition.</p>
+</div>
+
+<!-- UNIT 1 -->
+<h2 id="u1"><span class="n">1</span> Unit 1 — Introduction <span class="clock">55 min</span></h2>
+
+<h3>1.1 Number System</h3>
+<div class="d"><div class="t">Core idea</div>
+<p>In a <b>positional</b> system each digit position <i>i</i> has weight <b>r<sup>i</sup></b>, where <b>r</b> is the <b>base (radix)</b>. Value = sum of (digit × weight). Leftmost digit = <b>most significant</b>, rightmost = <b>least significant</b>.</p></div>
+<div class="tb"><table>
+<tr><th>Base</th><th>Digits</th><th>Why used</th></tr>
+<tr><td>Decimal 10</td><td>0–9</td><td>Humans count this way</td></tr>
+<tr><td>Binary 2</td><td>0, 1</td><td>Matches a transistor&#8217;s two states</td></tr>
+<tr><td>Hex 16</td><td>0–9, A–F</td><td>Short form of binary; 1 hex digit = 4 bits (a <b>nibble</b>)</td></tr>
+</table></div>
+
+<h4>The three conversions</h4>
+<pre><code>DECIMAL → BINARY (whole number): divide by 2, read remainders UPWARDS
+  21÷2=10 r1 | 10÷2=5 r0 | 5÷2=2 r1 | 2÷2=1 r0 | 1÷2=0 r1
+  → 21₁₀ = 10101₂     (check: 16+4+1 = 21 ✔)
+
+DECIMAL → BINARY (fraction): multiply by 2, read integer parts DOWNWARDS
+  0.25×2=0.5→0 | 0.5×2=1.0→1        → 0.25₁₀ = 0.01₂  (exact)
+  0.81×2=1.62→1 | .62×2=1.24→1 | .24×2=0.48→0
+  .48×2=0.96→0 | .96×2=1.92→1 | .92×2=1.84→1
+  → 0.81₁₀ ≈ 0.110011₂  (approximate — may never terminate, so you stop
+                          after enough digits for the accuracy you need)
+
+BINARY ↔ HEX: just group in 4s, no arithmetic
+  110111100001 → 1101 1110 0001 → D E 1 = DE1₁₆
+  2C₁₆ = (2×16) + (12×1) = 44₁₀
+  1001.101₂ = 8+1+0.5+0.125 = 9.625₁₀</code></pre>
+
+<div class="e"><div class="t">The formula that will be on the paper</div>
+<p><b>A&#8209;bit address ⇒ N = 2<sup>A</sup> locations.</b> So 32 bits → 2³² = <b>4,294,967,296</b> locations = <b>4 GiB</b> if each holds one byte. 64 bits → 16 EiB.</p></div>
+
+<p><b>Why hex exists (3 reasons):</b> more compact than binary · computer data comes in multiples of 4 bits · conversion is trivial.</p>
+<p class="sm"><b>Sizes:</b> bit → byte (8 bits) → word (the machine&#8217;s natural unit, made of one or more bytes). KB = 1024 B, MB = 1024², GB = 1024³, TB = 1024⁴, PB = 1024⁵.</p>
+
+<h3>1.2 Computer Components — Hardware &amp; Software</h3>
+<div class="tb"><table>
+<tr><th>4 things a computer does</th><th>4 parts it is made of</th><th>4 parts inside the CPU</th></tr>
+<tr><td>Data <b>processing</b><br>Data <b>storage</b><br>Data <b>movement</b><br><b>Control</b></td><td><b>CPU</b> — controls + processes<br><b>Main memory</b> — stores<br><b>I/O</b> — moves data in/out<br><b>System interconnection</b> — usually a <b>bus</b></td><td><b>Control Unit</b> — runs the CPU<br><b>ALU</b> — does the maths/logic<br><b>Registers</b> — fastest storage<br><b>CPU interconnection</b></td></tr>
+</table></div>
+<p><b>Data movement note:</b> to a directly attached device = <b>I/O</b>, and the device is a <b>peripheral</b>; over long distance = <b>data communications</b>.</p>
+
+<h4>Only two hardware building blocks exist</h4>
+<ul>
+<li><b>Gate</b> — does one logical function (AND, OR, NOT). Gives <b>data processing</b>.</li>
+<li><b>Memory cell</b> — stores one bit; sits in one of two stable states. Gives <b>data storage</b>.</li>
+</ul>
+<p>Both are made of <b>transistors</b> — silicon that switches between conducting and not conducting when voltage is applied. The paths between components give <b>data movement</b>, and control signals on those paths give <b>control</b>.</p>
+
+<h4>Software = replacing wires with codes</h4>
+<p><b>Hardwired</b>: build custom logic for one task; to change the task you rewire. <b>Software</b>: build one general&#8209;purpose ALU that behaves differently depending on <b>control signals</b>; give each set of control signals a code; that code is an <b>instruction</b>; a sequence of instructions is <b>software</b>. Now you change the codes, not the wires. This gives the CPU its two big pieces: an <b>instruction interpreter</b> and a <b>general&#8209;purpose ALU</b>.</p>
+<p><b>Silberschatz&#8217;s software stack:</b> hardware → operating system → application programs → user.</p>
+
+<h4>Chips</h4>
+<p>An <b>integrated circuit</b> puts many transistors on one piece of silicon. A silicon <b>wafer</b> is divided into small areas, the same pattern is made in each, the wafer is broken into <b>chips</b>, each chip is packaged and mounted on a <b>printed circuit board</b> (the main one = <b>motherboard</b>).</p>
+<p><b>Moore&#8217;s Law</b> (1965): transistors per chip doubled every year, slowing to <b>every 18 months</b> in the 1970s and holding since. <b>Five consequences:</b> cost per circuit falls · shorter paths → faster · smaller computers · less power · more reliable (fewer solder joints).</p>
+<p><b>Multichip Module (MCM):</b> several <b>bare</b> chips mounted close together on one <b>substrate</b> and wired through it. Short tracks = better performance and less noise. Types by substrate: <b>MCM&#8209;L</b> (laminate), <b>MCM&#8209;C</b> (ceramic), <b>MCM&#8209;D</b> (thin film).</p>
+<div class="ref">Stallings 25–33, 39–43, 95–97 · Silberschatz 4</div>
+
+<h3>1.3 Architecture vs Organization</h3>
+<div class="d"><div class="t">Learn these two lines word for word</div>
+<p><b>Computer architecture</b> = attributes <b>visible to a programmer</b>, i.e. those with a direct impact on the logical execution of a program.<br>
+<b>Computer organization</b> = the <b>operational units and their interconnections</b> that realise those architectural specifications.</p></div>
+<p>Architecture is often called the <b>ISA (instruction set architecture)</b>. The ISA defines: instruction formats, opcodes, registers, instruction and data memory, the effect of instructions on registers/memory, and the algorithm controlling instruction execution.</p>
+<div class="tb"><table>
+<tr><th>Architectural (visible)</th><th>Organizational (hidden)</th></tr>
+<tr><td>Instruction set · bits used for each data type · I/O mechanisms · memory addressing techniques</td><td>Control signals · peripheral interfaces · memory technology used</td></tr>
+</table></div>
+<div class="e"><div class="t">The example every book uses</div>
+<p><b>Does the machine have a multiply instruction?</b> → architecture. <b>Is multiply built as a dedicated unit or by repeatedly using the adder?</b> → organization. Real case: IBM System/370 kept one architecture from 1970 across many models, so software kept working while the organization improved. Same story with x86 since 1978.</p></div>
+<div class="ref">Stallings 24–25</div>
+
+<h3>1.4 von Neumann model, IAS, and the instruction cycle</h3>
+<div class="d"><div class="t">3 key concepts of von Neumann architecture</div>
+<ol><li>Data <b>and</b> instructions sit in <b>one</b> read–write memory.</li>
+<li>Memory contents are addressed <b>by location</b>, regardless of what type of data is there.</li>
+<li>Execution is <b>sequential</b>, unless explicitly changed by a branch.</li></ol></div>
+<p>This is the <b>stored&#8209;program concept</b>, credited to <b>John von Neumann</b> (1945 EDVAC proposal). The <b>IAS computer</b> (Princeton, designed 1946, finished 1952) is the prototype of all later general&#8209;purpose computers. Its four parts: <b>main memory · ALU · control unit · I/O equipment</b>.</p>
+<p><b>IAS numbers:</b> memory = <b>4,096 words of 40 bits</b>. A number word = 1 sign bit + 39 bits. Or a word = <b>two 20&#8209;bit instructions</b>, each = <b>8&#8209;bit opcode + 12&#8209;bit address</b> (2¹² = 4096 ✔). <b>21 instructions</b> in 5 groups: data transfer, unconditional branch, conditional branch, arithmetic, address modify.</p>
+
+<h4>The 7 IAS registers — likely a direct question</h4>
+<div class="tb"><table>
+<tr><th>Reg</th><th>Name</th><th>Job</th></tr>
+<tr><td><b>MAR</b></td><td>Memory Address Register</td><td>Holds the <b>address</b> for the next read/write</td></tr>
+<tr><td><b>MBR</b></td><td>Memory Buffer Register</td><td>Holds the <b>data</b> going to or coming from memory/I/O</td></tr>
+<tr><td><b>IR</b></td><td>Instruction Register</td><td>Holds the 8&#8209;bit opcode being executed</td></tr>
+<tr><td><b>IBR</b></td><td>Instruction Buffer Register</td><td>Temporarily holds the <b>right&#8209;hand</b> instruction of a word</td></tr>
+<tr><td><b>PC</b></td><td>Program Counter</td><td>Address of the <b>next</b> instruction pair</td></tr>
+<tr><td><b>AC</b></td><td>Accumulator</td><td>Holds operands and ALU results</td></tr>
+<tr><td><b>MQ</b></td><td>Multiplier&#8209;Quotient</td><td>Second ALU register; 40×40 bit multiply → high 40 in AC, low 40 in MQ</td></tr>
+</table></div>
+<p><b>Why the round trip MBR → IBR → IR/MAR?</b> To keep the electronics simple: only <b>one</b> register names a memory address, and only <b>one</b> carries the data.</p>
+
+<h4>Instruction cycle</h4>
+<p><b>Two sub&#8209;cycles: fetch then execute.</b> Fetch = opcode into IR, address into MAR, PC incremented. Execute = control circuits decode the opcode and issue control signals.</p>
+<pre><code>Worked trace (adds M[940] to M[941], stores in 941):
+1  PC=300 → fetch 1940 into IR, PC→301
+2  1940 = "Load AC from 940"      AC ← 0003
+3  fetch 5941 from 301,  PC→302
+4  5941 = "Add to AC from 941"    AC ← 3+2 = 0005
+5  fetch 2941 from 302,  PC→303
+6  2941 = "Store AC to 941"       M[941] ← 0005</code></pre>
+<p><b>4 categories of action an instruction can cause:</b> processor↔memory · processor↔I/O · data processing · control (change the sequence).</p>
+<p><b>Full 7&#8209;state cycle:</b> instruction address calculation → instruction fetch → instruction decode → operand address calculation → operand fetch → data operation → operand store.</p>
+<p><b>Registers for talking outward:</b> MAR/MBR for memory, <b>I/OAR</b> (which device) and <b>I/OBR</b> (the data) for I/O.</p>
+
+<h4>4 classes of interrupt</h4>
+<div class="tb"><table>
+<tr><td><b>Program</b></td><td>Caused by executing an instruction — overflow, divide by zero, illegal instruction, memory access outside the allowed area</td></tr>
+<tr><td><b>Timer</b></td><td>From a timer inside the processor; lets the OS act regularly</td></tr>
+<tr><td><b>I/O</b></td><td>From an I/O controller — completion, request for service, or error</td></tr>
+<tr><td><b>Hardware failure</b></td><td>Power failure, memory parity error</td></tr>
+</table></div>
+<p><b>Why interrupts exist:</b> to improve efficiency. Devices are far slower than the CPU; without interrupts the CPU idles in a wait loop after every write, wasting hundreds or thousands of instruction cycles.</p>
+<div class="ref">Stallings 33–39, 95–103</div>
+
+<h3>1.5 Embedded Systems</h3>
+<div class="d"><div class="t">Definition</div>
+<p>Use of electronics and software <b>inside a product</b>, as opposed to a general&#8209;purpose computer. Millions of general&#8209;purpose computers ship each year; <b>billions</b> of embedded systems do.</p></div>
+<p><b>Examples:</b> phones, cameras, calculators, microwaves, washing machines, thermostats, printers, car systems (fuel injection, ABS, cruise control), toothbrushes, sensors and actuators.</p>
+
+<h4>What makes them different (6 points)</h4>
+<ul>
+<li><b>Tightly coupled to their environment</b> → <b>real&#8209;time constraints</b>.</li>
+<li>Interact through <b>sensors and actuators</b>, so they are <b>reactive systems</b> — always interacting, running at the pace the environment sets.</li>
+<li>Human interface ranges from a flashing light to robotic vision — <b>often there is none</b>.</li>
+<li>A <b>diagnostic port</b> may diagnose the controlled system, not just the computer.</li>
+<li><b>FPGA / ASIC</b> or even non&#8209;digital hardware may be used for performance or reliability.</li>
+<li><b>Efficiency is paramount</b> — optimised for energy, code size, execution time, weight, size and cost. Software usually has a fixed function.</li>
+</ul>
+<p><b>Similar to normal computers in:</b> field upgradeability now matters a lot; and some embedded platforms (smartphones, smart TVs) run many apps.</p>
+
+<h4>Four vocabulary pairs</h4>
+<div class="tb"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Application processor</b></td><td>Can run a full OS (Linux, Android, Chrome) — general&#8209;purpose. Example: a smartphone.</td></tr>
+<tr><td><b>Dedicated processor</b></td><td>Devoted to one or a few tasks, so it can be engineered small and cheap. <b>Most embedded systems use this.</b></td></tr>
+<tr><td><b>Microcontroller</b></td><td>A <b>single chip</b> holding processor + <b>ROM</b> (program) + <b>RAM</b> (I/O data) + <b>clock</b> + <b>I/O control unit</b>. A &ldquo;computer on a chip&rdquo;. Lower silicon area, much higher energy efficiency. 4&#8209; to 32&#8209;bit, runs in <b>MHz</b> not GHz, no human interaction. One car uses <b>70+</b> of them.</td></tr>
+<tr><td><b>Deeply embedded</b></td><td>Behaviour hard to observe. <b>3 NOs</b>: uses a <b>microcontroller not a microprocessor</b> · <b>not reprogrammable</b> once burned into ROM · <b>no user interaction</b>. Extreme limits on memory, size, time and power; often wireless and networked. <b>IoT depends on these.</b></td></tr>
+</table></div>
+
+<h4>IoT and embedded OS</h4>
+<p><b>IoT</b> = interconnecting smart devices from appliances down to tiny sensors, by embedding short&#8209;range radios in everyday things. Four generations of internet end&#8209;systems: <b>IT</b> (PCs, servers — wired) → <b>OT</b> (machines with embedded IT: medical, SCADA, kiosks) → <b>personal technology</b> (phones, tablets — wireless) → <b>sensor/actuator technology</b> (single&#8209;purpose, wireless, part of a bigger system). <b>The fourth is what we call IoT.</b></p>
+<p><b>Two ways to get an embedded OS:</b> (1) adapt an existing OS — embedded Linux, Windows, Mac; (2) design one purely for embedded use — e.g. <b>TinyOS</b> in wireless sensor networks.</p>
+<p><b>Silberschatz adds:</b> embedded computers are the most common computers in existence. Three flavours — a normal OS (Linux) with special apps · a special&#8209;purpose <b>embedded OS</b> · an <b>ASIC with no OS at all</b>. They almost always run a <b>real&#8209;time OS</b>: <b>a real&#8209;time system has fixed time constraints and is correct only if it gives the right answer within them.</b></p>
+<div class="ref">Stallings 46–55 · Silberschatz 45–46</div>
+
+<h3>1.6 Types of Memory Models</h3>
+<h4>Key characteristics of a memory system (likely a direct question)</h4>
+<div class="tb"><table>
+<tr><td><b>Location</b></td><td><b>Internal</b> (registers, cache, main memory) · <b>External</b> (disks, tapes, optical — reached via I/O)</td></tr>
+<tr><td><b>Capacity</b></td><td>Number of words / bytes</td></tr>
+<tr><td><b>Unit of transfer</b></td><td>Word (internal) · block (external)</td></tr>
+<tr><td><b>Access method</b></td><td>Sequential · Direct · Random · Associative</td></tr>
+<tr><td><b>Performance</b></td><td>Access time · memory cycle time · transfer rate</td></tr>
+<tr><td><b>Physical type</b></td><td>Semiconductor · magnetic · optical · magneto&#8209;optical</td></tr>
+<tr><td><b>Physical characteristics</b></td><td>Volatile/non&#8209;volatile · erasable/non&#8209;erasable</td></tr>
+<tr><td><b>Organization</b></td><td>How bits are physically arranged into words</td></tr>
+</table></div>
+
+<h4>The 4 access methods</h4>
+<div class="tb"><table>
+<tr><th>Method</th><th>How</th><th>Time</th><th>Example</th></tr>
+<tr><td><b>Sequential</b></td><td>Data in <b>records</b>; one shared read–write head must pass and reject every record in between</td><td>Highly variable</td><td>Magnetic tape</td></tr>
+<tr><td><b>Direct</b></td><td>Blocks have a unique address by physical location: jump to the vicinity, then search sequentially</td><td>Variable</td><td>Disk</td></tr>
+<tr><td><b>Random</b></td><td>Every location has its own wired&#8209;in addressing; time is independent of prior accesses</td><td><b>Constant</b></td><td>Main memory</td></tr>
+<tr><td><b>Associative</b></td><td>Random&#8209;access type where a word is found <b>by part of its contents</b>, comparing all words at once</td><td><b>Constant</b></td><td>Cache</td></tr>
+</table></div>
+
+<h4>The 3 performance measures</h4>
+<ul>
+<li><b>Access time (latency)</b> — from presenting the address to the data being available.</li>
+<li><b>Memory cycle time</b> — access time <b>+ recovery time</b> before the next access can start.</li>
+<li><b>Transfer rate</b> — random access: <b>1/(cycle time)</b>. Otherwise <b>T<sub>n</sub> = T<sub>A</sub> + n/R</b>.</li>
+</ul>
+
+<h4>Semiconductor memory types — memorise this grid</h4>
+<div class="tb"><table>
+<tr><th>Type</th><th>Category</th><th>Erased by</th><th>Volatile?</th></tr>
+<tr><td><b>RAM</b></td><td>Read&#8209;write</td><td>Electrically, <b>byte</b></td><td><b>Yes</b></td></tr>
+<tr><td><b>ROM</b></td><td rowspan="2">Read&#8209;only</td><td>Not possible (masks at fabrication)</td><td rowspan="5">No</td></tr>
+<tr><td><b>PROM</b></td><td>Not possible (written once, electrically)</td></tr>
+<tr><td><b>EPROM</b></td><td rowspan="3">Read&#8209;mostly</td><td><b>UV light, whole chip</b> (up to 20 min)</td></tr>
+<tr><td><b>EEPROM</b></td><td>Electrically, <b>byte</b></td></tr>
+<tr><td><b>Flash</b></td><td>Electrically, <b>block</b></td></tr>
+</table></div>
+<p><b>Erasure ladder to remember:</b> ROM/PROM = never → EPROM = whole chip → Flash = block → EEPROM = byte. Finer granularity costs more per bit.</p>
+
+<h4>DRAM vs SRAM — always asked</h4>
+<div class="tb"><table>
+<tr><th></th><th>DRAM</th><th>SRAM</th></tr>
+<tr><td>Stores a bit as</td><td>Charge on a <b>capacitor</b> (1 transistor + 1 capacitor)</td><td>State of a <b>flip&#8209;flop</b> (4 + 2 transistors)</td></tr>
+<tr><td>Refresh</td><td><b>Needed</b> — capacitors leak (that&#8217;s what &ldquo;dynamic&rdquo; means)</td><td><b>Not needed</b> while powered</td></tr>
+<tr><td>Nature</td><td>Essentially <b>analog</b> — a threshold decides 1 or 0</td><td><b>Digital</b> — same logic as the processor</td></tr>
+<tr><td>Density / cost</td><td>Denser, <b>cheaper</b></td><td>Less dense, costlier</td></tr>
+<tr><td>Speed</td><td>Slower</td><td><b>Faster</b></td></tr>
+<tr><td>Used for</td><td><b>Main memory</b></td><td><b>Cache</b></td></tr>
+</table></div>
+<p><b>The trade&#8209;off line:</b> DRAM needs refresh circuitry, but for large memories that fixed cost is beaten by the cheaper cells — so DRAM wins for size, SRAM wins for speed.</p>
+<p><b>Memory cell basics:</b> two stable states (1 and 0) · can be written at least once · can be read. Three terminals: <b>select</b> (pick this cell), <b>control</b> (read or write), <b>data in/sense</b>.</p>
+<div class="e"><div class="t">Where each type sits in your phone</div>
+<p><b>SRAM</b> = the L1/L2 cache · <b>DRAM</b> = the &ldquo;8 GB RAM&rdquo; · <b>Flash</b> = the &ldquo;256 GB storage&rdquo; · <b>EEPROM</b> = serial number and hardware info (the iPhone does exactly this) · <b>ROM/firmware</b> = the boot code.</p></div>
+<div class="ref">Stallings 140–143, 200–206 · Silberschatz 12</div>
+
+<h3>1.7 Computer&#8209;System Organization</h3>
+<p>A modern computer = <b>one or more CPUs</b> + <b>device controllers</b> on a <b>common bus</b> with shared memory.</p>
+<ul>
+<li><b>Device controller</b> — runs one type of device; has <b>local buffer storage</b> and <b>special&#8209;purpose registers</b>; moves data between its device and its buffer.</li>
+<li><b>Device driver</b> — part of the OS, one per controller; understands the controller and gives the rest of the OS a <b>uniform interface</b>.</li>
+<li><b>Memory controller</b> — synchronises memory access, since CPU and controllers run in parallel and compete for memory cycles.</li>
+</ul>
+
+<h4>Interrupts</h4>
+<div class="d"><div class="t">Definition</div>
+<p>A signal to the CPU that makes it stop, jump to a fixed location holding the address of the <b>interrupt service routine</b>, run it, then resume.</p></div>
+<p><b>Say it in this exact language:</b> the controller <b>raises</b> an interrupt on the <b>interrupt&#8209;request line</b> → the CPU <b>catches</b> it and <b>dispatches</b> it to the handler → the handler <b>clears</b> it by servicing the device.</p>
+<p><b>Mechanism:</b> the CPU checks the interrupt&#8209;request line <b>after every instruction</b> → reads the interrupt number → uses it as an <b>index into the interrupt vector</b> (a table of handler addresses kept in low memory) → runs the handler, which saves state, finds the cause, processes it, restores state, and executes <b>return from interrupt</b>.</p>
+<p><b>Why a vector table?</b> Interrupts are frequent and must be handled fast, so the table lets the routine be called indirectly with no intermediate lookup routine.</p>
+<p><b>3 things a modern system also needs:</b> ability to <b>defer</b> interrupts during critical work · an <b>efficient dispatch</b> to the right handler · <b>multilevel (priority) interrupts</b>.</p>
+<p><b>2 request lines:</b> <b>non&#8209;maskable</b> (unrecoverable memory errors — cannot be switched off) and <b>maskable</b> (device requests — can be switched off before critical sequences). <b>Interrupt chaining</b>: because there are more devices than vector slots, each vector entry points to a <b>list</b> of handlers, tried one by one. Intel: vectors <b>0–31 non&#8209;maskable</b> (errors), <b>32–255 maskable</b> (devices).</p>
+
+<h4>Interrupt vs trap — a favourite question</h4>
+<div class="tb"><table>
+<tr><th></th><th>Interrupt</th><th>Trap (exception)</th></tr>
+<tr><td>From</td><td><b>Hardware</b></td><td><b>Software</b></td></tr>
+<tr><td>Cause</td><td>External event (I/O done, timer)</td><td>An <b>error</b> (divide by zero, bad memory access) <b>or</b> a deliberate request for an OS service = a <b>system call</b></td></tr>
+<tr><td>Timing</td><td>Asynchronous — any moment</td><td>Synchronous — caused by the current instruction</td></tr>
+<tr><td>On purpose?</td><td>No</td><td><b>Yes — that is how a system call works</b></td></tr>
+</table></div>
+
+<h4>Storage structure</h4>
+<ul>
+<li>The CPU loads instructions <b>only from memory</b>, so a program must be in memory to run.</li>
+<li><b>Main memory = RAM, made of DRAM, and is volatile.</b> So the <b>bootstrap program</b> lives in <b>EEPROM / firmware</b> — non&#8209;volatile, rarely written, low speed.</li>
+<li>Two instructions touch memory: <b>load</b> (memory → register) and <b>store</b> (register → memory). The CPU also auto&#8209;loads instructions from the address in the <b>program counter</b>.</li>
+<li><b>Why we need secondary storage — 2 reasons:</b> main memory is <b>too small</b> to hold everything, and it is <b>volatile</b>.</li>
+</ul>
+<pre><code>Storage hierarchy (Silberschatz):
+ faster  registers          ┐
+ smaller cache              │ primary, volatile
+ costlier main memory       ┘
+ ───────────────────────────────────
+         nonvolatile memory ┐ secondary
+ slower  hard-disk drives   ┘
+ larger  optical disk       ┐ tertiary (backups, archives)
+ cheaper magnetic tapes     ┘</code></pre>
+<p><b>Naming Silberschatz fixes:</b> volatile = <b>memory</b>. Non&#8209;volatile = <b>NVS</b>, split into <b>mechanical</b> (HDD, optical, tape — bigger and cheaper per byte) and <b>electrical</b> (flash, SSD = <b>NVM</b> — costlier, smaller, faster).</p>
+
+<h4>I/O structure — DMA</h4>
+<p>Interrupt&#8209;driven I/O is fine for small data but gives <b>one interrupt per byte</b> on slow devices. With <b>DMA</b>, after buffers/pointers/counters are set up the controller moves a <b>whole block</b> straight between device and memory <b>with no CPU involvement</b>, generating <b>one interrupt per block</b>. The CPU does other work meanwhile.</p>
+<div class="ref">Silberschatz 7–15</div>
+
+<h3>1.8 Computer&#8209;System Architecture</h3>
+<div class="d"><div class="t">5 definitions people mix up</div>
+<p><b>CPU</b> = hardware that executes instructions. <b>Processor</b> = a physical chip containing one or more CPUs. <b>Core</b> = the basic computation unit of the CPU. <b>Multicore</b> = several cores on the same CPU. <b>Multiprocessor</b> = several processors.</p></div>
+
+<div class="tb"><table>
+<tr><th>Type</th><th>Key points</th></tr>
+<tr><td><b>Single&#8209;processor</b></td><td>One general&#8209;purpose CPU with one core. Such systems still contain <b>special&#8209;purpose processors</b> (disk, keyboard, graphics controllers) that run a limited instruction set and <b>do not run processes</b> — using them <b>does not make the system a multiprocessor</b>. Very few systems are like this today.</td></tr>
+<tr><td><b>Multiprocessor / SMP</b></td><td>Two or more processors sharing the bus and sometimes clock, memory and peripherals. <b>Main advantage: increased throughput.</b> <b>Important caveat: speed&#8209;up with N processors is less than N</b> — cooperation costs overhead and shared resources cause contention. In <b>SMP</b> every peer CPU does <b>all</b> tasks including OS work; each has own registers and private cache but <b>all share physical memory</b>.</td></tr>
+<tr><td><b>Multicore</b></td><td>Several cores on one chip. <b>Better than multiple single&#8209;core chips</b> because on&#8209;chip communication is faster and one chip uses <b>much less power</b> (matters for phones and laptops). Each core has its own <b>L1</b>; an <b>L2</b> is on&#8209;chip but <b>shared</b>. <b>An N&#8209;core processor looks like N CPUs to the OS.</b></td></tr>
+<tr><td><b>NUMA</b></td><td>SMP does not scale — past a point <b>bus contention</b> becomes a bottleneck. Fix: give each CPU its <b>own local memory</b> on a fast local bus, and connect CPUs by a <b>shared interconnect</b> so all share one address space. <b>Advantage:</b> local access is fast with no contention → scales better. <b>Drawback:</b> higher <b>latency</b> reaching remote memory — the <b>NUMA penalty</b>, minimised by careful scheduling and memory management.</td></tr>
+<tr><td><b>Blade servers</b></td><td>Multiple processor/IO/network boards in one chassis, where <b>each board boots independently and runs its own OS</b>.</td></tr>
+<tr><td><b>Clustered</b></td><td>Two or more <b>separate systems (nodes)</b> joined together — <b>loosely coupled</b>. They <b>share storage</b> and are linked by a LAN or a faster link like <b>InfiniBand</b>.</td></tr>
+</table></div>
+
+<h4>Clusters in detail</h4>
+<p><b>Purpose: high availability</b> — service continues if a node fails, achieved by <b>redundancy</b>. Cluster software on each node monitors others over the network; if a monitored machine fails the monitor <b>takes ownership of its storage and restarts its applications</b>.</p>
+<ul>
+<li><b>Graceful degradation</b> — continuing to serve in proportion to surviving hardware.</li>
+<li><b>Fault tolerant</b> — can lose <b>any single component</b> and keep running. Needs a way to <b>detect, diagnose and correct</b> the failure.</li>
+<li><b>Asymmetric clustering</b> — one machine in <b>hot standby</b> doing nothing but monitoring.</li>
+<li><b>Symmetric clustering</b> — all hosts run applications and monitor each other. More efficient (all hardware used) but needs more than one application available to run.</li>
+<li><b>Parallelization</b> — split a program into components running in parallel across nodes, then combine results. The application must be written for it.</li>
+<li><b>Parallel clusters</b> — many hosts access the same data on shared storage; needs special software (e.g. Oracle RAC) plus a <b>distributed lock manager (DLM)</b>.</li>
+<li><b>SAN</b> — lets many systems attach to a pool of storage, so any attached host can take over an application.</li>
+</ul>
+<div class="e"><div class="t">Hadoop — the cluster example to quote</div>
+<p>Open&#8209;source framework for distributed processing of <b>big data</b> on cheap hardware, scaling from one system to thousands of nodes. Three parts: (1) a <b>distributed file system</b>, (2) <b>YARN</b> — manages resources and schedules tasks, (3) <b>MapReduce</b> — parallel processing across nodes. It also detects and manages node failures.</p></div>
+<div class="ref">Silberschatz 15–22</div>
+
+<h3>1.9 CISC vs RISC</h3>
+<h4>Why CISC happened, and why RISC people disagreed</h4>
+<p><b>Two motivations for CISC:</b> (1) simplify compilers — make machine instructions look like high&#8209;level language statements; (2) get smaller and faster programs.</p>
+<p><b>Three rebuttals:</b></p>
+<ul>
+<li><b>Compilers:</b> complex instructions are <b>hard to exploit</b> — the compiler must find cases that exactly fit. Optimising is <b>harder</b>, and studies show <b>most instructions a compiler emits are the simple ones anyway</b>.</li>
+<li><b>Size:</b> a CISC program may have fewer instructions but not fewer <b>bits</b>. The IBM 801 (RISC) produced code <b>0.9×</b> the size of IBM S/370 code. Reasons: more instructions → <b>longer opcodes</b>; RISC uses registers, which need fewer bits.</li>
+<li><b>Speed:</b> a richer instruction set forces a more complex control unit and bigger control store, and <b>that slows down even the simple instructions</b>.</li>
+</ul>
+
+<h4>The 4 characteristics of RISC — the answer to &ldquo;what is RISC&rdquo;</h4>
+<ol>
+<li><b>One instruction per machine cycle.</b> A machine cycle = fetch two operands from registers, do an ALU operation, store the result in a register. So instructions can be <b>hardwired</b> — no microcode, no control store to access.</li>
+<li><b>Register&#8209;to&#8209;register operations</b>; only <b>LOAD</b> and <b>STORE</b> touch memory. Simplifies the instruction set and control unit (RISC has one or two ADDs; the VAX has 25).</li>
+<li><b>Simple addressing modes</b> — mostly register addressing; complex modes are built in software.</li>
+<li><b>Simple instruction formats</b> — one or few formats, <b>fixed length, word&#8209;aligned</b>, fixed field positions. So opcode decoding and register access happen <b>at the same time</b>, the control unit is simpler, fetching is optimised, and an instruction never crosses a page boundary.</li>
+</ol>
+<p><b>Extra RISC advantages:</b> better optimising compilers · a control unit built only for simple instructions runs them faster · <b>pipelining works much better</b> · <b>more responsive to interrupts</b>, because interrupts are checked between elementary operations rather than at long instruction boundaries.</p>
+
+<div class="tb"><table>
+<tr><th></th><th>CISC</th><th>RISC</th></tr>
+<tr><td>Instructions</td><td>Many, complex, variable length</td><td>Few, simple, fixed length</td></tr>
+<tr><td>Cycles/instruction</td><td>Many, varies</td><td>≈ one</td></tr>
+<tr><td>Memory access</td><td>Memory&#8209;to&#8209;memory allowed</td><td>Only LOAD/STORE</td></tr>
+<tr><td>Addressing modes</td><td>Many</td><td>Few</td></tr>
+<tr><td>Control unit</td><td>Microprogrammed</td><td><b>Hardwired</b></td></tr>
+<tr><td>Registers</td><td>Fewer</td><td>Large register file</td></tr>
+<tr><td>Pipelining</td><td>Harder</td><td>Very effective</td></tr>
+<tr><td>Power / die</td><td>Bigger, hungrier</td><td><b>Small die, low power</b></td></tr>
+<tr><td>Example</td><td>Intel x86</td><td>ARM, MIPS, SPARC</td></tr>
+</table></div>
+
+<h4>The modern verdict (write this to get the analysis marks)</h4>
+<p>The 1980s controversy <b>died down because the technologies converged</b> — RISC got more complex as chips got denser, and CISC adopted RISC ideas (more registers, heavy pipelining). Today <b>ARM (RISC) dominates embedded and mobile; x86 (CISC) dominates laptops, desktops and servers</b>, and <b>power consumption</b> is now a first&#8209;class constraint. A study Stallings cites found that <b>implementation details and specialisations like floating point and SIMD</b> drove performance and power, while <b>CISC vs RISC itself was not a significant factor</b>.</p>
+<p><b>ARM in one paragraph:</b> a RISC family designed by ARM Holdings, which <b>does not make chips — it licenses designs</b>. Known for <b>small die size and low power</b>; partners shipped <b>16.7 billion</b> chips in 2016. All ARM instructions are <b>32 bits</b>; the <b>Thumb&#8209;2</b> set re&#8209;encodes a subset into <b>16&#8209;bit</b> instructions for better code density. Three families: <b>Cortex&#8209;A</b> (application processors, &gt;1 GHz, with an <b>MMU</b>, for Linux/Android), <b>Cortex&#8209;R</b> (real&#8209;time), <b>Cortex&#8209;M</b> (microcontrollers).</p>
+<div class="ref">Stallings 622–626, 645–647, 45–46, 51–55</div>
+
+<h3>1.10 Parallel Computing Architecture</h3>
+<h4>Flynn&#8217;s taxonomy — guaranteed question</h4>
+<div class="tb"><table>
+<tr><th>Class</th><th>Meaning</th><th>Examples</th></tr>
+<tr><td><b>SISD</b></td><td>Single Instruction, Single Data — one processor, one instruction stream, one memory</td><td><b>Uniprocessors</b></td></tr>
+<tr><td><b>SIMD</b></td><td>Single Instruction, Multiple Data — one instruction drives many processing elements <b>in lockstep</b>, each on its own data</td><td><b>Vector and array processors</b> (also GPUs)</td></tr>
+<tr><td><b>MISD</b></td><td>Multiple Instruction, Single Data — one data stream, many processors each running a different instruction sequence</td><td><b>Never commercially built</b></td></tr>
+<tr><td><b>MIMD</b></td><td>Multiple Instruction, Multiple Data — many processors, different instructions, different data</td><td><b>SMP, clusters, NUMA</b></td></tr>
+</table></div>
+<pre><code>MIMD splits by how processors talk:
+  Shared memory (tightly coupled) ── SMP   (equal access time)
+                                  └─ NUMA  (unequal access time)
+  Distributed memory (loosely coupled) ── Clusters</code></pre>
+
+<h4>SMP — the 5 defining conditions</h4>
+<ol>
+<li>Two or more <b>similar</b> processors of comparable capability.</li>
+<li>They <b>share main memory and I/O</b>, connected so that <b>memory access time is about the same for each</b>.</li>
+<li>All processors <b>share access to I/O devices</b>.</li>
+<li>All processors can perform <b>the same functions</b> (hence &ldquo;symmetric&rdquo;).</li>
+<li>Controlled by <b>one integrated OS</b> providing interaction at job, task, file and <b>data&#8209;element</b> level.</li>
+</ol>
+<p>Point 5 is the contrast with a cluster: in a cluster the unit of interaction is a <b>message or a file</b>; in SMP it is an <b>individual data element</b>.</p>
+<p><b>4 advantages of SMP:</b> <b>performance</b> (parallel work) · <b>availability</b> (one processor failing does not halt the machine — it runs slower) · <b>incremental growth</b> (add a processor) · <b>scaling</b> (a product range by processor count). These are <b>potential, not guaranteed</b> — the OS must exploit the parallelism. The extra processors are <b>transparent to the user</b>.</p>
+<p><b>Bus organisation</b> needs <b>addressing</b>, <b>arbitration</b> (priority scheme for competing bus requests) and <b>time&#8209;sharing</b> (others locked out while one module holds the bus). <b>Benefits:</b> simplicity, flexibility, reliability (the bus is passive). <b>Drawback: performance</b> — every memory reference crosses the bus, so bus cycle time limits the system. Fix with per&#8209;processor caches, which then creates the <b>cache coherence problem</b>.</p>
+<p><b>Cache coherence:</b> each cache holds a copy of part of memory, so changing a word in one cache can make another&#8217;s copy stale. All caches holding that word must be told. <b>It is a hardware issue, handled below the OS</b> (Stallings: the <b>MESI</b> protocol).</p>
+<div class="tb"><table>
+<tr><th>Environment</th><th>What goes stale</th></tr>
+<tr><td>Single&#8209;processor</td><td>The same value sits in disk, memory, cache and a register; in multitasking each process must get the latest one</td></tr>
+<tr><td>Multiprocessor</td><td>Copies in several CPUs&#8217; caches — an update in one must reach the rest → <b>cache coherency</b></td></tr>
+<tr><td>Distributed</td><td><b>Replicas</b> of a file on different computers must be updated as soon as possible</td></tr>
+</table></div>
+<div class="ref">Stallings 725–740 · Silberschatz 30–32</div>
+
+<h3>1.11 Distributed Computing Architecture</h3>
+<div class="d"><div class="t">Definition</div>
+<p>A <b>distributed system</b> is a collection of <b>physically separate, possibly different</b> computers <b>networked</b> to give users access to the resources it maintains. Sharing increases <b>computation speed, functionality, data availability and reliability</b>.</p></div>
+<p>A <b>network</b> is a communication path between two or more systems. <b>TCP/IP</b> is the most common protocol and the foundation of the Internet. All an OS needs is an <b>interface device</b> (network adapter) with a <b>driver</b>, plus software to handle data.</p>
+
+<div class="tb"><table>
+<tr><th>Network</th><th>Span</th></tr>
+<tr><td><b>PAN</b> Personal&#8209;Area</td><td>A few feet — Bluetooth, 802.11 between phone and headset</td></tr>
+<tr><td><b>LAN</b> Local&#8209;Area</td><td>A room, building, or campus</td></tr>
+<tr><td><b>MAN</b> Metropolitan&#8209;Area</td><td>Buildings within a city</td></tr>
+<tr><td><b>WAN</b> Wide&#8209;Area</td><td>Buildings, cities, countries</td></tr>
+</table></div>
+
+<h4>Network OS vs Distributed OS — commonly asked</h4>
+<div class="tb"><table>
+<tr><th>Network OS</th><th>Distributed OS</th></tr>
+<tr><td>Gives file sharing across the network plus message exchange between processes on different machines. Each computer <b>acts autonomously</b>, though it is network&#8209;aware.</td><td><b>Less autonomous.</b> The computers cooperate closely enough to give <b>the illusion that a single OS controls the network</b>.</td></tr>
+</table></div>
+
+<h4>The distributed patterns</h4>
+<ul>
+<li><b>Client–server.</b> <b>Compute server</b> — client sends a request for an action, server does it and returns results (a database server). <b>File server</b> — clients create, update, read and delete files (a web server).</li>
+<li><b>Peer&#8209;to&#8209;peer (P2P).</b> No client/server distinction — all nodes are <b>peers</b>, acting as either depending on whether they request or provide. <b>Advantage:</b> in client–server the <b>server is a bottleneck</b>; in P2P many nodes can provide the service. Discovery is either via a <b>centralized lookup service</b> (Napster) or by <b>broadcasting a request</b> to all nodes with a <b>discovery protocol</b> (Gnutella). <b>Skype</b> is <b>hybrid</b> — a centralized login server plus direct peer communication, using <b>VoIP</b>.</li>
+<li><b>Clusters.</b> Stallings&#8217; <b>4 benefits</b>: <b>absolute scalability</b> (far beyond the largest single machine) · <b>incremental scalability</b> (grow in small steps, no forklift upgrade) · <b>high availability</b> (each node is standalone, so one failure is not loss of service) · <b>superior price/performance</b> (commodity parts).</li>
+</ul>
+
+<h4>Clustering methods</h4>
+<div class="tb"><table>
+<tr><th>Method</th><th>Benefit</th><th>Limitation</th></tr>
+<tr><td><b>Passive standby</b> — secondary takes over on failure, coordinated by a periodic <b>heartbeat</b></td><td>Easy to implement</td><td>Costly (secondary idle); improves availability <b>not performance</b>. Not really called a cluster.</td></tr>
+<tr><td><b>Active secondary</b> — the secondary also processes work</td><td>Cheaper</td><td>More complex</td></tr>
+<tr><td><b>Separate servers</b> — each has own disks, data copied continuously</td><td>High availability</td><td>Heavy network/server overhead from copying</td></tr>
+<tr><td><b>Shared nothing</b> — same disks, but each server <b>owns</b> its volumes</td><td>No copying overhead</td><td>Needs mirroring or RAID</td></tr>
+<tr><td><b>Shared disk</b> — all servers share access at once</td><td>Lowest overhead</td><td>Needs <b>lock manager</b> software</td></tr>
+</table></div>
+<p><b>Failover</b> = another computer picks up and completes an application when one fails; requires data to be constantly copied, buying availability at a performance cost.</p>
+
+<h4>UMA / NUMA / CC&#8209;NUMA</h4>
+<div class="tb"><table>
+<tr><td><b>UMA</b></td><td>All processors reach all memory with loads/stores; <b>access time is the same</b> everywhere. <b>SMP is UMA.</b></td></tr>
+<tr><td><b>NUMA</b></td><td>All can reach all memory, but <b>access time depends on the region</b>, and which regions are fast differs per processor.</td></tr>
+<tr><td><b>CC&#8209;NUMA</b></td><td>NUMA <b>with cache coherence maintained</b>. <i>A NUMA system without cache coherence is basically a cluster.</i></td></tr>
+</table></div>
+<p><b>Why NUMA:</b> SMP bus traffic (data plus coherence signals) becomes a bottleneck, limiting SMP to roughly <b>16–64 processors</b>. Clusters solve the count but each node has private memory. NUMA&#8217;s goal: <b>one transparent system&#8209;wide memory across multiple multiprocessor nodes</b>.</p>
+
+<h4>Cloud computing</h4>
+<p><b>Delivers computing, storage and applications as a service across a network.</b> A logical extension of virtualization, which it is built on. Pay per month for what you use.</p>
+<p><b>Types:</b> <b>public</b> (anyone who pays) · <b>private</b> (one company&#8217;s own) · <b>hybrid</b> (both) · <b>SaaS</b> (applications over the internet) · <b>PaaS</b> (a ready software stack, e.g. a database server) · <b>IaaS</b> (servers or storage, e.g. for backups). These are <b>not discrete</b> — one environment can offer several. Above the VMMs sit <b>cloud management tools</b> (VMware vCloud Director, Eucalyptus); everything is behind a <b>firewall</b>.</p>
+<div class="ref">Silberschatz 35–36, 42–45 · Stallings 745–752</div>
+
+<h3>1.12 Input/Output Interface</h3>
+<p><b>Why devices are not wired straight to the system bus:</b> they operate in many different ways, at data rates far slower than memory and CPU, and often with different formats and word lengths. So an <b>I/O module</b> sits between them.</p>
+
+<h4>3 categories of external device</h4>
+<div class="tb"><table>
+<tr><td><b>Human readable</b></td><td>For the user — displays, printers, keyboards</td></tr>
+<tr><td><b>Machine readable</b></td><td>For equipment — disks, tapes, sensors, actuators</td></tr>
+<tr><td><b>Communication</b></td><td>For remote devices — including other computers</td></tr>
+</table></div>
+<p>Inside a device: <b>control logic</b>, a <b>transducer</b> (converts data between electrical and other forms), and a <b>buffer</b> (8–16 bits for serial devices, much larger for disks). Signals across the link: <b>control</b> (what to do), <b>data</b>, <b>status</b> (READY / NOT&#8209;READY).</p>
+
+<h4>5 functions of an I/O module — memorise the list</h4>
+<ol>
+<li><b>Control and timing</b> — coordinate traffic between internal resources and devices.</li>
+<li><b>Processor communication</b> — <b>command decoding</b> (READ SECTOR, WRITE SECTOR, SEEK, SCAN) · <b>data</b> exchange · <b>status reporting</b> (BUSY, READY, errors) · <b>address recognition</b> (one unique address per peripheral).</li>
+<li><b>Device communication</b> — commands, status and data with the device.</li>
+<li><b>Data buffering</b> — memory is fast, devices are orders of magnitude slower; buffer in both directions so neither ties up the other.</li>
+<li><b>Error detection</b> — device faults (paper jam, bad track) and transmission errors, usually caught with a <b>parity bit</b>.</li>
+</ol>
+<p><b>Naming:</b> a module that carries most of the burden and gives a high&#8209;level interface = <b>I/O channel / I/O processor</b> (mainframes). A primitive one needing detailed control = <b>I/O controller / device controller</b> (microcomputers).</p>
+
+<h4>The 3 I/O techniques — the table that gets asked</h4>
+<div class="tb"><table>
+<tr><th></th><th>No interrupts</th><th>Using interrupts</th></tr>
+<tr><th>Transfer <b>through the processor</b></th><td><b>Programmed I/O</b></td><td><b>Interrupt&#8209;driven I/O</b></td></tr>
+<tr><th><b>Direct</b> device↔memory transfer</th><td colspan="2"><b>DMA</b></td></tr>
+</table></div>
+
+<p><b>(a) Programmed I/O.</b> The CPU controls the operation itself and <b>must wait, repeatedly checking the status register</b>, until the operation completes. The module never interrupts. <b>Main disadvantage: it wastes CPU time.</b> <b>4 command types: Control · Test · Read · Write.</b></p>
+
+<div class="tb"><table>
+<tr><th></th><th>Memory&#8209;mapped I/O</th><th>Isolated I/O</th></tr>
+<tr><td>Address space</td><td><b>One</b> space shared by memory and devices</td><td><b>Separate</b> spaces</td></tr>
+<tr><td>Instructions</td><td>The <b>same</b> memory instructions work on devices</td><td><b>Special I/O instructions</b></td></tr>
+<tr><td>With 10 address lines</td><td>1024 addresses shared in any mix</td><td>1024 memory <b>and</b> 1024 I/O</td></tr>
+<tr><td>Advantage</td><td>Big instruction repertoire → efficient programming</td><td>Does not eat memory space</td></tr>
+<tr><td>Disadvantage</td><td><b>Uses up memory address space</b></td><td>Only a few I/O instructions</td></tr>
+</table></div>
+
+<p><b>(b) Interrupt&#8209;driven I/O.</b> The CPU issues the command and <b>goes off to do other work</b>; the module interrupts when ready. <b>Better than programmed I/O because no needless waiting — but every word still passes through the CPU</b>, so it still costs a lot of CPU time.</p>
+<p><b>5 hardware steps:</b> device signals → CPU <b>finishes the current instruction</b> → CPU tests, detects and <b>acknowledges</b> (letting the device drop its signal) → CPU pushes the <b>PSW and PC</b> onto the control stack → CPU loads the PC with the <b>handler&#8217;s entry address</b>. Then in software: save the rest of the state → process → restore state → restore old PSW and PC.</p>
+<p><b>4 ways to identify which device interrupted:</b> multiple interrupt lines · software poll · daisy chain · bus arbitration.</p>
+
+<p><b>(c) DMA.</b> <b>2 drawbacks of the other two:</b> (1) transfer rate is <b>limited by how fast the CPU can test and service the device</b>; (2) the <b>CPU is tied up</b> managing the transfer.</p>
+<p>The DMA module <b>mimics the processor</b> and takes over the bus. It must use the bus only when the CPU doesn&#8217;t need it, or force the CPU to pause — the latter is normal and is called <b>cycle stealing</b>.</p>
+<div class="d"><div class="t">The 4 things the CPU tells the DMA module</div>
+<ol><li>Read or write (on the control line)</li><li>The <b>address of the I/O device</b> (on the data lines)</li><li>The <b>starting memory location</b> → stored in the DMA <b>address register</b></li><li>The <b>number of words</b> → stored in the DMA <b>data count register</b></li></ol></div>
+<p>Then the CPU goes back to work. DMA moves the whole block one word at a time <b>directly to/from memory</b> and sends <b>one interrupt at the end</b>. <b>The CPU is involved only at the beginning and end.</b></p>
+<p><b>Cycle stealing is not an interrupt</b> — the CPU does not save context; it just <b>pauses for one bus cycle</b>, so it merely runs a bit slower.</p>
+<p><b>3 DMA configurations:</b> single bus with a detached DMA (cheap but each word costs two bus cycles) · single bus with integrated DMA&#8209;I/O · separate <b>I/O bus</b> (one interface, easily expandable).</p>
+<p><b>Breakpoints:</b> DMA can pause the CPU <b>just before it needs the bus</b> (before instruction fetch, operand fetch, result store); an <b>interrupt</b> is taken only at the <b>end</b> of the instruction cycle.</p>
+<p class="sm"><b>Standards to name:</b> USB, FireWire, SATA, Ethernet, Wi&#8209;Fi, Thunderbolt, InfiniBand, PCIe.</p>
+<div class="ref">Stallings 269–293, 302–305</div>
+
+<h3>1.13 Memory Hierarchy</h3>
+<p><b>The dilemma:</b> How much? How fast? How expensive? Three relationships always hold:</p>
+<ul>
+<li>Faster access → <b>higher cost per bit</b></li>
+<li>Greater capacity → <b>lower cost per bit</b></li>
+<li>Greater capacity → <b>slower access</b></li>
+</ul>
+<p><b>The way out is not one technology but a hierarchy.</b> Going <b>down</b> it, four things happen: <b>(a) cost per bit falls · (b) capacity rises · (c) access time rises · (d) the processor accesses it less often.</b> <b>Item (d) is the key</b> — and it only happens because of locality.</p>
+
+<pre><code>CPU registers          on-chip     managed by the COMPILER
+Cache L1/L2/L3         on-chip     managed by PROCESSOR HARDWARE   (SRAM, eDRAM)
+Main memory            inboard     managed by the OPERATING SYSTEM (DRAM, DDR)
+Flash / SSD            outboard    managed by OS/USER
+Magnetic disk          outboard    managed by OS/USER  (holds virtual memory + files)
+Magnetic tape          offline     managed by OS/USER</code></pre>
+<p><b>Units transferred between levels:</b> registers ↔ cache = a <b>word (32 bits)</b>; cache ↔ memory = a <b>cache block (32 bytes)</b>; memory ↔ disk = a <b>virtual memory page (1 kB)</b>; disk sector = <b>512 bytes</b>.</p>
+<p><b>Point worth stating:</b> <b>main memory is visible to the programmer; cache is not</b> — caches are controlled by hardware. <b>L1 is almost always split into an instruction cache and a data cache</b>; L3/L4 are usually not split and may be shared between processors.</p>
+
+<h4>Principle of locality — why any of this works</h4>
+<div class="d"><div class="t">Definition</div>
+<p>During execution, memory references — for both instructions and data — <b>tend to cluster</b>. Over a long period the clusters change; over a short period the processor works with fixed clusters.</p></div>
+<div class="tb"><table>
+<tr><th>Type</th><th>Statement</th><th>Comes from</th><th>Exploited by</th></tr>
+<tr><td><b>Temporal</b></td><td>What was referenced <b>recently</b> will likely be referenced <b>soon</b></td><td>Loops re&#8209;running the same instructions; constants, temporary variables, stacks</td><td>Keeping recent values in cache; a cache hierarchy</td></tr>
+<tr><td><b>Spatial</b></td><td>Addresses <b>near</b> one referenced address will likely be referenced soon</td><td>Sequential execution; arrays, tables, records</td><td><b>Larger cache blocks</b> and <b>prefetching</b></td></tr>
+</table></div>
+<p><b>4 reasons locality is intuitive:</b> execution is mostly <b>sequential</b> (branches are rare) · programs stay in a <b>narrow range of procedure depth</b> · loops repeat a small number of instructions many times · data structures like arrays are accessed in nearby positions.</p>
+<div class="e"><div class="t">Bob&#8217;s office — the analogy to quote</div>
+<p>Bob keeps a folder he just used on his desk = <b>temporal locality</b>. He fetches that folder <b>plus a few on either side</b> = <b>spatial locality</b>. When the desk fills he needs a <b>replacement policy</b> — e.g. replace the least recently used.</p></div>
+
+<h4>Hit ratio and average access time — the numeric question</h4>
+<div class="d"><div class="t">Formula</div>
+<p><b>Hit</b> = found in the faster memory. <b>Miss</b> = not found. <b>Hit ratio H</b> = fraction of accesses that hit.<br>
+<b>T<sub>avg</sub> = H·T₁ + (1 − H)·(T₁ + T₂)</b></p></div>
+<pre><code>Stallings Example 4.1:  T₁ = 0.01 µs, T₂ = 0.1 µs, H = 95%
+
+T_avg = (0.95)(0.01) + (0.05)(0.01 + 0.1)
+      =  0.0095      +  0.0055
+      =  0.015 µs
+
+Much closer to 0.01 than to 0.1 — that is the whole payoff.
+A 95% hit ratio recovers most of the speed of a memory 1000× smaller.</code></pre>
+
+<h4>3 design principles for a hierarchy</h4>
+<ol>
+<li><b>Locality</b> — what makes it possible at all.</li>
+<li><b>Inclusion</b> — everything starts in the most distant level; subsets are <b>copied</b> (not moved) upward, so <b>M<sub>i</sub> ⊆ M<sub>i+1</sub></b>: a word in a fast level also exists in every slower level.</li>
+<li><b>Coherence</b> — copies in adjacent levels must agree. <b>Vertical</b>: a change at L2 must reach L3 before another L2 reads that block. <b>Horizontal</b>: two L2 caches sharing an L3 must be told when the other updates a shared block.</li>
+</ol>
+<p><b>Caching in one line:</b> copy information into faster storage temporarily; check the cache first; if it&#8217;s not there, use the source and put a copy in. Because caches are small, <b>cache size and replacement policy</b> are the key design decisions.</p>
+<div class="e"><div class="t">The integer&#8209;A example — worth one line in any coherence answer</div>
+<p>Integer A in file B on disk gets incremented: disk block → <b>main memory</b> → <b>cache</b> → <b>register</b>, incremented there. Now A has <b>four copies with different values</b> until the write&#8209;back. Harmless with one process; needs care in multitasking; becomes <b>cache coherency</b> on a multiprocessor; becomes <b>replica consistency</b> in a distributed system.</p></div>
+<p class="sm"><b>Rough speeds:</b> registers 0.25–0.5 ns · cache 0.5–25 ns · main memory 80–250 ns · SSD 25,000–50,000 ns · disk ~5,000,000 ns.</p>
+<div class="ref">Stallings 135–157 · Silberschatz 13–14, 30–32</div>
+
+<!-- UNIT 2 -->
+<h2 id="u2"><span class="n">2</span> Unit 2 — Operating System and Management <span class="clock">60 min</span></h2>
+<p class="sm">All of Unit 2 = <b>Silberschatz Chapters 1 and 2</b>. Nothing else. Most of the paper comes from here.</p>
+
+<h3>2.1 What an OS Is</h3>
+<div class="d"><div class="t">Definition — learn it word for word</div>
+<p>An <b>operating system</b> is software that <b>manages a computer&#8217;s hardware</b>. It also <b>provides a basis for application programs</b> and acts as an <b>intermediary between the user and the hardware</b>.</p></div>
+<p><b>The line to quote:</b> an OS is like a government — it performs no useful function by itself; it simply provides an environment within which other programs can do useful work.</p>
+<div class="tb"><table>
+<tr><th>User view</th><th>System view</th></tr>
+<tr><td>On a PC built for <b>one user to monopolise the resources</b>, the OS is designed mostly for <b>ease of use</b>, with some attention to performance and security and <b>none to resource utilization</b>. On mobiles the interface is a <b>touch screen</b> or voice (Siri). Embedded computers have <b>little or no user view</b>.</td><td>The OS is a <b>resource allocator</b> — facing many conflicting requests for CPU time, memory, storage and I/O, it decides how to allocate them <b>efficiently and fairly</b>. It is also a <b>control program</b> — it manages user programs to prevent errors and improper use, especially of I/O devices.</td></tr>
+</table></div>
+<p><b>Defining it:</b> there is <b>no universally accepted definition</b>. The one usually followed: <b>the OS is the one program running at all times on the computer — the kernel.</b> Alongside it: <b>system programs</b> (associated with the OS, not necessarily in the kernel) and <b>application programs</b> (everything else). Mobile OSs also include <b>middleware</b> — software frameworks giving extra services to app developers; both iOS and Android have a core kernel plus middleware for databases, multimedia and graphics.</p>
+<p><b>Summary sentence:</b> the OS = the <b>always&#8209;running kernel</b> + <b>middleware frameworks</b> + <b>system programs</b>.</p>
+<div class="ref">Silberschatz 4–7</div>
+
+<h3>2.2 Operating&#8209;System Operations</h3>
+<p><b>Startup:</b> the computer needs an initial program — the <b>bootstrap program</b>, stored in <b>firmware</b>. It initialises everything from CPU registers to device controllers to memory, then <b>locates the kernel and loads it into memory</b>. Once running, the kernel starts services; some run outside the kernel as <b>system daemons</b> that stay alive as long as the kernel does. On Linux the first system program is <b>systemd</b>, which starts the other daemons.</p>
+<p>After booting, if there is nothing to do, the OS <b>waits</b>. Events are almost always signalled by an <b>interrupt</b> — hardware, or a <b>trap</b> caused by an error or a deliberate <b>system call</b>.</p>
+
+<h4>Multiprogramming vs Multitasking</h4>
+<div class="tb"><table>
+<tr><th>Multiprogramming</th><th>Multitasking (time sharing)</th></tr>
+<tr><td>Increases <b>CPU utilization</b>. Several processes are kept in memory; when one waits (for I/O) the CPU <b>switches to another</b>. <b>As long as at least one process needs to execute, the CPU is never idle.</b></td><td>A <b>logical extension</b> of multiprogramming. The CPU switches between processes, but <b>switches happen frequently</b>, giving the user <b>fast response time</b>.</td></tr>
+</table></div>
+<p><b>Why frequent switching:</b> interactive I/O runs at &ldquo;people speeds&rdquo; — seven characters per second is fast for a person but incredibly slow for a computer.</p>
+<p><b>What multitasking then needs:</b> memory management · CPU scheduling · <b>virtual memory</b> · a file system · storage management · protection · process synchronization and communication · deadlock avoidance.</p>
+<div class="d"><div class="t">Virtual memory</div>
+<p>A technique that allows <b>execution of a process that is not completely in memory</b>. <b>Main advantage:</b> users can run programs <b>larger than actual physical memory</b>. It also abstracts memory into a large uniform array, separating <b>logical memory</b> (what the user sees) from <b>physical memory</b>, freeing programmers from memory&#8209;size worries.</p></div>
+
+<h4>Dual&#8209;mode operation — guaranteed question</h4>
+<p><b>Why:</b> the OS and users share the hardware, so a wrong or malicious program must not be able to break other programs or the OS. So we must distinguish <b>OS code</b> from <b>user code</b>.</p>
+<p><b>How:</b> a <b>mode bit</b> in hardware. <b>Kernel mode = 0</b> (also called supervisor / system / privileged mode). <b>User mode = 1</b>.</p>
+<ul>
+<li>At boot the hardware starts in <b>kernel mode</b>; the OS loads and starts user apps in <b>user mode</b>.</li>
+<li>On any <b>trap or interrupt</b> the hardware switches to kernel mode. <b>Whenever the OS has control, it is in kernel mode.</b></li>
+<li>The system always switches back to user mode before handing control to a user program.</li>
+</ul>
+<p><b>Privileged instructions</b> are those that could cause harm; the hardware allows them <b>only in kernel mode</b>. If a user program tries one, the hardware <b>does not execute it — it treats it as illegal and traps to the OS</b>.</p>
+<p><b>Examples of privileged instructions:</b> switch to kernel mode · I/O control · timer management · interrupt management (turning interrupts off) · modify the device&#8209;status table · clear memory.</p>
+<p><b>Multimode:</b> <b>Intel has 4 protection rings</b> — ring 0 = kernel, ring 3 = user (1 and 2 rarely used). <b>ARMv8 has 7 modes.</b> CPUs supporting virtualization often add a mode for the <b>VMM</b>, with more privilege than users but less than the kernel.</p>
+<p><b>On a program error:</b> the hardware <b>traps</b> to the OS, which must <b>terminate the program abnormally</b>, print an error, and may <b>dump the program&#8217;s memory to a file</b> so the programmer can examine it.</p>
+
+<h4>The timer</h4>
+<p><b>Problem:</b> a user program could loop forever and never give the CPU back. <b>Solution:</b> a <b>timer</b> that interrupts after a set period. A variable timer = a <b>fixed&#8209;rate clock + a counter</b>: the OS sets the counter, every tick decrements it, at 0 an interrupt fires. A 10&#8209;bit counter with a 1 ms clock gives 1 to <b>1,024 ms</b> in 1 ms steps.</p>
+<p>The OS <b>sets the timer before handing over control</b>. On interrupt, control returns to the OS, which may treat it as fatal or grant more time. <b>Instructions that modify the timer are privileged.</b></p>
+<p class="sm"><b>Linux:</b> <code>HZ</code> = timer interrupt frequency (HZ 250 → one interrupt every 4 ms). <code>jiffies</code> = interrupts since boot. Uptime in seconds = <b>jiffies / HZ</b>.</p>
+<div class="ref">Silberschatz 21–27</div>
+
+<h3>2.3 Process Management</h3>
+<div class="d"><div class="t">Definitions</div>
+<p>A <b>process</b> is a <b>program in execution</b>. A <b>program</b> is a <b>passive</b> entity (a file on disk); a <b>process</b> is an <b>active</b> entity. <b>A process is the unit of work in a system.</b></p></div>
+<ul>
+<li>A process needs resources — <b>CPU time, memory, files, I/O devices</b> — allocated while it runs, plus any <b>initialization data (input)</b>. When it ends the OS <b>reclaims reusable resources</b>.</li>
+<li>A <b>single&#8209;threaded</b> process has <b>one program counter</b>; execution is sequential and <b>at most one instruction</b> runs on its behalf at a time. A <b>multithreaded</b> process has <b>several program counters</b>.</li>
+<li>Two processes running the <b>same program</b> are still <b>two separate execution sequences</b>.</li>
+<li>Processes are <b>system processes</b> (running system code) or <b>user processes</b>, running <b>concurrently</b> (multiplexed on one core) or <b>in parallel</b> (across cores).</li>
+</ul>
+<div class="d"><div class="t">5 OS responsibilities — write the list</div>
+<ol><li>Creating and deleting both user and system processes</li>
+<li>Scheduling processes and threads on the CPUs</li>
+<li>Suspending and resuming processes</li>
+<li>Providing mechanisms for <b>process synchronization</b></li>
+<li>Providing mechanisms for <b>process communication</b></li></ol></div>
+<p class="sm"><b>Example:</b> a browser process is given a <b>URL as input</b> and runs the instructions and <b>system calls</b> needed to fetch and display the page.</p>
+
+<h3>2.4 Memory Management</h3>
+<p>Main memory is a <b>large array of bytes</b>, each with its own address; it is a <b>repository of quickly accessible data shared by the CPU and I/O devices</b>. The CPU reads instructions during the <b>instruction&#8209;fetch cycle</b> and reads/writes data during the <b>data&#8209;fetch cycle</b>. <b>It is generally the only large storage the CPU can address directly</b> — data from disk must be moved to memory first.</p>
+<p>To run, a program must be <b>mapped to absolute addresses and loaded into memory</b>. When it ends, its space is freed for the next program.</p>
+<div class="d"><div class="t">3 OS responsibilities</div>
+<ol><li><b>Keeping track</b> of which parts of memory are in use and by which process</li>
+<li><b>Allocating and deallocating</b> memory space as needed</li>
+<li><b>Deciding which processes and data to move into and out of memory</b></li></ol></div>
+<p>Many schemes exist; effectiveness <b>depends on the situation</b>, and <b>each algorithm needs its own hardware support</b> — so the hardware design must be considered when choosing one.</p>
+
+<h3>2.5 Storage Management</h3>
+<h4>(a) File&#8209;system management</h4>
+<p>The OS abstracts away the physical properties of storage to define a logical unit, the <b>file</b>. <b>A file is a collection of related information defined by its creator.</b> Files are organised into <b>directories</b>. <b>File management is one of the most visible parts of an OS.</b> Media properties that matter: <b>access speed, capacity, data&#8209;transfer rate, access method</b> (sequential or random).</p>
+<div class="d"><div class="t">5 OS responsibilities</div>
+<ol><li>Creating and deleting files</li><li>Creating and deleting directories to organize files</li><li>Supporting primitives for manipulating files and directories</li><li>Mapping files onto mass storage</li><li>Backing up files on stable (non&#8209;volatile) storage</li></ol></div>
+<p>With multiple users it must control <b>which user may access a file and how</b> (read, write, append).</p>
+
+<h4>(b) Mass&#8209;storage management</h4>
+<p>HDDs and NVM devices are the main on&#8209;line storage. Because secondary storage is used so heavily it must be efficient — <b>the entire speed of a computer may hinge on the speed of the secondary&#8209;storage subsystem and the algorithms that manipulate it.</b></p>
+<div class="d"><div class="t">6 OS responsibilities</div>
+<p><b>Mounting and unmounting · Free&#8209;space management · Storage allocation · Disk scheduling · Partitioning · Protection</b></p></div>
+<p><b>Tertiary storage</b> (tape, CD/DVD/Blu&#8209;ray) is for backups, seldom&#8209;used data and archives. <b>Not crucial to performance but still must be managed</b> — mounting media, allocating and freeing devices for exclusive use, and migrating data from secondary to tertiary.</p>
+
+<h4>(c) Cache management</h4>
+<p>Copy information into faster storage temporarily; check the cache first. <b>Cache size and replacement policy</b> are the key decisions. Note the split of duties: <b>cache→CPU transfer is a hardware function with no OS involvement, but disk→memory transfer is usually controlled by the OS.</b></p>
+
+<h4>(d) I/O system management</h4>
+<p><b>One of the purposes of an OS is to hide the peculiarities of specific hardware devices from the user.</b> In UNIX this is done by the <b>I/O subsystem</b>, made of three parts:</p>
+<ol><li>A <b>memory&#8209;management component</b> with <b>buffering, caching and spooling</b></li>
+<li>A <b>general device&#8209;driver interface</b></li>
+<li><b>Drivers for specific hardware devices</b></li></ol>
+<p><b>Only the device driver knows the peculiarities of its own device.</b></p>
+<div class="ref">Silberschatz 27–32</div>
+
+<h3>2.6 Protection and Security</h3>
+<div class="d"><div class="t">Do not swap these two</div>
+<p><b>Protection</b> = <b>any mechanism for controlling the access of processes or users to the resources</b> defined by a computer system. It must let you <b>specify</b> the controls and <b>enforce</b> them. <i>Internal — guards against accident and misuse.</i><br>
+<b>Security</b> = <b>defending the system from external and internal attacks</b>. <i>About deliberate attack.</i></p></div>
+<p><b>The relationship, in one sentence:</b> a system can have <b>adequate protection and still be insecure</b> — if a user&#8217;s password is stolen, her data can be copied or deleted <b>even though file and memory protection are working perfectly</b>.</p>
+<p><b>How protection is enforced:</b> <b>memory&#8209;addressing hardware</b> keeps a process inside its own address space · the <b>timer</b> stops any process holding the CPU forever · <b>device&#8209;control registers are not accessible to users</b>, protecting peripherals.</p>
+<p><b>Protection improves reliability</b> by catching latent errors at the boundaries between subsystems, before a broken subsystem contaminates a healthy one.</p>
+<p><b>Attacks security defends against:</b> viruses and worms · <b>denial&#8209;of&#8209;service</b> (using all resources to lock legitimate users out) · <b>identity theft</b> · <b>theft of service</b>.</p>
+<p><b>Identity:</b> each user gets a <b>user ID</b> (a <b>security ID / SID</b> in Windows), determined at login and <b>attached to all of that user&#8217;s processes and threads</b>. <b>Group IDs</b> handle sets of users. <b>Privilege escalation:</b> on UNIX the <b>setuid</b> attribute makes a program run with the <b>owner&#8217;s</b> user ID instead of the current user&#8217;s, until it drops the privilege or terminates.</p>
+<div class="ref">Silberschatz 33–34</div>
+
+<h3>2.7 Virtualization <span class="sm">(background for Computing Environments)</span></h3>
+<div class="d"><div class="t">Definition</div>
+<p><b>Virtualization</b> abstracts the hardware of a single computer into <b>several execution environments</b>, creating the illusion that each is running on its own private computer.</p></div>
+<div class="tb"><table>
+<tr><th>Virtualization</th><th>Emulation</th></tr>
+<tr><td>An OS <b>natively compiled for a CPU</b> runs inside another OS <b>native to the same CPU</b>. Little performance loss.</td><td><b>Simulating hardware in software</b>, used when the <b>source CPU type differs from the target</b>. <b>Heavy cost</b> — every instruction must be translated, often into several, so emulated code can run much slower.</td></tr>
+<tr><td>VMware, VirtualBox, VMware ESX, Citrix XenServer</td><td>Apple&#8217;s <b>Rosetta</b>, which ran IBM Power applications on Intel x86</td></tr>
+</table></div>
+<p>The <b>virtual machine manager (VMM)</b> runs the guest OSs, manages their resources and <b>protects each guest from the others</b>. Started on <b>IBM mainframes</b>; VMware later ran it as an application on a <b>host</b> OS running <b>guest</b> OSs. In data centres, VMMs like ESX and XenServer <b>are the host operating system</b>.</p>
+<div class="ref">Silberschatz 34–35</div>
+
+<h3>2.8 Kernel Data Structures</h3>
+<div class="tb"><table>
+<tr><th>Structure</th><th>Key facts + complexity</th></tr>
+<tr><td><b>Array</b></td><td>Each element accessed <b>directly</b>. <b>Main memory is built as an array.</b> Fails when item sizes vary or removals must preserve positions.</td></tr>
+<tr><td><b>List</b></td><td>A sequence; items accessed <b>in order</b>. Usually a <b>linked list</b>: <b>singly</b> (points to successor) · <b>doubly</b> (predecessor or successor) · <b>circularly</b> (last points to first, not null). <b>Advantage:</b> varying sizes, easy insert/delete. <b>Disadvantage: retrieval is O(n)</b>.</td></tr>
+<tr><td><b>Stack</b></td><td><b>LIFO</b>. Operations <b>push</b> and <b>pop</b>. Used for <b>function calls</b> — parameters, local variables and the return address are pushed on call and popped on return.</td></tr>
+<tr><td><b>Queue</b></td><td><b>FIFO</b>. Printer jobs print in submission order; tasks waiting for a CPU are held in queues.</td></tr>
+<tr><td><b>Tree</b></td><td>Data linked by <b>parent–child</b>. <b>General tree</b>: unlimited children. <b>Binary tree</b>: at most two. <b>Binary search tree</b>: left child ≤ right child, worst case <b>O(n)</b>. <b>Balanced BST</b>: at most <b>lg n</b> levels → worst case <b>O(lg n)</b>. <b>Linux uses a balanced BST (a red&#8209;black tree) in its CPU scheduler.</b></td></tr>
+<tr><td><b>Hash function / map</b></td><td>Turns data into a number used as a table index — retrieval as good as <b>O(1)</b>. Problem: a <b>hash collision</b> (two inputs, same output), handled by a linked list at that slot — <b>the more collisions, the less efficient</b>. A <b>hash map</b> stores <b>[key : value]</b> pairs. <i>Example: map a username to a password; hash the username, retrieve the stored password, compare it with the one typed.</i></td></tr>
+<tr><td><b>Bitmap</b></td><td>A <b>string of n bits representing the status of n items</b> — 0 available, 1 unavailable. Position <i>i</i> = resource <i>i</i>. <b>Space efficient</b>: an 8&#8209;bit Boolean per item would be <b>8× larger</b>. Used for <b>disk blocks</b>.</td></tr>
+</table></div>
+<pre><code>Bitmap example:  0 0 1 0 1 1 1 0 1
+      position:  0 1 2 3 4 5 6 7 8
+  → resources 2, 4, 5, 6, 8 are UNAVAILABLE
+  → resources 0, 1, 3, 7 are AVAILABLE</code></pre>
+<p class="sm"><b>Linux specifics:</b> <code>&lt;linux/list.h&gt;</code> = the linked list · a queue is a <b><code>kfifo</code></b> · <code>&lt;linux/rbtree.h&gt;</code> = the red&#8209;black tree.</p>
+<div class="ref">Silberschatz 36–40</div>
+
+<h3>2.9 Computing Environments — easy marks, learn one line each</h3>
+<div class="tb"><table>
+<tr><th>Environment</th><th>Key points</th></tr>
+<tr><td><b>1. Traditional</b></td><td>PCs on a network with file and print servers. Companies build <b>portals</b> for web access to internal servers; <b>network computers / thin clients</b> replace workstations where security or easy maintenance matters; homes use <b>firewalls</b>, which limit communication between devices. Historically systems were <b>batch</b> (jobs in bulk with predetermined input) or <b>interactive</b> (waiting for the user); <b>time&#8209;sharing systems</b> used a timer and scheduling to cycle processes so each user got a share. <b>Traditional time sharing is rare today</b>, but the same scheduling is still used.</td></tr>
+<tr><td><b>2. Mobile</b></td><td>Handheld phones and tablets — portable and lightweight. Special hardware: <b>GPS chip</b> (position → navigation apps), <b>accelerometer</b> (orientation, tilt, shake), <b>gyroscope</b>; these enable <b>augmented reality</b>. Connect by <b>802.11 wireless or cellular</b>. <b>Less memory and slower processors</b> than PCs (a phone may have 256 GB storage vs 8 TB on a desktop) and because <b>power matters</b>, mobile processors are smaller, slower and have fewer cores. <b>Two OSs dominate: Apple iOS and Google Android.</b></td></tr>
+<tr><td><b>3. Client–server</b></td><td>Servers satisfy client requests. <b>Compute server</b>: client asks for an action, server does it and returns results (database server). <b>File server</b>: clients create, update, read, delete files (web server).</td></tr>
+<tr><td><b>4. Peer&#8209;to&#8209;peer</b></td><td>No client/server distinction; all nodes are <b>peers</b>. <b>Advantage:</b> in client–server the <b>server is a bottleneck</b>; here many nodes provide the service. Discovery via a <b>centralized lookup service</b> (Napster) or by <b>broadcasting</b> with a <b>discovery protocol</b> (Gnutella). <b>Skype is hybrid</b> — centralized login plus direct peers, using <b>VoIP</b>.</td></tr>
+<tr><td><b>5. Cloud</b></td><td>Delivers <b>computing, storage and applications as a service across a network</b>; a logical extension of virtualization. <b>Public / private / hybrid</b> and <b>SaaS / PaaS / IaaS</b>. Managed by <b>VMMs</b> under <b>cloud management tools</b>; behind a <b>firewall</b>.</td></tr>
+<tr><td><b>6. Real&#8209;time embedded</b></td><td><b>The most prevalent form of computer in existence</b>. Very specific tasks, limited OS features, <b>little or no user interface</b>. Three flavours: a normal OS (Linux) with special apps · a <b>special&#8209;purpose embedded OS</b> · an <b>ASIC with no OS</b>. They almost always run a <b>real&#8209;time OS</b>: <b>fixed time constraints, correct only if the right result arrives within them</b>. (Contrast a laptop, where fast response is desirable but not mandatory.)</td></tr>
+</table></div>
+<div class="ref">Silberschatz 40–46</div>
+
+<h3>2.10 Free and Open&#8209;Source Operating Systems</h3>
+<div class="d"><div class="t">The distinction that earns the mark</div>
+<p><b>Free software</b> not only gives you the source code but is <b>licensed to allow no&#8209;cost use, redistribution and modification</b>. <b>Open&#8209;source software does not necessarily offer such licensing.</b> So: <b>all free software is open source, but some open source is not &ldquo;free&rdquo;.</b> To Stallman, &ldquo;free&rdquo; means <b>freedom of use, not price</b>.</p></div>
+<p><b>The four freedoms:</b> (1) freely <b>run</b> the program, (2) <b>study and change</b> the source, and give or sell copies (3) <b>with</b> or (4) <b>without</b> changes.</p>
+<p><b>Timeline:</b> <b>1984</b> Stallman starts <b>GNU</b> (&ldquo;GNU&#8217;s Not Unix!&rdquo;) → <b>1985</b> the <b>GNU Manifesto</b> and the <b>Free Software Foundation</b> → <b>copyleft</b>, a licence form he invented: it gives everyone the four freedoms <b>on condition that redistribution preserves them</b> → the <b>GPL</b>, which requires the <b>source be distributed with any binaries</b> and that <b>all copies, including modified ones, stay under the GPL</b>.</p>
+<div class="tb"><table>
+<tr><th>System</th><th>Story in one line</th></tr>
+<tr><td><b>GNU/Linux</b></td><td>By 1991 GNU had everything except a working kernel. <b>Linus Torvalds</b> released a UNIX&#8209;like kernel in 1991 and <b>re&#8209;released it under the GPL in 1992</b>, making it free software. Kernel = <b>Linux</b>; the whole OS with GNU tools = <b>GNU/Linux</b>. Distributions: Red Hat, SUSE, Fedora, Debian, Slackware, Ubuntu.</td></tr>
+<tr><td><b>BSD UNIX</b></td><td>Started <b>1978</b> from AT&amp;T UNIX. Berkeley releases were <b>not open source</b> (an AT&amp;T licence was needed); after an AT&amp;T lawsuit, the open&#8209;source <b>4.4BSD&#8209;lite</b> appeared in <b>1994</b>. Distributions: FreeBSD, NetBSD, OpenBSD, DragonflyBSD.</td></tr>
+<tr><td><b>Darwin / macOS</b></td><td><b>Darwin</b>, the kernel of macOS, is <b>BSD&#8209;based and open&#8209;sourced</b> — so macOS is a <b>hybrid</b>: open kernel, proprietary components.</td></tr>
+<tr><td><b>Solaris</b></td><td>Sun&#8217;s commercial UNIX. Moved from BSD to System V in <b>1991</b>; most of it open&#8209;sourced as <b>OpenSolaris</b> in <b>2005</b>; Oracle&#8217;s 2009 purchase of Sun left it unclear; continued as <b>Project Illumos</b>.</td></tr>
+<tr><td><b>Windows</b></td><td>The opposite — <b>closed&#8209;source proprietary software</b>: Microsoft owns it, restricts its use and protects the source.</td></tr>
+</table></div>
+<p><b>Benefits:</b> a <b>community</b> that writes, debugs, analyses and supports the code · <b>arguably more secure, because many more eyes see the code</b> and <b>bugs are found and fixed faster</b> · companies still profit (Red Hat) through <b>support contracts and hardware sales</b> · an excellent <b>learning tool</b>, since reverse&#8209;engineering source from binaries is huge work and comments are <b>never recovered</b>.</p>
+<div class="ref">Silberschatz 46–51</div>
+
+<h3>2.11 Operating&#8209;System Services</h3>
+<p>Two groups: <b>six that help the user</b> and <b>three that keep the system efficient</b>.</p>
+<div class="tb"><table>
+<tr><th>#</th><th>Service</th><th>What it means</th></tr>
+<tr><td>1</td><td><b>User interface</b></td><td>A <b>GUI</b> (windows + mouse + keyboard), a <b>touch screen</b> on mobiles, or a <b>command&#8209;line interface (CLI)</b>. Some systems provide two or all three.</td></tr>
+<tr><td>2</td><td><b>Program execution</b></td><td>Load a program into memory and run it, and let it <b>end normally or abnormally</b>.</td></tr>
+<tr><td>3</td><td><b>I/O operations</b></td><td>A running program may need file or device I/O. <b>For efficiency and protection, users usually cannot control I/O devices directly</b>, so the OS must provide the means.</td></tr>
+<tr><td>4</td><td><b>File&#8209;system manipulation</b></td><td>Read, write, create, delete by name, search, list. Some OSs add <b>permissions management</b> to allow or deny access based on file ownership. Many OSs provide several file systems.</td></tr>
+<tr><td>5</td><td><b>Communications</b></td><td>Between processes on the <b>same</b> computer or across a <b>network</b>, via <b>shared memory</b> or <b>message passing</b>.</td></tr>
+<tr><td>6</td><td><b>Error detection</b></td><td>The OS must be <b>constantly detecting and correcting errors</b> — in CPU/memory hardware (memory error, power failure), in I/O devices (disk parity error, network failure, printer out of paper), and in the user program (overflow, illegal memory access). Response: <b>halt the system</b>, <b>terminate the offending process</b>, or <b>return an error code</b>.</td></tr>
+<tr><td>7</td><td><b>Resource allocation</b></td><td>With many processes running, resources must be shared out. CPU cycles, memory and file storage have <b>special allocation code</b>; I/O devices use <b>general request/release code</b>. <b>CPU&#8209;scheduling routines consider the CPU speed, the process, and the number of cores.</b></td></tr>
+<tr><td>8</td><td><b>Logging</b></td><td>Track <b>which programs use how much and what kinds</b> of resources — for <b>accounting</b> (billing) or <b>usage statistics</b>, which are <b>a valuable tool for administrators wanting to reconfigure the system to improve services</b>.</td></tr>
+<tr><td>9</td><td><b>Protection and security</b></td><td>No process should interfere with another or with the OS. <b>Protection</b> = all access to resources is controlled. <b>Security</b> starts with <b>each user authenticating, usually by password</b>, and extends to defending network adapters from invalid access and <b>recording connections to detect break&#8209;ins</b>. &ldquo;A chain is only as strong as its weakest link.&rdquo;</td></tr>
+</table></div>
+<div class="ref">Silberschatz 55–58</div>
+
+<h3>2.12 User and Operating&#8209;System Interface</h3>
+<p><b>Three approaches: command interpreter (CLI) · GUI · touch screen.</b></p>
+
+<h4>Command interpreters</h4>
+<p>Treated as a <b>special program running when a process starts or a user logs on</b>. Where there are several to choose from they are called <b>shells</b> — on UNIX/Linux: <b>C shell, Bourne&#8209;Again shell (bash), Korn shell</b>. <b>Its main function is to get and execute the next user&#8209;specified command.</b> Two ways to implement commands:</p>
+<div class="tb"><table>
+<tr><th>Built into the interpreter</th><th>Implemented as system programs (UNIX)</th></tr>
+<tr><td>The interpreter <b>contains the code</b> for each command. So the <b>number of commands sets the size of the interpreter</b>.</td><td>The interpreter <b>does not understand the command</b> — it just uses it to <b>identify a file to load and execute</b>. New commands are added by creating new files; <b>the interpreter never changes</b>.</td></tr>
+</table></div>
+<p class="sm"><b>Example:</b> <code>rm file.txt</code> makes UNIX find a file called <code>rm</code>, load it, and run it with the parameter <code>file.txt</code>.</p>
+
+<h4>GUI and touch screen</h4>
+<p><b>GUI</b> = a mouse&#8209;based window&#8209;and&#8209;menu system with a <b>desktop metaphor</b>; <b>icons</b> represent programs, files, directories and functions. History: research at <b>Xerox PARC</b> in the early 1970s → the first GUI on the <b>Xerox Alto in 1973</b> → widespread with the <b>Apple Macintosh in the 1980s</b>. Open&#8209;source UNIX desktops: <b>KDE</b> and <b>GNOME</b>. macOS uses <b>Aqua</b>.</p>
+<p><b>Touch screen:</b> a CLI or mouse is <b>impractical for mobiles</b>, so users interact by <b>gestures</b> — pressing and swiping. Keyboards are simulated on screen. iPhone and iPad use <b>Springboard</b>.</p>
+
+<h4>Which to use</h4>
+<div class="tb"><table>
+<tr><th>CLI preferred by</th><th>GUI preferred by</th></tr>
+<tr><td><b>System administrators and power users</b> — it is <b>more efficient</b> and gives faster access. On some systems <b>only a subset of functions is in the GUI</b>. CLIs make <b>repetitive tasks easier</b> because they are <b>programmable</b> — steps recorded in a file become a <b>shell script</b>, interpreted rather than compiled.</td><td>Everyone else. Most Windows users are happy with the GUI and <b>almost never use the shell</b>.</td></tr>
+</table></div>
+<p><b>Worth stating:</b> the interface is <b>substantially removed from the actual system structure</b>, so designing a good one is <b>not a direct function of the OS</b>; and from the OS&#8217;s point of view <b>there is no distinction between user programs and system programs</b>.</p>
+<div class="ref">Silberschatz 58–62</div>
+
+<h3>2.13 System Calls</h3>
+<div class="d"><div class="t">Definition</div>
+<p><b>System calls provide an interface to the services made available by an operating system.</b> Usually available as C/C++ functions; low&#8209;level tasks may need assembly.</p></div>
+<p><b>Even copying one file needs many:</b> get both file names (prompts and reads) → <b>open</b> the input (abort if it does not exist) → <b>create</b> the output (abort if it exists) → loop <b>read</b> then <b>write</b> until read fails → <b>close</b> → write a completion message → terminate. <b>Systems execute thousands of system calls per second</b>, but most programmers never see them.</p>
+
+<h4>API, system&#8209;call interface, RTE</h4>
+<p>An <b>API</b> specifies the functions available to a programmer, <b>the parameters passed and the return values expected</b>. Three big ones: <b>Windows API</b>, <b>POSIX API</b> (UNIX, Linux, macOS), <b>Java API</b>. The library for C on UNIX/Linux is <b>libc</b>.</p>
+<p><b>API functions invoke the real system calls for you.</b> Example: Windows <code>CreateProcess()</code> actually invokes <code>NTCreateProcess()</code> in the kernel.</p>
+<div class="d"><div class="t">Why program to an API instead of calling system calls directly — 3 reasons</div>
+<ol><li><b>Portability</b> — it will compile and run on any system supporting the same API.</li>
+<li><b>Ease</b> — real system calls are more detailed and harder to work with.</li>
+<li><b>Abstraction</b> — the caller need only obey the API and know what the OS will do.</li></ol></div>
+<p>The <b>run&#8209;time environment (RTE)</b> = compilers/interpreters + libraries + loaders. It provides the <b>system&#8209;call interface</b>, which <b>intercepts API calls and invokes the right system calls</b>, using a <b>table indexed by system&#8209;call number</b>.</p>
+<pre><code>How printf() becomes a system call:
+  your C program calls printf("Greetings")
+        ↓                                       USER MODE
+  the standard C library intercepts it
+        ↓  invokes write()
+  ─────────────────────────────────────────── trap, mode bit → 0
+  kernel executes write()                      KERNEL MODE
+        ↓  returns a value
+  C library passes the value back to your program</code></pre>
+<pre><code>Reading an API signature:
+  #include &lt;unistd.h&gt;
+  ssize_t read(int fd, void *buf, size_t count)
+     ↑          ↑         ↑            ↑
+  return    file       buffer to   max bytes
+  value     descriptor  read into   to read
+  Returns: bytes read | 0 = end of file | −1 = error</code></pre>
+
+<h4>3 ways to pass parameters to the OS</h4>
+<ol><li><b>In registers</b> — simplest; limited by how many registers exist.</li>
+<li><b>In a block/table in memory</b>, with the <b>block&#8217;s address passed in a register</b> — no limit on number or length.</li>
+<li><b>On the stack</b> — pushed by the program, popped by the OS — also no limit.</li></ol>
+<p><b>Linux uses a mix: ≤5 parameters → registers; &gt;5 → the block method.</b></p>
+<div class="ref">Silberschatz 62–68</div>
+
+<h3>2.14 Types of System Calls — the most&#8209;asked list in Unit 2</h3>
+<div class="tb"><table>
+<tr><th>Category</th><th>Calls</th></tr>
+<tr><td><b>1. Process control</b></td><td><code>create process</code>, <code>terminate process</code> · <code>load</code>, <code>execute</code> · <code>get/set process attributes</code> · <code>wait event</code>, <code>signal event</code> · <code>allocate and free memory</code> · also <code>end()</code>, <code>abort()</code>, <code>wait time()</code>, <code>acquire lock()</code>, <code>release lock()</code></td></tr>
+<tr><td><b>2. File management</b></td><td><code>create file</code>, <code>delete file</code> · <code>open</code>, <code>close</code> · <code>read</code>, <code>write</code>, <code>reposition</code> · <code>get/set file attributes</code></td></tr>
+<tr><td><b>3. Device management</b></td><td><code>request device</code>, <code>release device</code> · <code>read</code>, <code>write</code>, <code>reposition</code> · <code>get/set device attributes</code> · <code>logically attach or detach devices</code></td></tr>
+<tr><td><b>4. Information maintenance</b></td><td><code>get/set time or date</code> · <code>get/set system data</code> · <code>get/set process, file or device attributes</code> · <code>dump()</code></td></tr>
+<tr><td><b>5. Communications</b></td><td><code>create/delete communication connection</code> · <code>send/receive messages</code> · <code>transfer status information</code> · <code>attach/detach remote devices</code></td></tr>
+<tr><td><b>6. Protection</b></td><td><code>get/set file permissions</code> · <code>allow user()</code>, <code>deny user()</code></td></tr>
+</table></div>
+<p class="sm"><b>Useful details:</b> <code>reposition</code> = rewind or skip to the end. Devices can be <b>physical</b> (disk) or <b>abstract/virtual</b> (files) — <b>UNIX merges files and devices into one file–device structure</b>, so one set of calls works on both. If devices are left unmanaged the hazard is <b>device contention and possibly deadlock</b>. Debugging aids: <code>dump()</code> memory, <b><code>strace</code></b> lists each system call as it runs, and CPUs offer a <b>single step</b> mode where a trap fires after every instruction.</p>
+
+<h4>Message passing vs shared memory</h4>
+<div class="tb"><table>
+<tr><th></th><th>Message passing</th><th>Shared memory</th></tr>
+<tr><td>How</td><td>Exchange messages directly or through a <b>mailbox</b>; a connection must be opened; the recipient must <b>accept</b> it. UNIX <code>pipe()</code>.</td><td>Processes <b>agree to remove the OS&#8217;s normal restriction</b> that one cannot touch another&#8217;s memory. UNIX <code>shm_open()</code>, <code>mmap()</code>.</td></tr>
+<tr><td>Best for</td><td><b>Smaller amounts of data</b> (no conflicts to avoid); <b>easier between different computers</b>.</td><td><b>Maximum speed</b> — memory&#8209;transfer speed, within one computer.</td></tr>
+<tr><td>Problem</td><td>Higher overhead per byte.</td><td><b>Protection and synchronization</b> — processes must ensure they do not write the same location at once; the <b>data format is decided by the processes, not the OS</b>.</td></tr>
+</table></div>
+<p><b>Most systems implement both.</b></p>
+
+<h4>Windows vs UNIX — memorise the first column at least</h4>
+<div class="tb"><table>
+<tr><th>Category</th><th>Windows</th><th>UNIX</th></tr>
+<tr><td><b>Process control</b></td><td><code>CreateProcess()</code> · <code>ExitProcess()</code> · <code>WaitForSingleObject()</code></td><td><code>fork()</code> · <code>exit()</code> · <code>wait()</code></td></tr>
+<tr><td><b>File management</b></td><td><code>CreateFile()</code> · <code>ReadFile()</code> · <code>WriteFile()</code> · <code>CloseHandle()</code></td><td><code>open()</code> · <code>read()</code> · <code>write()</code> · <code>close()</code></td></tr>
+<tr><td><b>Device management</b></td><td><code>SetConsoleMode()</code> · <code>ReadConsole()</code> · <code>WriteConsole()</code></td><td><code>ioctl()</code> · <code>read()</code> · <code>write()</code></td></tr>
+<tr><td><b>Information</b></td><td><code>GetCurrentProcessID()</code> · <code>SetTimer()</code> · <code>Sleep()</code></td><td><code>getpid()</code> · <code>alarm()</code> · <code>sleep()</code></td></tr>
+<tr><td><b>Communications</b></td><td><code>CreatePipe()</code> · <code>CreateFileMapping()</code> · <code>MapViewOfFile()</code></td><td><code>pipe()</code> · <code>shm_open()</code> · <code>mmap()</code></td></tr>
+<tr><td><b>Protection</b></td><td><code>SetFileSecurity()</code> · <code>InitializeSecurityDescriptor()</code></td><td><code>chmod()</code> · <code>umask()</code> · <code>chown()</code></td></tr>
+</table></div>
+
+<h4>Single&#8209;tasking vs multitasking — the two case studies</h4>
+<div class="tb"><table>
+<tr><th>Arduino (single&#8209;tasking)</th><th>FreeBSD (multitasking)</th></tr>
+<tr><td>A microcontroller plus sensors. You write on a PC and upload the compiled program (a <b>sketch</b>) to flash over USB. <b>There is no operating system</b> — a small <b>boot loader</b> puts the sketch in memory. <b>Only one sketch can be in memory</b>; loading another <b>replaces</b> it. No user interface beyond the sensors.</td><td>On login the user&#8217;s <b>shell</b> runs. To start a program the shell calls <b><code>fork()</code></b> then <b><code>exec()</code></b>. It then <b>waits</b> for the process, or runs it <b>in the background</b> — a background process <b>cannot read the keyboard</b> because the shell holds it, so it uses files or a GUI. When done, the process calls <b><code>exit()</code></b>, returning <b>0 or a non&#8209;zero error code</b>.</td></tr>
+</table></div>
+<div class="ref">Silberschatz 66–74</div>
+
+<h3>2.15 System Programs, Linkers and Loaders</h3>
+<p>The stack is <b>hardware → OS → system services → applications</b>. <b>System programs (system utilities)</b> provide a convenient environment for developing and running programs. <b>Seven categories:</b></p>
+<div class="tb"><table>
+<tr><td><b>1. File management</b></td><td>Create, delete, copy, rename, print, list files and directories</td></tr>
+<tr><td><b>2. Status information</b></td><td>Date, time, free memory, free disk space, number of users; also performance, logging and debugging information. Some systems keep a <b>registry</b> for configuration data.</td></tr>
+<tr><td><b>3. File modification</b></td><td><b>Text editors</b>, plus commands to search or transform file contents</td></tr>
+<tr><td><b>4. Programming&#8209;language support</b></td><td><b>Compilers, assemblers, debuggers, interpreters</b> for C, C++, Java, Python</td></tr>
+<tr><td><b>5. Program loading and execution</b></td><td><b>Absolute loaders, relocatable loaders, linkage editors, overlay loaders</b>, plus debugging systems</td></tr>
+<tr><td><b>6. Communications</b></td><td><b>Virtual connections</b> among processes, users and systems — messaging, web browsing, e&#8209;mail, remote login, file transfer</td></tr>
+<tr><td><b>7. Background services</b></td><td>Processes launched at boot; the ones that keep running are <b>services, subsystems or daemons</b> — network daemons, process schedulers, error monitors, print servers. <b>Typical systems have dozens.</b></td></tr>
+</table></div>
+<p><b>Key insight:</b> <b>the view of the OS seen by most users is defined by the application and system programs, not by the actual system calls.</b> Dual&#8209;booting macOS and Windows on one machine gives one user two completely different interfaces over the same physical resources.</p>
+
+<h4>Linkers and loaders</h4>
+<pre><code>main.c  --gcc -c-->  main.o  (relocatable object file)
+                        |  + other object files / libraries (-lm)
+                        v
+                     LINKER  -->  main  (binary executable)
+                                    |  ./main
+                                    v
+                                  LOADER --> program in memory
+                                             (+ dynamically linked libraries)</code></pre>
+<ul>
+<li>Object files are <b>relocatable</b> — designed to load at <b>any</b> memory location.</li>
+<li>The <b>linker</b> combines them into one <b>binary executable</b>.</li>
+<li>The <b>loader</b> puts that executable in memory so it can run.</li>
+<li><b>Relocation</b> = assigning final addresses and adjusting code and data to match, so library calls and variable accesses work.</li>
+<li>On UNIX, typing <code>./main</code> makes the shell <b><code>fork()</code></b> a new process then <b><code>exec()</code></b> the loader.</li>
+<li><b>Dynamically linked libraries (DLLs)</b> are linked as the program loads. <b>Benefit: avoids linking and loading libraries that end up unused</b> — the library is <b>conditionally linked</b> and loaded only if needed. <b>Multiple processes can share one DLL</b>, saving significant memory.</li>
+<li><b>Executable formats:</b> UNIX/Linux = <b>ELF</b> (its entry point holds the address of the first instruction) · Windows = <b>PE</b> · macOS = <b>Mach&#8209;O</b>.</li>
+</ul>
+
+<h4>Why applications are OS&#8209;specific</h4>
+<p><b>Applications compiled on one OS are not executable on another</b>, most obviously because <b>each OS provides a unique set of system calls</b>.</p>
+<p><b>Three ways around it:</b> (1) an <b>interpreted language</b> (Python, Ruby) with an interpreter for each OS — <b>performance suffers</b> and only a subset of features is available; (2) a language with a <b>virtual machine</b>, e.g. <b>Java</b> — same disadvantages; (3) a <b>standard language or API</b> where the compiler makes OS&#8209;specific binaries and the app is <b>ported</b> to each OS — time&#8209;consuming and must be redone each version. Best known: the <b>POSIX API</b>.</p>
+<p><b>Three lower&#8209;level barriers remain:</b> each OS has its own <b>binary format</b> dictating header/instruction/variable layout · <b>CPUs have different instruction sets</b> · <b>system calls differ</b> in operands, ordering, invocation, numbering, meaning and returns.</p>
+<div class="d"><div class="t">API vs ABI</div>
+<p><b>API</b> = functions at the <b>application level</b>. <b>ABI (application binary interface)</b> = the <b>architecture level</b> equivalent: how binary code components interface for a given OS on a given architecture — <b>address width, how parameters are passed to system calls, run&#8209;time stack layout, binary format of system libraries, size of data types</b>. Because an ABI is tied to one architecture, <b>ABIs do little for cross&#8209;platform compatibility</b>.</p></div>
+<div class="ref">Silberschatz 74–79</div>
+
+<h3>2.16 OS Design and Implementation</h3>
+<p><b>Design goals</b> split into two groups, both vague, with <b>no unique solution</b>:</p>
+<div class="tb"><table>
+<tr><th>User goals</th><th>System goals (developers)</th></tr>
+<tr><td>Convenient · easy to learn and use · reliable · safe · fast</td><td>Easy to design, implement, maintain · flexible · reliable · error free · efficient</td></tr>
+</table></div>
+<p class="sm">The range of systems shows different requirements give very different answers — compare <b>VxWorks</b> (real&#8209;time, embedded) with <b>Windows Server</b> (large multi&#8209;access enterprise).</p>
+
+<div class="d"><div class="t">Mechanisms vs policies — the one&#8209;line answer</div>
+<p><b>Mechanisms determine <i>how</i> to do something; policies determine <i>what</i> will be done.</b></p></div>
+<p><b>Example:</b> the <b>timer is a mechanism</b> for CPU protection; <b>how long to set it</b> for a particular user is a <b>policy</b>. A priority mechanism can support &ldquo;I/O&#8209;bound programs first&rdquo; <b>or the opposite</b>, if the two are properly separated.</p>
+<p><b>Why separate them: flexibility.</b> Policies change across places and over time; without separation each policy change would force a mechanism change. A general mechanism means a policy change only redefines <b>parameters</b>. <b>Rule of thumb: if the question is <i>how</i>, it&#8217;s a mechanism; if it&#8217;s <i>what</i>, it&#8217;s a policy.</b></p>
+<p><b>The extremes:</b> <b>microkernels</b> push separation furthest — primitive building blocks that are <b>almost policy free</b>, with policies added by user&#8209;level modules. <b>Windows</b> is the opposite — <b>mechanism and policy are both encoded</b> to enforce a global look and feel; Apple does the same with macOS/iOS. <b>Linux</b> is in between: it ships one CPU scheduler, but <b>anyone can replace it</b>.</p>
+
+<h4>Implementation</h4>
+<ul>
+<li><b>Early</b> OSs were <b>assembly</b>; <b>now</b> mostly <b>C or C++</b> with a little assembly. <b>Android example:</b> kernel mostly <b>C</b> with some assembly · system libraries <b>C/C++</b> · application frameworks mostly <b>Java</b>.</li>
+<li><b>Advantages of a high&#8209;level language:</b> code written <b>faster</b>, <b>more compact</b>, <b>easier to understand and debug</b> · compiler improvements upgrade the whole OS by <b>recompiling</b> · <b>far easier to port</b> to other hardware.</li>
+<li><b>Only possible disadvantages:</b> reduced speed and more storage — <b>not a major issue today</b>, because modern compilers optimise better than humans can manage deep pipelines and multiple functional units.</li>
+<li><b>Where performance really comes from:</b> <b>better data structures and algorithms, not clever assembly</b>. Only a <b>small amount of OS code is performance&#8209;critical</b> — the <b>interrupt handlers, I/O manager, memory manager and CPU scheduler</b>.</li>
+</ul>
+<div class="ref">Silberschatz 79–81</div>
+
+<h3>2.17 Operating&#8209;System Structure — 5 structures, certain question</h3>
+<div class="tb"><table>
+<tr><th>Structure</th><th>What it is</th><th>Advantage</th><th>Disadvantage</th></tr>
+<tr><td><b>1. Monolithic</b></td><td>&ldquo;The simplest structure is <b>no structure at all</b>.&rdquo; All kernel functionality in <b>one static binary in one address space</b>. Original UNIX = kernel + system programs; everything below the <b>system&#8209;call interface</b> and above the hardware <i>is</i> the kernel. Linux is monolithic (<b>runs entirely in kernel mode in one address space</b>) but has a <b>modular design</b>.</td><td><b>Performance</b> — very little overhead in the system&#8209;call interface, and fast internal communication.</td><td><b>Hard to implement and extend.</b> A <b>tightly coupled</b> system: a change in one part affects others.</td></tr>
+<tr><td><b>2. Layered</b></td><td>A <b>loosely coupled</b> design: <b>layer 0 = hardware, layer N = user interface</b>. Each layer is an <b>abstract object</b> — data plus operations. Layer M can be called by higher layers and can call lower ones.</td><td><b>Simplicity of construction and debugging.</b> Layer 1 is debugged against hardware alone; then layer 2 assumes layer 1 works. <b>If a bug appears while debugging a layer, it must be in that layer</b>, because the ones below are already debugged. Also gives <b>information hiding</b>.</td><td>Hard to <b>define what belongs in each layer</b>, and <b>poor performance</b> — a request must traverse many layers. <b>Few real OSs are purely layered</b>; TCP/IP and web apps use it more successfully.</td></tr>
+<tr><td><b>3. Microkernel</b></td><td>Developed <b>mid&#8209;1980s at Carnegie Mellon</b> in <b>Mach</b>. <b>Remove all non&#8209;essential components from the kernel and run them as user&#8209;level programs in separate address spaces.</b> Typically keeps <b>minimal process and memory management plus a communication facility</b>. <b>Main function: provide communication between the client program and services, via message passing — the client and service never interact directly.</b></td><td><b>Easier to extend</b> (new services go in user space) · <b>fewer kernel changes</b> · <b>easier to port</b> · <b>more security and reliability</b> — services run as user processes, so <b>if a service fails the rest of the OS is untouched</b>.</td><td><b>Performance</b> — messages must be <b>copied between separate address spaces</b> and the OS may have to <b>switch processes</b> to exchange them. <b>This overhead has been the largest impediment to microkernel growth.</b> <i>Windows NT started layered&#8209;microkernel and performed poorly vs Windows 95; NT 4.0 moved layers into kernel space; by XP it was more monolithic than microkernel.</i></td></tr>
+<tr><td><b>4. Modules (LKMs)</b></td><td><b>&ldquo;Perhaps the best current methodology.&rdquo;</b> A core kernel that can <b>link in additional services via modules, at boot time or during runtime</b>. Used in Linux, macOS, Solaris and Windows.</td><td>Avoids <b>recompiling the kernel for every change</b>. <b>More flexible than layers</b> (any module can call any other) and <b>more efficient than a microkernel</b> (no message passing needed). In Linux, drivers and file systems are LKMs, insertable at boot <b>or at runtime</b> (e.g. plugging in a USB device) and <b>removable at runtime</b> — a dynamic kernel <b>with monolithic performance</b>.</td><td>—</td></tr>
+<tr><td><b>5. Hybrid</b></td><td><b>&ldquo;Very few operating systems adopt a single, strictly defined structure.&rdquo;</b> <b>Linux</b> = monolithic (performance) + modular. <b>Windows</b> = largely monolithic + microkernel traits: separate subsystems called <b>operating&#8209;system personalities</b> running as user&#8209;mode processes, plus loadable kernel modules.</td><td colspan="2">What everyone actually ships.</td></tr>
+</table></div>
+
+<h4>macOS and iOS</h4>
+<p><b>Four layers, top to bottom:</b></p>
+<ol>
+<li><b>User experience</b> — macOS uses <b>Aqua</b> (mouse/trackpad), iOS uses <b>Springboard</b> (touch).</li>
+<li><b>Application frameworks</b> — <b>Cocoa</b> (macOS) and <b>Cocoa Touch</b> (iOS), giving an API for <b>Objective&#8209;C and Swift</b>. Cocoa Touch adds support for mobile hardware like touch screens.</li>
+<li><b>Core frameworks</b> — graphics and media, including <b>Quicktime and OpenGL</b>.</li>
+<li><b>Kernel environment = Darwin</b> — the <b>Mach microkernel</b> + the <b>BSD UNIX kernel</b>.</li>
+</ol>
+<p><b>Two differences:</b> (1) macOS is compiled for <b>Intel</b>, iOS for <b>ARM</b>, with the iOS kernel modified for <b>power management and aggressive memory management</b> and <b>more stringent security settings</b>; (2) <b>iOS is much more restricted to developers</b> — it <b>restricts access to POSIX and BSD APIs</b> that macOS leaves open.</p>
+<p><b>Darwin is a hybrid:</b> it provides <b>two</b> system&#8209;call interfaces — <b>Mach system calls (traps)</b> and <b>BSD system calls (POSIX)</b>. Mach supplies <b>memory management, CPU scheduling and IPC</b> through abstractions: <b>tasks</b> (a Mach process), <b>threads</b>, <b>memory objects</b> and <b>ports</b> (for IPC). There is also an <b>I/O kit</b> for drivers and loadable modules, which macOS calls <b>kernel extensions (kexts)</b>. <b>The performance fix:</b> Darwin combines Mach, BSD, the I/O kit and kexts <b>into a single address space</b>, so <b>Mach is not a pure microkernel</b> — message passing still happens but <b>no copying is needed</b>.</p>
+
+<h4>Android</h4>
+<p>Designed by the <b>Open Handset Alliance</b> (led by Google). <b>Open&#8209;sourced and runs on many platforms</b>, unlike closed&#8209;source iOS — which partly explains its rise. Bottom to top:</p>
+<ol>
+<li><b>Linux kernel</b>, modified by Google for <b>power management</b>, <b>memory management and allocation</b>, and a new IPC mechanism called <b>Binder</b>.</li>
+<li><b>HAL (hardware abstraction layer)</b> — because Android runs on almost unlimited hardware, the HAL abstracts the camera, GPS chip and sensors so applications get a <b>consistent view independent of specific hardware</b> and stay <b>portable</b>.</li>
+<li><b>Bionic</b> — Google&#8217;s C library instead of <b>glibc</b>: <b>smaller memory footprint</b>, designed for <b>slower mobile CPUs</b>, and it <b>bypasses GPL licensing</b>.</li>
+<li><b>Native libraries</b> — <b>webkit</b> (browsers), <b>SQLite</b> (databases), <b>SSL</b> (secure sockets), OpenGL, media framework.</li>
+<li><b>ART + JNI + Android frameworks + applications.</b></li>
+</ol>
+<p><b>The Java story:</b> developers write Java but use a <b>separate Android API</b>, not standard Java. Code compiles to a <b>.class</b> file then a <b>.dex</b> file, run by the <b>Android RunTime (ART)</b>. Whereas most JVMs do <b>just&#8209;in&#8209;time (JIT)</b> compilation, <b>ART does ahead&#8209;of&#8209;time (AOT)</b> — .dex files become <b>native machine code at install time</b>, giving <b>more efficient execution and reduced power consumption</b>. The <b>JNI</b> lets developers bypass the VM for hardware access, but <b>JNI programs are not portable across devices</b>.</p>
+<div class="ref">Silberschatz 81–92</div>
+
+<h3>2.18 OS Generation and System Boot</h3>
+<h4>Operating&#8209;system generation — 5 steps</h4>
+<p><b>Write the source · configure · compile · install · boot.</b> Configuring means specifying which features are included; the settings go in a <b>configuration file</b>, used in one of three ways:</p>
+<div class="tb"><table>
+<tr><th>Approach</th><th>What happens</th><th>Trade&#8209;off</th></tr>
+<tr><td><b>1. Full system build</b></td><td>The config file is used to <b>modify the source</b>, then the OS is <b>completely recompiled</b>.</td><td>Smallest, most tailored; slowest. Suits <b>embedded systems with static hardware</b>.</td></tr>
+<tr><td><b>2. Select precompiled modules</b></td><td><b>Precompiled object modules</b> are picked from a library and linked. The library can hold drivers for all devices, but only the needed ones are linked in.</td><td><b>Faster — no recompilation</b>, but the result <b>may be overly general and may not support different hardware configurations</b>.</td></tr>
+<tr><td><b>3. Completely modular</b></td><td>Selection happens at <b>execution time</b>, not compile or link time — generation is just <b>setting parameters</b>.</td><td>Most general and easiest to change. <b>Modern desktop/laptop/mobile OSs use this: generated for a specific configuration, but loadable kernel modules give modular support for dynamic changes.</b></td></tr>
+</table></div>
+<pre><code>Building Linux from scratch:
+ 1. Download source from kernel.org
+ 2. make menuconfig     → makes the .config file
+ 3. make                → compiles the kernel → vmlinuz (kernel image)
+ 4. make modules        → compiles the kernel modules
+ 5. make modules_install→ installs the modules into vmlinuz
+ 6. make install        → installs the new kernel
+ Reboot → the system runs the new OS.</code></pre>
+<p class="sm">Alternative: install a <b>Linux virtual machine</b> — built from scratch (but <b>the OS need not be compiled</b>) or as a <b>virtual machine appliance</b>, an OS <b>already built and configured</b>, run with VirtualBox or VMware.</p>
+
+<h4>System boot — know the 4 steps cold</h4>
+<div class="d"><div class="t">Definition + sequence</div>
+<p><b>Booting is the process of starting a computer by loading the kernel.</b></p>
+<ol><li>A small piece of code — the <b>bootstrap program / boot loader</b> — <b>locates the kernel</b>.</li>
+<li>The <b>kernel is loaded into memory and started</b>.</li>
+<li>The <b>kernel initializes hardware</b>.</li>
+<li>The <b>root file system is mounted</b>.</li></ol></div>
+
+<div class="tb"><table>
+<tr><th>BIOS (older, multistage)</th><th>UEFI</th></tr>
+<tr><td>At power&#8209;on a boot loader in <b>firmware called BIOS</b> runs; it usually <b>only loads a second boot loader</b> at a fixed disk location called the <b>boot block</b>. That code is <b>simple — it must fit in one disk block</b> — and knows only where the rest of the bootstrap is.</td><td>Replaces BIOS on many recent systems. <b>Advantages:</b> better support for <b>64&#8209;bit systems</b> and <b>larger disks</b>, and — the biggest — it is a <b>single, complete boot manager</b>, so it is <b>faster than the multistage BIOS process</b>.</td></tr>
+</table></div>
+<p><b>What the bootstrap also does:</b> <b>runs diagnostics</b> (inspecting memory and CPU, discovering devices) and <b>initializes everything from CPU registers to device controllers to main memory</b>. Then it starts the OS and mounts the root file system — <b>only at this point is the system said to be running</b>.</p>
+<p><b>Important nuance:</b> the <b>boot mechanism is not independent of the boot loader</b> — there are <b>separate versions of GRUB for BIOS and for UEFI</b>, and the firmware must know which one to use.</p>
+
+<h4>The Linux boot in detail</h4>
+<ul>
+<li><b>GRUB</b> = the open&#8209;source bootstrap program for Linux/UNIX. Parameters live in a <b>GRUB configuration file</b> loaded at startup. GRUB is <b>flexible and allows changes at boot time — modifying kernel parameters and even choosing between different kernels</b>. Sample parameters: <code>BOOT_IMAGE=/boot/vmlinuz-...</code> and <code>root=UUID=...</code>.</li>
+<li>To save space and boot time, the <b>kernel image is compressed and extracted after loading into memory</b>.</li>
+<li>The boot loader creates <b><code>initramfs</code></b>, a <b>temporary RAM file system holding the drivers and kernel modules needed to reach the real root file system</b>.</li>
+<li>Once drivers are installed, the kernel <b>switches the root file system from RAM to the real location</b> and mounts it.</li>
+<li>Linux then creates <b><code>systemd</code></b>, <b>the initial process</b>, which starts the other services, ending at a <b>login prompt</b>.</li>
+</ul>
+<p><b>Android differs:</b> it <b>does not use GRUB</b> — vendors supply the loader, usually <b>LK (&ldquo;little kernel&rdquo;)</b>. Same compressed image and RAM file system, but <b>whereas Linux discards <code>initramfs</code>, Android keeps it as the root file system</b>. It then starts <b><code>init</code></b> and creates services before showing the home screen.</p>
+<p><b>Recovery:</b> Windows, Linux, macOS, iOS and Android all offer booting into <b>recovery mode or single&#8209;user mode</b> for diagnosing hardware, fixing corrupt file systems, and reinstalling the OS.</p>
+<div class="ref">Silberschatz 92–95</div>
+
+<h3>2.19 Operating&#8209;System Debugging</h3>
+<div class="d"><div class="t">Definition</div>
+<p><b>Debugging is finding and fixing errors in a system, in both hardware and software. Performance problems count as bugs</b>, so debugging includes <b>performance tuning</b> — improving performance by <b>removing processing bottlenecks</b>.</p></div>
+
+<div class="tb"><table>
+<tr><th></th><th>A process fails</th><th>The kernel fails</th></tr>
+<tr><td>Called</td><td>A <b>failure</b></td><td>A <b>crash</b></td></tr>
+<tr><td>Memory saved as</td><td>A <b>core dump</b> — a capture of the process&#8217;s memory, stored for later analysis (memory was called &ldquo;core&rdquo; in early computing)</td><td>A <b>crash dump</b></td></tr>
+<tr><td>Where</td><td>Written straight to a file</td><td><b>Saved to a disk area set aside for this that contains no file system</b>, because <b>a failure in file&#8209;system code makes writing to the file system risky</b>. On reboot a process copies it into a proper crash&#8209;dump file.</td></tr>
+<tr><td>Tool</td><td>A <b>debugger</b> explores the code and memory at the time of failure</td><td>Much harder — <b>kernel size and complexity, its control of hardware, and the lack of user&#8209;level debugging tools</b></td></tr>
+</table></div>
+
+<h4>Counters vs tracing</h4>
+<div class="tb"><table>
+<tr><th></th><th>Counters — read a current value</th><th>Tracing — collect data for a specific event</th></tr>
+<tr><td><b>Per&#8209;process</b></td><td><code>ps</code> (info for one process or a selection) · <code>top</code> (real&#8209;time stats)</td><td><code>strace</code> (traces system calls a process makes) · <code>gdb</code> (source&#8209;level debugger)</td></tr>
+<tr><td><b>System&#8209;wide</b></td><td><code>vmstat</code> (memory) · <code>netstat</code> (network) · <code>iostat</code> (disk I/O)</td><td><code>perf</code> (Linux performance tools) · <code>tcpdump</code> (network packets)</td></tr>
+</table></div>
+<p><b><code>/proc</code></b> = the <b>pseudo file system that exists only in kernel memory</b>, which most counter tools read; organised as directories with the <b>process ID as a subdirectory</b> (<code>/proc/2155</code> = stats for process 2155). Windows equivalent: the <b>Task Manager</b>.</p>
+
+<h4>BCC and eBPF</h4>
+<p><b>What a good toolset must do:</b> understand <b>both user and kernel code</b> · <b>debug any area, including code not written with debugging in mind</b>, <b>without affecting reliability</b> · have <b>minimal performance impact</b> — ideally none when idle.</p>
+<ul>
+<li><b>BPF</b> (Berkeley Packet Filter) came from early&#8209;1990s network traffic filtering. <b>eBPF</b> (extended) adds features. eBPF programs are <b>written in a subset of C</b> and <b>dynamically inserted into a running Linux system</b> to capture events or measure performance.</li>
+<li><b>A verifier checks the instructions before insertion</b>, making sure they <b>do not affect system performance or security</b>.</li>
+<li><b>BCC (BPF Compiler Collection)</b> is the <b>front end</b>, because eBPF&#8217;s C interface was hard to use. A BCC tool is <b>written in Python with embedded C</b>; BCC compiles it into eBPF and inserts it using <b>probes or tracepoints</b>.</li>
+<li><b>Why it matters:</b> BCC tools can run <b>on live production systems running critical applications without causing harm</b>.</li>
+</ul>
+<pre><code>./disksnoop.py            traces disk I/O
+TIME(s)         T  BYTES  LAT(ms)
+1946.29186700   R      8     0.27      T = Read or Write
+1948.34585000   W   8192     0.96      LAT = latency in ms
+
+./opensnoop -p 1225       traces open() calls by process 1225 only</code></pre>
+<p class="sm"><b>Kernighan&#8217;s Law:</b> &ldquo;Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.&rdquo;</p>
+<div class="ref">Silberschatz 95–100</div>
+
+<!-- ANSWERS -->
+<h2 id="ans"><span class="n">3</span> Answer Key — all 10 questions <span class="clock">40 min</span></h2>
+<div class="d"><div class="t">How to write for full marks</div>
+<p><b>One mark ≈ one labelled point.</b> A 5&#8209;mark question wants ~5 numbered points; a 4&#8209;mark one wants ~4.<br>
+<b>Answer the verb:</b> <b>Identify</b> = name it · <b>Apply</b> = name it <b>and</b> tie it to the scenario · <b>Analyze</b> = show how the parts interact · <b>Recommend</b> = pick one and defend it.<br>
+<b>Always end with a one&#8209;line conclusion</b> that literally answers the question.</p></div>
+
+<div class="qa"><div class="q"><span class="l">Q1 · 5 marks</span>
+<p>A computer system uses a 32&#8209;bit address. Determine the maximum number of distinct memory locations and explain the implication for memory capacity.</p></div>
+<div class="a">
+<p><b>1. Rule.</b> If an address is <b>A</b> bits wide, the number of distinct addressable units is <b>N = 2<sup>A</sup></b> — every bit pattern names exactly one location, none wasted.</p>
+<p><b>2. Calculation.</b></p>
+<pre><code>N = 2³² = 4,294,967,296 locations = 4 × 2³⁰ = 4 GiB</code></pre>
+<p><b>3. What one location holds.</b> If the machine is <b>byte&#8209;addressable</b> (usual), that is <b>4 GiB of memory</b>. If it were word&#8209;addressable with a 4&#8209;byte word, the same 2³² addresses would give <b>16 GiB</b>. So the <b>address width fixes the number of locations; the addressable unit fixes how many bytes that is</b>.</p>
+<p><b>4. Implication — a hard ceiling.</b> 4 GiB is an <b>architectural limit, not a configuration choice</b>. Fitting 8 GB of RAM to a 32&#8209;bit machine does nothing: the CPU has <b>no bit pattern with which to name</b> the extra cells, so that memory is unreachable. Address width is an <b>architectural attribute</b> (visible to the programmer); how much DRAM you fit is organizational.</p>
+<p><b>5. Two consequences and the fix.</b> In practice you get <b>less than 4 GiB</b>, because part of the space is reserved for <b>memory&#8209;mapped I/O</b> — with one shared address space, every address given to a device is one taken from RAM. It also caps a single process&#8217;s <b>virtual address space</b>. Workarounds like bank switching exist but are awkward; the real fix is a wider address — <b>64 bits gives 2⁶⁴ ≈ 16 EiB</b>, which is why the industry moved to 64&#8209;bit.</p>
+<p><b>Conclusion:</b> a 32&#8209;bit address gives a maximum of <b>2³² = 4,294,967,296 locations (4 GiB if byte&#8209;addressable)</b>, and this is a hard architectural ceiling on directly addressable memory regardless of how much physical memory is installed.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q2 · 5 marks</span>
+<p>A developer must select a processor architecture for a battery&#8209;operated embedded device. Apply the characteristics of RISC and CISC to recommend a choice and justify it.</p></div>
+<div class="a">
+<p><b>Recommendation: a RISC architecture — in practice an ARM Cortex core</b> (Cortex&#8209;M for a dedicated task, Cortex&#8209;R for hard real&#8209;time, Cortex&#8209;A only if it must run a full OS).</p>
+<p><b>1. What the scenario demands.</b> Embedded systems are <b>optimised for energy, code size, execution time, weight, size and cost</b>; they are <b>reactive systems</b> under real&#8209;time constraints; they usually use a <b>dedicated processor</b>. Priority order: <b>power → predictability → cost/size → peak speed</b>.</p>
+<p><b>2. Each RISC characteristic maps onto that.</b></p>
+<div class="tb"><table>
+<tr><th>RISC feature</th><th>Why it helps here</th></tr>
+<tr><td><b>One instruction per cycle</b>, hardwired control unit</td><td>No microcode store to access → <b>fewer transistors switching → less power</b>, and a smaller control unit → <b>smaller, cheaper die</b>.</td></tr>
+<tr><td><b>Register&#8209;to&#8209;register</b> operations; only LOAD/STORE touch memory</td><td>Memory access costs far more energy than register access, so keeping operands in registers <b>cuts memory traffic and battery drain</b>.</td></tr>
+<tr><td><b>Simple addressing modes</b></td><td>Simpler instruction set and control unit; complex modes are built in software where rarely needed.</td></tr>
+<tr><td><b>Simple fixed&#8209;length formats</b></td><td>Opcode decoding and register access happen <b>at the same time</b>; fetching is optimised; instructions never cross page boundaries → <b>effective pipelining and predictable timing</b>.</td></tr>
+</table></div>
+<p><b>3. Two more RISC advantages that fit exactly.</b> <b>Interrupt responsiveness</b> — RISC checks interrupts <b>between elementary operations</b>, whereas CISC must restrict them to instruction boundaries or add restart machinery; an embedded device is interrupt&#8209;driven, so this improves worst&#8209;case latency, which is how a <b>real&#8209;time system</b> is judged. <b>Code density</b> — ARM&#8217;s <b>Thumb&#8209;2</b> re&#8209;encodes instructions into <b>16 bits</b>, good when program ROM is small.</p>
+<p><b>4. Why not CISC.</b> Its two motivations have been undercut: complex instructions are <b>hard for compilers to exploit</b>, <b>most emitted instructions are simple anyway</b>, and measured code was <b>only 0.9× smaller</b> at best. Meanwhile the richer set forces a <b>more complex control unit and larger control store, which slows even the simple instructions</b> — extra silicon and energy bought for capability the device will not use.</p>
+<p><b>5. The honest caveat (worth a mark).</b> The RISC/CISC debate died down because <b>the technologies converged</b>, and a cited study found <b>implementation details and specialisations like floating point and SIMD</b> drove performance and power, while <b>the ISA choice itself was not significant</b>. So the real justification is that <b>the RISC&#8209;based ARM ecosystem is the one actually built and optimised for low power</b> — small die, low power, licensable cores, a Cortex&#8209;M family for microcontrollers, and 16.7 billion chips shipped in 2016.</p>
+<p><b>Conclusion:</b> choose <b>RISC (ARM Cortex)</b> — its one&#8209;instruction&#8209;per&#8209;cycle hardwired design, register&#8209;centric execution, simple fixed formats, better interrupt response and mature low&#8209;power ecosystem match a battery&#8209;operated embedded device far better than CISC.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q3 · 5 marks</span>
+<p>Three applications: one needs to create a new process, one to access a file, one to communicate with another process on the same system. Identify the OS mechanisms or system calls for each and explain how they accomplish the task.</p></div>
+<div class="a">
+<p><b>Common framework (state this once).</b> All three run in <b>user mode</b> and cannot touch hardware or another process&#8217;s resources directly. Each must use a <b>system call</b>, executed as a <b>trap</b> that flips the <b>mode bit from user (1) to kernel (0)</b>, passes control through the interrupt vector to a kernel routine, has the kernel <b>verify the parameters are correct and legal</b>, execute the request, and return. The application actually calls an <b>API</b> function; the <b>system&#8209;call interface</b> maps it, via a table of system&#8209;call numbers, to the kernel routine.</p>
+<p><b>1. Creating a process → Process control calls.</b> Generic: <code>create process()</code>, <code>load()</code>, <code>execute()</code>, <code>get/set process attributes()</code>, <code>wait event()</code>, <code>terminate process()</code>. UNIX: <b><code>fork()</code></b> creates the process, <b><code>exec()</code></b> loads and runs the chosen program, <b><code>wait()</code></b> blocks the parent until the child finishes (or the parent continues, running the child in the background), and <b><code>exit()</code></b> ends it, returning <b>0 or a non&#8209;zero error code</b> the shell can act on. Windows: <code>CreateProcess()</code>, <code>WaitForSingleObject()</code>, <code>ExitProcess()</code>. Behind the call the OS does its <b>process&#8209;management</b> job — allocating CPU time, memory, files and devices, scheduling the process, and <b>reclaiming reusable resources</b> at the end.</p>
+<p><b>2. Accessing a file → File management calls.</b> <b><code>open()</code></b> with the file name returns a <b>file descriptor</b>; <b><code>read(fd, buf, count)</code></b> or <b><code>write()</code></b> transfer data — <code>read()</code> returns <b>the bytes read, 0 at end of file, or −1 on error</b>; <b><code>reposition()</code></b> rewinds or skips; <b><code>close()</code></b> finishes. Windows: <code>CreateFile()</code>, <code>ReadFile()</code>, <code>WriteFile()</code>, <code>CloseHandle()</code>. <b>Why a system call is mandatory:</b> the file system sits on hardware the program may not touch and permissions must be enforced — the file may <b>not exist or be protected against access</b>, so the kernel checks first. If permissions must change, the <b>Protection</b> calls apply (<code>chmod()</code>, <code>chown()</code>, <code>umask()</code>).</p>
+<p><b>3. Communicating with another process on the same system → Communications calls.</b> Two models exist:</p>
+<div class="tb"><table>
+<tr><th>Shared memory <span class="sm">(choose this)</span></th><th>Message passing</th></tr>
+<tr><td><code>shared memory create()</code>, <code>shared memory attach()</code> — UNIX <code>shm_open()</code>, <code>mmap()</code>. The processes <b>agree to remove the OS&#8217;s normal restriction</b> on touching each other&#8217;s memory, then read and write a shared region. <b>Fastest — memory&#8209;transfer speed within one computer.</b> Needs <code>acquire lock()</code> / <code>release lock()</code> because the <b>processes, not the OS, must ensure they do not write the same location at once</b>.</td><td><code>open connection()</code>, <code>accept connection()</code>, <code>read message()</code>, <code>write message()</code>, <code>close connection()</code>; UNIX <code>pipe()</code>. Messages go directly or through a <b>mailbox</b>. Best for <b>smaller amounts of data</b> and <b>easier between different computers</b>.</td></tr>
+</table></div>
+<p><b>Choice:</b> both processes are <b>on the same system</b>, so <b>shared memory</b> is right — fastest transfer — paired with <b>lock calls</b> to protect the data. Across machines, message passing would win.</p>
+<p><b>Conclusion:</b> the three tasks map to three of the six system&#8209;call categories — <b>process control</b> (<code>fork/exec/wait/exit</code>), <b>file management</b> (<code>open/read/write/close</code>) and <b>communications</b> (<code>shm_open/mmap</code> plus locks) — each entered by a trap from user mode to kernel mode.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q4 · 5 marks</span>
+<p>A mobile app must be developed. Compare Android and iOS on any five OS features and recommend one, with reasons.</p></div>
+<div class="a">
+<div class="tb"><table>
+<tr><th>#</th><th>Feature</th><th>Android</th><th>iOS</th></tr>
+<tr><td>1</td><td><b>Kernel &amp; structure</b></td><td>Layered stack on a <b>modified Linux kernel</b>, changed for <b>power management, memory management</b> and a new IPC called <b>Binder</b>.</td><td><b>Hybrid</b>. Kernel = <b>Darwin</b> = <b>Mach microkernel + BSD UNIX kernel</b>, merged into one address space for speed.</td></tr>
+<tr><td>2</td><td><b>Openness</b></td><td><b>Open&#8209;sourced</b>, by the Open Handset Alliance; runs on <b>many platforms</b> — this partly explains its rapid rise.</td><td><b>Closed&#8209;source</b>, Apple devices only. <b>Much more restricted to developers</b> — it even <b>restricts access to POSIX and BSD APIs</b> that macOS leaves open.</td></tr>
+<tr><td>3</td><td><b>Hardware handling</b></td><td>The <b>HAL</b> abstracts camera, GPS and sensors so apps get a <b>consistent view independent of hardware</b> → <b>portable programs</b>.</td><td>No HAL needed — a small controlled hardware range, compiled for <b>ARM</b>, tuned for <b>power and aggressive memory management</b>.</td></tr>
+<tr><td>4</td><td><b>Language &amp; runtime</b></td><td><b>Java</b> with a <b>separate Android API</b>; compiled to <code>.class</code> then <code>.dex</code>, run by <b>ART</b> using <b>ahead&#8209;of&#8209;time (AOT)</b> compilation at install → <b>efficient execution and lower power</b>. <b>JNI</b> allows direct hardware access but <b>is not portable</b>. C library is <b>Bionic</b> (smaller, mobile&#8209;tuned, avoids GPL). Native libraries: <b>webkit, SQLite, SSL</b>.</td><td><b>Cocoa Touch</b> gives an API for <b>Objective&#8209;C and Swift</b>; core frameworks supply <b>Quicktime and OpenGL</b>. Apps may bypass frameworks and call Darwin directly.</td></tr>
+<tr><td>5</td><td><b>Interface &amp; security</b></td><td>Touch screen; an open ecosystem, so security depends more on developer and store policy.</td><td><b>Springboard</b> touch interface; <b>more stringent security settings</b> and a tightly controlled app environment.</td></tr>
+</table></div>
+<p><b>Recommendation — the marks are in the reasoning, not the choice.</b> State your criterion, then pick.</p>
+<p><b>Write this:</b> &ldquo;<b>I recommend Android.</b> Being <b>open&#8209;source and running on a variety of platforms</b>, one app reaches the largest user base. The <b>HAL</b> gives a consistent view of camera, GPS and sensors regardless of manufacturer, so the app stays <b>portable</b>. <b>ART&#8217;s ahead&#8209;of&#8209;time compilation</b> gives efficient execution and <b>reduced power consumption</b>, which matters on battery devices. The <b>native libraries (SQLite, webkit, SSL)</b> and the familiar Java language shorten development. The trade&#8209;off accepted is <b>fragmentation across many devices</b> and a less strictly controlled security environment than iOS — which would decide the other way if the app handled highly sensitive data.&rdquo;</p>
+<p class="sm"><b>If you prefer iOS:</b> justify with the <b>narrow controlled hardware range</b> (no abstraction penalty, kernel tuned for those exact devices), <b>aggressive memory and power management</b>, <b>more stringent security settings</b>, and one coherent framework (Cocoa Touch + Swift) built for touch.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q5 · 4 marks</span>
+<p>A university server is used at once by students, faculty and staff. Several applications run concurrently, users access shared files, and different devices are connected. Identify and apply suitable OS services.</p></div>
+<div class="a">
+<p>The scenario names four conditions — <b>many users · concurrent applications · shared files · varied devices</b>. Map each to a service.</p>
+<div class="tb"><table>
+<tr><th>Service</th><th>Applied to this server</th></tr>
+<tr><td><b>1. User interface</b></td><td>Offer both: a <b>CLI/shell</b> for administrators and power users because it is <b>more efficient and supports shell scripts</b> for repetitive admin work, plus a <b>GUI</b> for ordinary users.</td></tr>
+<tr><td><b>2. Program execution</b></td><td>Several applications run at once, so the OS must <b>load and run</b> each and let each <b>end normally or abnormally</b> without disturbing the rest.</td></tr>
+<tr><td><b>3. I/O operations</b></td><td>Printers, scanners, USB drives, network cards are attached. Because <b>users cannot control I/O devices directly, for efficiency and protection</b>, the OS must do the I/O for them through drivers and the I/O subsystem.</td></tr>
+<tr><td><b>4. File&#8209;system manipulation</b></td><td>Files are <b>shared</b>, so programs must read, write, create, delete, search and list — and critically the OS must provide <b>permissions management based on file ownership</b>, so a student cannot read a faculty member&#8217;s exam paper.</td></tr>
+<tr><td><b>5. Communications</b></td><td>Processes of different users, and processes on other campus machines, must exchange information — via <b>shared memory</b> or <b>message passing</b>.</td></tr>
+<tr><td><b>6. Error detection</b></td><td>With this many users and devices, the OS must <b>constantly detect and correct errors</b> — hardware (memory error, power failure), I/O (disk parity error, network failure, printer out of paper), and user programs (overflow, illegal memory access). Correct response here is to <b>terminate the offending process and log it</b> rather than halt the whole server.</td></tr>
+<tr><td><b>7. Resource allocation</b></td><td>The heart of a shared server. CPU cycles, memory and file storage have <b>special allocation code</b>; I/O devices use <b>general request/release code</b>. <b>CPU scheduling considers CPU speed, the process, and the number of cores.</b></td></tr>
+<tr><td><b>8. Logging</b></td><td>Track <b>which programs use how much and what kinds</b> of resources — for <b>accounting</b> (billing departments) and <b>usage statistics</b>, which are <b>a valuable tool for administrators wanting to reconfigure the system to improve services</b>. This is how you find the one job starving everyone else.</td></tr>
+<tr><td><b>9. Protection and security</b></td><td>Three user classes with different rights. <b>Protection</b> controls all access so no process interferes with another or the OS. <b>Security</b> requires <b>each user to authenticate, usually by password</b>, defends network adapters from invalid access, and <b>records connections to detect break&#8209;ins</b>. Implemented with <b>user IDs</b> attached to all of a user&#8217;s processes and threads, and <b>group IDs</b> so faculty share a directory students cannot enter; <b>setuid</b> handles the rare need for privilege escalation.</td></tr>
+</table></div>
+<p><b>Two supporting mechanisms to name:</b> <b>dual&#8209;mode operation</b> (user/kernel mode with privileged instructions) is what makes protection enforceable at all, and the <b>timer</b> guarantees no one user&#8217;s process can hold the CPU forever.</p>
+<p><b>Conclusion:</b> the environment needs nearly all OS services, but the four the scenario forces are <b>resource allocation</b> (concurrent apps), <b>file&#8209;system manipulation with permissions</b> (shared files), <b>I/O operations</b> (varied devices) and <b>protection and security with per&#8209;user authentication and user/group IDs</b> (three user classes) — all resting on dual&#8209;mode operation and the timer.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q6 · 4 marks</span>
+<p>Analyze how process management, memory management and storage management work together to provide efficient system operation.</p></div>
+<div class="a">
+<p><b>Thesis to open with:</b> the three are not independent — each exists because of a limit imposed by the layer below. <b>Process management creates the demand; memory management creates the illusion of enough space; storage management provides the permanent backing that makes the illusion possible.</b></p>
+<p><b>1. Process management depends on memory management.</b> <b>The CPU can load instructions only from memory</b>, so creating a process requires memory management to <b>map the program to absolute addresses and load it</b> and to <b>track which parts of memory that process uses</b>. When the process ends, <b>its space is declared available</b> — process management&#8217;s &ldquo;reclaim resources&rdquo; step <i>is</i> a memory operation. Moreover, <b>multiprogramming only exists because memory can hold several processes at once</b>: when one waits for I/O the CPU switches to another, so <b>the CPU is never idle</b>. Without memory management there would be nothing to schedule.</p>
+<p><b>2. Memory management depends on storage management.</b> Main memory is <b>too small and volatile</b> — exactly why secondary storage exists. Memory management exploits it through <b>virtual memory</b>, which <b>allows execution of a process not completely in memory</b> and <b>lets users run programs larger than physical memory</b>. Virtual memory is literally memory management <i>using</i> disk: storage provides the space, memory management decides which pages live where. The hierarchy shows the split — <b>main memory is managed by the OS with a virtual&#8209;memory page (1 kB) as the transfer unit to disk, whose unit is a 512&#8209;byte sector</b>.</p>
+<p><b>3. Storage management depends on process management.</b> Files are created and used <b>by processes</b>, via file&#8209;management system calls. Because <b>the entire speed of a computer may hinge on the speed of the secondary&#8209;storage subsystem and its algorithms</b>, <b>disk scheduling</b> — a storage duty — is really a scheduling problem: ordering many processes&#8217; requests to minimise access time. And <b>protection</b> of shared files needs the process manager&#8217;s <b>user and group IDs</b>, since the <b>user ID is attached to all of that user&#8217;s processes and threads</b>.</p>
+<p><b>4. Caching binds all three — and creates the consistency problem.</b> Incrementing integer A in file B on disk means: <b>an I/O operation copies the disk block to main memory</b> → <b>A is copied to cache and then to a register</b> → incremented there. <b>A now exists in four places with different values</b> until the write&#8209;back. Harmless with one process, but <b>in multitasking, care must be taken that every process gets the most recently updated value</b> — a process&#8209;management concern triggered by a memory/storage mechanism. Note the split of duty: <b>cache→CPU transfer is hardware with no OS involvement, but disk→memory transfer is controlled by the OS</b>.</p>
+<p><b>5. The I/O subsystem serves all three</b> through its <b>buffering, caching and spooling</b> — buffering absorbs the speed mismatch, caching keeps hot data close, spooling lets many processes queue for one device.</p>
+<p><b>Conclusion:</b> efficiency is a joint product. Process management maximises <b>CPU utilization</b> by always having something runnable; that works only because memory management keeps several processes resident and, via virtual memory, lets each exceed physical memory; and that works only because storage management supplies fast, well&#8209;scheduled, protected secondary storage. Remove any one and the other two collapse.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q7 · 4 marks</span>
+<p>Analyze two situations where a user&#8209;level program cannot directly perform the required operation, and explain how the OS and system calls address them.</p></div>
+<div class="a">
+<p><b>The principle first.</b> A user program runs with the <b>mode bit = 1 (user mode)</b>. Harmful instructions are <b>privileged</b> and the hardware allows them <b>only in kernel mode</b>. If a user program attempts one, <b>the hardware does not execute it — it treats it as illegal and traps to the OS</b>. The only legitimate route is a <b>system call</b>, which <b>takes the form of a trap to a location in the interrupt vector</b>; control passes to an OS service routine and <b>the mode bit is set to kernel mode</b>. The kernel then <b>verifies that the parameters are correct and legal, executes the request, and returns control to the instruction after the call</b>.</p>
+<p><b>Situation 1 — the program needs to do I/O (read a file, write to a device).</b></p>
+<ul>
+<li><b>Why it cannot.</b> <b>I/O control is a privileged instruction</b>, and <b>for efficiency and protection users cannot control I/O devices directly</b>. Raw device commands would let a program read another user&#8217;s file, corrupt the file system, or hang a shared printer. <b>Device&#8209;control registers are not accessible to users</b>, and <b>memory&#8209;addressing hardware keeps a process inside its own address space</b>, so touching them traps.</li>
+<li><b>How the OS solves it.</b> The program calls <b>file&#8209;management or device&#8209;management system calls</b> — <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code>, or <code>request device()</code>/<code>release device()</code> for exclusive use. In practice it calls an <b>API</b> function such as <code>printf()</code>; <b>the standard C library intercepts it and invokes the necessary system call — here <code>write()</code> — and passes the return value back</b>. The trap switches to kernel mode; the kernel checks permissions and parameters; the <b>device driver</b>, which alone knows that device&#8217;s peculiarities, loads the <b>controller</b>&#8217;s registers; the controller transfers into its buffer and <b>raises an interrupt</b> when done. For bulk data the OS uses <b>DMA</b>, so a whole block moves with <b>one interrupt per block</b> instead of one per byte.</li>
+<li><b>What the program gains:</b> it never learns the device&#8217;s details — <b>one of the purposes of an OS is to hide the peculiarities of specific hardware devices from the user</b> — and it is protected from, and prevented from harming, everyone else.</li>
+</ul>
+<p><b>Situation 2 — the program needs to create a new process.</b></p>
+<ul>
+<li><b>Why it cannot.</b> Creating a process means <b>allocating memory, a process ID, CPU time, files and devices</b> and inserting it into kernel scheduling structures — all in <b>kernel address space</b>, which a user program cannot write. And <b>the instruction to switch to kernel mode is itself privileged</b>. Letting a user set up its own memory mapping would let it read or corrupt other processes, defeating <b>protection</b>.</li>
+<li><b>How the OS solves it.</b> <b>Process&#8209;control system calls</b>: UNIX <b><code>fork()</code></b> then <b><code>exec()</code></b>, with <code>wait()</code> and <code>exit()</code>; Windows <code>CreateProcess()</code>, which internally invokes <code>NTCreateProcess()</code>. Parameters go <b>in registers, in a memory block whose address is in a register, or on the stack</b> — <b>Linux uses registers for ≤5 parameters and the block method beyond</b>. The kernel validates and performs the allocation on the program&#8217;s behalf.</li>
+</ul>
+<p class="sm"><b>Two alternatives you could use instead:</b> (a) <b>setting the timer</b> — <b>instructions that modify the timer are privileged</b>, because a program that could disable it could loop forever and never return control; (b) <b>accessing memory outside its address space</b> — the hardware <b>traps to the OS</b>, which must <b>terminate the program abnormally</b> and may dump its memory to a file. To share memory legitimately the program must call <code>shared memory create()</code> / <code>attach()</code>, by which <b>the processes agree to remove the restriction</b>.</p>
+<p><b>Conclusion:</b> in both cases the barrier is the same — the operation needs a <b>privileged instruction or kernel&#8209;owned state</b>, which dual&#8209;mode hardware forbids in user mode. The OS exposes the capability as a <b>system call</b>: the program traps into kernel mode, the kernel validates the request against the caller&#8217;s permissions and performs it, then returns with a result or error code. This gives a user program the full power of the hardware <b>without being trusted with it</b>.</p>
+</div></div>
+
+<div class="c"><b>Q8–Q10 share one scenario:</b> <i>a company deploys an open&#8209;source OS on computers with different hardware configurations; some fail to boot, others have performance and device&#8209;access problems.</i> <b>Keep the three answers separate</b> — Q8 wants the boot sequence, Q9 wants analysis using four named concepts, Q10 wants recommendations.</div>
+
+<div class="qa"><div class="q"><span class="l">Q8 · 4 marks</span>
+<p>Apply your knowledge of the system boot process to identify the sequence of activities from system startup to loading the OS kernel.</p></div>
+<div class="a">
+<p><b>Definition:</b> <b>booting is the process of starting a computer by loading the kernel.</b> The hardware does not know where the kernel is, which is what this sequence solves.</p>
+<p><b>The four textbook steps:</b> (1) a small piece of code — the <b>bootstrap program / boot loader</b> — <b>locates the kernel</b>; (2) the <b>kernel is loaded into memory and started</b>; (3) the <b>kernel initializes hardware</b>; (4) the <b>root file system is mounted</b>.</p>
+<p><b>Expanded, stage by stage:</b></p>
+<div class="tb"><table>
+<tr><th>#</th><th>Activity</th></tr>
+<tr><td>1</td><td><b>Power on; firmware runs.</b> The initial program lives in <b>firmware</b>, because RAM is volatile. Older systems: <b>BIOS</b>. Newer: <b>UEFI</b>.</td></tr>
+<tr><td>2</td><td><b>Diagnostics.</b> The bootstrap <b>inspects memory and the CPU and discovers devices</b>; if they pass, booting continues.</td></tr>
+<tr><td>3</td><td><b>Hardware initialization</b> — <b>from CPU registers to device controllers to the contents of main memory</b>.</td></tr>
+<tr><td>4</td><td><b>Multistage hand&#8209;off (BIOS only).</b> BIOS usually <b>only loads a second boot loader at the boot block</b>, which is <b>simple code that must fit in one disk block</b>. <b>UEFI removes this stage</b> — it is a <b>single, complete boot manager</b> and is therefore <b>faster</b>, plus better with 64&#8209;bit systems and large disks.</td></tr>
+<tr><td>5</td><td><b>Boot manager locates and loads the kernel.</b> On Linux this is <b>GRUB</b>, configured by a file loaded at startup; <b>GRUB allows changes at boot time — modifying kernel parameters and even choosing among different kernels</b>.</td></tr>
+<tr><td>6</td><td><b>Kernel image is decompressed</b> — it is stored compressed to save space and boot time.</td></tr>
+<tr><td>7</td><td><b><code>initramfs</code> is created</b> — a temporary RAM file system holding the <b>drivers and kernel modules needed to reach the real root file system</b>.</td></tr>
+<tr><td>8</td><td><b>Kernel starts and installs those drivers.</b></td></tr>
+<tr><td>9</td><td><b>Root file system is switched from RAM to the real location and mounted.</b> <b>Only now is the system said to be running.</b></td></tr>
+<tr><td>10</td><td><b>First process starts</b> — Linux creates <b><code>systemd</code></b>, which starts the other services, ending at a <b>login prompt</b>.</td></tr>
+</table></div>
+<p><b>Why this matters for the scenario (add this — it earns the &ldquo;apply&rdquo; mark).</b> Two stages explain the boot failures: (a) <b><code>initramfs</code> must contain the driver for that machine&#8217;s storage controller</b> — without it the kernel loads but the root file system can never be mounted; (b) <b>the boot mechanism is not independent of the boot loader — there are separate GRUB versions for BIOS and UEFI and the firmware must know which one to use</b>, so one image across mixed BIOS/UEFI machines will fail on exactly a subset.</p>
+<p class="sm"><b>Android variation:</b> Linux&#8209;based but <b>does not use GRUB</b> — vendors supply one, usually <b>LK</b>. And <b>whereas Linux discards <code>initramfs</code>, Android keeps it as the root file system</b>, then starts <b><code>init</code></b> and creates services before the home screen. <b>Recovery:</b> all major OSs offer <b>recovery or single&#8209;user mode</b> for diagnosing hardware, fixing corrupt file systems and reinstalling.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q9 · 4 marks</span>
+<p>Analyze how OS structure, system calls, kernel data structures and OS services can be used to identify and resolve the reported problems.</p></div>
+<div class="a">
+<p>Take the four concepts in turn: what it is → how it explains the symptoms → what it lets you do.</p>
+<p><b>1. OS structure.</b> The five approaches are <b>monolithic, layered, microkernel, modules, hybrid</b>. Linux is <b>monolithic — it runs entirely in kernel mode in a single address space — but has a modular design that allows the kernel to be modified during runtime</b>. <b>Explains the symptoms:</b> a statically compiled kernel is built for <b>one</b> hardware configuration; deployed across many, machines whose devices are not compiled in show exactly these faults — <b>no driver at boot → fails to boot</b>, <b>no driver at runtime → device&#8209;access problems</b>, <b>a generic fallback driver → performance problems</b>. <b>Resolves them:</b> use <b>loadable kernel modules</b>, which link in services <b>at boot time or during runtime</b>, so a missing driver <b>can be dynamically loaded</b> (and removed at runtime), avoiding <b>recompiling the kernel for every change</b>. LKMs are <b>more flexible than layers</b> (any module can call any other) and <b>more efficient than a microkernel</b> (no message passing) — a <b>dynamic kernel with monolithic performance</b>.</p>
+<p><b>2. System calls.</b> They are the <b>observable boundary</b> between an application and the kernel, so tracing them pinpoints the fault. <b><code>strace</code> traces system calls a process invokes</b>, showing whether an <code>open()</code> on a device returns <b>−1</b> and with what error — <b>permission denied (a protection problem) versus no such device (a driver problem)</b>. Recall that <code>read()</code> returns <b>bytes read, 0 for end of file, −1 for error</b>. <b>Information&#8209;maintenance</b> calls report the OS version, free memory and disk space and device state; <code>dump()</code> captures memory. <b>Resolves them:</b> the <b>device&#8209;management</b> calls — including <b><code>logically attach or detach devices</code></b> — are the supported way to bind a device; and note the textbook warning that <b>unmanaged access to devices risks device contention and possibly deadlock</b>, a plausible cause of intermittent problems. <b>Protection</b> calls fix permission failures on device nodes.</p>
+<p><b>3. Kernel data structures.</b> Their <b>complexities are the performance story</b>: list retrieval is <b>O(n)</b>; a plain binary search tree is worst&#8209;case <b>O(n)</b>, which is why a <b>balanced BST has at most lg n levels giving O(lg n)</b> — and <b>Linux uses one (a red&#8209;black tree) in its CPU scheduler</b>; a <b>hash map</b> is <b>O(1)</b> until collisions accumulate, and <b>the more collisions, the less efficient it becomes</b>. A <b>bitmap</b> represents <b>the availability of a large number of resources</b> such as <b>disk blocks</b>, so reading it tells you whether a resource is genuinely exhausted or merely unreachable. Because the OS is <b>open source</b>, these structures can actually be read — <code>&lt;linux/list.h&gt;</code>, <code>kfifo</code>, <code>&lt;linux/rbtree.h&gt;</code> — which is a real deployment advantage.</p>
+<p><b>4. OS services.</b> <b>Error detection</b> surfaces the problems: the OS must <b>constantly detect and correct errors</b> in hardware, I/O devices and user programs, and for each <b>take appropriate action — halt, terminate the offending process, or return an error code</b>; here, terminating and logging keeps machines usable while you diagnose. <b>Logging</b> turns scattered symptoms into evidence — <b>usage statistics are a valuable tool for administrators wanting to reconfigure the system to improve services</b>. <b>Resource allocation</b> explains why identical software behaves differently: <b>CPU scheduling considers CPU speed, the process, and the number of cores</b>, so machines with different core counts differ under the same load. <b>I/O operations</b> and <b>protection and security</b> cover the device failures — and because a permission error and a missing driver look identical to the application, <code>strace</code>&#8217;s error code is the deciding evidence.</p>
+<p><b>Conclusion — the diagnostic chain:</b> use <b>OS services</b> (error detection, logging) to <b>observe</b> which machines fail and how → use <b>system calls</b> and their return codes via <code>strace</code> to <b>localise</b> each failure to a missing driver, a permission denial or resource exhaustion → use <b>kernel data structures</b> read through <code>/proc</code> to <b>confirm</b> whether a resource is truly exhausted → use the modular half of the <b>OS structure</b>, i.e. <b>loadable kernel modules</b>, to <b>resolve</b> the missing&#8209;driver cases without recompiling per machine.</p>
+</div></div>
+
+<div class="qa"><div class="q"><span class="l">Q10 · 4 marks</span>
+<p>Recommend suitable OS debugging and configuration techniques for making the system work reliably across different hardware configurations, with justification.</p></div>
+<div class="a">
+<p><b>Part A — Debugging</b></p>
+<div class="tb"><table>
+<tr><th>Recommendation</th><th>Justification</th></tr>
+<tr><td><b>1. Enable log files, core dumps and crash dumps.</b> On a process failure write the error to a <b>log file</b> and take a <b>core dump</b> for a debugger. For kernel crashes, reserve <b>a disk area containing no file system</b> to hold the kernel memory state, collected into a <b>crash&#8209;dump file</b> on reboot.</td><td>The reserved area is essential because <b>a failure in file&#8209;system code makes it risky for the kernel to save its state to a file before rebooting</b>. Since machines are failing to boot, kernel&#8209;level evidence is exactly what ordinary logging cannot give you.</td></tr>
+<tr><td><b>2. Monitor continuously with counters:</b> <code>ps</code>, <code>top</code> per process; <code>vmstat</code>, <code>netstat</code>, <code>iostat</code> system&#8209;wide, all reading <code>/proc</code>.</td><td><b>To identify bottlenecks we must be able to monitor performance</b>, and counters are cheapest — they just <b>read statistics the kernel already keeps</b>. Comparing a healthy and an unhealthy machine isolates disk vs memory vs network without changing anything.</td></tr>
+<tr><td><b>3. Trace specific failures:</b> <code>strace</code>, <code>gdb</code>, <code>perf</code>, <code>tcpdump</code>.</td><td>Counters give a current value; <b>tracing collects data for a specific event, such as the steps in a system&#8209;call invocation</b>. Device&#8209;access faults appear as one failing call, so the call plus its error code distinguishes a missing driver from a permission error.</td></tr>
+<tr><td><b>4. Use BCC / eBPF on live machines</b> — e.g. <code>disksnoop.py</code> for disk latency, <code>opensnoop -p PID</code> for one process&#8217;s <code>open()</code> calls.</td><td>The strongest justification available: the toolset must <b>debug any area, including code not written with debugging in mind, without affecting reliability</b>, with <b>minimal performance impact</b>. eBPF instructions pass a <b>verifier that checks they do not affect performance or security</b>, so <b>BCC tools can run on live production systems with critical applications without causing harm</b> — vital for a company that cannot take machines offline.</td></tr>
+<tr><td><b>5. Treat performance problems as bugs.</b></td><td><b>Performance problems are considered bugs, so debugging includes performance tuning — removing processing bottlenecks.</b> This legitimises spending effort on the &ldquo;performance problems&rdquo; half of the scenario.</td></tr>
+</table></div>
+<p><b>Part B — Configuration</b></p>
+<div class="tb"><table>
+<tr><th>Recommendation</th><th>Justification</th></tr>
+<tr><td><b>6. Use the modular generation approach</b>, not a per&#8209;machine full rebuild.</td><td>A <b>full system build</b> suits <b>embedded systems with static hardware</b> — the opposite of this case. <b>Precompiled&#8209;module selection is faster but may be overly general and may not support different hardware configurations.</b> The textbook&#8217;s modern answer: <b>generate the OS for a specific configuration but use loadable kernel modules to give modular support for dynamic changes</b>.</td></tr>
+<tr><td><b>7. Ship drivers and file systems as loadable kernel modules</b>, not compiled into the kernel.</td><td>LKMs can be inserted <b>at boot or during runtime</b>, and <b>if the kernel lacks a driver it can be dynamically loaded</b>, then removed at runtime. One kernel image serves many hardware configurations while <b>keeping the performance benefits of a monolithic system</b> — avoiding the message&#8209;passing overhead that <b>has been the largest impediment to microkernel&#8209;based systems</b>.</td></tr>
+<tr><td><b>8. Build a correct <code>initramfs</code> per hardware class and match the boot loader to the firmware.</b></td><td>Direct fix for the boot failures. <code>initramfs</code> must hold <b>the drivers needed to support the real root file system</b>. And <b>the boot mechanism is not independent of the boot loader — there are specific GRUB versions for BIOS and UEFI and the firmware must know which is used</b>. Prefer <b>UEFI</b> where possible: <b>better 64&#8209;bit and large&#8209;disk support, and a single complete boot manager that is faster than multistage BIOS</b>.</td></tr>
+<tr><td><b>9. Keep a known&#8209;good kernel installed and use GRUB&#8217;s boot&#8209;time flexibility.</b></td><td><b>GRUB allows changes at boot time, including modifying kernel parameters and even selecting among different kernels.</b> A machine that fails with the new kernel can come up on the old one instead of being unusable. Also configure <b>recovery / single&#8209;user mode</b>, provided for <b>diagnosing hardware issues, fixing corrupt file systems, and reinstalling the OS</b>.</td></tr>
+<tr><td><b>10. Validate each hardware class in a virtual machine first.</b></td><td>The textbook offers this directly: build a VM from scratch (<b>the OS does not need to be compiled</b>) or use a <b>virtual machine appliance — an OS already built and configured</b> — installed with VirtualBox or VMware. Lets the company test the image and module set before touching production hardware.</td></tr>
+<tr><td><b>11. Exploit the fact that it is open source.</b></td><td>You get a <b>community that writes, debugs, analyses and supports the code</b>, the ability to <b>modify, compile and run</b> your changes, and the argument that bugs are <b>found and fixed faster because many more eyes see the code</b>. For a driver problem, the source is available to read, patch and rebuild — impossible with a closed&#8209;source OS.</td></tr>
+</table></div>
+<p><b>Conclusion:</b> <b>configure</b> with a modular kernel — one generated image plus <b>loadable kernel modules</b> for drivers and file systems, a correct per&#8209;class <b><code>initramfs</code></b>, and a boot loader matched to each machine&#8217;s BIOS/UEFI firmware, validated first in virtual machines — and <b>debug</b> with a layered toolchain: <b>logs and crash dumps</b> for failures, <b>counters</b> for monitoring, <b>tracing tools</b> to localise faults, and <b>BCC/eBPF</b> for safe live diagnosis. This fixes the boot failures at the root, resolves device access without per&#8209;machine recompiles, and lets performance problems be tuned while the systems stay in service.</p>
+</div></div>
+
+<!-- PAGE INDEX -->
+<h2 id="pg"><span class="n">4</span> Book pages <span class="clock">reference only</span></h2>
+<div class="d"><div class="t">Read this before using the numbers</div>
+<p>All numbers are <b>printed book pages</b> (the number on the page itself), not PDF viewer pages. To jump correctly:</p>
+<p><b>Silberschatz:</b> Chapter 1 → PDF page = book page <b>+ 28</b>. Chapter 2 → book page <b>+ 30</b>. <i>(Book p. 55 = PDF p. 85.)</i><br>
+<b>Stallings:</b> PDF page = book page <b>+ 2</b>. <i>(Book p. 24 = PDF p. 26.)</i></p></div>
+
+<div class="c">
+<h4>If you have time to open only a few pages, read these</h4>
+<p><b>1.</b> Silberschatz <b>51–53</b> (Ch. 1 summary) → <b>2.</b> Silberschatz <b>100–101</b> (Ch. 2 summary) → <b>3.</b> Silberschatz <b>66–74</b> (types of system calls) → <b>4.</b> Silberschatz <b>81–92</b> (OS structure + macOS/iOS/Android) → <b>5.</b> Silberschatz <b>94–95</b> (system boot) → <b>6.</b> Silberschatz <b>55–58</b> (OS services) → <b>7.</b> Stallings <b>622–626</b> (RISC) → <b>8.</b> Stallings <b>135–146</b> (locality + hierarchy + hit ratio).</p>
+</div>
+
+<h4>Unit 1</h4>
+<div class="tb"><table>
+<tr><th>Topic</th><th>Where</th></tr>
+<tr><td><b>Number System</b></td><td>Stallings <b>356–365</b> (Ch. 10) · bit/byte/word/KB–PB: Silberschatz <b>12</b></td></tr>
+<tr><td><b>Computer components; hardware &amp; software</b></td><td>Stallings <b>25–33</b> (structure &amp; function), <b>39–43</b> (gates, chips, Moore, MCM), <b>95–97</b> (von Neumann, hardwired vs software) · Silberschatz <b>4–7</b></td></tr>
+<tr><td><b>Architecture vs organization</b></td><td>Stallings <b>24–25</b></td></tr>
+<tr><td><b>von Neumann / IAS / instruction cycle</b></td><td>Stallings <b>33–39</b> (IAS), <b>97–112</b> (instruction cycle, trace, interrupts)</td></tr>
+<tr><td><b>Embedded systems</b></td><td>Stallings <b>46–51</b> (+ IoT, µP vs µC, deeply embedded), <b>51–55</b> (ARM) · Silberschatz <b>45–46</b> (real&#8209;time)</td></tr>
+<tr><td><b>Types of memory models</b></td><td>Stallings <b>140–143</b> (characteristics, access methods) · <b>200–206</b> (RAM/ROM/DRAM/SRAM/Flash)</td></tr>
+<tr><td><b>Computer&#8209;system organization</b></td><td>Silberschatz <b>7–15</b> (bus, controllers, interrupts, storage, I/O, DMA)</td></tr>
+<tr><td><b>Computer&#8209;system architecture</b></td><td>Silberschatz <b>15–21</b> (single, SMP, multicore, NUMA, clusters) · definitions box <b>18</b> · Hadoop <b>22</b></td></tr>
+<tr><td><b>CISC – RISC</b></td><td>Stallings <b>622–628</b> (why CISC, 4 RISC characteristics), <b>645–647</b> (the convergence verdict), <b>45–46</b> (x86)</td></tr>
+<tr><td><b>Parallel computing architecture</b></td><td>Stallings <b>725–727</b> (Flynn), <b>727–731</b> (SMP), <b>731–740</b> (cache coherence/MESI), <b>758–789</b> (multicore)</td></tr>
+<tr><td><b>Distributed computing architecture</b></td><td>Stallings <b>745–748</b> (clusters), <b>748–752</b> (UMA/NUMA/CC&#8209;NUMA) · Silberschatz <b>35–36</b> (distributed), <b>42–44</b> (client–server, P2P), <b>44–45</b> (cloud)</td></tr>
+<tr><td><b>Input/Output interface</b></td><td>Stallings <b>269–271</b> (devices), <b>271–274</b> (I/O modules), <b>274–277</b> (programmed I/O, memory&#8209;mapped vs isolated), <b>278–287</b> (interrupt&#8209;driven), <b>287–293</b> (DMA), <b>302–305</b> (standards)</td></tr>
+<tr><td><b>Memory hierarchy</b></td><td>Stallings <b>135–140</b> (locality), <b>143–150</b> (hierarchy, L&#8209;I&#8209;C), <b>145–146</b> (hit ratio example) · Silberschatz <b>13–14</b>, <b>30–32</b> (caching)</td></tr>
+</table></div>
+
+<h4>Unit 2 — all Silberschatz</h4>
+<div class="tb"><table>
+<tr><th>Topic</th><th>Pages</th></tr>
+<tr><td>What an OS is; user &amp; system view</td><td><b>4–7</b></td></tr>
+<tr><td>OS Operations (bootstrap, daemons, traps)</td><td><b>21–23</b></td></tr>
+<tr><td>&nbsp;· Multiprogramming and multitasking</td><td><b>23–24</b></td></tr>
+<tr><td>&nbsp;· Dual&#8209;mode and multimode operation</td><td><b>24–26</b></td></tr>
+<tr><td>&nbsp;· Timer</td><td><b>26–27</b></td></tr>
+<tr><td>Process management</td><td><b>27–28</b></td></tr>
+<tr><td>Memory management</td><td><b>28–29</b></td></tr>
+<tr><td>Storage management — file system / mass storage / cache / I/O</td><td><b>29–30 / 30 / 30–32 / 32</b></td></tr>
+<tr><td>Protection and security</td><td><b>33–34</b></td></tr>
+<tr><td>Virtualization</td><td><b>34–35</b></td></tr>
+<tr><td>Kernel data structures</td><td><b>36–40</b> (trees 38 · hash 38–39 · bitmaps 39)</td></tr>
+<tr><td>Computing environments</td><td><b>40–46</b> (traditional 40 · mobile 41 · client–server 42 · P2P 43 · cloud 44 · real&#8209;time 45)</td></tr>
+<tr><td>Open&#8209;source operating systems</td><td><b>46–51</b> (GNU/Linux 48 · BSD 49 · Solaris 51)</td></tr>
+<tr><td>OS Services</td><td><b>55–58</b></td></tr>
+<tr><td>User and OS interface</td><td><b>58–62</b> (CLI 58 · GUI 59 · touch 60)</td></tr>
+<tr><td>System calls</td><td><b>62–68</b> (API 63 · parameter passing 67–68)</td></tr>
+<tr><td>Types of system calls</td><td><b>66–74</b> (the list p. <b>67</b> · Windows/UNIX table p. <b>68</b> · Arduino vs FreeBSD <b>70–71</b>)</td></tr>
+<tr><td>System programs</td><td><b>74–75</b></td></tr>
+<tr><td>&nbsp;· Linkers and loaders</td><td><b>75–77</b></td></tr>
+<tr><td>&nbsp;· Why applications are OS specific (API vs ABI)</td><td><b>77–79</b></td></tr>
+<tr><td>OS design and implementation</td><td><b>79–81</b> (mechanisms vs policies 80)</td></tr>
+<tr><td>OS structure — the five</td><td><b>81–87</b> (monolithic 82 · layered 83 · microkernel 84 · modules 86 · hybrid 86)</td></tr>
+<tr><td>&nbsp;· macOS and iOS · Android</td><td><b>87–91</b> · <b>89–92</b></td></tr>
+<tr><td>OS generation</td><td><b>92–93</b></td></tr>
+<tr><td>System boot</td><td><b>94–95</b></td></tr>
+<tr><td>OS debugging</td><td><b>95–100</b> (failure analysis 95 · counters 96 · tracing 97 · BCC 98)</td></tr>
+<tr><td><b>Chapter summaries — read these if nothing else</b></td><td><b>51–53</b> and <b>100–101</b></td></tr>
+</table></div>
+
+<!-- CHEAT SHEET -->
+<h2 id="ch"><span class="n">5</span> Cheat Sheet <span class="clock">last 20 min</span></h2>
+
+<div class="c">
+<h4>Lists that get asked as lists</h4>
+<div class="tb"><table>
+<tr><td><b>4 computer functions</b></td><td>Data processing · storage · movement · control</td></tr>
+<tr><td><b>4 structural components</b></td><td>CPU · main memory · I/O · system interconnection</td></tr>
+<tr><td><b>4 CPU parts</b></td><td>Control unit · ALU · registers · CPU interconnection</td></tr>
+<tr><td><b>3 von Neumann concepts</b></td><td>One read–write memory for data+instructions · addressed by location regardless of type · sequential execution</td></tr>
+<tr><td><b>7 IAS registers</b></td><td>MAR · MBR · IR · IBR · PC · AC · MQ</td></tr>
+<tr><td><b>4 interrupt classes</b></td><td>Program · timer · I/O · hardware failure</td></tr>
+<tr><td><b>4 access methods</b></td><td>Sequential · direct · random · associative</td></tr>
+<tr><td><b>3 memory performance measures</b></td><td>Access time · memory cycle time · transfer rate</td></tr>
+<tr><td><b>4 RISC characteristics</b></td><td>One instruction/cycle · register&#8209;to&#8209;register · simple addressing · simple formats</td></tr>
+<tr><td><b>Flynn&#8217;s 4</b></td><td>SISD · SIMD · MISD (<b>never built commercially</b>) · MIMD</td></tr>
+<tr><td><b>5 SMP conditions</b></td><td>≥2 similar processors · shared memory &amp; I/O with ≈equal access time · shared I/O access · same functions · one integrated OS</td></tr>
+<tr><td><b>4 SMP advantages</b></td><td>Performance · availability · incremental growth · scaling</td></tr>
+<tr><td><b>4 cluster benefits</b></td><td>Absolute scalability · incremental scalability · high availability · superior price/performance</td></tr>
+<tr><td><b>5 I/O module functions</b></td><td>Control &amp; timing · processor communication · device communication · data buffering · error detection</td></tr>
+<tr><td><b>4 I/O commands</b></td><td>Control · test · read · write</td></tr>
+<tr><td><b>3 hierarchy design principles</b></td><td><b>L&#8209;I&#8209;C</b>: Locality · Inclusion · Coherence</td></tr>
+<tr><td><b>6 types of system call</b></td><td>Process control · file management · device management · information maintenance · communications · protection</td></tr>
+<tr><td><b>9 OS services</b></td><td>UI · program execution · I/O operations · file&#8209;system manipulation · communications · error detection ‖ resource allocation · logging · protection &amp; security</td></tr>
+<tr><td><b>5 OS structures</b></td><td>Monolithic · layered · microkernel · modules (LKM) · hybrid</td></tr>
+<tr><td><b>5 OS generation steps</b></td><td>Write source · configure · compile · install · boot</td></tr>
+<tr><td><b>4 boot steps</b></td><td>Boot loader locates kernel · kernel loaded &amp; started · kernel initializes hardware · root file system mounted</td></tr>
+<tr><td><b>7 system program categories</b></td><td>File management · status information · file modification · language support · program loading &amp; execution · communications · background services</td></tr>
+<tr><td><b>5 process management duties</b></td><td>Create/delete · schedule · suspend/resume · synchronization · communication</td></tr>
+<tr><td><b>3 memory management duties</b></td><td>Track usage · allocate/deallocate · decide what moves in and out</td></tr>
+<tr><td><b>5 file management duties</b></td><td>Create/delete files · create/delete directories · support primitives · map onto mass storage · back up to stable storage</td></tr>
+<tr><td><b>6 mass storage duties</b></td><td>Mount/unmount · free&#8209;space management · storage allocation · disk scheduling · partitioning · protection</td></tr>
+<tr><td><b>3 ways to pass syscall parameters</b></td><td>Registers · block in memory · stack. <i>Linux: ≤5 registers, &gt;5 block.</i></td></tr>
+</table></div>
+</div>
+
+<div class="c">
+<h4>Formulas</h4>
+<ul>
+<li><b>N = 2<sup>A</sup></b> — 32 bits → <b>4,294,967,296 = 4 GiB</b>; 64 bits → 16 EiB.</li>
+<li><b>T<sub>avg</sub> = H·T₁ + (1 − H)·(T₁ + T₂)</b> — worked: 0.95(0.01) + 0.05(0.11) = <b>0.015 µs</b>.</li>
+<li><b>T<sub>n</sub> = T<sub>A</sub> + n/R</b>; random&#8209;access transfer rate = <b>1/(cycle time)</b>.</li>
+<li>Memory cycle time = <b>access time + recovery time</b>.</li>
+<li>Speed&#8209;up with N processors is <b>less than N</b>, never N.</li>
+<li>Linux uptime in seconds = <b>jiffies / HZ</b>.</li>
+</ul>
+</div>
+
+<div class="c">
+<h4>Pairs people confuse — the one&#8209;line discriminator</h4>
+<div class="tb"><table>
+<tr><td><b>Architecture / organization</b></td><td>Visible to the programmer / the units that build it. <i>&ldquo;Has a multiply instruction&rdquo; vs &ldquo;how multiply is built&rdquo;.</i></td></tr>
+<tr><td><b>Interrupt / trap</b></td><td>Hardware &amp; asynchronous / software &amp; synchronous. <b>Traps can be raised on purpose — that is a system call.</b></td></tr>
+<tr><td><b>Protection / security</b></td><td>Controlling access of processes and users to resources / defending from attacks. <b>Perfect protection + a stolen password = still insecure.</b></td></tr>
+<tr><td><b>Program / process</b></td><td>Passive (file on disk) / active (in execution).</td></tr>
+<tr><td><b>Multiprogramming / multitasking</b></td><td>Keeps the CPU busy / switches <b>frequently</b> for fast response.</td></tr>
+<tr><td><b>Mechanism / policy</b></td><td><b>How</b> / <b>what</b>. Timer = mechanism; how long to set it = policy.</td></tr>
+<tr><td><b>API / ABI</b></td><td>Application level (functions, parameters, returns) / architecture level (address width, parameter passing, stack layout, data sizes).</td></tr>
+<tr><td><b>SMP / NUMA / cluster</b></td><td>Equal access to shared memory / unequal access, one address space / separate computers each with its own OS, sharing storage.</td></tr>
+<tr><td><b>Free / open source</b></td><td>Licensed for no&#8209;cost use, redistribution and modification / not necessarily. <b>All free is open source; not all open source is free.</b></td></tr>
+<tr><td><b>DRAM / SRAM</b></td><td>Capacitor, needs refresh, dense, cheap, slower → <b>main memory</b> / flip&#8209;flop, no refresh, costly, faster → <b>cache</b>.</td></tr>
+<tr><td><b>EPROM / EEPROM / Flash</b></td><td>UV, whole chip / electrically, <b>byte</b> / electrically, <b>block</b>.</td></tr>
+<tr><td><b>Memory&#8209;mapped / isolated I/O</b></td><td>One address space, normal instructions, eats memory space / separate spaces, special I/O instructions, few of them.</td></tr>
+<tr><td><b>Microprocessor / microcontroller</b></td><td>Multiple cores + cache / one chip with processor + ROM + RAM + clock + I/O control.</td></tr>
+<tr><td><b>Application / dedicated processor</b></td><td>Runs a full OS, general&#8209;purpose / devoted to one or a few tasks, engineered small and cheap.</td></tr>
+<tr><td><b>Network OS / distributed OS</b></td><td>Machines act autonomously but are network&#8209;aware / machines cooperate to give <b>the illusion of a single OS</b>.</td></tr>
+<tr><td><b>Virtualization / emulation</b></td><td>Same CPU type, little loss / different CPU type, heavy translation cost.</td></tr>
+<tr><td><b>Failure / crash</b></td><td>A process fails → <b>core dump</b> / the kernel fails → <b>crash dump</b> on a disk area with no file system.</td></tr>
+<tr><td><b>Counters / tracing</b></td><td>Read a current statistic (<code>ps</code>, <code>top</code>, <code>vmstat</code>, <code>netstat</code>, <code>iostat</code>) / collect data for a specific event (<code>strace</code>, <code>gdb</code>, <code>perf</code>, <code>tcpdump</code>).</td></tr>
+<tr><td><b>Programmed / interrupt / DMA</b></td><td>CPU waits / CPU works but still carries every word / CPU delegates, one interrupt per block. <b>Efficiency for bulk data: DMA &gt; interrupt &gt; programmed.</b></td></tr>
+</table></div>
+</div>
+
+<div class="c">
+<h4>Sentences worth reproducing word for word</h4>
+<ul>
+<li>&ldquo;Computer architecture refers to those attributes of a system visible to a programmer, or those attributes that have a direct impact on the logical execution of a program.&rdquo;</li>
+<li>&ldquo;An operating system is software that manages a computer&#8217;s hardware. It also provides a basis for application programs and acts as an intermediary between the computer user and the computer hardware.&rdquo;</li>
+<li>&ldquo;The operating system is the one program running at all times on the computer — usually called the kernel.&rdquo;</li>
+<li>&ldquo;Protection is any mechanism for controlling the access of processes or users to the resources defined by a computer system.&rdquo;</li>
+<li>&ldquo;Mechanisms determine how to do something; policies determine what will be done.&rdquo;</li>
+<li>&ldquo;A real&#8209;time system functions correctly only if it returns the correct result within its time constraints.&rdquo;</li>
+<li>&ldquo;A process is the unit of work in a system.&rdquo; / &ldquo;A program is a passive entity; a process is an active entity.&rdquo;</li>
+<li>&ldquo;The simplest structure for organizing an operating system is no structure at all.&rdquo;</li>
+<li>&ldquo;Booting is the process of starting a computer by loading the kernel.&rdquo;</li>
+</ul>
+</div>
+
+<div class="c">
+<h4>Exam technique for this paper</h4>
+<ol>
+<li>Every question is a <b>scenario</b>. <b>Define → apply to the scenario → conclude.</b> Never stop at the definition.</li>
+<li><b>Number your points.</b> 5 marks ≈ 5 points; 4 marks ≈ 4 points.</li>
+<li>Where the book gives a <b>numbered list</b> (5 SMP conditions, 6 system&#8209;call types, 4 boot steps), reproduce it — that is where the marks sit.</li>
+<li><b>Draw the small diagrams:</b> instruction cycle, memory hierarchy, the three I/O techniques, layered vs microkernel. A labelled sketch earns marks faster than a paragraph.</li>
+<li>Finish every answer with <b>one line that literally answers the question asked</b>.</li>
+</ol>
+</div>
+
+<footer>
+<p><b>CT&#8209;1 speed compendium for 21CSC211J.</b> Condensed from the two prescribed books: Silberschatz, Galvin &amp; Gagne, <i>Operating System Concepts</i> 10e (2018), Chapters 1–2; and Stallings, <i>Computer Organization and Architecture</i> 11e Global (2022), Chapters 1, 3, 4, 6, 8, 10, 17, 20–21. Scope from the official syllabus. All page numbers are printed book pages, verified against the source PDFs. The longer version of this document is <i>CAOS_Assessment1_Compendium.html</i> in the same folder.</p>
+<p>Go get the centum.</p>
+</footer>
+
+</div>
+</body>
+</html>

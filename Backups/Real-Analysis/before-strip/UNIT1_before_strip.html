@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21MAC211T Real Analysis — Unit 1: Metric Spaces (Complete Compendium)</title>
+<script>
+MathJax = {
+  tex: {inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true},
+  options: {skipHtmlTags: ['script','noscript','style','textarea','pre']}
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --ink:#1c1b19; --muted:#5f5b54; --rule:#ded8cc;
+  --accent:#8a3324; --accent2:#1f5673; --gold:#b07d2b;
+  --card:#ffffff; --def:#f3f7fb; --ex:#f7f4ee; --thm:#f4f8f3; --warn:#fdf3f0;
+  --code:#f2efe9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-size:17px; line-height:1.62;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 90px}
+header.hero{
+  background:linear-gradient(140deg,#1f5673 0%,#0f3346 60%,#08202d 100%);
+  color:#f6f2e9; padding:44px 22px 34px; margin-bottom:26px;
+  border-bottom:5px solid var(--gold);
+}
+header.hero .inner{max-width:960px;margin:0 auto}
+header.hero h1{margin:0 0 6px; font-size:2.05rem; letter-spacing:-.3px}
+header.hero .sub{opacity:.85;font-size:1.02rem;margin:0}
+header.hero .meta{margin-top:14px;font-size:.85rem;opacity:.72;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+h2{
+  font-size:1.5rem; margin:52px 0 14px; padding-bottom:8px;
+  border-bottom:2px solid var(--rule); color:var(--accent2);
+}
+h2 .num{color:var(--gold);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;margin-right:10px}
+h3{font-size:1.16rem;margin:30px 0 10px;color:var(--accent)}
+h4{font-size:1.02rem;margin:20px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-size:.82rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+p{margin:.65em 0}
+a{color:var(--accent2)}
+ul,ol{margin:.5em 0 .8em; padding-left:1.4em}
+li{margin:.28em 0}
+
+.box{border-radius:9px;padding:15px 18px;margin:18px 0;border:1px solid var(--rule);border-left-width:5px}
+.def{background:var(--def);border-left-color:#1f5673}
+.ex{background:var(--ex);border-left-color:var(--gold)}
+.thm{background:var(--thm);border-left-color:#3d7a3d}
+.warn{background:var(--warn);border-left-color:var(--accent)}
+.box .tag{
+  display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:.72rem;letter-spacing:1px;text-transform:uppercase;font-weight:700;
+  padding:2px 8px;border-radius:4px;margin-bottom:8px;color:#fff
+}
+.def .tag{background:#1f5673}
+.ex .tag{background:var(--gold)}
+.thm .tag{background:#3d7a3d}
+.warn .tag{background:var(--accent)}
+.verbatim{font-size:.72rem;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;float:right;margin-top:2px}
+
+.proof{border-left:3px solid var(--rule);padding:2px 0 2px 16px;margin:12px 0;color:#2c2a27}
+.proof::after{content:"∎";display:block;text-align:right;font-size:1.1rem;color:var(--muted)}
+.idea{background:var(--code);border-radius:7px;padding:11px 15px;margin:12px 0;font-size:.95rem}
+.idea b{color:var(--accent)}
+
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.93rem;background:var(--card)}
+th,td{border:1px solid var(--rule);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#efeae0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+tbody tr:nth-child(even){background:#faf8f4}
+td.c,th.c{text-align:center}
+.pill{display:inline-block;padding:1px 8px;border-radius:11px;font-size:.74rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.yes{background:#dff0d8;color:#2d5a2d}
+.no{background:#f8d7da;color:#7a2530}
+
+figure{margin:20px 0;text-align:center}
+figure svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:7px;font-style:italic}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:20px 0}
+.gallery figure{margin:0}
+
+nav.toc{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:16px 20px;margin:22px 0}
+nav.toc h3{margin:0 0 8px;color:var(--accent2);font-size:1rem}
+nav.toc ol{columns:2;column-gap:34px;margin:0;font-size:.92rem}
+@media(max-width:620px){nav.toc ol{columns:1}}
+
+code,kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+
+.qa{border:1px solid var(--rule);border-radius:8px;margin:12px 0;background:var(--card);overflow:hidden}
+.qa summary{cursor:pointer;padding:11px 15px;font-weight:600;background:#f4f1ea;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"▸ ";color:var(--accent)}
+.qa[open] summary::before{content:"▾ "}
+.qa .body{padding:4px 16px 12px}
+
+.vid{border-bottom:1px dashed var(--rule);padding:9px 0}
+.vid:last-child{border-bottom:none}
+.vid .n{display:inline-block;min-width:30px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gold);font-weight:700}
+.vid .ch{color:var(--muted);font-size:.87rem}
+.badge{display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-left:6px;vertical-align:1px}
+.b-in{background:#fde9d0;color:#8a5a12}
+.b-uni{background:#dde8f2;color:#1f5673}
+.b-must{background:#8a3324;color:#fff}
+.b-lec{background:#5b3a8a;color:#fff}
+.lec{background:#f4f1fa;border-left-color:#5b3a8a}
+.lec .tag{background:#5b3a8a}
+.errata td.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;white-space:nowrap}
+
+.checklist{background:var(--card);border:2px solid var(--gold);border-radius:9px;padding:16px 20px;margin:22px 0}
+.checklist li{margin:.4em 0}
+
+hr.sep{border:none;border-top:1px solid var(--rule);margin:38px 0}
+.small{font-size:.87rem;color:var(--muted)}
+@media print{header.hero{background:#0f3346 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.box,table,figure svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qa{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <h1>Unit 1 — Metric Spaces</h1>
+    <p class="sub">21MAC211T Real Analysis · Complete from-scratch compendium built from <em>Summary of Lectures 1–5</em> and <em>Notes on Metric Spaces</em>, now cross-referenced page-by-page to <em>your own handwritten lecture notes</em></p>
+    <p class="meta">SYLLABUS SCOPE: Metric spaces · Limits in metric spaces · Functions continuous at a point on the real line · Reformulation · Functions continuous on a metric space (12 hours)</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="box warn">
+<span class="tag">Read this first</span>
+<p><b>How this document is built.</b> Your handwritten summary lists 10 numbered items. Every one of them is expanded below into: (a) the <b>definition exactly as written in your <code>metric-spaces.pdf</code> notes</b>, (b) plain-English translation assuming <em>zero</em> prior knowledge, (c) every worked example, (d) full proofs written the way an examiner wants them, and (e) a diagram wherever one helps.</p>
+<p><b>Section 12</b> tells you exactly which pages of <code>metric-spaces.pdf</code> to study for each summary item. <b>Section 13</b> gives the YouTube videos, in topic order.</p>
+</div>
+
+<div class="box lec">
+<span class="tag">What is new in this REFINED edition</span>
+<p>This version adds everything from your <b>handwritten class notes</b> (<code>Real analysis.pdf</code>, 9 pages, referred to below as <b>N-1 … N-9</b>). Specifically:</p>
+<ul>
+<li><b>Your lecturer's own proofs</b> are added wherever they differ from the ones in <code>metric-spaces.pdf</code> — most importantly the <b>$\epsilon=\tfrac{d(\ell_1,\ell_2)}{3}$ proof of uniqueness of limits</b> (§7.1b). He sets the exam, so his method is the one to reproduce.</li>
+<li><b>The Hamming metric has been re-sourced.</b> It <em>is</em> in your class notes (N-3) — it was only missing from <code>metric-spaces.pdf</code>. See §2.4.</li>
+<li><b>§14 is new:</b> a page-by-page map from your handwritten notes to this document, plus a table of <b>five copying slips in the notes</b> that would cost marks if reproduced.</li>
+<li>Callout boxes in <span class="badge b-lec">this purple colour</span> flag anything sourced from, or differing from, your class notes.</li>
+</ul>
+</div>
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#s0">Why metric spaces exist</a></li>
+    <li><a href="#s1">Definition: metric space $(X,d)$</a></li>
+    <li><a href="#s2">Examples of metrics + full verifications</a></li>
+    <li><a href="#s3">Definition: ball $B_r(p)$</a></li>
+    <li><a href="#s4">Q4: Finding $B_1(0)$ in every example</a></li>
+    <li><a href="#s5">Definition: bounded set</a></li>
+    <li><a href="#s6">Definition: convergent sequence</a></li>
+    <li><a href="#s7">Results: unique limit &amp; bounded</a></li>
+    <li><a href="#s8">Q8: Convergence in the discrete metric</a></li>
+    <li><a href="#s9">Cauchy sequences &amp; complete metric spaces</a></li>
+    <li><a href="#s10">Q10: Completeness of six spaces</a></li>
+    <li><a href="#s11">Exam toolkit &amp; traps</a></li>
+    <li><a href="#s12">Page map: what to read in metric-spaces.pdf</a></li>
+    <li><a href="#s13">YouTube videos, in topic order</a></li>
+    <li><a href="#s14">Your class notes ↔ this document <span class="badge b-lec">new</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="s0"><span class="num">§0</span>Why metric spaces exist — the one idea behind the whole unit</h2>
+
+<p>In school calculus you learned things like "$x_n \to 3$" and "$f$ is continuous". Every one of those ideas was secretly built on a single primitive: <b>the distance between two real numbers</b>, written $|x-y|$.</p>
+
+<p>Now ask: what if the objects aren't numbers? What if they are points in a plane, or vectors, or entire <em>functions</em>? The ideas of "getting closer and closer" and "continuous" should still make sense — but $|x-y|$ has no meaning for two functions.</p>
+
+<p><b>The fix:</b> strip away everything about $|x-y|$ except the three rules it obeys, and call <em>any</em> rule obeying those three a "distance". A set plus such a rule is a <b>metric space</b>. Then every theorem you prove works simultaneously for numbers, planes, vectors and functions.</p>
+
+<div class="idea">
+<b>Your notes say it exactly this way (p. 1):</b> "a metric space is some kind of generalization of $\mathbb{R}$ in the sense that it is some kind of 'space' which has a notion of 'distance'. Having such a 'distance' function will allow us to phrase many concepts from real analysis—such as the notions of convergence and continuity—in a more general setting, which (somewhat) surprisingly makes many things actually easier to understand."
+</div>
+
+<figure>
+<svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <rect x="14" y="30" width="140" height="58" rx="8" fill="#f3f7fb" stroke="#1f5673"/>
+  <text x="84" y="55" text-anchor="middle" font-size="14" fill="#1f5673">Real numbers</text>
+  <text x="84" y="76" text-anchor="middle" font-size="13" fill="#5f5b54">d(x,y)=|x−y|</text>
+
+  <rect x="14" y="102" width="140" height="58" rx="8" fill="#f3f7fb" stroke="#1f5673"/>
+  <text x="84" y="127" text-anchor="middle" font-size="14" fill="#1f5673">Plane, space</text>
+  <text x="84" y="148" text-anchor="middle" font-size="13" fill="#5f5b54">Euclidean / taxicab</text>
+
+  <rect x="186" y="66" width="150" height="58" rx="8" fill="#f7f4ee" stroke="#b07d2b"/>
+  <text x="261" y="91" text-anchor="middle" font-size="14" fill="#8a5a12">Functions</text>
+  <text x="261" y="112" text-anchor="middle" font-size="13" fill="#5f5b54">sup metric</text>
+
+  <path d="M158 59 L 240 78" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M158 131 L 240 112" stroke="#999" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#999"/></marker></defs>
+
+  <rect x="380" y="60" width="180" height="70" rx="10" fill="#1f5673"/>
+  <text x="470" y="88" text-anchor="middle" font-size="15" fill="#fff">METRIC SPACE</text>
+  <text x="470" y="110" text-anchor="middle" font-size="13" fill="#cfe3ef">(X, d) — 3 axioms only</text>
+  <path d="M340 95 L 372 95" stroke="#8a3324" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+  <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#8a3324"/></marker></defs>
+
+  <rect x="588" y="52" width="100" height="86" rx="8" fill="#f4f8f3" stroke="#3d7a3d"/>
+  <text x="638" y="76" text-anchor="middle" font-size="13" fill="#2d5a2d">convergence</text>
+  <text x="638" y="97" text-anchor="middle" font-size="13" fill="#2d5a2d">continuity</text>
+  <text x="638" y="118" text-anchor="middle" font-size="13" fill="#2d5a2d">completeness</text>
+  <path d="M563 95 L 582 95" stroke="#3d7a3d" stroke-width="2" fill="none" marker-end="url(#ar3)"/>
+  <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#3d7a3d"/></marker></defs>
+
+  <text x="350" y="180" text-anchor="middle" font-size="12" fill="#5f5b54" font-style="italic">One abstraction ⟹ one proof serves every concrete case.</text>
+</svg>
+<figcaption>The whole point of Unit 1 in one picture.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="s1"><span class="num">§1</span>Summary item 1 — Definition: Metric Space $(X,d)$</h2>
+
+<div class="box def">
+<span class="verbatim">metric-spaces.pdf, p.1</span>
+<span class="tag">Definition 1 — verbatim</span>
+<p><b>A <em>metric</em> on a set $X$ is a function $d : X \times X \to \mathbb{R}$ such that</b></p>
+<ul>
+<li>$d(x,y) \geq 0$ for all $x,y \in X$; moreover, $d(x,y) = 0$ if and only if $x = y$,</li>
+<li>$d(x,y) = d(y,x)$ for all $x,y \in X$, and</li>
+<li>$d(x,y) \leq d(x,z) + d(z,y)$ for all $x,y,z \in X$.</li>
+</ul>
+<p><b>A <em>metric space</em> is a set $X$ together with a metric $d$ on it, and we will use the notation $(X,d)$ for a metric space. Often, if the metric $d$ is clear from context, we will simply denote the metric space $(X,d)$ by $X$ itself.</b></p>
+</div>
+
+<h3>Decoding it with zero prior knowledge</h3>
+
+<p>$d : X \times X \to \mathbb{R}$ means: <em>feed in any two members of $X$, get back one real number.</em> That number is what we agree to call "the distance between them". Nothing more.</p>
+
+<table>
+<thead><tr><th style="width:16%">Name</th><th style="width:30%">Symbols</th><th>What it means in words</th></tr></thead>
+<tbody>
+<tr><td><b>M1</b><br>Non-negativity + identity of indiscernibles</td><td>$d(x,y)\ge 0$, and<br>$d(x,y)=0 \iff x=y$</td><td>Distance is never negative. And distance zero happens for exactly one reason: the two points are literally the same point. <b>This is a two-way ($\iff$) statement</b> — you must check both directions.</td></tr>
+<tr><td><b>M2</b><br>Symmetry</td><td>$d(x,y)=d(y,x)$</td><td>Walking from $x$ to $y$ costs the same as walking from $y$ to $x$.</td></tr>
+<tr><td><b>M3</b><br>Triangle inequality</td><td>$d(x,y)\le d(x,z)+d(z,y)$</td><td>A detour never helps. Going $x \to y$ directly is at most as long as going $x \to z \to y$ for <em>any</em> waypoint $z$.</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <polygon points="70,165 380,165 250,45" fill="#f3f7fb" stroke="#1f5673" stroke-width="1.5"/>
+  <circle cx="70" cy="165" r="5" fill="#8a3324"/><text x="52" y="184" font-size="15">x</text>
+  <circle cx="380" cy="165" r="5" fill="#8a3324"/><text x="390" y="184" font-size="15">y</text>
+  <circle cx="250" cy="45" r="5" fill="#1f5673"/><text x="244" y="34" font-size="15">z</text>
+  <text x="225" y="187" font-size="14" fill="#8a3324">d(x,y)  — direct route</text>
+  <text x="118" y="98" font-size="13" fill="#1f5673">d(x,z)</text>
+  <text x="330" y="98" font-size="13" fill="#1f5673">d(z,y)</text>
+  <text x="230" y="207" text-anchor="middle" font-size="13" font-style="italic" fill="#5f5b54">M3: the red side ≤ sum of the two blue sides. A detour is never a shortcut.</text>
+</svg>
+<figcaption>Why M3 is called the <em>triangle</em> inequality.</figcaption>
+</figure>
+
+<div class="idea"><b>Notes, p. 2:</b> "this... will be called the triangle inequality since in the case of $\mathbb{R}^2$ it says exactly that the length of one side of a triangle is less than or equal to the sum of the lengths of the other two sides."</div>
+
+<div class="box warn">
+<span class="tag">Exam warning</span>
+<p><b>The golden rule of this unit (notes, p. 2):</b> "all pictures we draw which are meant to illustrate some property of a general metric space will be a two-dimensional picture... Keep in mind, however, that we do this only to have some intuition..., but that <b>anything we prove about metric spaces must be phrased solely in terms of the definition of a metric itself</b>."</p>
+<p>Translation: draw pictures to <em>think</em>, but in your written answer use only M1, M2, M3. Never write "clearly from the diagram".</p>
+</div>
+
+<h3>Standard question: "Show $(X,d)$ is a metric space"</h3>
+<p>The examiner wants a four-part answer, in this order, every single time:</p>
+<ol>
+<li><b>Well-defined & non-negative:</b> $d(x,y)$ is a real number and $d(x,y)\ge 0$.</li>
+<li><b>$d(x,y)=0 \iff x=y$:</b> prove <em>both</em> arrows.</li>
+<li><b>Symmetry.</b></li>
+<li><b>Triangle inequality</b> — this is always the hard one; that's where marks live.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s2"><span class="num">§2</span>Summary item 2 — The examples, with every verification done</h2>
+
+<p>Your summary asks for five metrics and says <b>"Verify each case!"</b> Here they all are.</p>
+
+<h3>2.1 &nbsp; $(\mathbb{R}, d_{\text{usual}})$ — and $\mathbb{R}^n$</h3>
+
+<div class="box ex">
+<span class="verbatim">p.1</span>
+<span class="tag">Example 1 — verbatim</span>
+<p><b>The set of real numbers $\mathbb{R}$ with the function $d(x,y)=|x-y|$ is a metric space.</b> More generally, let $\mathbb{R}^n$ denote the Cartesian product of $\mathbb{R}$ with itself $n$ times:
+$$\mathbb{R}^n=\{(x_1,\dots,x_n)\mid x_i\in\mathbb{R}\text{ for each }i\}.$$
+The function $d:\mathbb{R}^n\times\mathbb{R}^n\to\mathbb{R}$ defined by
+$$d\big((x_1,\dots,x_n),(y_1,\dots,y_n)\big)=\sqrt{(x_1-y_1)^2+\cdots+(x_n-y_n)^2}$$
+<b>is a metric on $\mathbb{R}^n$, called the <em>Euclidean metric</em>.</b> When $n=1,2,3$, this function gives precisely the usual notion of distance between points in these spaces. <b>These will be the standard examples of metric spaces.</b> In particular, whenever we talk about the metric spaces $\mathbb{R}^n$ without explicitly specifying the metrics, these are the ones we are talking about.</p>
+</div>
+
+<h4>Verification for $(\mathbb{R},|x-y|)$</h4>
+<div class="proof">
+<p><b>M1.</b> $|x-y|\ge 0$ by definition of absolute value. And $|x-y|=0 \iff x-y=0 \iff x=y$. ✓</p>
+<p><b>M2.</b> $|x-y| = |-(y-x)| = |y-x|$, since $|-a|=|a|$. ✓</p>
+<p><b>M3.</b> For real numbers $a,b$ we know $|a+b|\le|a|+|b|$. Put $a=x-z$, $b=z-y$, so $a+b=x-y$. Then
+$$|x-y| = |(x-z)+(z-y)| \le |x-z| + |z-y|,$$
+i.e. $d(x,y)\le d(x,z)+d(z,y)$. ✓</p>
+</div>
+
+<h4>Verification for $\mathbb{R}^2$ Euclidean, $d\big((x_1,y_1),(x_2,y_2)\big)=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$</h4>
+<div class="proof">
+<p><b>M1.</b> A square root of a sum of squares is $\ge 0$. It equals $0$ iff $(x_1-x_2)^2+(y_1-y_2)^2=0$; a sum of two non-negative terms is $0$ only if both are $0$, so $x_1=x_2$ and $y_1=y_2$, i.e. the points coincide. ✓</p>
+<p><b>M2.</b> $(x_1-x_2)^2=(x_2-x_1)^2$, same for $y$. ✓</p>
+<p><b>M3.</b> Write $u = P-Z$ and $v=Z-Q$ as vectors, so $P-Q = u+v$ and $d = \|\cdot\|$ is the Euclidean norm. The triangle inequality is $\|u+v\|\le\|u\|+\|v\|$, which follows from the <b>Cauchy–Schwarz inequality</b> $|u\cdot v|\le \|u\|\|v\|$:
+$$\|u+v\|^2 = \|u\|^2 + 2(u\cdot v) + \|v\|^2 \le \|u\|^2+2\|u\|\|v\|+\|v\|^2 = (\|u\|+\|v\|)^2 .$$
+Taking square roots (both sides $\ge 0$) gives $\|u+v\|\le\|u\|+\|v\|$. ✓</p>
+</div>
+
+<h3>2.2 &nbsp; $(\mathbb{R}^2, d_{\text{box}})$ — the "box"/max metric</h3>
+
+<div class="box ex">
+<span class="verbatim">p.2</span>
+<span class="tag">Example 2 — verbatim</span>
+<p>As we said, the standard example of a metric space is $\mathbb{R}^n$... However, we can put other metrics on these sets beyond the standard ones. <b>Define $d_1:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ by</b>
+$$d_1\big((x_1,y_1),(x_2,y_2)\big)=\max\{|x_1-x_2|,\;|y_1-y_2|\}.$$
+<b>Then $d_1$ is a metric on $\mathbb{R}^2$ called the "box" metric.</b></p>
+<p>Worked number from the notes: for $(1,2)$ and $(0,0)$, the usual distance is $\sqrt{1+4}=\sqrt5$, but $d_1((1,2),(0,0))=\max\{1,2\}=2$. "In general, the distance between two points with respect to this metric is <b>the length of the longest side of the rectangle</b> with one corner at the first point and the other corner at the second—this is where the name 'box metric' comes from." It generalises to any $\mathbb{R}^n$ by taking the max of more terms.</p>
+</div>
+
+<h4>Verification (this one is done in full in your notes, p. 2 — reproduce it like this)</h4>
+<div class="proof">
+<p><b>M1.</b> $|x_1-x_2|\ge0$ and $|y_1-y_2|\ge0$, so their maximum is $\ge0$. The max is $0$ $\iff$ <em>both</em> $|x_1-x_2|=0$ and $|y_1-y_2|=0$ $\iff$ $x_1=x_2$ and $y_1=y_2$ $\iff$ the two points are equal. ✓</p>
+<p><b>M2.</b> $|x_1-x_2|=|x_2-x_1|$ and $|y_1-y_2|=|y_2-y_1|$, so the two maxima are the maxima of the same pair of numbers. ✓</p>
+<p><b>M3.</b> Let $P=(x_1,y_1)$, $Q=(x_2,y_2)$, $Z=(x_3,y_3)$. By the real triangle inequality,
+$$|x_1-x_2| \le |x_1-x_3|+|x_3-x_2| \le \max\{|x_1-x_3|,|y_1-y_3|\} + \max\{|x_3-x_2|,|y_3-y_2|\} = d_1(P,Z)+d_1(Z,Q).$$
+The identical argument gives $|y_1-y_2|\le d_1(P,Z)+d_1(Z,Q)$. Both $|x_1-x_2|$ and $|y_1-y_2|$ are $\le$ that same number, hence so is their maximum:
+$$d_1(P,Q)=\max\{|x_1-x_2|,|y_1-y_2|\}\le d_1(P,Z)+d_1(Z,Q). \text{ ✓}$$</p>
+</div>
+<div class="idea"><b>Technique to remember:</b> to bound a <b>max</b>, bound each item separately <em>by the same quantity</em>. Then the max is bounded by it too.</div>
+
+<h3>2.3 &nbsp; $(\mathbb{R}^2, d_{\text{taxicab}})$</h3>
+
+<div class="box ex">
+<span class="verbatim">pp.2–3</span>
+<span class="tag">Example 3 — verbatim</span>
+<p>Here is another metric on $\mathbb{R}^2$. <b>Define the function $d_2:\mathbb{R}^2\times\mathbb{R}^2\to\mathbb{R}$ by</b>
+$$d_2\big((x_1,y_1),(x_2,y_2)\big)=|x_1-x_2|+|y_1-y_2|.$$
+<b>Then $d_2$ is a metric (you should verify this!) on $\mathbb{R}^2$ called the "taxicab" metric.</b></p>
+<p>"The name comes from the following picture. Say you were in a taxicab in a city where the streets were laid out in a grid like pattern, so that the cab could only move straight, to the left, right, or backwards, but not 'diagonally'. Then the distance between two points with respect to the taxicab metric is the distance the cab would have to travel to get from one point to the other." It also generalises to any $\mathbb{R}^n$.</p>
+</div>
+
+<h4>Verification (the notes leave this to you — here it is in full)</h4>
+<div class="proof">
+<p><b>M1.</b> Sum of two absolute values is $\ge0$. It is $0$ iff both terms are $0$ (a sum of non-negatives vanishes only if each vanishes), i.e. $x_1=x_2,\;y_1=y_2$. ✓</p>
+<p><b>M2.</b> Immediate from $|a|=|-a|$ in each term. ✓</p>
+<p><b>M3.</b> Using the real triangle inequality in each coordinate and adding:
+$$|x_1-x_2|+|y_1-y_2| \le \big(|x_1-x_3|+|x_3-x_2|\big)+\big(|y_1-y_3|+|y_3-y_2|\big)$$
+$$=\underbrace{\big(|x_1-x_3|+|y_1-y_3|\big)}_{d_2(P,Z)}+\underbrace{\big(|x_3-x_2|+|y_3-y_2|\big)}_{d_2(Z,Q)}. \text{ ✓}$$</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <g stroke="#e6e0d4" stroke-width="1">
+    <path d="M60 30 V210 M110 30 V210 M160 30 V210 M210 30 V210 M260 30 V210 M310 30 V210"/>
+    <path d="M60 30 H310 M60 66 H310 M60 102 H310 M60 138 H310 M60 174 H310 M60 210 H310"/>
+  </g>
+  <path d="M110 174 H260 V66" stroke="#b07d2b" stroke-width="4" fill="none"/>
+  <path d="M110 174 L260 66" stroke="#8a3324" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+  <circle cx="110" cy="174" r="5.5" fill="#1f5673"/><text x="86" y="196" font-size="14">P</text>
+  <circle cx="260" cy="66" r="5.5" fill="#1f5673"/><text x="270" y="60" font-size="14">Q</text>
+  <text x="180" y="196" font-size="13" fill="#8a5a12">taxicab: |Δx| + |Δy| = 3 + 3 = 6</text>
+  <text x="150" y="102" font-size="13" fill="#8a3324">Euclidean: √(9+9) ≈ 4.24</text>
+
+  <text x="470" y="24" text-anchor="middle" font-size="13" fill="#5f5b54" font-style="italic">box metric: the longest side of the rectangle</text>
+  <rect x="400" y="66" width="150" height="108" fill="#f3f7fb" stroke="#1f5673" stroke-dasharray="4 3"/>
+  <circle cx="400" cy="174" r="5.5" fill="#1f5673"/><text x="378" y="196" font-size="14">P</text>
+  <circle cx="550" cy="66" r="5.5" fill="#1f5673"/><text x="560" y="60" font-size="14">Q</text>
+  <path d="M400 186 H550" stroke="#b07d2b" stroke-width="3.5"/>
+  <text x="475" y="206" font-size="13" fill="#8a5a12">|Δx| = 3</text>
+  <path d="M574 66 V174" stroke="#3d7a3d" stroke-width="3.5"/>
+  <text x="586" y="124" font-size="13" fill="#2d5a2d">|Δy| = 3</text>
+  <text x="470" y="232" text-anchor="middle" font-size="13" fill="#5f5b54">d_box = max{3, 3} = 3</text>
+</svg>
+<figcaption>Left: taxicab vs Euclidean. Right: the box metric picks the longer side of the bounding rectangle.</figcaption>
+</figure>
+
+<h3>2.4 &nbsp; $(\mathbb{R}^2, d_{\text{Hamming}})$</h3>
+
+<div class="box lec">
+<span class="tag">Provenance — corrected in this edition</span>
+<p><code>metric-spaces.pdf</code> never defines the Hamming metric, but <b>your class notes do</b>. On page <b>N-3</b> your lecturer writes it as
+$$d_{\text{hamming}}(x,y)=\#\{\,i \mid x_i\ne y_i\,\}$$
+— "count the indices where the coordinates disagree" — and then lists it alongside $d_{\text{taxicab}}$ and $d_{\text{box}}$ under "<em>a metric?</em>", i.e. as something you are expected to verify yourself. <b>The definition below is exactly his, written out in full, with the verification he left to you.</b></p>
+</div>
+
+<div class="box def">
+<span class="tag">Definition (Hamming metric)</span>
+<p>On $\mathbb{R}^2$ (or on any product set $X_1\times\cdots\times X_n$), define
+$$d_H\big((x_1,y_1),(x_2,y_2)\big)=\#\{\text{coordinates in which the two points differ}\}$$
+$$= \big[x_1\ne x_2\big] + \big[y_1\ne y_2\big] \;\in\;\{0,1,2\},$$
+where $[\,\cdot\,]$ equals $1$ if the statement is true and $0$ if false. In words: <b>count how many slots disagree.</b></p>
+</div>
+
+<p><b>Concrete values:</b> $d_H((1,2),(1,5))=1$ (only the second slot differs). $d_H((1,2),(3,5))=2$. $d_H((1,2),(1,2))=0$.</p>
+
+<div class="proof">
+<p><b>M1.</b> A count is $\ge0$. It is $0$ iff no coordinate differs, i.e. the points are equal. ✓</p>
+<p><b>M2.</b> "$x_1$ differs from $x_2$" is the same statement as "$x_2$ differs from $x_1$". ✓</p>
+<p><b>M3.</b> Do it coordinate by coordinate. Fix a coordinate $i$ and write $\delta_i(P,Q)=[P_i\ne Q_i]$. Claim: $\delta_i(P,Q)\le\delta_i(P,Z)+\delta_i(Z,Q)$.
+<br>• If $P_i=Q_i$, the left side is $0$ and the claim is trivial.
+<br>• If $P_i\ne Q_i$, then $Z_i$ cannot equal both, so at least one of $\delta_i(P,Z),\delta_i(Z,Q)$ is $1$; the right side is $\ge1=$ left side.
+<br>Summing over $i$ gives $d_H(P,Q)\le d_H(P,Z)+d_H(Z,Q)$. ✓</p>
+</div>
+<div class="idea"><b>Where it comes from:</b> Hamming distance is the error-correcting-codes metric — the number of bit-flips needed to turn one codeword into another. On a 2-element alphabet with $n=1$ it <em>is</em> the discrete metric.</div>
+
+<h3>2.5 &nbsp; $(X, d_{\text{discrete}})$ — the workhorse counterexample</h3>
+
+<div class="box ex">
+<span class="verbatim">p.3</span>
+<span class="tag">Example 4 — verbatim</span>
+<p><b>Let $X$ be any set, and define the function $d:X\times X\to\mathbb{R}$ by</b>
+$$d(x,y)=\begin{cases}1 & \text{if } x\ne y\\ 0 & \text{if } x=y.\end{cases}$$
+<b>Then it is straightforward to check (do it!) that $d$ is a metric on $X$, called the <em>discrete metric</em>. Here, the distance between any two distinct points is always 1.</b></p>
+</div>
+
+<div class="proof">
+<p><b>M1.</b> The only outputs are $0$ and $1$, both $\ge0$. And $d(x,y)=0$ holds precisely in the case $x=y$, by construction. ✓</p>
+<p><b>M2.</b> The condition "$x\ne y$" is symmetric in $x$ and $y$, so the two cases assign the same value either way. ✓</p>
+<p><b>M3.</b> Check the only two possibilities for the left side.
+<br>• <b>Case $x=y$:</b> LHS $=0\le$ RHS, since $d\ge0$ always. ✓
+<br>• <b>Case $x\ne y$:</b> LHS $=1$. Now $z$ cannot equal both $x$ and $y$ (they're different). So at least one of $d(x,z),d(z,y)$ equals $1$, making RHS $\ge1=$ LHS. ✓</p>
+</div>
+
+<div class="idea"><b>Why you will meet this in every exam:</b> the discrete metric is the standard machine for producing counterexamples. It is a legitimate metric on <em>any</em> set at all — even a set with no arithmetic, no order, no geometry.</div>
+
+<h3>2.6 &nbsp; Bonus: $C_b([a,b])$ with the sup metric — the space whose points are functions</h3>
+
+<div class="box ex">
+<span class="verbatim">p.3</span>
+<span class="tag">Example 5 — verbatim (abridged)</span>
+<p>"After the standard metric spaces $\mathbb{R}^n$, this example will perhaps be the most important. First, recall that a function $f:X\to\mathbb{R}$ from a set $X$ to $\mathbb{R}$ is <b>bounded</b> if there is some $M\in\mathbb{R}$ such that $|f(x)|\le M$ for all $x\in X$."</p>
+<p><b>Let $C_b([a,b])$ denote the space of real-valued, bounded functions on the closed interval $[a,b]$:</b>
+$$C_b([a,b]) := \{f:[a,b]\to\mathbb{R} \mid f \text{ is bounded}\}.$$
+<b>The function $d$ given by</b>
+$$d(f,g)=\sup\{|f(x)-g(x)| \mid x\in[a,b]\}$$
+<b>defines a metric on $C_b([a,b])$ called the <em>supremum</em> (or <em>sup</em> for short) metric.</b></p>
+<p>The notes' picture: "consider the functions $f(x)=\cos x$ and $g(x)=-\cos x$ on $\mathbb{R}$... what is the largest possible distance between the values of $f$ and $g$? ... the answer is 2, say when $x=0$."</p>
+</div>
+
+<p><b>Plain English:</b> the "points" of this space are entire functions. The distance between two functions is the biggest vertical gap between their graphs. Two functions are "close" when their graphs hug each other everywhere at once.</p>
+
+<figure>
+<svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <path d="M40 110 H580" stroke="#bbb"/>
+  <path d="M40 30 V195" stroke="#bbb"/>
+  <path d="M40 50 Q 130 50 175 110 T 310 110 Q 400 110 445 50 T 580 50" stroke="#1f5673" stroke-width="2.4" fill="none"/>
+  <path d="M40 170 Q 130 170 175 110 T 310 110 Q 400 110 445 170 T 580 170" stroke="#8a3324" stroke-width="2.4" fill="none"/>
+  <path d="M40 50 V170" stroke="#b07d2b" stroke-width="3.5" stroke-dasharray="5 4"/>
+  <circle cx="40" cy="50" r="4" fill="#1f5673"/><circle cx="40" cy="170" r="4" fill="#8a3324"/>
+  <text x="52" y="46" font-size="13" fill="#1f5673">f(x) = cos x</text>
+  <text x="52" y="184" font-size="13" fill="#8a3324">g(x) = −cos x</text>
+  <text x="96" y="112" font-size="13" fill="#8a5a12">largest vertical gap = 2 ⟹ d(f,g) = 2</text>
+</svg>
+<figcaption>The sup metric measures the widest vertical gap between two graphs.</figcaption>
+</figure>
+
+<h3>Cheat-sheet of every metric in this unit</h3>
+<table>
+<thead><tr><th>Space</th><th>Metric</th><th>$d\big((1,2),(0,0)\big)$</th><th>Notes ref</th></tr></thead>
+<tbody>
+<tr><td>$\mathbb{R}$</td><td>$|x-y|$</td><td>—</td><td>Ex. 1, p.1</td></tr>
+<tr><td>$\mathbb{R}^n$</td><td>$\sqrt{\sum(x_i-y_i)^2}$</td><td>$\sqrt5\approx2.24$</td><td>Ex. 1, p.1</td></tr>
+<tr><td>$\mathbb{R}^2$</td><td>box: $\max\{|x_1-x_2|,|y_1-y_2|\}$</td><td>$2$</td><td>Ex. 2, p.2</td></tr>
+<tr><td>$\mathbb{R}^2$</td><td>taxicab: $|x_1-x_2|+|y_1-y_2|$</td><td>$3$</td><td>Ex. 3, pp.2–3</td></tr>
+<tr><td>$\mathbb{R}^2$</td><td>Hamming: # differing coordinates</td><td>$2$</td><td>not in notes</td></tr>
+<tr><td>any $X$</td><td>discrete: $1$ if $x\ne y$, else $0$</td><td>$1$</td><td>Ex. 4, p.3</td></tr>
+<tr><td>$C_b([a,b])$</td><td>sup: $\sup_x|f(x)-g(x)|$</td><td>—</td><td>Ex. 5, p.3</td></tr>
+</tbody>
+</table>
+
+<div class="idea"><b>Useful general fact (worth one line in an answer):</b> for all $P,Q\in\mathbb{R}^2$,
+$$d_{\text{box}}(P,Q)\;\le\;d_{\text{usual}}(P,Q)\;\le\;d_{\text{taxicab}}(P,Q)\;\le\;2\,d_{\text{box}}(P,Q).$$
+Check it on $(1,2)$ vs $(0,0)$: $2 \le 2.24 \le 3 \le 4$. ✓</div>
+
+<!-- ============================================================ -->
+<h2 id="s3"><span class="num">§3</span>Summary item 3 — Definition: ball $B_r(p)$</h2>
+
+<div class="box def">
+<span class="verbatim">p.4</span>
+<span class="tag">Definition 2 — verbatim</span>
+<p><b>Let $(X,d)$ be a metric space. For any $r>0$ and $x\in X$, the <em>$r$-ball</em> or <em>ball of radius $r$ around $p$ in $X$</em> is the set:</b>
+$$B_r(x):=\{y\in X \mid d(x,y)&lt;r\}$$
+<b>of points of $X$ whose "distance" from $x$ is less than $r$.</b></p>
+<p>"The name 'ball of radius $r$' comes from the fact that in the case of $\mathbb{R}^2$ with the Euclidean metric, the $r$-ball around a point indeed looks like a ball (or disk) of radius $r$ centered at that point. <b>In the case of $\mathbb{R}$, note that $B_r(x)=(x-r,x+r)$ is the interval of radius $r$ around $x$.</b>"</p>
+</div>
+
+<p><b>In one sentence:</b> $B_r(p)$ is the set of all points that are <em>strictly</em> nearer than $r$ to $p$. It is the metric-space version of "the neighbourhood of $p$".</p>
+
+<div class="box warn">
+<span class="tag">Three things markers look for</span>
+<ol>
+<li><b>Strict inequality.</b> $d&lt;r$, not $d\le r$. With $\le$ you get the <em>closed</em> ball, which is a different set (notes, p.16).</li>
+<li><b>The shape depends entirely on $d$.</b> "Ball" does not mean round. In the box metric it's a square; in taxicab, a diamond.</li>
+<li><b>The ball depends on the big space $X$</b> — see Definition 3 / Example 9 below.</li>
+</ol>
+</div>
+
+<h3>The subspace subtlety (Definition 3 + Example 9)</h3>
+
+<div class="box def">
+<span class="verbatim">p.4</span>
+<span class="tag">Definition 3 — verbatim</span>
+<p><b>Let $(X,d)$ be a metric space. A <em>subspace</em> of $X$ is a subset $Y\subseteq X$ of $X$ with the metric obtained by restricting the one on $X$ to $Y$. This just means that we take the same notion of distance as we have in $X$ but only allow ourselves to plug in points of $Y$.</b></p>
+</div>
+
+<div class="box ex">
+<span class="verbatim">p.5</span>
+<span class="tag">Example 9 — verbatim (abridged)</span>
+<p>"the ball of radius 1 in $\mathbb{R}$ around $r\in\mathbb{Q}$ is the interval $(r-1,r+1)$, but the ball of radius 1 in $\mathbb{Q}$ around $r\in\mathbb{Q}$ is $(r-1,r+1)\cap\mathbb{Q}$... <b>The point is that the notion of '$r$-ball' depends on what the 'big' space is.</b>"</p>
+<p>"Similarly, view $(-1,1)$ as a subspace of $\mathbb{R}$. Then <b>the ball of radius 2 in $(-1,1)$ around $0$ is $(-1,1)$ itself.</b> Yes, the ball of radius 2 in $\mathbb{R}$ around $0$ is $(-2,2)$, but these extra points do not exist in the 'big' space $(-1,1)$ we are working in."</p>
+</div>
+
+<div class="idea"><b>Memorise:</b> a ball can never contain points that aren't in your space. $B_r(x)$ is always $\subseteq X$. This single idea explains almost every "surprising" answer later in the unit.</div>
+
+<!-- ============================================================ -->
+<h2 id="s4"><span class="num">§4</span>Summary item 4 — Finding $B_1(0)$ in every example</h2>
+
+<p>Summary 4(i): <em>Find $B_1(0)$ in each of the above examples except $(X,d_{\text{discrete}})$.</em><br>
+Summary 4(ii): <em>For $(X,d_{\text{discrete}})$, characterize all $\tfrac12$-balls around any arbitrary point $p\in X$.</em></p>
+
+<h3>4(i)(a) &nbsp; $(\mathbb{R},d_{\text{usual}})$: $B_1(0)=(-1,1)$</h3>
+<div class="proof">$B_1(0)=\{y\in\mathbb{R}\mid |0-y|<1\}=\{y\mid |y|<1\}=\{y\mid -1&lt;y<1\}=(-1,1)$, the <b>open</b> interval.</div>
+
+<h3>4(i)(b) &nbsp; $(\mathbb{R}^2,d_{\text{usual}})$: the open unit disc</h3>
+<div class="proof">$B_1(0,0)=\{(x,y)\mid \sqrt{x^2+y^2}<1\}=\{(x,y)\mid x^2+y^2<1\}$ — the inside of the unit circle, <b>circle not included</b>.</div>
+
+<h3>4(i)(c) &nbsp; $(\mathbb{R}^2,d_{\text{box}})$: the open unit square</h3>
+<div class="box ex">
+<span class="verbatim">p.4</span>
+<span class="tag">Example 6 — verbatim</span>
+<p><b>The ball $B_1((0,0))$ of radius 1 in $\mathbb{R}^2$ centered at the origin with respect to the box metric is the region enclosed by the square with corners $(-1,-1)$, $(-1,1)$, $(1,-1)$, and $(1,1)$, but not including the square itself.</b> With respect to the taxicab metric, $B_1((0,0))$ looks like the region enclosed by a diamond.</p>
+</div>
+<div class="proof">$\max\{|x|,|y|\}<1 \iff |x|<1$ <b>and</b> $|y|<1 \iff -1&lt;x<1$ and $-1&lt;y<1$. That is the open square $(-1,1)\times(-1,1)$.</div>
+
+<h3>4(i)(d) &nbsp; $(\mathbb{R}^2,d_{\text{taxicab}})$: the open unit diamond</h3>
+<div class="proof">$|x|+|y|<1$. The boundary $|x|+|y|=1$ is the square with vertices $(\pm1,0),(0,\pm1)$ — a diamond (a square standing on one corner; its sides have length $\sqrt2$, so it is the box-ball $(-1,1)^2$ rotated $45°$ <em>and</em> shrunk by a factor $1/\sqrt2$). The ball is its strict interior. Corner check: $(0.5,0.5)$ has $d=1$, so it is <em>excluded</em>; $(0.4,0.4)$ has $d=0.8<1$, included.</div>
+
+<h3>4(i)(e) &nbsp; $(\mathbb{R}^2,d_{\text{Hamming}})$: just the origin</h3>
+<div class="proof">$d_H$ only outputs $0,1,2$. So $d_H(P,0)<1 \iff d_H(P,0)=0 \iff P=(0,0)$. Hence $B_1(0,0)=\{(0,0)\}$, a single point. (And $B_2(0,0)=\{(x,y):$ at most one coordinate differs from $0\} = $ the union of the two coordinate axes; $B_r(0,0)=\mathbb{R}^2$ for $r>2$.)</div>
+
+<h3>4(i)(f) &nbsp; $C_b([0,1])$ with $f=0$: the "tube"</h3>
+<div class="box ex">
+<span class="verbatim">p.4</span>
+<span class="tag">Example 8 — verbatim (abridged)</span>
+<p>"Let $f:[0,1]\to\mathbb{R}$ be the constant function $0$... A function $g\in C_b([0,1])$ is in this ball exactly when $d(f,g)=\sup_{x\in[0,1]}|f(x)-g(x)|<1$. Since $f(x)=0$ for all $x$, this is the same as requiring that $\sup_{x\in[0,1]}|g(x)|<1$."</p>
+<p>"Here's the idea: <b>draw a 'tube' of radius 1 around the graph of the function $f=0$</b>, so this is just a 'tube' of radius 1 around the $x$-axis. Then the ball of radius 1 around $f=0$ (essentially) consists of <b>those functions whose graphs lie completely within this tube</b>."</p>
+</div>
+
+<div class="gallery">
+<figure>
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M20 100 H180 M100 20 V180" stroke="#ccc"/>
+ <circle cx="100" cy="100" r="60" fill="#dde8f2" stroke="#1f5673" stroke-width="2.5" stroke-dasharray="6 4"/>
+ <circle cx="100" cy="100" r="3" fill="#8a3324"/>
+ <text x="100" y="194" text-anchor="middle" font-size="12" fill="#5f5b54">x²+y² &lt; 1</text>
+ <text x="100" y="14" text-anchor="middle" font-size="12.5" fill="#1f5673">Euclidean</text>
+</svg>
+<figcaption>Open disc</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M20 100 H180 M100 20 V180" stroke="#ccc"/>
+ <rect x="40" y="40" width="120" height="120" fill="#fbeed6" stroke="#b07d2b" stroke-width="2.5" stroke-dasharray="6 4"/>
+ <circle cx="100" cy="100" r="3" fill="#8a3324"/>
+ <text x="100" y="194" text-anchor="middle" font-size="12" fill="#5f5b54">max{|x|,|y|} &lt; 1</text>
+ <text x="100" y="14" text-anchor="middle" font-size="12.5" fill="#8a5a12">box / max</text>
+</svg>
+<figcaption>Open square</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M20 100 H180 M100 20 V180" stroke="#ccc"/>
+ <polygon points="100,40 160,100 100,160 40,100" fill="#e2f0e2" stroke="#3d7a3d" stroke-width="2.5" stroke-dasharray="6 4"/>
+ <circle cx="100" cy="100" r="3" fill="#8a3324"/>
+ <text x="100" y="194" text-anchor="middle" font-size="12" fill="#5f5b54">|x|+|y| &lt; 1</text>
+ <text x="100" y="14" text-anchor="middle" font-size="12.5" fill="#2d5a2d">taxicab</text>
+</svg>
+<figcaption>Open diamond</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M20 100 H180 M100 20 V180" stroke="#ccc"/>
+ <circle cx="100" cy="100" r="6" fill="#8a3324"/>
+ <circle cx="100" cy="100" r="24" fill="none" stroke="#8a3324" stroke-width="1.5" stroke-dasharray="3 4"/>
+ <text x="100" y="194" text-anchor="middle" font-size="12" fill="#5f5b54">just the centre</text>
+ <text x="100" y="14" text-anchor="middle" font-size="12.5" fill="#8a3324">Hamming / discrete</text>
+</svg>
+<figcaption>Singleton $\{p\}$</figcaption>
+</figure>
+</div>
+
+<figure>
+<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+  <rect x="60" y="55" width="440" height="90" fill="#eef6ee" stroke="#3d7a3d" stroke-dasharray="6 4"/>
+  <path d="M60 100 H500" stroke="#8a3324" stroke-width="2.5"/>
+  <path d="M60 55 H500 M60 145 H500" stroke="#3d7a3d" stroke-width="1.6"/>
+  <path d="M60 85 Q 130 130 200 78 T 340 118 T 500 88" stroke="#1f5673" stroke-width="2.2" fill="none"/>
+  <path d="M60 130 Q 160 40 260 150 T 500 60" stroke="#b07d2b" stroke-width="2.2" fill="none" stroke-dasharray="5 4"/>
+  <text x="512" y="104" font-size="13" fill="#8a3324">f = 0</text>
+  <text x="512" y="59" font-size="12" fill="#3d7a3d">+1</text>
+  <text x="512" y="149" font-size="12" fill="#3d7a3d">−1</text>
+  <text x="280" y="186" text-anchor="middle" font-size="13" fill="#5f5b54" font-style="italic">Blue g is inside the tube ⟹ g ∈ B₁(0). Gold h escapes the tube ⟹ h ∉ B₁(0).</text>
+</svg>
+<figcaption>$B_1(0)$ in $C_b([0,1])$: the set of functions whose graphs stay inside a tube of radius 1 about the $x$-axis.</figcaption>
+</figure>
+
+<h3>4(ii) &nbsp; All $\tfrac12$-balls in $(X,d_{\text{discrete}})$</h3>
+
+<div class="box thm">
+<span class="tag">Answer</span>
+<p>$$\boxed{\;B_{1/2}(p)=\{p\}\quad\text{for every } p\in X.\;}$$</p>
+</div>
+
+<div class="proof">
+<p>By definition $B_{1/2}(p)=\{y\in X\mid d(p,y)<\tfrac12\}$. The discrete metric outputs only $0$ or $1$. Since $1\not<\tfrac12$, the condition $d(p,y)<\tfrac12$ forces $d(p,y)=0$. By axiom M1, $d(p,y)=0 \iff y=p$. Hence the only element of the ball is $p$ itself, so $B_{1/2}(p)=\{p\}$.</p>
+</div>
+
+<div class="box ex">
+<span class="verbatim">p.4</span>
+<span class="tag">Example 7 — verbatim (the general statement)</span>
+<p>"Let $X$ be a set with the discrete metric. For any $x\in X$, the ball of radius 1 around $x$ is simply the set containing only $x$. Indeed, the points $y$ in this ball are those satisfying the condition that $d(x,y)<1$, and by the definition of the discrete metric this is only possible if $d(x,y)=0$ in which case $y=x$. <b>Hence $B_1(x)=\{x\}$, and more generally you can convince yourself that $B_r(x)=\{x\}$ for any $0&lt;r&lt;1$.</b> Since every $y\in X$ satisfies the condition that $d(x,y)\le1$, <b>for any $r>1$ every $y\in X$ satisfies $d(x,y)&lt;r$, so the $r$-ball around $x$ in this case is all of $X$.</b>"</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Complete characterisation — memorise this</span>
+<p>In $(X,d_{\text{discrete}})$, for any $p\in X$:
+$$B_r(p)=\begin{cases}\{p\} & \text{if } 0&lt;r\le 1,\\[4pt] X & \text{if } r>1.\end{cases}$$
+<b>There are only ever two possible balls.</b> Nothing in between exists, because there are no distances strictly between $0$ and $1$.</p>
+</div>
+
+<details class="qa"><summary>Why is the cutoff at $r\le 1$ and not $r<1$? (a classic 1-mark trap)</summary>
+<div class="body"><p>For $r=1$ exactly: we need $d(p,y)<1$. Since the only values are $0$ and $1$, and $1<1$ is false, only $d=0$ survives, giving $\{p\}$. So $r=1$ still gives the singleton. It flips to all of $X$ the instant $r$ exceeds $1$, since then $1&lt;r$ becomes true.</p></div>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s5"><span class="num">§5</span>Summary item 5 — Definition: a bounded set $S$ in $(X,d)$</h2>
+
+<div class="box def">
+<span class="verbatim">p.5</span>
+<span class="tag">Definition 4 — verbatim</span>
+<p><b>A subset $U$ of a metric space $(X,d)$ is <em>bounded</em> if there exists a positive radius $r>0$ and a point $x\in X$ such that $U\subseteq B_r(x)$.</b></p>
+</div>
+
+<p><b>Plain English:</b> a set is bounded if you can draw one ball, of some finite radius, big enough to swallow the whole set.</p>
+
+<div class="box thm">
+<span class="tag">Key remark from the notes (p.5) — often examined</span>
+<p>"the point at which this ball centered <b>does not really matter</b>; ...suppose that $U$ is bounded and contained in $B_r(x)$... Then for any other point $x'\in X$, the ball of radius $r+d(x,x')$ around $x'$ will also contain $U$."</p>
+<p><b>Proof of that remark.</b> Let $u\in U\subseteq B_r(x)$, so $d(x,u)&lt;r$. By the triangle inequality,
+$$d(x',u)\le d(x',x)+d(x,u) < d(x,x')+r.$$
+Hence $u\in B_{\,r+d(x,x')}(x')$. As $u$ was arbitrary, $U\subseteq B_{\,r+d(x,x')}(x')$. ∎</p>
+<p><b>Consequence:</b> "bounded" is a property of the set alone — you may centre the ball wherever is convenient.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <ellipse cx="180" cy="105" rx="52" ry="34" fill="#fbeed6" stroke="#b07d2b" stroke-width="2"/>
+ <text x="180" y="110" text-anchor="middle" font-size="15" fill="#8a5a12">U</text>
+ <circle cx="170" cy="105" r="72" fill="none" stroke="#1f5673" stroke-width="2" stroke-dasharray="5 4"/>
+ <circle cx="170" cy="105" r="3.5" fill="#1f5673"/><text x="158" y="98" font-size="13" fill="#1f5673">x</text>
+ <path d="M170 105 L 226 60" stroke="#1f5673" stroke-width="1.3"/><text x="196" y="74" font-size="12" fill="#1f5673">r</text>
+
+ <circle cx="390" cy="105" r="3.5" fill="#8a3324"/><text x="386" y="96" font-size="13" fill="#8a3324">x′</text>
+ <circle cx="390" cy="105" r="122" fill="none" stroke="#8a3324" stroke-width="1.8" stroke-dasharray="7 5"/>
+ <path d="M170 105 H 390" stroke="#999" stroke-width="1.1" stroke-dasharray="3 3"/>
+ <text x="278" y="122" text-anchor="middle" font-size="12" fill="#777">d(x,x′)</text>
+ <text x="260" y="190" text-anchor="middle" font-size="13" fill="#5f5b54" font-style="italic">Recentre anywhere; just enlarge the radius by d(x,x′).</text>
+</svg>
+<figcaption>Boundedness does not depend on the centre.</figcaption>
+</figure>
+
+<table>
+<thead><tr><th>Set</th><th>Bounded?</th><th>Reason in one line</th></tr></thead>
+<tbody>
+<tr><td>$(0,1)$ in $\mathbb{R}$</td><td class="c"><span class="pill yes">YES</span></td><td>$(0,1)\subseteq B_2(0)=(-2,2)$.</td></tr>
+<tr><td>$[0,1]$ in $\mathbb{R}$</td><td class="c"><span class="pill yes">YES</span></td><td>$[0,1]\subseteq B_2(0)$.</td></tr>
+<tr><td>$\mathbb{N}$ in $\mathbb{R}$</td><td class="c"><span class="pill no">NO</span></td><td>Any $B_r(x)$ misses all $n>x+r$ (Archimedean property).</td></tr>
+<tr><td>$\mathbb{R}$ in $\mathbb{R}$</td><td class="c"><span class="pill no">NO</span></td><td>Same reason.</td></tr>
+<tr><td><b>Any</b> $S$ in $(X,d_{\text{discrete}})$</td><td class="c"><span class="pill yes">YES</span></td><td>$S\subseteq X=B_2(p)$ for any $p$. <b>Every subset of a discrete space is bounded.</b></td></tr>
+<tr><td>$\{f_n(x)=\tfrac1n\sin x\}$ in $C_b(\mathbb{R})$</td><td class="c"><span class="pill yes">YES</span></td><td>Every $f_n$ satisfies $d(f_n,0)=\tfrac1n\le1$, so the set sits in $B_2(0)$.</td></tr>
+</tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s6"><span class="num">§6</span>Summary item 6 — Definition: a convergent sequence $(x_n)$ in $(X,d)$</h2>
+
+<div class="box def">
+<span class="verbatim">p.5</span>
+<span class="tag">Sequences — verbatim preamble</span>
+<p>"A <b>sequence</b> in a metric space $X$ is an infinite list $x_1,x_2,x_3,\dots$ of points in $X$. ... Note that the terms in the sequence do not have to be distinct; in particular, for any $x\in X$ we can talk about the <b>constant sequence</b> $x,x,x,\dots$. We will use the notation $(x_n)$ for the sequence whose $n$-th term is $x_n$."</p>
+</div>
+
+<div class="box def">
+<span class="verbatim">p.5</span>
+<span class="tag">Definition 5 — verbatim</span>
+<p><b>A sequence $(x_n)$ in a metric space $(X,d)$ is said to <em>converge</em> to $x\in X$ if for every $\epsilon>0$ there exists $N\in\mathbb{N}$ such that</b>
+$$d(x_n,x)<\epsilon \quad\text{for } n\ge N.$$
+<b>A sequence is <em>convergent</em> if it converges to something, and the point to which it converges is called the <em>limit</em> of the sequence; we will use the notation $(x_n)\to x$...</b> The notation $\lim_{n\to\infty}x_n=x$ ... is also common. <b>A sequence which is not convergent is <em>divergent</em>.</b></p>
+</div>
+
+<h3>Reading the definition slowly</h3>
+<p>$\epsilon$ ("epsilon") is a challenge: <em>"I demand you get within this distance of $x$."</em> $N$ is your reply: <em>"from term $N$ onward, I do."</em> Convergence means you can meet <b>every</b> challenge, no matter how small — a smaller $\epsilon$ just needs a bigger $N$.</p>
+
+<div class="idea">
+<b>The notes' ball reformulation (p.6) — the version worth quoting:</b> "the condition $d(x_n,x)<\epsilon$ says that $x_n$ is in the $\epsilon$-ball around $x$... the definition says that <b>given any ball around $x$, starting at some index the terms in the sequence are in that ball</b>. ...no matter how small a ball you start with around $x$, eventually the terms in $(x_n)$ will be in there."
+</div>
+
+<figure>
+<svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <circle cx="430" cy="105" r="88" fill="#f7f4ee" stroke="#b07d2b" stroke-dasharray="6 4"/>
+ <circle cx="430" cy="105" r="48" fill="#eef6ee" stroke="#3d7a3d" stroke-dasharray="5 4"/>
+ <circle cx="430" cy="105" r="20" fill="#dde8f2" stroke="#1f5673" stroke-dasharray="4 3"/>
+ <circle cx="430" cy="105" r="4.5" fill="#8a3324"/><text x="440" y="100" font-size="15" fill="#8a3324">x</text>
+ <text x="430" y="10" text-anchor="middle" font-size="12" fill="#8a5a12">ε = 1</text>
+ <text x="430" y="46" text-anchor="middle" font-size="12" fill="#2d5a2d">ε = 0.5</text>
+ <text x="430" y="80" text-anchor="middle" font-size="12" fill="#1f5673">ε = 0.2</text>
+
+ <circle cx="40" cy="60" r="4" fill="#555"/><text x="28" y="52" font-size="11">x₁</text>
+ <circle cx="120" cy="160" r="4" fill="#555"/><text x="110" y="178" font-size="11">x₂</text>
+ <circle cx="220" cy="55" r="4" fill="#555"/><text x="212" y="46" font-size="11">x₃</text>
+ <circle cx="310" cy="150" r="4" fill="#555"/><text x="302" y="168" font-size="11">x₄</text>
+ <circle cx="372" cy="80" r="4" fill="#1f5673"/><text x="360" y="72" font-size="11">x₅</text>
+ <circle cx="408" cy="128" r="4" fill="#1f5673"/>
+ <circle cx="424" cy="93" r="4" fill="#1f5673"/>
+ <circle cx="433" cy="112" r="4" fill="#1f5673"/>
+ <circle cx="429" cy="102" r="4" fill="#1f5673"/>
+ <text x="180" y="200" text-anchor="middle" font-size="13" fill="#5f5b54" font-style="italic">Whatever ε you name, all but finitely many terms lie inside that ball.</text>
+</svg>
+<figcaption>Convergence, seen as "eventually inside every ball".</figcaption>
+</figure>
+
+<h3>Every convergence example in your notes</h3>
+
+<div class="box ex">
+<span class="verbatim">p.6</span>
+<span class="tag">Example 10 — verbatim</span>
+<p><b>In any metric space, a constant sequence $x,x,x,\dots$ converges to $x$. (Show this!)</b></p>
+<p><b>Proof (supplied).</b> Let $\epsilon>0$. Take $N=1$. For all $n\ge1$, $d(x_n,x)=d(x,x)=0<\epsilon$ by axiom M1. Done — the same $N$ works for every $\epsilon$. ∎</p>
+</div>
+
+<div class="box ex">
+<span class="verbatim">p.6</span>
+<span class="tag">Example 11 — verbatim</span>
+<p>"This is a standard elementary example. Consider the sequence $(\tfrac1n)$ in $\mathbb{R}$ with the standard metric... let us prove that the sequence indeed converges to $0$."</p>
+<p>"Let $\epsilon>0$. We want to find an index $N$ where for $n\ge N$ we have $\tfrac1n<\epsilon$. <b>It is the Archimedean Property that tells us what $N$ to choose:</b> pick $N\in\mathbb{N}$ such that $\tfrac1N<\epsilon$. Then if $n\ge N$ we have $\tfrac1n\le\tfrac1N<\epsilon$. We conclude that the sequence $(\tfrac1n)$ converges to $0$."</p>
+</div>
+
+<div class="idea"><b>Archimedean Property:</b> for every real $\epsilon>0$ there is a natural number $N$ with $\tfrac1N<\epsilon$ (equivalently $N>\tfrac1\epsilon$). This is the engine of nearly every $\epsilon$–$N$ proof involving $\tfrac1n$. Cite it by name.</div>
+
+<div class="box ex">
+<span class="verbatim">p.7</span>
+<span class="tag">Example 13 — verbatim (abridged)</span>
+<p>Consider $(f_n)$ in $C_b(\mathbb{R})$ defined by $f_n(x)=\tfrac1n\sin x$. "We claim that $(f_n)$ converges to $0$, where $0$ now denotes the constant zero function."</p>
+<p>"Since the maximum of $|\sin x|$ is 1, it is not hard to see that $\sup_{x\in\mathbb{R}}\left|\tfrac1n\sin x\right|=\tfrac1n$. ... choose $N\in\mathbb{N}$ such that $\tfrac1N<\epsilon$. Then for $n\ge N$:
+$$d(f_n,0)=\sup_{x\in\mathbb{R}}|f_n(x)-0(x)|=\sup_{x\in\mathbb{R}}\Big|\tfrac1n\sin x\Big|=\tfrac1n\le\tfrac1N<\epsilon,$$
+showing that $(f_n)$ converges to $0$ in $C_b(\mathbb{R})$."</p>
+</div>
+
+<div class="box ex">
+<span class="verbatim">p.9</span>
+<span class="tag">Example 14 — how to prove a sequence DIVERGES</span>
+<p>Consider $x_n=2+(-1)^n$ in $\mathbb{R}$, i.e. $1,3,1,3,1,3,\dots$</p>
+<p><b>First, negate the definition (the notes spell this out):</b> "negating 'for every $\epsilon>0$' gives 'there exists $\epsilon>0$', negating 'there exists $N\in\mathbb{N}$' gives 'for every $N\in\mathbb{N}$', negating 'for $n\ge N$' gives 'there exists $n\ge N$', and finally negating '$d(x_n,x)<\epsilon$' gives '$d(x_n,x)\ge\epsilon$'."</p>
+<p>So: $(x_n)\not\to x$ means <b>there exists $\epsilon>0$ such that for every $N\in\mathbb{N}$ there exists $n\ge N$ with $d(x_n,x)\ge\epsilon$.</b></p>
+<p><b>Proof.</b> Let $x\in\mathbb{R}$; take $\epsilon=1$. Let $N\in\mathbb{N}$. If $x<2$, choose an even $n>N$; then $x_n=3$ and $d(x_n,x)>1$. If $x\ge2$, choose an odd $n>N$; then $x_n=1$ and $d(x_n,x)\ge1$. Either way we found $n\ge N$ with $d(x_n,x)\ge1$. Since $x$ was arbitrary, $(x_n)$ converges to no real number, so it diverges. ∎</p>
+</div>
+
+<div class="box thm">
+<span class="tag">The fast method — via subsequences (notes, p.11)</span>
+<p><b>Definition 6 (p.10, verbatim):</b> "A <em>subsequence</em> of a sequence $(x_n)$ in a metric space $X$ is a sequence $(x_{n_k})$ in $X$ consisting of terms of the sequence $(x_n)$ such that $n_k>n_{k'}$ if $k>k'$." (I.e. the terms appear <em>in the original order</em>.)</p>
+<p><b>Proposition 4 (p.10, verbatim):</b> "Let $(x_n)$ be a convergent sequence in a metric space $X$. Then any subsequence of $(x_n)$ converges to the same limit as $(x_n)$."</p>
+<p><b>Contrapositive weapon (p.11):</b> "whenever we have a sequence in a metric space with two subsequences which converge to different things (or with a divergent subsequence), then the original sequence does not converge." For $x_n=2+(-1)^n$: the even subsequence is constantly $3$, the odd is constantly $1$; $3\ne1$, so $(x_n)$ diverges. "Note that this is much simpler than the way we previously proved this fact."</p>
+</div>
+
+<div class="box warn">
+<span class="tag">The single most examined idea in §6</span>
+<p><b>Notes, p.9:</b> "whenever we are asking whether or not a sequence converges, <b>the 'big' space we are working in is crucial</b>. For example, consider $x_n=2-\tfrac1n$. As a sequence in $\mathbb{R}$, this converges to 2. However, since each $x_n\in(0,2)$, we can also view this as a sequence in the subspace $(0,2)$... In this subspace, however, $(x_n)$ does not converge since the thing to which it should converge is not in the space. ... <b>The moral is: limits of convergent sequences should actually exist in the space we are working in.</b>"</p>
+</div>
+
+<div class="box thm">
+<span class="verbatim">p.9</span>
+<span class="tag">Proposition 3 — verbatim + proof</span>
+<p><b>"Given any real number $x\in\mathbb{R}$, there exists a sequence of rationals converging to $x$ and a sequence of irrationals converging to $x$."</b></p>
+<p><b>Proof (verbatim, p.10).</b> For each $n\in\mathbb{N}$, choose a rational $r_n$ with $x-\tfrac1n&lt;r_n&lt;x$ and an irrational $y_n$ with $x-\tfrac1n&lt;y_n&lt;x$. (Possible by the denseness of $\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ in $\mathbb{R}$.) Let $\epsilon>0$ and choose $N$ with $\tfrac1N<\epsilon$. Then for $n\ge N$,
+$$d(r_n,x)=|r_n-x|<\tfrac1n\le\tfrac1N<\epsilon$$
+and similarly $d(y_n,x)<\epsilon$. Thus $(r_n)\to x$ and $(y_n)\to x$. ∎</p>
+<p><b>Why it matters (p.10):</b> "if $x\in\mathbb{R}$ were irrational, the above proposition gives a sequence of rationals $(r_n)$ converging to it. This sequence of rationals then would <b>not</b> converge in $\mathbb{Q}$... So $(r_n)$ is a convergent sequence in $\mathbb{R}$ but a divergent sequence in $\mathbb{Q}$." This is the engine of §10(ii).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7"><span class="num">§7</span>Summary item 7 — Results (write proofs for these!)</h2>
+
+<h3>7(i) &nbsp; Limits of convergent sequences are unique</h3>
+
+<div class="box thm">
+<span class="verbatim">p.7</span>
+<span class="tag">Proposition 1 — verbatim</span>
+<p><b>In any metric space, limits of convergent sequences are unique.</b></p>
+</div>
+
+<div class="idea">
+<b>The notes' own "Thoughts" section (pp.7–8), condensed — this is the reasoning an examiner loves to see:</b><br>
+To show $x=y$ in a general metric space you cannot argue "$x\le y$ and $y\le x$" — there is no order. The only tool is $d$ itself, so show $d(x,y)=0$ and invoke M1. To show $d(x,y)=0$ you show $d(x,y)<\epsilon$ for <em>every</em> $\epsilon>0$. To bound $d(x,y)$ you insert $x_n$ as a waypoint via M3, then make each piece $<\tfrac{\epsilon}{2}$ — the "<b>$\tfrac\epsilon2$-trick</b>".
+</div>
+
+<div class="box thm">
+<span class="tag">Proof (verbatim from p.8)</span>
+<div class="proof">
+<p>Suppose that $(X,d)$ is a metric space and that the sequence $(x_n)$ in $X$ converges to $x$ and $y$. Let $\epsilon>0$.</p>
+<p>Since $(x_n)\to x$, there exists an index $N_1\in\mathbb{N}$ such that $d(x_n,x)<\dfrac{\epsilon}{2}$ for $n\ge N_1$.</p>
+<p>Since $(x_n)\to y$, there exists $N_2\in\mathbb{N}$ such that $d(x_n,y)<\dfrac{\epsilon}{2}$ for $n\ge N_2$.</p>
+<p>Let $N=\max\{N_1,N_2\}$. Then both inequalities above hold, and so the triangle inequality gives
+$$d(x,y)\le d(x,x_N)+d(x_N,y)<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.$$</p>
+<p>Thus for any $\epsilon>0$, $d(x,y)<\epsilon$. This implies that $d(x,y)=0$, which in turn implies that $x=y$. We conclude that the limit of a convergent sequence is unique.</p>
+</div>
+</div>
+
+<details class="qa"><summary>Why must we take $N=\max\{N_1,N_2\}$?</summary>
+<div class="body"><p>$N_1$ guarantees closeness to $x$; $N_2$ guarantees closeness to $y$. Only past <em>both</em> thresholds do both guarantees hold simultaneously — and you need them simultaneously to add them. Taking the max is the standard device. It works because the max of two natural numbers is a natural number (finitely many constraints only).</p></div>
+</details>
+
+<details class="qa"><summary>Why does "$d(x,y)<\epsilon$ for every $\epsilon>0$" force $d(x,y)=0$?</summary>
+<div class="body"><p>Suppose $d(x,y)=c>0$. Then choose $\epsilon=c$ (or $\epsilon=c/2$). The hypothesis gives $c&lt;c$ — a contradiction. Since $d\ge0$ always, the only possibility left is $d(x,y)=0$. Then M1 gives $x=y$.</p></div>
+</details>
+
+<h3>7.1b &nbsp; Your lecturer's proof — the disjoint-balls method <span class="badge b-lec">from N-5</span></h3>
+
+<div class="box lec">
+<span class="tag">Reproduce THIS one in the exam</span>
+<p>On page <b>N-5</b> your lecturer proves the same theorem a different way. Instead of letting $\epsilon$ be arbitrary, he <b>chooses one specific $\epsilon$</b> that forces a contradiction:
+$$\epsilon=\frac{d(\ell_1,\ell_2)}{3}.$$
+His diagram shows two balls drawn around $\ell_1$ and $\ell_2$ that visibly do not overlap, with the tail of the sequence trapped in both at once. <b>Since he sets the paper, write it his way.</b> The $\tfrac\epsilon2$ version above is still worth knowing — it is the one in <code>metric-spaces.pdf</code> and in most textbooks.</p>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof (the lecturer's version, written out)</span>
+<div class="proof">
+<p>Suppose, for contradiction, that $(x_n)$ converges to two <b>different</b> points $\ell_1$ and $\ell_2$, so that $d(\ell_1,\ell_2)>0$. Set
+$$\epsilon:=\frac{d(\ell_1,\ell_2)}{3}>0.$$</p>
+<p><b>Step 1 — the two balls are disjoint.</b> Suppose some $z\in B_\epsilon(\ell_1)\cap B_\epsilon(\ell_2)$. Then by the triangle inequality,
+$$d(\ell_1,\ell_2)\le d(\ell_1,z)+d(z,\ell_2)<\epsilon+\epsilon=\frac{2}{3}\,d(\ell_1,\ell_2),$$
+so $d(\ell_1,\ell_2)<\tfrac23 d(\ell_1,\ell_2)$, i.e. $\tfrac13 d(\ell_1,\ell_2)<0$ — impossible, since $d(\ell_1,\ell_2)>0$. Hence
+$$B_\epsilon(\ell_1)\cap B_\epsilon(\ell_2)=\emptyset.$$</p>
+<p><b>Step 2 — but the tail is in both.</b> Since $(x_n)\to\ell_1$, there is $N_1$ with $d(x_n,\ell_1)<\epsilon$ for $n\ge N_1$, i.e. $x_n\in B_\epsilon(\ell_1)$. Since $(x_n)\to\ell_2$, there is $N_2$ with $x_n\in B_\epsilon(\ell_2)$ for $n\ge N_2$. Put $N=\max\{N_1,N_2\}$. Then
+$$x_N\in B_\epsilon(\ell_1)\cap B_\epsilon(\ell_2)=\emptyset,$$
+which is absurd — a point cannot lie in the empty set.</p>
+<p><b>Conclusion.</b> The assumption $\ell_1\ne\ell_2$ is untenable. Therefore $\ell_1=\ell_2$ and the limit is unique.</p>
+</div>
+</div>
+
+<div class="idea"><b>Why $3$ and not $2$?</b> Any divisor $\ge 2$ works. With $\epsilon=\tfrac{d(\ell_1,\ell_2)}{2}$ the two balls are <em>tangent</em> rather than separated, and Step 1 becomes $d(\ell_1,\ell_2)&lt;\tfrac12 d+\tfrac12 d=d(\ell_1,\ell_2)$ — still a contradiction, because the ball inequalities are <b>strict</b>. So $2$ is not actually wrong. Your lecturer uses $3$ because it leaves a visible gap between the balls, which removes any argument about the tangent case. Using $\tfrac{d}{3}$ is never wrong; write that.</div>
+
+<figure>
+<svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <circle cx="190" cy="100" r="62" fill="#f4f1fa" stroke="#5b3a8a" stroke-width="2" stroke-dasharray="6 4"/>
+ <circle cx="376" cy="100" r="62" fill="#f4f1fa" stroke="#5b3a8a" stroke-width="2" stroke-dasharray="6 4"/>
+ <circle cx="190" cy="100" r="4.5" fill="#8a3324"/><text x="182" y="90" font-size="14" fill="#8a3324">ℓ₁</text>
+ <circle cx="376" cy="100" r="4.5" fill="#8a3324"/><text x="368" y="90" font-size="14" fill="#8a3324">ℓ₂</text>
+ <path d="M190 100 H 376" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+ <text x="283" y="94" text-anchor="middle" font-size="12.5" fill="#666">d(ℓ₁, ℓ₂)</text>
+ <path d="M190 100 L 190 38" stroke="#5b3a8a" stroke-width="1.5"/>
+ <text x="196" y="60" font-size="12.5" fill="#5b3a8a">ε = d/3</text>
+ <path d="M376 100 L 376 38" stroke="#5b3a8a" stroke-width="1.5"/>
+ <text x="382" y="60" font-size="12.5" fill="#5b3a8a">ε = d/3</text>
+ <rect x="252" y="88" width="62" height="24" fill="none" stroke="#8a3324" stroke-width="1.4" stroke-dasharray="3 3"/>
+ <text x="283" y="140" text-anchor="middle" font-size="12" fill="#8a3324">gap of width d/3</text>
+ <text x="283" y="158" text-anchor="middle" font-size="12" fill="#8a3324">— nothing can sit in both</text>
+ <text x="310" y="186" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">Yet past N = max{N₁, N₂} every term must be in both balls. Contradiction.</text>
+</svg>
+<figcaption>Your lecturer's picture from N-5, made precise.</figcaption>
+</figure>
+
+<div class="box thm">
+<span class="tag">Which proof should I write?</span>
+<table style="margin:6px 0">
+<thead><tr><th style="width:26%">Method</th><th style="width:22%">Source</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><b>$\epsilon=\dfrac{d(\ell_1,\ell_2)}{3}$</b>, contradiction</td><td>Your lecturer, N-5</td><td><b>Default.</b> Shortest to write, and it is the version he demonstrated.</td></tr>
+<tr><td><b>$\tfrac\epsilon2$-trick</b>, direct</td><td><code>metric-spaces.pdf</code> p.8</td><td>If the question says "show $d(x,y)<\epsilon$ for all $\epsilon>0$", or if you are asked for a proof without contradiction.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7(ii) &nbsp; Convergent sequences are bounded</h3>
+
+<div class="box thm">
+<span class="verbatim">p.8</span>
+<span class="tag">Proposition 2 — verbatim</span>
+<p><b>A convergent sequence in a metric space $(X,d)$ is bounded, by which we mean that the set whose elements are the terms in the sequence is a bounded subset of $X$.</b></p>
+</div>
+
+<div class="box thm">
+<span class="tag">Proof (verbatim from p.8)</span>
+<div class="proof">
+<p>Let $(x_n)$ be a convergent sequence in $X$, and suppose that $x$ is its limit. We want to show that the set $\{x_n\mid n\in\mathbb{N}\}$ is contained in some ball of finite radius.</p>
+<p>Since $(x_n)\to x$, there exists $N\in\mathbb{N}$ such that
+$$d(x_n,x)<1 \quad\text{for } n\ge N$$
+(apply the definition of convergence with the specific choice $\epsilon=1$). Thus the terms in the sequence for $n\ge N$ are contained in the ball of radius 1 around $x$.</p>
+<p>Now we make the radius larger so that the resulting ball will contain the terms $x_1,x_2,\dots,x_{N-1}$ as well. Set
+$$r=1+\max\{d(x_1,x),\dots,d(x_{N-1},x),1\}.$$
+Since $r\ge1$, $r$ is positive, and we claim that the ball of radius $r$ around $x$ contains all the terms in the sequence $(x_n)$. Indeed, $x_n$ is in this ball for $n\ge N$ since it was already contained in the smaller ball of radius 1 around $x$, and $x_i$ for $i=1,\dots,N-1$ is contained in this ball since $x_i$ is contained in the possibly smaller ball of radius $1+d(x_i,x)$ around $x$. We conclude that $(x_n)$ is bounded.</p>
+</div>
+</div>
+
+<div class="box lec">
+<span class="tag">Your lecturer's version of the radius — N-8</span>
+<p>On <b>N-8</b> (proving "every Cauchy sequence is bounded", his Lemma 1) he writes the radius as
+$$r=\max\{\,1,\;|x_1-x_{N}|,\;|x_2-x_{N}|,\;\dots,\;|x_{N-1}-x_{N}|\,\}$$
+i.e. <b>max including 1</b>, whereas <code>metric-spaces.pdf</code> (p.8 and p.13) writes $r=1+\max\{\dots\}$.</p>
+<p><b>What the two have in common:</b> the set being maximised is <em>finite</em>, so a maximum exists — that is the load-bearing point in both. Including the $1$ guarantees $r&gt;0$ even if every $|x_j-x_N|$ happens to be $0$.</p>
+<p><b>Where they differ:</b> with $r=\max\{1,\dots\}$, an early term $x_j$ whose distance equals $r$ satisfies $d(x_j,x_N)\le r$ but not $d(x_j,x_N)&lt;r$ — it lands in the <em>closed</em> ball, not the open one Definition 2 asks for. Adding $1$ makes the radius strictly larger than every listed distance, so the strict inequality always holds. <b>Recommendation: write $1+\max\{\dots\}$ and you are correct under either convention.</b></p>
+</div>
+
+<div class="idea"><b>The technique to name in your answer (notes, p.9):</b> "the way we did this—<b>by constructing the radius using the maximum of a finite collection of positive numbers</b>—is a common technique that we will see again." It works because a <em>finite</em> set of reals always has a maximum. It would fail for infinitely many terms — which is exactly why we first used $\epsilon=1$ to corral all but finitely many.</div>
+
+<figure>
+<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <circle cx="330" cy="100" r="130" fill="#fdf7ea" stroke="#b07d2b" stroke-width="2" stroke-dasharray="7 5"/>
+ <circle cx="330" cy="100" r="42" fill="#dde8f2" stroke="#1f5673" stroke-width="2" stroke-dasharray="4 3"/>
+ <circle cx="330" cy="100" r="4" fill="#8a3324"/><text x="338" y="94" font-size="14" fill="#8a3324">x</text>
+ <path d="M330 100 L 372 100" stroke="#1f5673" stroke-width="1.4"/><text x="342" y="118" font-size="11.5" fill="#1f5673">1</text>
+ <path d="M330 100 L 330 -30" stroke="none"/>
+ <path d="M330 100 L 422 8" stroke="#b07d2b" stroke-width="1.4"/><text x="384" y="52" font-size="11.5" fill="#8a5a12">r</text>
+
+ <circle cx="60" cy="55" r="4" fill="#555"/><text x="48" y="46" font-size="11">x₁</text>
+ <circle cx="120" cy="160" r="4" fill="#555"/><text x="110" y="178" font-size="11">x₂</text>
+ <circle cx="215" cy="45" r="4" fill="#555"/><text x="205" y="36" font-size="11">x₃</text>
+ <circle cx="316" cy="82" r="3.6" fill="#1f5673"/>
+ <circle cx="344" cy="118" r="3.6" fill="#1f5673"/>
+ <circle cx="326" cy="108" r="3.6" fill="#1f5673"/>
+ <circle cx="336" cy="94" r="3.6" fill="#1f5673"/>
+ <text x="150" y="196" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">finitely many strays</text>
+ <text x="430" y="196" text-anchor="middle" font-size="12.5" fill="#5f5b54" font-style="italic">the tail, trapped in B₁(x)</text>
+</svg>
+<figcaption>The tail is caught by $\epsilon=1$; the finitely many early terms are absorbed by enlarging the radius.</figcaption>
+</figure>
+
+<div class="box warn">
+<span class="tag">Converse is FALSE — a guaranteed exam question</span>
+<p>Bounded $\not\Rightarrow$ convergent. Counterexample: $x_n=(-1)^n$ in $\mathbb{R}$ is bounded (inside $B_2(0)$) but diverges (subsequences $\to 1$ and $\to -1$). Equally, $x_n = 2+(-1)^n$ from Example 14.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8"><span class="num">§8</span>Summary item 8 — Characterize all convergent sequences in $(X,d_{\text{discrete}})$</h2>
+
+<div class="box thm">
+<span class="tag">Answer</span>
+<p>A sequence $(x_n)$ in a discrete metric space converges <b>if and only if</b> it is <b>eventually constant</b>: there exist $x\in X$ and $N\in\mathbb{N}$ with $x_n=x$ for all $n\ge N$. Its limit is then that eventual value $x$.</p>
+</div>
+
+<div class="box ex">
+<span class="verbatim">p.6</span>
+<span class="tag">Example 12 — verbatim</span>
+<p>"Suppose that $(X,d)$ is a discrete metric space. <b>We claim that the only convergent sequences in $X$ are those which are 'eventually constant'</b>: i.e. those sequences $(x_n)$ for which there is some element $x\in X$ and $N\in\mathbb{N}$ such that $x_n=x$ for $n\ge N$."</p>
+<p>"It should not be hard to show that an eventually constant sequence converges—the proof is similar to the one showing that constant sequences always converge. Now suppose that $(x_n)$ is a sequence in $X$ which converges to $x\in X$. <b>Applying the definition of convergence to $\epsilon=1$</b>, we know that there is some index $N$ such that
+$$d(x_n,x)<1 \quad\text{for } n\ge N.$$
+But according to the definition of the discrete metric on a set, the distance between two points is either 1 or 0, so <b>the only way such a distance can be less than 1 is if it is actually 0</b>. Thus the statement above becomes the statement that $d(x_n,x)=0$ for $n\ge N$. By the first property in the definition of a metric, $d(x_n,x)=0$ if and only if $x_n=x$, so we find that $x_n=x$ for $n\ge N$, and thus a convergent sequence in a discrete space is eventually constant."</p>
+</div>
+
+<h3>The proof written out as both directions (how to present it in an exam)</h3>
+
+<div class="proof">
+<p><b>($\Leftarrow$) Eventually constant $\Rightarrow$ convergent.</b> Suppose $x_n=x$ for all $n\ge N_0$. Let $\epsilon>0$ and take $N=N_0$. For $n\ge N$, $d(x_n,x)=d(x,x)=0<\epsilon$. Hence $(x_n)\to x$. ✓</p>
+<p><b>($\Rightarrow$) Convergent $\Rightarrow$ eventually constant.</b> Suppose $(x_n)\to x$. Apply the definition with the <b>specific</b> choice $\epsilon=1$: there is $N$ with $d(x_n,x)<1$ for all $n\ge N$. In the discrete metric the only values are $0$ and $1$; since $1<1$ is false, we must have $d(x_n,x)=0$ for all $n\ge N$. By M1 this means $x_n=x$ for all $n\ge N$. ✓ ∎</p>
+</div>
+
+<div class="idea"><b>The one move to remember:</b> in a discrete space, <b>plug in $\epsilon=1$</b>. That single choice collapses the whole $\epsilon$–$N$ machinery, because there is no distance strictly between $0$ and $1$. Every discrete-metric question in this unit is solved by this move.</div>
+
+<details class="qa"><summary>Consequence: what does this say about $(\tfrac1n)$ in $(\mathbb{R},d_{\text{discrete}})$?</summary>
+<div class="body"><p>The terms $1,\tfrac12,\tfrac13,\dots$ are all <em>distinct</em>, so the sequence is never eventually constant. Therefore it <b>diverges</b> in $(\mathbb{R},d_{\text{discrete}})$ — even though the very same list of numbers converges to $0$ in $(\mathbb{R},d_{\text{usual}})$. Same points, different metric, opposite answer. This is the cleanest demonstration that convergence is a property of the <em>metric</em>, not of the set.</p></div>
+</details>
+
+<details class="qa"><summary>What are the only Cauchy sequences in a discrete space? (needed for §10)</summary>
+<div class="body"><p>Exactly the eventually constant ones. Take $\epsilon=1$ in the Cauchy definition: there is $N$ with $d(x_n,x_m)<1$ for all $n,m\ge N$, forcing $d(x_n,x_m)=0$, i.e. $x_n=x_m$ for all $n,m\ge N$. So all terms past $N$ are one and the same point. Combined with the result above: <b>in a discrete space, Cauchy $\iff$ eventually constant $\iff$ convergent.</b></p></div>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s9"><span class="num">§9</span>Summary item 9 — Cauchy sequence &amp; complete metric space</h2>
+
+<div class="box def">
+<span class="verbatim">p.11</span>
+<span class="tag">Definition 7 — verbatim</span>
+<p><b>A sequence $(x_n)$ in a metric space $(X,d)$ is a <em>Cauchy sequence</em> if for every $\epsilon>0$ there exists $N\in\mathbb{N}$ such that</b>
+$$d(x_n,x_m)<\epsilon \quad\text{for all } n,m\ge N.$$</p>
+</div>
+
+<div class="box def">
+<span class="verbatim">p.12</span>
+<span class="tag">Definition 8 — verbatim</span>
+<p><b>A metric space $(X,d)$ is said to be <em>complete</em> if every Cauchy sequence in $X$ converges in $X$.</b></p>
+<p>"<b>The 'converges in $X$' part is the crucial point.</b> So, $\mathbb{Q}$ is not complete, neither is $\mathbb{R}\setminus\mathbb{Q}$..., and you should be able to convince yourselves that open intervals $(a,b)$ are also not complete."</p>
+</div>
+
+<h3>Convergent vs Cauchy — the difference in one table</h3>
+<table>
+<thead><tr><th></th><th>Convergent</th><th>Cauchy</th></tr></thead>
+<tbody>
+<tr><td><b>Condition</b></td><td>$d(x_n,x)<\epsilon$ for $n\ge N$</td><td>$d(x_n,x_m)<\epsilon$ for $n,m\ge N$</td></tr>
+<tr><td><b>Mentions an outside point?</b></td><td><b>Yes</b> — you must name the limit $x$ first</td><td><b>No</b> — only the sequence's own terms</td></tr>
+<tr><td><b>Intuition</b></td><td>terms approach a target</td><td>terms bunch up together</td></tr>
+<tr><td><b>Depends on the big space?</b></td><td><b>Yes</b></td><td><b>No</b></td></tr>
+</tbody>
+</table>
+
+<div class="idea"><b>Notes, p.11:</b> "to prove that a sequence converges using the definition of convergence we must already have a guess as to what the sequence should converge to. ... <b>The point here is that there is no such restriction in the definition of a Cauchy sequence</b>: the definition makes no mention of any other point, only the terms of the sequence itself."</div>
+
+<div class="box ex">
+<span class="verbatim">p.11</span>
+<span class="tag">Example 15 — verbatim (abridged)</span>
+<p>Take the decimal expansion $\sqrt2=1.414\dots$ and define $r_1=1,\;r_2=1.4,\;r_3=1.41,\;r_4=1.414$, continuing one digit at a time. "Note that each $r_n$ is indeed rational since it has a finite decimal expansion, and that $(r_n)$ then does converge to $\sqrt2$."</p>
+<p>"In fact, $(r_n)$ is a Cauchy sequence. Indeed, let $\epsilon>0$. Since $(r_n)\to\sqrt2$, there exists $N\in\mathbb{N}$ such that $|r_n-\sqrt2|<\tfrac{\epsilon}{2}$ for $n\ge N$. Then if $n,m\ge N$, we have
+$$|r_n-r_m|\le|r_n-\sqrt2|+|\sqrt2-r_m|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.$$
+(The first inequality is the triangle inequality.)"</p>
+</div>
+
+<div class="box thm">
+<span class="verbatim">p.12</span>
+<span class="tag">Theorem 1 — verbatim + full proof</span>
+<p><b>Any convergent sequence in a metric space $(X,d)$ is Cauchy.</b></p>
+<div class="proof">
+<p>Suppose that $(x_n)$ is a convergent sequence in $X$, and let $x$ be its limit. Let $\epsilon>0$ and choose $N\in\mathbb{N}$ so that
+$$d(x_n,x)<\frac{\epsilon}{2} \quad\text{for } n\ge N.$$
+If $n,m\ge N$, we have
+$$d(x_n,x_m)\le d(x_n,x)+d(x,x_m)<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon,$$
+so $(x_n)$ is Cauchy as claimed.</p>
+</div>
+<p>"Intuitively, since the terms of a convergent sequence are getting closer and closer to its limit, clearly the terms should be getting closer and closer to each other as well."</p>
+</div>
+
+<div class="box warn">
+<span class="tag">The converse FAILS — and this is the whole point of "complete"</span>
+<p><b>Notes, p.12:</b> "the sequence of rationals $(r_n)$ of the previous example converges to $\sqrt2$ in $\mathbb{R}$, but it does not converge in $\mathbb{Q}$ since the number it should converge to—namely $\sqrt2$—is not in $\mathbb{Q}$. This is then an example of a Cauchy sequence in $\mathbb{Q}$ ... which is not a convergent sequence in $\mathbb{Q}$."</p>
+<p><b>The moral, quoted exactly (p.12):</b> "<b>Cauchy sequences are precisely the sequences which 'should' converge, only that the 'point' to which a Cauchy sequence should converge to may not actually be in the given metric space.</b>"</p>
+<p>So: <b>complete = no holes.</b> An incomplete space is one with a "missing point" that some Cauchy sequence is aiming at.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 620 175" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <path d="M40 70 H580" stroke="#333" stroke-width="1.6"/>
+ <g fill="#1f5673">
+  <circle cx="130" cy="70" r="4.5"/><circle cx="230" cy="70" r="4.5"/><circle cx="300" cy="70" r="4.5"/>
+  <circle cx="340" cy="70" r="4.5"/><circle cx="360" cy="70" r="4.5"/><circle cx="370" cy="70" r="4.5"/>
+  <circle cx="376" cy="70" r="4.5"/><circle cx="379" cy="70" r="4.5"/>
+ </g>
+ <text x="126" y="58" font-size="11">r₁</text><text x="226" y="58" font-size="11">r₂</text><text x="296" y="58" font-size="11">r₃</text>
+ <circle cx="384" cy="70" r="6.5" fill="none" stroke="#8a3324" stroke-width="2.4"/>
+ <text x="384" y="102" text-anchor="middle" font-size="14" fill="#8a3324">√2 ∉ ℚ</text>
+ <text x="384" y="122" text-anchor="middle" font-size="12" fill="#8a3324">the hole</text>
+ <text x="310" y="150" text-anchor="middle" font-size="13" fill="#5f5b54" font-style="italic">In ℚ the terms bunch up (Cauchy) but the target is missing ⟹ ℚ is not complete.</text>
+</svg>
+<figcaption>A hole in $\mathbb{Q}$. Filling all such holes gives $\mathbb{R}$.</figcaption>
+</figure>
+
+<div class="box thm">
+<span class="verbatim">p.13</span>
+<span class="tag">Proposition 5 — verbatim + proof</span>
+<p><b>Any Cauchy sequence in a metric space $(X,d)$ is bounded.</b></p>
+<div class="proof">
+<p>The proof is essentially the same as that for convergent sequences. Suppose $(x_n)$ is a Cauchy sequence in $X$, and choose $N\in\mathbb{N}$ such that
+$$d(x_n,x_m)<1 \quad\text{for } n,m\ge N.$$
+In particular then, $x_n$ is in the ball of radius 1 around $x_N$ for $n\ge N$. Thus, all terms in the sequence are in the ball of radius
+$$r=1+\max\{d(x_1,x_N),\dots,d(x_{N-1},x_N),1\}>0$$
+around $x_N$, so $(x_n)$ is bounded as claimed.</p>
+</div>
+</div>
+
+<div class="box thm">
+<span class="verbatim">p.12</span>
+<span class="tag">Theorems 2 and 3 — verbatim (quote these; proofs are in the book)</span>
+<p><b>Theorem 2.</b> "The set of real numbers $\mathbb{R}$ with the standard metric is complete. More generally, $\mathbb{R}^n$ with the standard metric is complete."</p>
+<p><b>Theorem 3.</b> "The space $C_b([a,b])$ of bounded, real-valued functions on the interval $[a,b]$ is complete." (Same for $\mathbb{R}$ in place of $[a,b]$; the notes say the proof is in Section 25 of the book they follow.)</p>
+</div>
+
+<div class="idea"><b>Completion (notes, p.13, worth a bonus line):</b> given a non-complete $X$, there is always a smallest complete space $\overline X$ containing it — its <b>completion</b>. "the completion of $\mathbb{Q}$ with respect to the standard metric indeed turns out to be $\mathbb{R}$." Roughly, you build $\overline X$ out of the Cauchy sequences of $X$ themselves.</div>
+
+<figure>
+<svg viewBox="0 0 640 175" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">
+ <ellipse cx="150" cy="86" rx="118" ry="58" fill="#f3f7fb" stroke="#1f5673" stroke-width="1.8"/>
+ <text x="150" y="46" text-anchor="middle" font-size="14" fill="#1f5673">Convergent sequences</text>
+ <ellipse cx="330" cy="86" rx="230" ry="76" fill="none" stroke="#8a3324" stroke-width="1.8" stroke-dasharray="7 5"/>
+ <text x="470" y="42" text-anchor="middle" font-size="14" fill="#8a3324">Cauchy sequences</text>
+ <ellipse cx="150" cy="86" rx="118" ry="58" fill="none" stroke="#1f5673" stroke-width="1.8"/>
+ <text x="150" y="96" text-anchor="middle" font-size="13" fill="#5f5b54">(Theorem 1: always inside)</text>
+ <text x="450" y="96" text-anchor="middle" font-size="13" fill="#5f5b54">Cauchy but not convergent</text>
+ <text x="450" y="116" text-anchor="middle" font-size="12.5" fill="#8a3324">— empty ⟺ X is COMPLETE</text>
+ <text x="320" y="170" text-anchor="middle" font-size="13" font-style="italic" fill="#5f5b54">Complete means the two ovals coincide.</text>
+</svg>
+<figcaption>Complete $\iff$ every Cauchy sequence is already convergent.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="s10"><span class="num">§10</span>Summary item 10 — Are these six spaces complete?</h2>
+
+<p class="small"><em>Instruction on your summary: "Verify whether the following metric spaces are complete / not. (Need a proof if it's complete, otherwise a counter-example.)"</em></p>
+
+<table>
+<thead><tr><th style="width:22%">Space</th><th class="c" style="width:14%">Complete?</th><th>One-line verdict</th></tr></thead>
+<tbody>
+<tr><td>(i) $(\mathbb{R},d_{\text{usual}})$</td><td class="c"><span class="pill yes">COMPLETE</span></td><td>Theorem 2 — the defining property of $\mathbb{R}$.</td></tr>
+<tr><td>(ii) $(\mathbb{Q},d_{\text{usual}})$</td><td class="c"><span class="pill no">NOT</span></td><td>Decimal expansion of $\sqrt2$: Cauchy in $\mathbb{Q}$, limit $\notin\mathbb{Q}$.</td></tr>
+<tr><td>(iii) $\big((0,1),d_{\text{usual}}\big)$</td><td class="c"><span class="pill no">NOT</span></td><td>$x_n=\tfrac1{n+1}$: Cauchy, but limit $0\notin(0,1)$.</td></tr>
+<tr><td>(iv) $\big([0,1],d_{\text{usual}}\big)$</td><td class="c"><span class="pill yes">COMPLETE</span></td><td>Closed subset of the complete space $\mathbb{R}$.</td></tr>
+<tr><td>(v) $(\mathbb{Q},d_{\text{discrete}})$</td><td class="c"><span class="pill yes">COMPLETE</span></td><td>Cauchy $\Rightarrow$ eventually constant $\Rightarrow$ converges, in $\mathbb{Q}$.</td></tr>
+<tr><td>(vi) $(X,d_{\text{discrete}})$</td><td class="c"><span class="pill yes">COMPLETE</span></td><td>Same argument, for <em>any</em> set $X$.</td></tr>
+</tbody>
+</table>
+
+<div class="box warn">
+<span class="tag">The headline lesson from this table</span>
+<p>(ii) and (v) are <b>the same set $\mathbb{Q}$</b> with <b>different metrics</b>, and the answers are opposite. Completeness is <b>not</b> a property of the set — it is a property of the pair $(X,d)$. Say this sentence in your answer; it is exactly what the question is testing.</p>
+</div>
+
+<h3>(i) $(\mathbb{R},d_{\text{usual}})$ is COMPLETE</h3>
+
+<div class="box lec">
+<span class="tag">This is exactly your lecturer's proof — N-8 and N-9</span>
+<p>He devotes two full pages to it and breaks it into the same three steps used below, with these names:</p>
+<ul>
+<li><b>Lemma 1</b> (N-8) — "Every Cauchy sequence is bounded." (= Proposition 5, notes p.13.)</li>
+<li><b>Lemma 2</b> (N-8) — "Every bounded sequence has a convergent subsequence — <b>Bolzano–Weierstrass theorem</b>." (= notes p.23, Theorem 8.)</li>
+<li><b>The glue</b> (N-9) — the $\tfrac\epsilon2$ estimate $|x_n-\ell|\le|x_n-x_{n_k}|+|x_{n_k}-\ell|<\tfrac\epsilon2+\tfrac\epsilon2=\epsilon$, taking $n_k\ge\max\{N_{\epsilon/2},\,n'_{\epsilon/2}\}$.</li>
+</ul>
+<p><b>Write it with those two lemmas named explicitly</b> — he clearly wants the structure, not just the conclusion. Note he also defines <em>subsequence</em> on N-8 before using it, so define it too if you have room.</p>
+</div>
+
+<div class="box thm"><span class="tag">Proof</span>
+<div class="proof">
+<p>Let $(x_n)$ be Cauchy in $\mathbb{R}$.</p>
+<p><b>Step 1 — it is bounded.</b> By Proposition 5 (p.13), every Cauchy sequence is bounded.</p>
+<p><b>Step 2 — extract a convergent subsequence.</b> By the <b>Bolzano–Weierstrass theorem</b> (notes p.23, quoted there as Theorem 11.5 of "the book": "Every bounded sequence in $\mathbb{R}$ has a convergent subsequence"), there is a subsequence $(x_{n_k})\to x$ for some $x\in\mathbb{R}$.</p>
+<p><b>Step 3 — the whole sequence converges to the same $x$.</b> Let $\epsilon>0$. Since $(x_n)$ is Cauchy, choose $N_1$ with $d(x_n,x_m)<\tfrac{\epsilon}{2}$ for $n,m\ge N_1$. Since $(x_{n_k})\to x$, choose $k$ with $n_k\ge N_1$ and $d(x_{n_k},x)<\tfrac{\epsilon}{2}$. Then for every $n\ge N_1$,
+$$d(x_n,x)\le d(x_n,x_{n_k})+d(x_{n_k},x)<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.$$
+Hence $(x_n)\to x\in\mathbb{R}$. Every Cauchy sequence converges in $\mathbb{R}$, so $\mathbb{R}$ is complete. ∎</p>
+</div>
+<p class="small">If your exam permits, you may simply cite <b>Theorem 2 (notes, p.12)</b>. Ultimately this rests on the <b>least upper bound (completeness) axiom</b> for $\mathbb{R}$.</p>
+</div>
+
+<div class="idea"><b>Reusable lemma (state it, it earns marks):</b> <em>A Cauchy sequence with a convergent subsequence converges — to the same limit.</em> That is Step 3 above, and it is the standard trick for proving completeness anywhere.</div>
+
+<h3>(ii) $(\mathbb{Q},d_{\text{usual}})$ is NOT COMPLETE</h3>
+<div class="box thm"><span class="tag">Counterexample (Example 15, p.11)</span>
+<div class="proof">
+<p>Define $r_n$ = the decimal expansion of $\sqrt2$ truncated to $n-1$ decimal places:
+$$r_1=1,\quad r_2=1.4,\quad r_3=1.41,\quad r_4=1.414,\ \dots$$
+<b>Each $r_n\in\mathbb{Q}$</b> (a finite decimal expansion is a fraction, e.g. $1.414=\tfrac{1414}{1000}$).</p>
+<p><b>It is Cauchy.</b> In $\mathbb{R}$, $(r_n)\to\sqrt2$. Let $\epsilon>0$; pick $N$ with $|r_n-\sqrt2|<\tfrac{\epsilon}{2}$ for $n\ge N$. Then for $n,m\ge N$,
+$$|r_n-r_m|\le|r_n-\sqrt2|+|\sqrt2-r_m|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.$$
+Being Cauchy involves only the terms, so $(r_n)$ is Cauchy <em>as a sequence in $\mathbb{Q}$</em> too.</p>
+<p><b>It does not converge in $\mathbb{Q}$.</b> Suppose $(r_n)\to q$ for some $q\in\mathbb{Q}$. Viewing everything inside $\mathbb{R}$, we would have $(r_n)\to q$ and $(r_n)\to\sqrt2$; by uniqueness of limits (Proposition 1) $q=\sqrt2$. But $\sqrt2\notin\mathbb{Q}$ — contradiction.</p>
+<p>So $(r_n)$ is a Cauchy sequence in $\mathbb{Q}$ that does not converge in $\mathbb{Q}$. Hence $\mathbb{Q}$ is not complete. ∎</p>
+</div>
+</div>
+<details class="qa"><summary>Quick proof that $\sqrt2\notin\mathbb{Q}$ (in case it's asked)</summary>
+<div class="body"><p>Suppose $\sqrt2=p/q$ in lowest terms. Then $p^2=2q^2$, so $p^2$ is even, so $p$ is even, say $p=2k$. Then $4k^2=2q^2$, i.e. $q^2=2k^2$, so $q$ is even too. But then $p,q$ share the factor 2, contradicting "lowest terms". ∎</p></div>
+</details>
+
+<h3>(iii) $\big((0,1),d_{\text{usual}}\big)$ is NOT COMPLETE</h3>
+<div class="box thm"><span class="tag">Counterexample</span>
+<div class="proof">
+<p>Take $x_n=\dfrac{1}{n+1}$, so $x_1=\tfrac12,\;x_2=\tfrac13,\;x_3=\tfrac14,\dots$. Every $x_n\in(0,1)$. ✓</p>
+<p><b>Cauchy.</b> Let $\epsilon>0$. By the Archimedean property choose $N$ with $\tfrac1N<\epsilon$. For $n,m\ge N$ (say $n\le m$),
+$$|x_n-x_m|=\left|\frac{1}{n+1}-\frac{1}{m+1}\right|\le\frac{1}{n+1}<\frac1n\le\frac1N<\epsilon.$$</p>
+<p><b>Does not converge in $(0,1)$.</b> In $\mathbb{R}$, $x_n\to 0$. If $(x_n)\to L$ for some $L\in(0,1)$, then in $\mathbb{R}$ the sequence has two limits $0$ and $L$; uniqueness of limits forces $L=0$. But $0\notin(0,1)$ — contradiction.</p>
+<p>Hence $(0,1)$ is not complete. ∎</p>
+</div>
+<p class="small"><b>Also valid:</b> $x_n=1-\tfrac1{n+1}$, aiming at the missing endpoint $1$. And the notes' own remark (p.12): "you should be able to convince yourselves that open intervals $(a,b)$ are also not complete."</p>
+</div>
+
+<h3>(iv) $\big([0,1],d_{\text{usual}}\big)$ is COMPLETE</h3>
+<div class="box thm"><span class="tag">Proof — the standard two-step argument</span>
+<div class="proof">
+<p>Let $(x_n)$ be a Cauchy sequence in $[0,1]$.</p>
+<p><b>Step 1.</b> $(x_n)$ is also a Cauchy sequence in $\mathbb{R}$ (the metric is the same; being Cauchy involves only the terms). Since $\mathbb{R}$ is complete (Theorem 2), there is $x\in\mathbb{R}$ with $(x_n)\to x$.</p>
+<p><b>Step 2 — show $x\in[0,1]$.</b> Each $x_n$ satisfies $0\le x_n\le 1$. Weak inequalities are preserved under limits, so $0\le x\le 1$, i.e. $x\in[0,1]$.
+<br><em>If you must prove that from scratch:</em> suppose $x>1$ and put $\epsilon=x-1>0$. Then for large $n$, $|x_n-x|<\epsilon$ gives $x_n>x-\epsilon=1$, contradicting $x_n\le1$. Symmetrically $x<0$ is impossible.</p>
+<p>Thus every Cauchy sequence in $[0,1]$ converges to a point <em>of $[0,1]$</em>, so $[0,1]$ is complete. ∎</p>
+</div>
+</div>
+
+<div class="idea"><b>The general principle behind (iii) vs (iv) — quote this:</b> <b>a subspace $A$ of a complete metric space $X$ is complete if and only if $A$ is closed in $X$.</b> $[0,1]$ is closed in $\mathbb{R}$ ⟹ complete. $(0,1)$ and $\mathbb{Q}$ are not closed in $\mathbb{R}$ ⟹ not complete. Your notes flag this on p.12: "After we talk about the notion of a 'closed' subset of $\mathbb{R}$, we will be able to show that closed intervals $[a,b]$ are also complete." (Definition 9 of <em>closed</em> is on p.13 — Unit 2 material.)</div>
+
+<h3>(v) $(\mathbb{Q},d_{\text{discrete}})$ is COMPLETE &nbsp;&nbsp;and&nbsp;&nbsp; (vi) $(X,d_{\text{discrete}})$ is COMPLETE</h3>
+<div class="box thm"><span class="tag">Proof (one argument covers both)</span>
+<div class="proof">
+<p>Let $X$ be <b>any</b> set with the discrete metric, and let $(x_n)$ be Cauchy in $X$.</p>
+<p><b>Step 1 — apply the definition with $\epsilon=1$.</b> There exists $N\in\mathbb{N}$ such that $d(x_n,x_m)<1$ for all $n,m\ge N$.</p>
+<p><b>Step 2 — collapse.</b> The discrete metric takes only the values $0$ and $1$. Since $1<1$ is false, $d(x_n,x_m)<1$ forces $d(x_n,x_m)=0$, and by M1 this means $x_n=x_m$ for all $n,m\ge N$.</p>
+<p><b>Step 3 — so it is eventually constant.</b> Put $x:=x_N\in X$. Then $x_n=x$ for all $n\ge N$.</p>
+<p><b>Step 4 — hence it converges, and the limit is in $X$.</b> Let $\epsilon>0$; for $n\ge N$, $d(x_n,x)=d(x,x)=0<\epsilon$. So $(x_n)\to x$, and crucially $x=x_N$ is a term of the sequence, so $x\in X$ automatically — <b>there is nothing to fall out of</b>.</p>
+<p>Every Cauchy sequence in $(X,d_{\text{discrete}})$ converges in $X$. Therefore $(X,d_{\text{discrete}})$ is complete for every set $X$. Taking $X=\mathbb{Q}$ gives case (v). ∎</p>
+</div>
+</div>
+
+<div class="box lec">
+<span class="tag">Your lecturer uses $\epsilon=\tfrac12$ here — N-7</span>
+<p>On <b>N-7</b> he poses exactly this question ("$(\mathbb{Q},d_{\text{discrete}})$ → complete?") and takes
+$$\epsilon=\tfrac12 \quad\text{rather than}\quad \epsilon=1,$$
+noting alongside it that $B_{1/2}(0)=\{0\}$. <b>Both choices work and for the same reason.</b> With $\epsilon=1$ you argue "$d<1$ and $d\in\{0,1\}$ forces $d=0$"; with $\epsilon=\tfrac12$ you argue "$d<\tfrac12$ and $d\in\{0,1\}$ forces $d=0$". His $\tfrac12$ is arguably the cleaner choice because $1<1$ being false is the sort of edge a marker might quibble over, whereas $1<\tfrac12$ is obviously false. <b>Use $\epsilon=\tfrac12$.</b></p>
+<p>He also records on the same page that $(\tfrac1n)$ is Cauchy in $(\mathbb{R},d_{\text{usual}})$ by the <b>Archimedean property</b> — and it is worth noticing that this very sequence is <em>not</em> Cauchy under $d_{\text{discrete}}$, since its terms are pairwise distinct. Same list of numbers, opposite answer: that is the point of the whole question.</p>
+</div>
+
+<div class="box warn">
+<span class="tag">The examiner's favourite follow-up</span>
+<p><em>"$\mathbb{Q}$ with the usual metric is not complete, yet $\mathbb{Q}$ with the discrete metric is complete. Explain."</em></p>
+<p><b>Model answer.</b> Completeness is a property of the pair $(X,d)$, not of $X$ alone. Under $d_{\text{usual}}$ the sequence $1,1.4,1.41,1.414,\dots$ is Cauchy because its terms genuinely crowd together on the real line, but its target $\sqrt2$ is not rational, so it has nowhere to land inside $\mathbb{Q}$. Under $d_{\text{discrete}}$ that same sequence is <b>not Cauchy at all</b>: because the expansion of $\sqrt2$ never terminates, the sequence takes infinitely many distinct values and so is not eventually constant. Hence for every $N$ there exist $n,m\ge N$ with $r_n\ne r_m$, i.e. $d(r_n,r_m)=1$, which never drops below $\epsilon=\tfrac12$. (Recall from §8 that in a discrete space the Cauchy sequences are exactly the eventually constant ones.) Changing the metric changed which sequences count as Cauchy, and the only Cauchy sequences left — the eventually constant ones — trivially converge inside the space. Hence no holes.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11"><span class="num">§11</span>Exam toolkit — the moves, the traps, the checklist</h2>
+
+<h3>The five techniques this unit is built on</h3>
+<table>
+<thead><tr><th style="width:22%">Technique</th><th style="width:34%">When to reach for it</th><th>The move</th></tr></thead>
+<tbody>
+<tr><td><b>The $\tfrac\epsilon2$-trick</b></td><td>Any time you must bound a distance between two things that are each close to a third thing</td><td>Insert a waypoint via M3, make each half $<\tfrac\epsilon2$. (Props. 1, Thm. 1, Ex. 15.)</td></tr>
+<tr><td><b>$N=\max\{N_1,N_2\}$</b></td><td>Two $\epsilon$–$N$ guarantees needed simultaneously</td><td>Past the larger index, both hold. Only works for <em>finitely</em> many constraints.</td></tr>
+<tr><td><b>Max over a finite set</b></td><td>Proving boundedness</td><td>Handle the tail with $\epsilon=1$; absorb the finitely many early terms into a bigger radius. (Props. 2, 5.)</td></tr>
+<tr><td><b>Plug in $\epsilon=1$ (discrete)</b></td><td>Anything about $d_{\text{discrete}}$</td><td>Forces $d=0$, hence equality. Collapses convergence and Cauchy to "eventually constant".</td></tr>
+<tr><td><b>Archimedean property</b></td><td>Any $\tfrac1n$ appears</td><td>Choose $N$ with $\tfrac1N<\epsilon$; then $\tfrac1n\le\tfrac1N<\epsilon$ for $n\ge N$.</td></tr>
+</tbody>
+</table>
+
+<h3>Traps that cost marks</h3>
+<div class="box warn">
+<ol>
+<li><b>Writing $d(x,y)=0 \Rightarrow x=y$ only.</b> M1 is an <b>iff</b>. Prove both directions.</li>
+<li><b>Assuming a ball is round.</b> In the box metric it's a square; taxicab, a diamond; discrete, a single point.</li>
+<li><b>Using $\le$ in the ball definition.</b> $B_r(x)$ uses strict $<$. $\{y: d\le r\}$ is the closed ball.</li>
+<li><b>Forgetting the ambient space.</b> "Convergent" and "complete" only make sense relative to the space you're in. Always ask: <em>does the limit live here?</em></li>
+<li><b>Claiming bounded $\Rightarrow$ convergent.</b> False. $(-1)^n$.</li>
+<li><b>Claiming Cauchy $\Rightarrow$ convergent.</b> False in general — true exactly when the space is complete.</li>
+<li><b>Letting $N$ depend on $n$.</b> $N$ may depend on $\epsilon$ only. Fix $\epsilon$, <em>then</em> produce $N$.</li>
+<li><b>Proving by picture.</b> Use only M1, M2, M3 in the written argument.</li>
+</ol>
+</div>
+
+<h3>Logic drill: negating the definitions</h3>
+<table>
+<thead><tr><th>Statement</th><th>Its negation</th></tr></thead>
+<tbody>
+<tr><td>$(x_n)\to x$: $\;\forall\epsilon>0\;\exists N\;\forall n\ge N:\;d(x_n,x)<\epsilon$</td><td>$\exists\epsilon>0\;\forall N\;\exists n\ge N:\;d(x_n,x)\ge\epsilon$</td></tr>
+<tr><td>$(x_n)$ Cauchy: $\;\forall\epsilon>0\;\exists N\;\forall n,m\ge N:\;d(x_n,x_m)<\epsilon$</td><td>$\exists\epsilon>0\;\forall N\;\exists n,m\ge N:\;d(x_n,x_m)\ge\epsilon$</td></tr>
+<tr><td>$U$ bounded: $\;\exists r>0\;\exists x:\;U\subseteq B_r(x)$</td><td>$\forall r>0\;\forall x:\;U\not\subseteq B_r(x)$</td></tr>
+<tr><td>$X$ complete: every Cauchy seq. converges in $X$</td><td>$\exists$ a Cauchy sequence in $X$ that does not converge in $X$</td></tr>
+</tbody>
+</table>
+<p class="small">Rule: flip every quantifier ($\forall\leftrightarrow\exists$), then negate the innermost inequality ($<$ becomes $\ge$).</p>
+
+<div class="checklist">
+<h3 style="margin-top:0">Self-test — can you do all 14 without notes?</h3>
+<ol>
+<li>State Definition 1 (all three axioms) from memory.</li>
+<li>Prove the box metric is a metric (all three axioms, triangle in full).</li>
+<li>Prove the taxicab metric is a metric.</li>
+<li>Prove the discrete metric is a metric (two-case triangle argument).</li>
+<li>Prove the Hamming metric is a metric.</li>
+<li>State Definition 2 and sketch $B_1(0)$ in usual, box, taxicab, Hamming.</li>
+<li>Characterize $B_r(p)$ in a discrete space for all $r>0$; find $B_{1/2}(p)$.</li>
+<li>State Definition 4 and prove the centre of the ball doesn't matter.</li>
+<li>State Definition 5 and prove $(\tfrac1n)\to0$ from the definition.</li>
+<li>Prove Proposition 1 (unique limits) with the $\tfrac\epsilon2$-trick.</li>
+<li>Prove Proposition 2 (convergent ⟹ bounded), and give a counterexample to the converse.</li>
+<li>Prove convergent $\iff$ eventually constant in a discrete space.</li>
+<li>State Definitions 7 and 8; prove Theorem 1 (convergent ⟹ Cauchy).</li>
+<li>Settle all six completeness cases with proof or counterexample.</li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12"><span class="num">§12</span>Page map — exactly what to read in <code>metric-spaces.pdf</code></h2>
+
+<div class="box thm">
+<span class="tag">Bottom line</span>
+<p>Your summary of Lectures 1–5 maps onto <b>pages 1–13</b> of <code>metric-spaces.pdf</code> (out of 34). That is your entire reading for this summary. Pages 13–26 are Units 2–3; pages 27–34 are the continuity/fixed-point material that closes Unit 1 and feeds Unit 3.</p>
+</div>
+
+<table>
+<thead><tr><th style="width:6%">Summary #</th><th style="width:26%">Topic on your sheet</th><th class="c" style="width:11%">Pages</th><th>What is on those pages (read exactly this)</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>—</b></td><td>Motivation / why metric spaces</td><td class="c"><b>p. 1</b> (top)</td><td>Opening paragraph: metric spaces generalise $\mathbb{R}$; convergence and continuity become easier in general.</td></tr>
+<tr><td class="c"><b>1</b></td><td>Definition: Metric Spaces $(X,d)$</td><td class="c"><b>p. 1</b></td><td>Heading "Metric Spaces" → <b>Definition 1</b> (the three axioms) and the notation $(X,d)$.</td></tr>
+<tr><td class="c"><b>1</b></td><td>Interpreting the axioms</td><td class="c"><b>pp. 1–2</b></td><td>The "distance function" discussion; why the third axiom is called the triangle inequality; the warning that proofs must use only the definition.</td></tr>
+<tr><td class="c"><b>2</b></td><td>$(\mathbb{R},d_{\text{usual}})$ and $\mathbb{R}^n$ Euclidean</td><td class="c"><b>p. 1</b></td><td><b>Example 1</b> — $d(x,y)=|x-y|$; the Euclidean metric on $\mathbb{R}^n$.</td></tr>
+<tr><td class="c"><b>2</b></td><td>$d_{\text{box}}$ on $\mathbb{R}^2$ <span class="badge b-must">full verification given</span></td><td class="c"><b>p. 2</b></td><td><b>Example 2</b> — $d_1=\max\{\cdot,\cdot\}$, complete proof of all three axioms, the $(1,2)$ vs $(0,0)$ numerical illustration, generalisation to $\mathbb{R}^n$. <b>Model your own verifications on this.</b></td></tr>
+<tr><td class="c"><b>2</b></td><td>$d_{\text{taxicab}}$ on $\mathbb{R}^2$</td><td class="c"><b>pp. 2–3</b></td><td><b>Example 3</b> — formula at the foot of p.2, taxicab picture and discussion at the top of p.3. Verification is left to you (done in §2.3 above).</td></tr>
+<tr><td class="c"><b>2</b></td><td>$d_{\text{discrete}}$</td><td class="c"><b>p. 3</b></td><td><b>Example 4</b> — the $0/1$ metric on any set $X$.</td></tr>
+<tr><td class="c"><b>2</b></td><td>Sup metric on $C_b([a,b])$ <span class="badge b-uni">bonus, but examinable</span></td><td class="c"><b>pp. 3–4</b></td><td><b>Example 5</b> — bounded functions, $d(f,g)=\sup|f-g|$, the $\cos x$ vs $-\cos x$ illustration; upshot paragraph at the top of p.4.</td></tr>
+<tr><td class="c"><b>3</b></td><td>Definition: ball $B_r(p)$</td><td class="c"><b>p. 4</b></td><td><b>Definition 2</b>, plus the remark that $B_r(x)=(x-r,x+r)$ in $\mathbb{R}$.</td></tr>
+<tr><td class="c"><b>4(i)</b></td><td>$B_1(0)$ in box and taxicab</td><td class="c"><b>p. 4</b></td><td><b>Example 6</b> — the open square (corners $(\pm1,\pm1)$, boundary excluded) and the diamond.</td></tr>
+<tr><td class="c"><b>4(ii)</b></td><td>Balls in the discrete metric</td><td class="c"><b>p. 4</b></td><td><b>Example 7</b> — $B_r(x)=\{x\}$ for $0&lt;r\le1$; $B_r(x)=X$ for $r>1$. <b>This is the answer to 4(ii).</b></td></tr>
+<tr><td class="c"><b>4(i)</b></td><td>$B_1(0)$ in $C_b([0,1])$</td><td class="c"><b>p. 4</b></td><td><b>Example 8</b> — the "tube of radius 1 around the $x$-axis" picture.</td></tr>
+<tr><td class="c"><b>3–4</b></td><td>Subspaces; balls depend on the big space</td><td class="c"><b>pp. 4–5</b></td><td><b>Definition 3</b> (bottom of p.4) and <b>Example 9</b> (top of p.5): $\mathbb{Q}\subset\mathbb{R}$, and $B_2(0)=(-1,1)$ inside $(-1,1)$.</td></tr>
+<tr><td class="c"><b>5</b></td><td>Definition: bounded set</td><td class="c"><b>p. 5</b></td><td><b>Definition 4</b> and the paragraph after it proving the centre doesn't matter.</td></tr>
+<tr><td class="c"><b>6</b></td><td>Sequences; Definition: convergent</td><td class="c"><b>p. 5</b> (bottom)</td><td>Heading "<b>Sequences</b>", the notation $(x_n)$, and <b>Definition 5</b> (convergent, limit, divergent).</td></tr>
+<tr><td class="c"><b>6</b></td><td>Unpacking the $\epsilon$–$N$ definition</td><td class="c"><b>p. 6</b> (top)</td><td>The two paragraphs re-reading the definition, ending with the <b>ball reformulation</b>. Read this twice.</td></tr>
+<tr><td class="c"><b>6</b></td><td>Convergence examples</td><td class="c"><b>pp. 6–7</b></td><td><b>Example 10</b> constant sequences; <b>Example 11</b> $(\tfrac1n)\to0$ via the Archimedean property; <b>Example 12</b> discrete spaces; <b>Example 13</b> $\tfrac1n\sin x\to0$ in $C_b(\mathbb{R})$.</td></tr>
+<tr><td class="c"><b>7(i)</b></td><td>Limits are unique</td><td class="c"><b>pp. 7–8</b></td><td><b>Proposition 1</b> at the foot of p.7; the "<b>Thoughts</b>" paragraphs (how to find the proof) span p.7–8; the <b>formal proof</b> is at the top of p.8. <span class="badge b-must">write this out</span></td></tr>
+<tr><td class="c"><b>7(ii)</b></td><td>Convergent ⟹ bounded</td><td class="c"><b>pp. 8–9</b></td><td><b>Proposition 2</b> + proof on p.8; the commentary on the "max of a finite collection" technique at the top of p.9. <span class="badge b-must">write this out</span></td></tr>
+<tr><td class="c"><b>6</b></td><td>Proving divergence + the ambient-space moral</td><td class="c"><b>p. 9</b></td><td><b>Example 14</b> ($x_n=2+(-1)^n$) with the explicit negation of the definition; then the $x_n=2-\tfrac1n$ in $(0,2)$ discussion. Essential for §10.</td></tr>
+<tr><td class="c"><b>6</b></td><td>Density of $\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$</td><td class="c"><b>pp. 9–10</b></td><td><b>Proposition 3</b> (statement, foot of p.9; proof, top of p.10) and the paragraph after it: a rational sequence converging in $\mathbb{R}$ diverges in $\mathbb{Q}$. <b>This is the seed of §10(ii).</b></td></tr>
+<tr><td class="c"><b>6</b></td><td>Subsequences</td><td class="c"><b>pp. 10–11</b></td><td><b>Definition 6</b> and <b>Proposition 4</b> (subsequences inherit the limit) on p.10; the divergence-by-two-subsequences trick at the top of p.11.</td></tr>
+<tr><td class="c"><b>9</b></td><td>Definition: Cauchy sequence</td><td class="c"><b>p. 11</b></td><td>Heading "<b>Cauchy Sequences</b>" → <b>Definition 7</b>, then the paragraph contrasting Cauchy with convergent, then <b>Example 15</b> (the $\sqrt2$ decimal sequence).</td></tr>
+<tr><td class="c"><b>9</b></td><td>Convergent ⟹ Cauchy</td><td class="c"><b>p. 12</b></td><td><b>Theorem 1</b> + proof at the top of p.12.</td></tr>
+<tr><td class="c"><b>9</b></td><td>Definition: complete metric space</td><td class="c"><b>p. 12</b></td><td>The "converse fails" discussion, the <b>moral</b> ("Cauchy sequences are precisely the sequences which should converge"), then <b>Definition 8</b>. <span class="badge b-must">core</span></td></tr>
+<tr><td class="c"><b>10(i)</b></td><td>$\mathbb{R}$, $\mathbb{R}^n$ complete</td><td class="c"><b>p. 12</b></td><td><b>Theorem 2</b>. (The notes defer the proof to the book they follow; in an exam, cite Theorem 2 or give the Bolzano–Weierstrass argument written out in §10(i) above.)</td></tr>
+<tr><td class="c"><b>10</b></td><td>$C_b([a,b])$ complete</td><td class="c"><b>p. 12</b></td><td><b>Theorem 3</b> + the note that the proof is Section 25 of the book.</td></tr>
+<tr><td class="c"><b>9</b></td><td>Cauchy ⟹ bounded</td><td class="c"><b>p. 13</b></td><td><b>Proposition 5</b> + proof at the top of p.13.</td></tr>
+<tr><td class="c"><b>9</b></td><td>Completion of a metric space</td><td class="c"><b>p. 13</b></td><td>Final paragraph before the "Open and Closed Sets" heading. <span class="badge b-uni">read once, for context</span></td></tr>
+</tbody>
+</table>
+
+<h3>Where Unit 1 stops and Units 2–3 begin</h3>
+<table>
+<thead><tr><th class="c" style="width:12%">Pages</th><th style="width:26%">Section</th><th>Status for you now</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>1–13</b></td><td>Metric spaces, balls, bounded, sequences, Cauchy, complete</td><td><b>Your summary. Master 100%.</b></td></tr>
+<tr><td class="c">13–20</td><td>Open and Closed Sets (Defn 9 onward), interior, closure, boundary, dense</td><td><b>Unit 2</b> — "Open sets – Closed sets – … – More about open sets". Not in this summary; skip for now. <em>Exception:</em> Definition 9 (p.13) is worth a glance since "$[0,1]$ is closed" is used in §10(iv).</td></tr>
+<tr><td class="c">21–22</td><td>Connectedness</td><td><b>Unit 3</b> — "Connected sets".</td></tr>
+<tr><td class="c">22–26</td><td>Compactness, Bolzano–Weierstrass, Heine–Borel, open covers</td><td><b>Unit 3</b> — "Bounded and totally bounded sets – Complete metric spaces – Compact metric spaces". <em>Note:</em> p.23 states Bolzano–Weierstrass, which §10(i) uses.</td></tr>
+<tr><td class="c">27–30</td><td>Continuity: sequential definition, $\epsilon$–$\delta$, preimages of open sets</td><td><b>Finishes Unit 1</b> in the syllabus ("Functions continuous at a point on the real line – Reformulation – Functions continuous on a metric space"). <b>Your lecturer will cover this in Lectures 6+.</b> <span class="badge b-in">next</span></td></tr>
+<tr><td class="c">30–32</td><td>Continuity vs compactness/connectedness, uniform continuity</td><td><b>Unit 3</b> — "Continuous functions on compact metric spaces … Uniform continuity".</td></tr>
+<tr><td class="c">33–34</td><td>Fixed Point Theorems (contractions, Banach)</td><td>Beyond the syllabus; the notes call it "one amazing application". Optional.</td></tr>
+</tbody>
+</table>
+
+<div class="box warn">
+<span class="tag">Heads-up on syllabus coverage</span>
+<p>Unit 1 in the syllabus has <b>five</b> topics; your Lectures 1–5 summary covers the <b>first two</b> (metric spaces, limits in metric spaces). The remaining three — <em>functions continuous at a point on the real line, reformulation, functions continuous on a metric space</em> — are <b>pp. 27–30</b> of the notes (Definition 17, Theorem 11 ε–δ, Theorem 12 preimages). Expect these in the next lecture summary. The compendium above covers everything your current summary asks for; §13 includes videos for the continuity part so you can run ahead if you want.</p>
+</div>
+
+<h3>Suggested 5-day study plan</h3>
+<table>
+<thead><tr><th class="c" style="width:9%">Day</th><th style="width:22%">Read</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>1</b></td><td>pp. 1–3</td><td>Write Definition 1 from memory. Verify all 5 metrics yourself (box is fully worked on p.2 — copy its structure for taxicab, discrete, Hamming). Videos T1–T2.</td></tr>
+<tr><td class="c"><b>2</b></td><td>pp. 4–5</td><td>Definition 2. Sketch $B_1(0)$ in all four $\mathbb{R}^2$ metrics on one page. Answer 4(i) and 4(ii) in writing. Definition 4 + the recentring proof. Videos T3–T5.</td></tr>
+<tr><td class="c"><b>3</b></td><td>pp. 5–7</td><td>Definition 5. Write the $\epsilon$–$N$ proofs for Examples 10, 11, 13 without looking. Videos T6.</td></tr>
+<tr><td class="c"><b>4</b></td><td>pp. 7–11</td><td>Propositions 1 and 2 with full proofs (this is summary item 7 — "Write proofs for these!"). Example 12 both directions (item 8). Example 14 + the negation drill. Videos T7–T8.</td></tr>
+<tr><td class="c"><b>5</b></td><td>pp. 11–13</td><td>Definitions 7, 8; Theorem 1; Proposition 5. Then write out all six completeness answers (item 10) cold. Videos T9–T10. Finish with the §11 self-test.</td></tr>
+</tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s13"><span class="num">§13</span>YouTube videos — in topic order</h2>
+
+<p class="small">All links below were checked and were live at the time this document was generated (14 Aug 2026). Within each topic they run in <b>learning order</b>: gentlest first, then worked examples, then the full lecture-course treatments. <span class="badge b-in">IN</span> = Indian / South-Asian exam-oriented. <span class="badge b-uni">UNI</span> = university lecture series. <span class="badge b-must">MUST</span> = don't skip this one.</p>
+
+<h3>T1 · Metric space — definition and first examples <span class="small">(Summary #1 · notes p.1)</span></h3>
+<div class="box ex" style="border-left-color:#1f5673;background:#fff">
+<div class="vid"><span class="n">1.</span> <a href="https://www.youtube.com/watch?v=tIGWpmTlC38">What is a metric space ?</a> <span class="badge b-must">MUST</span><br><span class="ch">Dr Peyam — the friendliest 10-minute entry point; axioms only, no prerequisites.</span></div>
+<div class="vid"><span class="n">2.</span> <a href="https://www.youtube.com/watch?v=4lthpDkhMoU">Introduction to Metric Spaces</a><br><span class="ch">The Math Sorcerer — slow, board-work pace; good if video 1 moved too fast.</span></div>
+<div class="vid"><span class="n">3.</span> <a href="https://www.youtube.com/watch?v=6CLl5xx5X-Y">What is a metric space? An example</a><br><span class="ch">Dr Chris Tisdell — one axiom-check done end to end.</span></div>
+<div class="vid"><span class="n">4.</span> <a href="https://www.youtube.com/watch?v=6LFIav3C_lY">Metric Spaces 1: Definition and Examples</a> <span class="badge b-uni">UNI</span><br><span class="ch">Math at Andrews University — matches the structure of Definition 1 + Examples 1–5 in your notes most closely.</span></div>
+<div class="vid"><span class="n">5.</span> <a href="https://www.youtube.com/watch?v=ISf53we66Dk">Introduction to Metric Spaces || Motivation, Definition and examples of Metric Spaces || Lecture 1</a> <span class="badge b-in">IN</span><br><span class="ch">Dr. Manotosh Mandal — Indian exam framing; start of a full playlist.</span></div>
+<div class="vid"><span class="n">6.</span> <a href="https://www.youtube.com/watch?v=lD3d7ZxoTe4">Mod-01 Lec-01 Metric Spaces with Examples</a> <span class="badge b-in">IN</span> <span class="badge b-uni">UNI</span><br><span class="ch">nptelhrd (NPTEL / IIT) — the official NPTEL treatment. Rigorous, exam-standard notation.</span></div>
+<div class="vid"><span class="n">7.</span> <a href="https://www.youtube.com/watch?v=Ry07_mO-iac">Mod-03 Lec-15 Metric Spaces: Examples and Elementary Concepts</a> <span class="badge b-in">IN</span> <span class="badge b-uni">UNI</span><br><span class="ch">nptelhrd — from <a href="https://www.youtube.com/playlist?list=PLEAYkSg4uSQ3H13kB9_TkbfDu2LL1FnYO">Real Analysis, Prof. S. H. Kulkarni, IIT Madras</a>. Covers balls and elementary concepts too.</span></div>
+<div class="vid"><span class="n">8.</span> <a href="https://www.youtube.com/watch?v=r2x23g_5rhc">Metric Spaces 1</a> <span class="badge b-in">IN</span> <span class="badge b-uni">UNI</span><br><span class="ch">S Kumaresan — a leading Indian analyst; excellent if you want depth beyond the exam.</span></div>
+<div class="vid"><span class="n">9.</span> <a href="https://www.youtube.com/watch?v=oz-LycQIL8g">Metric Spaces Introduction, Real Analysis II</a> <span class="badge b-uni">UNI</span><br><span class="ch">Dr. Bevin Maultsby — a US Real Analysis II course; same level as your notes.</span></div>
+<div class="vid"><span class="n">10.</span> <a href="https://www.youtube.com/watch?v=YQQOfK3ZLRU">Lecture 1: Motivation, Intuition, and Examples</a> <span class="badge b-uni">UNI</span><br><span class="ch">MIT OpenCourseWare (18.S190, <em>Introduction to Metric Spaces</em>) — best for <em>why</em> the subject exists. Watch after you've seen the definition once.</span></div>
+</div>
+
+<h3>T2 · Verifying specific metrics: taxicab, box/max, discrete <span class="small">(Summary #2 · notes pp.2–3)</span></h3>
+<div class="box ex" style="border-left-color:#b07d2b;background:#fff">
+<div class="vid"><span class="n">11.</span> <a href="https://www.youtube.com/watch?v=eTIqAYkwr30">2.01 Prove that d_1 is a metric on R^2 (Taxi-cab metric)</a> <span class="badge b-must">MUST</span><br><span class="ch">Higher Math Central — the exact "verify the axioms" answer the exam wants, done for taxicab.</span></div>
+<div class="vid"><span class="n">12.</span> <a href="https://www.youtube.com/watch?v=Hivdyl0-Wj0">The Taxicab Metric on R^n</a><br><span class="ch">Andrew McCrady — the $\mathbb{R}^n$ generalisation your notes mention.</span></div>
+<div class="vid"><span class="n">13.</span> <a href="https://www.youtube.com/watch?v=sr9GZONy35Y">The Taxicab Metric on R2 Part 2</a><br><span class="ch">Elliot Nicholson — second half of the taxicab verification.</span></div>
+<div class="vid"><span class="n">14.</span> <a href="https://www.youtube.com/watch?v=qZVGSbkMZeU">5. Taxicab metric || R2 as metric space || Hindi || Metric space</a> <span class="badge b-in">IN</span><br><span class="ch">Ravina Tutorial — Hindi explanation, same content.</span></div>
+<div class="vid"><span class="n">15.</span> <a href="https://www.youtube.com/watch?v=GmKDFgRv94I">Metric Space : Discrete Metric Space Full Concept with imp Example in Hindi for BSC | CSIR NET</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span><br><span class="ch">Math Mentor — the discrete metric done properly, with the exam-favourite examples.</span></div>
+</div>
+<p class="small"><b>Gap note:</b> no dedicated video exists for the <b>Hamming metric as a metric space</b> at this level — it is normally taught inside coding theory. §2.4 above gives you the full proof; that is all you need.</p>
+
+<h3>T3 · Open balls — definition and general examples <span class="small">(Summary #3 · notes p.4)</span></h3>
+<div class="box ex" style="border-left-color:#3d7a3d;background:#fff">
+<div class="vid"><span class="n">16.</span> <a href="https://www.youtube.com/watch?v=2SO33-Sdl9c">Open Balls in a Metric Space</a> <span class="badge b-must">MUST</span><br><span class="ch">Andrew McCrady — short and exactly matches Definition 2.</span></div>
+<div class="vid"><span class="n">17.</span> <a href="https://www.youtube.com/watch?v=QC2n_Y2XJDM">Open Balls, Closed Balls and Spheres</a><br><span class="ch">Elliot Nicholson — also nails the open vs closed ($<$ vs $\le$) distinction.</span></div>
+<div class="vid"><span class="n">18.</span> <a href="https://www.youtube.com/watch?v=U9bMUYIHY1I">13. Topology of Metric Space - Open and Closed Ball (Definition &amp; Examples)</a> <span class="badge b-in">IN</span><br><span class="ch">Ally Learn — worked examples in exam format.</span></div>
+</div>
+
+<h3>T4 · Finding $B_1(0)$ in each metric — the shapes <span class="small">(Summary #4(i) · notes p.4, Examples 6 &amp; 8)</span></h3>
+<div class="box ex" style="border-left-color:#8a3324;background:#fff">
+<div class="vid"><span class="n">19.</span> <a href="https://www.youtube.com/watch?v=_7-w3gc0Xxc">11 Metric Spaces: Open balls in R^2 with respect to Taxi cab, Usual and Max metric</a> <span class="badge b-must">MUST</span><br><span class="ch">Maths with Asif Khan — <b>this is the single best match for Summary 4(i).</b> Draws the disc, the diamond and the square side by side.</span></div>
+</div>
+
+<h3>T5 · Balls in the discrete metric — the $\tfrac12$-ball question <span class="small">(Summary #4(ii) · notes p.4, Example 7)</span></h3>
+<div class="box ex" style="border-left-color:#1f5673;background:#fff">
+<div class="vid"><span class="n">20.</span> <a href="https://www.youtube.com/watch?v=LfEVPapNJrQ">Open Balls, Closed Balls and Spheres in a Discrete Metric Space</a> <span class="badge b-must">MUST</span><br><span class="ch">Elliot Nicholson — the full $r\le1$ vs $r>1$ characterisation.</span></div>
+<div class="vid"><span class="n">21.</span> <a href="https://www.youtube.com/watch?v=vHub6URgWPE">An open ball of radius between 0 and 1 in a discrete metric space contain only its center. \lec 20</a><br><span class="ch">StudyZoom international — precisely the $B_{1/2}(p)=\{p\}$ result your summary asks for.</span></div>
+<div class="vid"><span class="n">22.</span> <a href="https://www.youtube.com/watch?v=ZYLoI1WvGUw">Metric Spaces | Lecture 19 | Examples of Open Ball in Discrete Metric Space</a> <span class="badge b-in">IN</span><br><span class="ch">Ranjan Khatu — worked numerical examples, Indian BSc format.</span></div>
+<div class="vid"><span class="n">23.</span> <a href="https://www.youtube.com/watch?v=QC5IiDGECm4">Lecture 004(III) Open balls in discrete metric space by Dr. Naveed Akhter (Urdu/Hindi)</a> <span class="badge b-in">IN</span><br><span class="ch">MathLogic — Urdu/Hindi.</span></div>
+<div class="vid"><span class="n">24.</span> <a href="https://www.youtube.com/watch?v=ocNHM7M0Ntg">open spheres in discrete metric spaces, metric space, lecture-7</a> <span class="badge b-in">IN</span><br><span class="ch">ASY Academy for Higher maths — extra drilling if it hasn't clicked yet.</span></div>
+</div>
+
+<h3>T6 · Bounded sets <span class="small">(Summary #5 · notes p.5, Definition 4)</span></h3>
+<div class="box ex" style="border-left-color:#b07d2b;background:#fff">
+<div class="vid"><span class="n">25.</span> <a href="https://www.youtube.com/watch?v=DxggOUWyiQU">Definition of a Bounded Subset of a Metric Space</a> <span class="badge b-must">MUST</span><br><span class="ch">The Math Sorcerer — verbatim match to Definition 4.</span></div>
+<div class="vid"><span class="n">26.</span> <a href="https://www.youtube.com/watch?v=95ZvtCFvsVE">Bounded Sets and Bounded Sequences</a><br><span class="ch">Elliot Nicholson — links boundedness of sets to boundedness of sequences (needed for §7(ii)).</span></div>
+<div class="vid"><span class="n">27.</span> <a href="https://www.youtube.com/watch?v=FfGcr62nBGg">Lecture-20 | Bounded and Unbounded Metric Space with examples | Metric Space</a> <span class="badge b-in">IN</span><br><span class="ch">The Analysis Lab — bounded vs unbounded, worked examples.</span></div>
+<div class="vid"><span class="n">28.</span> <a href="https://www.youtube.com/watch?v=ayxBWRbWCdA">Bounded metric spaces - Lec 48 - Real Analysis</a> <span class="badge b-in">IN</span><br><span class="ch">Mathmania Academy.</span></div>
+<div class="vid"><span class="n">29.</span> <a href="https://www.youtube.com/watch?v=rq5LQh65KWg">Definition of the Diameter of a Bounded Subset of a Metric Space</a><br><span class="ch">The Math Sorcerer — the equivalent "diameter" formulation. Useful extra, often an alternative definition in Indian textbooks.</span></div>
+</div>
+
+<h3>T7 · Convergent sequences in a metric space <span class="small">(Summary #6 · notes pp.5–7, Definition 5)</span></h3>
+<div class="box ex" style="border-left-color:#3d7a3d;background:#fff">
+<div class="vid"><span class="n">30.</span> <a href="https://www.youtube.com/watch?v=FgRslqEYTJI">Convergence of a Sequence in a Metric Space Part 1</a> <span class="badge b-must">MUST</span><br><span class="ch">Elliot Nicholson — the $\epsilon$–$N$ definition unpacked slowly.</span></div>
+<div class="vid"><span class="n">31.</span> <a href="https://www.youtube.com/watch?v=w3a7rsy4ti4">Math 131 Lecture 21 031824 Convergent Sequences in Metric Spaces</a> <span class="badge b-uni">UNI</span><br><span class="ch">Winston Ou — full university lecture, definition plus first properties.</span></div>
+</div>
+
+<h3>T8 · The two results: unique limits, convergent ⟹ bounded <span class="small">(Summary #7 · notes pp.7–9, Propositions 1 &amp; 2)</span></h3>
+<div class="box ex" style="border-left-color:#8a3324;background:#fff">
+<div class="vid"><span class="n">32.</span> <a href="https://www.youtube.com/watch?v=xDXJoYH6fFM">The Limit of a Convergent Sequence in a Metric Space is Unique</a> <span class="badge b-must">MUST</span><br><span class="ch">The Math Sorcerer — the $\tfrac\epsilon2$-trick proof, i.e. Proposition 1.</span></div>
+<div class="vid"><span class="n">33.</span> <a href="https://www.youtube.com/watch?v=fvfEl1I2ibA">Complete Metric Space | Lecture 2 | Every Convergent Sequence has unique limit</a> <span class="badge b-in">IN</span><br><span class="ch">Ranjan Khatu — same proof in Indian BSc exam format.</span></div>
+<div class="vid"><span class="n">34.</span> <a href="https://www.youtube.com/watch?v=S-NXD47Fl4s">convergent sequence has a unique limit | metric space | Real Analysis | uniqueness theorem</a> <span class="badge b-in">IN</span><br><span class="ch">OMG Maths — a third pass if the $\tfrac\epsilon2$-trick still feels slippery.</span></div>
+<div class="vid"><span class="n">35.</span> <a href="https://www.youtube.com/watch?v=83xz4irsVEk">Complete Metric Space | Lecture 3 | Every convergent sequence is bounded</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span><br><span class="ch">Ranjan Khatu — Proposition 2, including the finite-max radius construction.</span></div>
+<div class="vid"><span class="n">36.</span> <a href="https://www.youtube.com/watch?v=Et8xRXjoaTo">Convergence in Metric Spaces, Lec#7, Bounded Sequence, Every convergent sequence is bounded</a> <span class="badge b-in">IN</span><br><span class="ch">Z.R.Bhatti — same result, different presentation.</span></div>
+<div class="vid"><span class="n">37.</span> <a href="https://www.youtube.com/watch?v=QJJlgFsdZoo">Lecture - 22-Uniqueness of Limits and Boundness of Convergent Sequences</a> <span class="badge b-in">IN</span><br><span class="ch">Maths with Ganesh Sir — <b>both</b> of Summary item 7's results in one video. Good revision.</span></div>
+</div>
+
+<h3>T9 · Convergence in the discrete metric <span class="small">(Summary #8 · notes p.6, Example 12)</span></h3>
+<div class="box ex" style="border-left-color:#1f5673;background:#fff">
+<div class="vid"><span class="n">38.</span> <a href="https://www.youtube.com/watch?v=mSlcWvD5puw">A convergent sequence in a discrete metric space becomes constant after a finite number of terms</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span><br><span class="ch">Z.R.Bhatti — <b>this is exactly Summary item 8.</b> The whole answer in one short video.</span></div>
+</div>
+
+<h3>T10 · Cauchy sequences <span class="small">(Summary #9 · notes pp.11–12, Definition 7 &amp; Theorem 1)</span></h3>
+<div class="box ex" style="border-left-color:#b07d2b;background:#fff">
+<div class="vid"><span class="n">39.</span> <a href="https://www.youtube.com/watch?v=r1QzZm8GQ2k">Cauchy sequences in metric spaces</a> <span class="badge b-must">MUST</span><br><span class="ch">Andrew McCrady — clean statement of Definition 7 and why it differs from convergence.</span></div>
+<div class="vid"><span class="n">40.</span> <a href="https://www.youtube.com/watch?v=YWkGCptkwxo">Complete Metric Space | Lecture 11 | Cauchy Sequence in a Metric Space</a> <span class="badge b-in">IN</span><br><span class="ch">Ranjan Khatu — worked Indian-exam examples.</span></div>
+<div class="vid"><span class="n">41.</span> <a href="https://www.youtube.com/watch?v=BDj3tVpGxU0">3. Cauchy Sequence in Metric Space || Completeness in Metric space || Ravina tutorial || in HIndi</a> <span class="badge b-in">IN</span><br><span class="ch">Ravina Tutorial — Hindi.</span></div>
+<div class="vid"><span class="n">42.</span> <a href="https://www.youtube.com/watch?v=B_vyj1AqYd8">Analysis II Lecture 16 Part 2 Cauchy sequences in metric spaces</a> <span class="badge b-uni">UNI</span><br><span class="ch">Arthur Parzygnat — full university treatment including convergent ⟹ Cauchy.</span></div>
+</div>
+
+<h3>T11 · Complete metric spaces, and the six cases <span class="small">(Summary #9–10 · notes pp.12–13, Definition 8 &amp; Theorem 2)</span></h3>
+<div class="box ex" style="border-left-color:#3d7a3d;background:#fff">
+<div class="vid"><span class="n">43.</span> <a href="https://www.youtube.com/watch?v=E6KJ75_WAB4">Complete metric spaces</a> <span class="badge b-must">MUST</span><br><span class="ch">Andrew McCrady — Definition 8 plus the "$\mathbb{Q}$ has holes" intuition.</span></div>
+<div class="vid"><span class="n">44.</span> <a href="https://www.youtube.com/watch?v=kg6tkOcyrFs">Completeness in Metric Space(Introduction)-In Hindi-(Completeness-Metric Space)-B.A./B.sc Hons Math</a> <span class="badge b-in">IN</span><br><span class="ch">Learn Math Easily — Hindi introduction.</span></div>
+<div class="vid"><span class="n">45.</span> <a href="https://www.youtube.com/watch?v=KpYORx4eNmE">Discrete Metric Space is Complete Metric Space | L42 | TYBSc Maths | Completeness</a> <span class="badge b-in">IN</span> <span class="badge b-must">MUST</span><br><span class="ch">Ranjan Khatu — <b>this is Summary 10(v) and 10(vi) exactly.</b></span></div>
+<div class="vid"><span class="n">46.</span> <a href="https://www.youtube.com/watch?v=op9gAJB_OKA">(R2,d) is a Complete metric space | L43 | TYBSc Maths | Completeness</a> <span class="badge b-in">IN</span><br><span class="ch">Ranjan Khatu — the $\mathbb{R}^n$ case of Theorem 2; adapt the argument for 10(i).</span></div>
+<div class="vid"><span class="n">47.</span> <a href="https://www.youtube.com/watch?v=XAvklxGnROo">Every Finite Metric Space is Complete | L40 | TYBSc Maths | Completeness</a> <span class="badge b-in">IN</span><br><span class="ch">Ranjan Khatu — a close cousin of the discrete-space argument; a common exam variant.</span></div>
+<div class="vid"><span class="n">48.</span> <a href="https://www.youtube.com/watch?v=nS8AgN5keXc">Set of Complex Numbers is Complete Metric Space | L36 | TYBSc Maths | Completeness</a> <span class="badge b-in">IN</span><br><span class="ch">Ranjan Khatu — same $\mathbb{R}^2$-style proof; useful drilling.</span></div>
+</div>
+
+<h3>T12 · Running ahead — continuity (rest of Unit 1, notes pp.27–30) <span class="small">optional now</span></h3>
+<div class="box ex" style="border-left-color:#8a3324;background:#fff">
+<div class="vid"><span class="n">49.</span> <a href="https://www.youtube.com/watch?v=BQhcBjzFPt0">Mod-05 Lec-23 Limit and Continuity of a Function defined on a Metric space</a> <span class="badge b-in">IN</span> <span class="badge b-uni">UNI</span><br><span class="ch">nptelhrd (Prof. S. H. Kulkarni, IIT Madras) — matches syllabus items "Limits in metric spaces" and "Functions continuous at a point".</span></div>
+<div class="vid"><span class="n">50.</span> <a href="https://www.youtube.com/watch?v=dzOmLaaWtiM">Mod-05 Lec-24 Continuous Functions on a Metric Space</a> <span class="badge b-in">IN</span> <span class="badge b-uni">UNI</span><br><span class="ch">nptelhrd — matches "Reformulation" and "Functions continuous on a metric space" (notes Definition 17, Theorems 11–12).</span></div>
+</div>
+
+<hr class="sep">
+
+<h3>Two channels worth subscribing to for the whole course</h3>
+<ul>
+<li><b><a href="https://www.youtube.com/playlist?list=PLEAYkSg4uSQ3H13kB9_TkbfDu2LL1FnYO">Real Analysis — Prof. S. H. Kulkarni, IIT Madras (NPTEL)</a></b> — covers Units 1–5 of your syllabus end to end, at Indian university standard.</li>
+<li><b><a href="https://www.youtube.com/@ranjankhatu">Ranjan Khatu</a></b> — has separate numbered playlists for Metric Spaces, Completeness and Compactness, i.e. your Units 1–3, in BSc exam format.</li>
+</ul>
+
+<div class="box warn">
+<span class="tag">A note on the video list</span>
+<p>Every link above was confirmed to resolve to a live, publicly available video when this file was generated. YouTube availability can change without notice; if a link ever fails, searching the exact title in quotation marks will usually find a re-upload or an equivalent.</p>
+</div>
+
+<hr class="sep">
+
+<h2 id="s14"><span class="num">§14</span>Your class notes ↔ this document</h2>
+
+<p class="small">Your handwritten notes <code>Real analysis.pdf</code> are 9 pages. Below they are called <b>N-1 … N-9</b>. This section does two things: maps every page to the relevant part of this document, and lists the <b>copying slips</b> in the notes that would lose you marks if reproduced as written.</p>
+
+<h3>14.1 &nbsp; Page-by-page map</h3>
+
+<table>
+<thead><tr><th class="c" style="width:7%">Page</th><th style="width:34%">What is on it</th><th class="c" style="width:12%">This doc</th><th>Agreement with <code>metric-spaces.pdf</code></th></tr></thead>
+<tbody>
+<tr><td class="c"><b>N-1</b></td><td>Open set def; closed set def; $(1,2)$, $[1,2]$, $[1,2)$; $a_n=1+\tfrac1n$; $2-\tfrac1n$; clopen $\emptyset,\mathbb{R}$; $\mathbb{R}^2$ pictures; $r=\min\{|x-1|,|2-x|\}$; $\delta=r-d(p,x)$</td><td class="c"><b>Unit 2</b><br>§1–§4</td><td>This is <b>Unit 2</b> material, not Unit 1. Fully covered in the Unit 2 compendium.</td></tr>
+<tr><td class="c"><b>N-2</b></td><td>Metric space axioms (positivity, symmetry, triangle); $(\mathbb{R},|x-y|)$ with the $|x-y|=|x-z+z-y|$ proof; $\mathbb{R}^2$ Euclidean; taxicab</td><td class="c">§1, §2.1, §2.3</td><td class="c"><span class="pill yes">exact</span></td></tr>
+<tr><td class="c"><b>N-3</b></td><td>Box metric; the numeric comparison $d\big((0,0),(1,2)\big)=\sqrt5,\,3,\,2$; <b>Hamming metric</b>; discrete metric; list "(i)–(iv) a metric?"; ball $B_r(P)=\{x\in X\mid d(p,x)&lt;r\}$</td><td class="c">§2.2, §2.4,<br>§2.5, §3</td><td class="c"><span class="pill yes">exact</span><br><span class="small">+ Hamming, which the PDF omits</span></td></tr>
+<tr><td class="c"><b>N-4</b></td><td>$B_1(0)$ computed in Euclidean, taxicab, box; the square-and-diamond sketch; discrete balls $B_1(P)$, small-radius ball $=\{P\}$</td><td class="c">§4</td><td class="c"><span class="pill yes">exact</span></td></tr>
+<tr><td class="c"><b>N-5</b></td><td>Bounded set $S\subseteq B_r(P)$; sequence as $f:\mathbb{N}\to X$; convergence via $x_n\in B_\epsilon(\ell)$; <b>uniqueness of limits with $\epsilon=\tfrac{d(\ell_1,\ell_2)}{3}$</b>; convergent ⟹ bounded</td><td class="c">§5, §6,<br><b>§7.1b</b>, §7.2</td><td>Same theorems; <b>different proof of uniqueness</b> — added as §7.1b.</td></tr>
+<tr><td class="c"><b>N-6</b></td><td>Cauchy sequence def; "every convergent sequence is Cauchy" (marked H/W); complete metric space def; $(\mathbb{R},d)$ complete, $(\mathbb{Q},d)$ not; the $\sqrt2$ decimal sequence $1,\,1.4,\,1.414,\dots$</td><td class="c">§9, §10(i),<br>§10(ii)</td><td class="c"><span class="pill yes">exact</span></td></tr>
+<tr><td class="c"><b>N-7</b></td><td>$\sqrt2\notin\mathbb{Q}$; $(\tfrac1n)$ is Cauchy by the Archimedean property (H/W); <b>$(\mathbb{Q},d_{\text{discrete}})$ complete? with $\epsilon=\tfrac12$</b>; $B_{1/2}(0)=\{0\}$</td><td class="c">§10(v),<br>§10(vi)</td><td>Same result; his $\epsilon=\tfrac12$ noted in §10(v).</td></tr>
+<tr><td class="c"><b>N-8</b></td><td>"$(\mathbb{R},d_{\text{usual}})$ is complete" — subsequence def; <b>Lemma 1</b> Cauchy ⟹ bounded; <b>Lemma 2</b> Bolzano–Weierstrass</td><td class="c">§6 (subseq),<br>§9, §10(i)</td><td class="c"><span class="pill yes">exact</span></td></tr>
+<tr><td class="c"><b>N-9</b></td><td>The glue: $|x_n-\ell|\le|x_n-x_{n_k}|+|x_{n_k}-\ell|<\tfrac\epsilon2+\tfrac\epsilon2$, with $n_k\ge\max\{N_{\epsilon/2},n'_{\epsilon/2}\}$</td><td class="c">§10(i)<br>Step 3</td><td class="c"><span class="pill yes">exact</span></td></tr>
+</tbody>
+</table>
+
+<div class="box lec">
+<span class="tag">The one structural thing to notice</span>
+<p><b>N-1 is Unit 2 material sitting at the front of your Unit 1 notebook.</b> Your lecturer introduced open and closed sets early (dated 05–06/08/26) and then went back to finish sequences and completeness. So if you read your notebook front-to-back you will hit Unit 2 before you have finished Unit 1. Read <b>N-2 through N-9 first</b>, then N-1 alongside the Unit 2 compendium.</p>
+</div>
+
+<h3>14.2 &nbsp; Six slips in the notes — correct these in your copy</h3>
+
+<div class="box warn">
+<span class="tag">Read this before you revise from the notebook</span>
+<p>These are ordinary copying slips of the kind everyone makes in a live lecture. They matter only because you will revise from these pages later, when you no longer remember what was actually said.</p>
+</div>
+
+<table class="errata">
+<thead><tr><th class="c" style="width:8%">Page</th><th style="width:30%">As written</th><th style="width:28%">Should be</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td class="c"><b>N-1</b><br><span class="small">(twice)</span></td><td class="f">"if for any $p\in V$, $\exists r&gt;0$ s.t. $B_r(p)\subseteq U$"</td><td class="f">"if for any $p\in \mathbf{U}$ …"</td><td>There is no set called $V$ in the definition. Written as-is the definition is meaningless. Appears in both the 05/08 and 06/08 statements of "open set".</td></tr>
+<tr><td class="c"><b>N-7</b></td><td class="f">$d(x,y)=\begin{cases}1 &amp; \text{if } x=y\\ 0 &amp; \text{otherwise}\end{cases}$</td><td class="f">$d(x,y)=\begin{cases}1 &amp; \text{if } x\ne y\\ 0 &amp; \text{if } x=y\end{cases}$</td><td><b>Reversed.</b> As written it violates axiom M1 — it would give $d(x,x)=1$ and $d(x,y)=0$ for $x\ne y$, so it is not a metric at all. You had it <em>correct</em> on N-3; N-7 is the slip.</td></tr>
+<tr><td class="c"><b>N-8</b></td><td class="f">"$(\mathbb{R},d_{\text{usual}})$ is a <b>complex</b> Metric space"</td><td class="f">"… is a <b>complete</b> Metric space"</td><td>Just a spelling slip, but "complex metric space" is a real (and different) thing in the literature, so a marker may read it as a genuine confusion.</td></tr>
+<tr><td class="c"><b>N-1</b></td><td class="f">"$1\le x\le 2$ by <b>Sandwich thm</b>"</td><td class="f">by the <b>order-limit theorem</b> (limits preserve weak inequalities)</td><td>The squeeze/sandwich theorem is about a sequence trapped between two <em>convergent sequences with the same limit</em>. Here you have constants $1\le a_n\le 2$ and conclude the same bounds for the limit — a different (easier) fact. Many Indian texts call it sandwich, so you will probably not be penalised; but if asked to prove it, prove it as in §3.2 of the Unit 2 file, not by squeezing.</td></tr>
+<tr><td class="c"><b>N-1</b></td><td class="f">$r=\dfrac{|x-1|}{2}$ offered for $(1,2)$</td><td class="f">$r=\min\{|x-1|,\,|2-x|\}$</td><td>Halving the distance to one endpoint does not protect the other: at $x=1.9$ it gives $B_{0.45}(1.9)=(1.45,2.35)\not\subseteq(1,2)$. The $\min$ formula appears directly below it, so this is a first attempt — revise from the corrected line. Full discussion in <b>Unit 2 §1.3</b>.</td></tr>
+<tr><td class="c"><b>N-4</b></td><td class="f">$B_2(P)=\{P\}$ in a discrete space<br><span class="small">(if the subscript really is 2)</span></td><td class="f">$B_2(P)=X$; &nbsp;$B_{1/2}(P)=\{P\}$</td><td>In a discrete space $B_r(P)=\{P\}$ only for $r\le 1$; for $r&gt;1$ it is all of $X$. The subscript on that line is ambiguous in the scan — if it is $\tfrac12$ the note is correct, if it is $2$ it is wrong. Check against §4 of this document.</td></tr>
+</tbody>
+</table>
+
+<h3>14.3 &nbsp; Where your notes and this document disagree on method (both correct)</h3>
+
+<table>
+<thead><tr><th style="width:26%">Result</th><th style="width:30%">Lecturer's method</th><th style="width:28%"><code>metric-spaces.pdf</code> method</th><th class="c">Write which?</th></tr></thead>
+<tbody>
+<tr><td><b>Limits are unique</b></td><td>Contradiction with $\epsilon=\tfrac{d(\ell_1,\ell_2)}{3}$; disjoint balls (N-5)</td><td>Direct, $\tfrac\epsilon2$-trick, show $d(x,y)&lt;\epsilon$ for all $\epsilon$ (p.8)</td><td class="c"><b>His</b></td></tr>
+<tr><td><b>Bounded radius</b></td><td>$r=\max\{1,|x_1-x_{N}|,\dots\}$ (N-8)</td><td>$r=1+\max\{d(x_1,x_N),\dots,1\}$ (p.8, p.13)</td><td class="c">$1+\max$<br><span class="small">safe either way</span></td></tr>
+<tr><td><b>Discrete completeness</b></td><td>$\epsilon=\tfrac12$ (N-7)</td><td>— (not treated)</td><td class="c"><b>His</b></td></tr>
+<tr><td><b>$(a,b)$ not closed</b></td><td>$a_n=1+\tfrac1n$ on the concrete interval $(1,2)$ (N-1)</td><td>$a+\tfrac{b-a}{n+1}$ on general $(a,b)$ (p.14)</td><td class="c">Either</td></tr>
+<tr><td><b>$\mathbb{R}$ complete</b></td><td>Lemma 1 + Lemma 2 + $\tfrac\epsilon2$ glue, named explicitly (N-8, N-9)</td><td>Deferred to the textbook (p.12, Theorem 2)</td><td class="c"><b>His</b></td></tr>
+</tbody>
+</table>
+
+<div class="box thm">
+<span class="tag">Bottom line</span>
+<p>Your class notes and <code>metric-spaces.pdf</code> agree on <b>every definition and every theorem statement</b> in Unit 1. They differ only in <em>which proof is shown</em> for three results, and your notes additionally contain the <b>Hamming metric</b>, which the PDF omits. Nothing in your notes contradicts anything in this document.</p>
+</div>
+
+<p class="small" style="text-align:center;margin-top:26px">
+<b>Sources for §14:</b> <code>Real analysis.pdf</code> (9 pp., handwritten class notes, sessions dated 05–06/08/26 onward), read against <code>metric-spaces.pdf</code> pp. 1–13.
+</p>
+
+<hr class="sep">
+<p class="small" style="text-align:center">
+Built for <b>21MAC211T Real Analysis, Unit 1</b> · Sources: <code>Summary_lec 1 to 5.pdf</code>, <code>metric-spaces.pdf</code> (pp. 1–13), <code>Real analysis.pdf</code> (handwritten class notes, 9 pp.), <code>21MAC211T_Syllabus.pdf</code>.<br>
+All text shown in <b>bold inside "verbatim" boxes</b> is quoted directly from <code>metric-spaces.pdf</code>. Everything else — plain-English explanations, the supplied proofs your notes leave as exercises, the Hamming metric, all diagrams — is added scaffolding.<br>
+<b>REFINED EDITION</b> — the single Unit 1 file to study from; includes the lecturer's own proofs and §14. (It supersedes the earlier draft, which has been removed.) Generated 15 August 2026.
+</p>
+
+</div>
+</body>
+</html>
