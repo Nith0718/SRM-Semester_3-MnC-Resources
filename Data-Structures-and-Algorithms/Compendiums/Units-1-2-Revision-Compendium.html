@@ -1,0 +1,3571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CT1 Code Compendium — 21CSC201J</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* ===========================================================
+   CT1 Code Compendium — lab-notebook identity
+   ground: sage-tinted paper · ink: green-black
+   accent: claret (structure) · ok: forest (answers) · warn: mustard
+   =========================================================== */
+:root{
+  --paper:#eef1ec;
+  --card:#fbfcfa;
+  --sunk:#e3e8e1;
+  --ink:#15201a;
+  --muted:#54635a;
+  --faint:#87968c;
+  --rule:#d3dbd1;
+  --rule2:#b4c0b3;
+
+  --accent:#8c2740;      /* claret  — headings, active tab, links */
+  --accent-w:#f6e4e8;
+  --ok:#2b6a4d;          /* forest  — answers, correct values     */
+  --ok-w:#dff0e6;
+  --warn:#87610f;        /* mustard — traps                       */
+  --warn-w:#faedd2;
+
+  --term:#141d18;        /* code is dark in both themes           */
+  --term-ink:#d8e3db;
+  --term-rule:#2a3830;
+  --term-cmt:#7f9a8b;
+
+  --sh:0 1px 1px rgba(21,32,26,.04), 0 10px 26px -16px rgba(21,32,26,.34);
+  --slab:'Bitter', ui-serif, Georgia, serif;
+  --sans:'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1210; --card:#151d18; --sunk:#1d2721;
+    --ink:#e0e8e2; --muted:#98a89e; --faint:#6d7f74;
+    --rule:#26312b; --rule2:#3a4740;
+    --accent:#eb9aac; --accent-w:#2a1a1f;
+    --ok:#6cc898;    --ok-w:#132a1e;
+    --warn:#dcb45f;  --warn-w:#2a2113;
+    --term:#080c0a;  --term-ink:#d2ded6; --term-rule:#1d2822; --term-cmt:#6f8a7b;
+    --sh:0 1px 0 rgba(255,255,255,.02), 0 12px 30px -20px #000;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1210; --card:#151d18; --sunk:#1d2721;
+  --ink:#e0e8e2; --muted:#98a89e; --faint:#6d7f74;
+  --rule:#26312b; --rule2:#3a4740;
+  --accent:#eb9aac; --accent-w:#2a1a1f;
+  --ok:#6cc898; --ok-w:#132a1e;
+  --warn:#dcb45f; --warn-w:#2a2113;
+  --term:#080c0a; --term-ink:#d2ded6; --term-rule:#1d2822; --term-cmt:#6f8a7b;
+  --sh:0 1px 0 rgba(255,255,255,.02), 0 12px 30px -20px #000;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.6;
+}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 34%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* ---------- masthead ---------- */
+header{
+  background:var(--card);border-bottom:1px solid var(--rule);
+  position:sticky;top:0;z-index:20;
+}
+.mast{
+  max-width:1180px;margin:0 auto;padding:14px 26px 0;
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+}
+.mast h1{
+  font-family:var(--slab);font-weight:700;font-size:1.22rem;letter-spacing:-.01em;margin:0;
+}
+.mast .sub{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.02em}
+.mast .tools{margin-left:auto;display:flex;gap:7px}
+.mast .tools button{
+  border:1px solid var(--rule2);background:var(--paper);color:var(--muted);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:5px 9px;
+  border-radius:6px;cursor:pointer;
+}
+.mast .tools button:hover{color:var(--ink);border-color:var(--accent)}
+
+/* ---------- tab strip ---------- */
+nav.tabs{
+  max-width:1180px;margin:0 auto;padding:10px 26px 0;
+  display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  flex:0 0 auto;border:0;background:none;cursor:pointer;
+  font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);
+  padding:9px 13px 10px;border-bottom:3px solid transparent;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button .n{
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  background:var(--sunk);color:var(--faint);border-radius:4px;padding:1px 5px;
+}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs button[aria-selected="true"] .n{background:var(--accent-w);color:var(--accent)}
+
+/* ---------- panels ---------- */
+main{max-width:1180px;margin:0 auto;padding:30px 26px 130px}
+.panel[hidden]{display:none}
+.panel{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+
+.ptitle{font-family:var(--slab);font-weight:700;font-size:1.75rem;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
+.pfile{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin:0 0 6px}
+.plede{color:var(--muted);max-width:74ch;margin:0 0 4px;font-size:15px}
+
+/* numbered step headings — the fixed 6-step sequence */
+.step{
+  display:flex;align-items:center;gap:10px;
+  margin:34px 0 10px;padding-top:13px;border-top:1px solid var(--rule);
+}
+.step .num{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--card);
+  background:var(--accent);border-radius:4px;padding:2px 7px;flex:0 0 auto;
+}
+.step h3{
+  font-family:var(--sans);font-weight:700;font-size:.95rem;letter-spacing:.05em;
+  text-transform:uppercase;margin:0;color:var(--ink);
+}
+.step .hint{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:auto;text-align:right}
+
+h4{font-family:var(--sans);font-weight:600;font-size:.95rem;margin:19px 0 5px;color:var(--accent)}
+p{margin:9px 0;max-width:76ch}
+ul,ol{margin:9px 0;padding-left:21px;max-width:76ch}
+li{margin:3px 0}
+li::marker{color:var(--faint)}
+
+code{font-family:var(--mono);font-size:.85em;background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:break-word}
+pre,.dia{
+  background:var(--term);color:var(--term-ink);border:1px solid var(--term-rule);
+  border-radius:9px;padding:14px 16px;margin:12px 0;overflow-x:auto;
+  font-family:var(--mono);font-size:12.4px;line-height:1.55;
+}
+pre code{background:none;padding:0;font-size:inherit}
+.dia{white-space:pre}
+pre b{color:#ffd9a0;font-weight:600}          /* highlighted line in code */
+.cmt{color:var(--term-cmt)}
+
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;display:block;overflow-x:auto;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+.box{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;box-shadow:var(--sh)}
+.box.warn{border-left-color:var(--warn)}
+.box.ok{border-left-color:var(--ok)}
+.box .t{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.box.warn .t{color:var(--warn)}
+.box.ok .t{color:var(--ok)}
+.box>*:first-child{margin-top:0}.box>*:last-child{margin-bottom:0}
+
+/* CT question card + modal answer */
+.ct{border:1px solid var(--rule);border-radius:9px;background:var(--card);margin:14px 0;overflow:hidden;box-shadow:var(--sh)}
+.ct .src{
+  font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  background:var(--sunk);color:var(--muted);padding:6px 15px;border-bottom:1px solid var(--rule);
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+}
+.ct .src .mk{margin-left:auto;color:var(--accent);font-weight:600}
+.ct .q{padding:12px 16px;font-weight:500}
+.ct .q p:first-child{margin-top:0}
+.ct .a{padding:0 16px 15px;border-top:1px dashed var(--rule);margin-top:2px}
+.ct .a::before{content:"MODEL ANSWER";display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ok);font-weight:600;margin:11px 0 6px}
+.ct .a>*:first-child{margin-top:0}
+
+.key{color:var(--ok);font-weight:700}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;background:var(--accent-w);color:var(--accent);border-radius:4px;padding:2px 7px}
+.tag.g{background:var(--ok-w);color:var(--ok)}
+.tag.y{background:var(--warn-w);color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.two>div>*:first-child{margin-top:0}
+
+@media (max-width:900px){
+  .mast,nav.tabs,main{padding-left:15px;padding-right:15px}
+  .two{grid-template-columns:1fr}
+  .ptitle{font-size:1.4rem}
+  .step .hint{display:none}
+}
+@media print{
+  header{position:static} nav.tabs,.mast .tools{display:none}
+  .panel[hidden]{display:block!important}
+  main{max-width:none;padding:0}
+  .ct,.box,pre,.dia{break-inside:avoid}
+  :root{--paper:#fff;--card:#fff;--term:#f4f6f3;--term-ink:#111;--term-rule:#ccc;--term-cmt:#666;--ink:#000;--sh:none}
+  a{color:#000;border:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mast">
+    <h1>CT1 Code Compendium</h1>
+    <span class="sub">21CSC201J · Unit 1 + Unit 2 · 9 programs</span>
+    <div class="tools">
+      <button onclick="toggleTheme()">Theme</button>
+      <button onclick="printAll()">Print all</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-p="start"  aria-selected="true"><span class="n">★</span>Start here</button>
+    <button role="tab" data-p="struct" aria-selected="false"><span class="n">1</span>Structures &amp; Pointers</button>
+    <button role="tab" data-p="sll"    aria-selected="false"><span class="n">2</span>Singly Linked List</button>
+    <button role="tab" data-p="stack"  aria-selected="false"><span class="n">3</span>Stack</button>
+    <button role="tab" data-p="queue"  aria-selected="false"><span class="n">4</span>Queue</button>
+    <button role="tab" data-p="cll"    aria-selected="false"><span class="n">5</span>Circular LL</button>
+    <button role="tab" data-p="dll"    aria-selected="false"><span class="n">6</span>Doubly LL</button>
+    <button role="tab" data-p="jos"    aria-selected="false"><span class="n">7</span>Josephus</button>
+    <button role="tab" data-p="poly"   aria-selected="false"><span class="n">8</span>Polynomial</button>
+    <button role="tab" data-p="sparse" aria-selected="false"><span class="n">9</span>Sparse Matrix</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= START ================= -->
+<section class="panel" id="p-start" role="tabpanel">
+  <h2 class="ptitle">How this works, and what the papers actually ask</h2>
+  <p class="plede">Nine tabs, one per program. Every tab runs the same six steps in the same order, so once you learn the rhythm on tab 1 you can read the other eight fast.</p>
+
+  <div class="box">
+    <div class="t">The six steps in every tab</div>
+    <table>
+      <tr><th>Step</th><th>What it gives you</th><th>Why it's there</th></tr>
+      <tr><td><b>1 · Diagram</b></td><td>the memory picture, drawn</td><td>2 marks in Part C are literally "draw its structure"</td></tr>
+      <tr><td><b>2 · Algorithm</b></td><td>numbered Step 1 / Step 2 … prose</td><td>for <i>understanding</i> — and the keys accept it as an answer</td></tr>
+      <tr><td><b>3 · Pseudocode</b></td><td>the exam dialect, ready to copy</td><td><span class="tag">highest priority</span> every Part B and most of Part C</td></tr>
+      <tr><td><b>4 · Annotated code</b></td><td>the full C file from your folder, commented line by line</td><td><span class="tag">highest priority</span> lab exam + "predict the output" MCQs</td></tr>
+      <tr><td><b>5 · CT pattern</b></td><td>how the question was actually framed, quoted from the papers</td><td>so you recognise the question before you read it</td></tr>
+      <tr><td><b>6 · Model answers</b></td><td>full answers in the shape the key expects</td><td>this is what you write in the hall</td></tr>
+    </table>
+  </div>
+
+  <div class="step"><span class="num">A</span><h3>What the CT papers look like</h3><span class="hint">from the 5 papers in your CT folder</span></div>
+
+  <p>Your folder has <b>CT1 (FJ‑I)</b>, <b>CT2 Sets A/B/C/D (FJ‑II)</b> and a scanned <b>FJ‑III</b>. Your CT1 covers Unit 1 + Unit 2, so both patterns apply — the objective style of FJ‑I on Unit 1, and the descriptive style of FJ‑II on Unit 2 code.</p>
+
+  <table>
+    <tr><th>Paper</th><th>Duration / Marks</th><th>Shape</th><th>Covers</th></tr>
+    <tr><td><b>CT1 · FJ‑I</b><br>12/08/2025</td><td>20 min · 12 marks</td><td>10 MCQs, no descriptive</td><td>structures, pointers, <code>malloc</code>, complexity, ADT</td></tr>
+    <tr><td><b>CT2 · FJ‑II</b><br>26/09/2025<br>Sets A–D</td><td>1 h 40 min · 50 marks</td><td><b>Part A</b> 4×2 = 8 · <b>Part B</b> 2×5 = 10 · <b>Part C</b> 4×8 = 32<br><span class="hint">Part C: answer any 2 of Q7–9 and any 2 of Q10–12</span></td><td>lists, stack, queue, Josephus, polynomial, sparse matrix</td></tr>
+  </table>
+
+  <div class="box ok">
+    <div class="t">The four fixed slots in Part A — same every set</div>
+    <table>
+      <tr><th>Slot</th><th>Set A</th><th>Set B</th><th>Set C</th><th>Set D</th></tr>
+      <tr><td><b>Q1</b> loop / pointer trace</td><td>array <code>i += arr[i]%3</code></td><td>SLL <code>ptr.next.next</code></td><td>array, print-then-step</td><td>SLL <code>ptr.next.next</code></td></tr>
+      <tr><td><b>Q2</b> <span class="key">Josephus survivor</span></td><td>n=14, k=2 → <b>13</b></td><td>n=9, k=3 → <b>1</b></td><td>n=16, k=3 → <b>8</b></td><td>n=10, k=4 → <b>5</b></td></tr>
+      <tr><td><b>Q3</b> stack / queue / list trace</td><td>stack push-pop</td><td>array list insert+delete</td><td>circular queue F &amp; R</td><td>stack, max size 4</td></tr>
+      <tr><td><b>Q4</b> infix → postfix</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    </table>
+    <p style="margin-bottom:0"><b>Josephus is question 2 in all four sets.</b> That is a guaranteed 2 marks — tab 7 gives you a 30-second method for it.</p>
+  </div>
+
+  <div class="step"><span class="num">B</span><h3>Where each of your 9 programs was asked</h3><span class="hint">cross-referenced by set</span></div>
+
+  <table>
+    <tr><th>Tab</th><th>Asked in</th><th>As what</th></tr>
+    <tr><td><b>1 Structures &amp; Pointers</b></td><td>CT1 Q1,2,4,6,8,10</td><td>MCQ: member access, array of structs, <code>malloc</code> for a node, swap-by-pointer, <code>**pp</code>, uninitialised pointer</td></tr>
+    <tr><td><b>2 Singly Linked List</b></td><td>Set B Q1 · Set D Q1 · Set A Q5 · Set B Q5 · Set C Q5 · Set D Q5</td><td>trace <code>ptr.next.next</code>; <b>Part B pseudocode</b> — count negatives, count evens, remove duplicates, find middle</td></tr>
+    <tr><td><b>3 Stack</b></td><td>Set A Q3 · Set D Q3 · Set B Q10 · Set C Q10</td><td>push/pop net-effect trace; <b>Part C</b> TopAndPop vs PopAndTop pseudocode; browser-back scenario</td></tr>
+    <tr><td><b>4 Queue</b></td><td>Set A Q6 · Set C Q6 · Set A Q10</td><td><b>Part B</b> "give the algorithm for Enqueue and Dequeue + show the state after each operation"; <b>Part C</b> theme-park ride scenario</td></tr>
+    <tr><td><b>5 Circular Linked List</b></td><td>Set C Q7</td><td><b>Part C, 8 marks</b> round-robin CPU scheduling with a circular list + remove a finished process</td></tr>
+    <tr><td><b>6 Doubly Linked List</b></td><td>Set A Q7 · Set A Q9 · Set C Q8 · Set D Q7c</td><td><b>Part C</b> music-playlist scenario (identify DS + insert after + delete); reverse in place; delete middle</td></tr>
+    <tr><td><b>7 Josephus</b></td><td>Q2 of <b>every</b> set · Set B Q7</td><td>2-mark survivor; <b>Part C</b> 20 friends, every 3rd then every 4th</td></tr>
+    <tr><td><b>8 Polynomial Addition</b></td><td>Set A Q8 · Set C Q9</td><td><b>Part C, 8 marks</b> "illustrate the linked list representation (4) + write pseudocode to add/subtract (4)"</td></tr>
+    <tr><td><b>9 Sparse Matrix</b></td><td>Set B Q9</td><td><b>Part C, 8 marks</b> "write the complete triplet representation including the header (4) + pseudocode for SparseToTriplet (4)"</td></tr>
+  </table>
+
+  <div class="step"><span class="num">C</span><h3>Write pseudocode in the examiner's dialect</h3><span class="hint">copied from the official answer keys</span></div>
+
+  <p>The keys use one consistent style. Matching it costs nothing and reads as a correct answer instantly. Two accepted flavours — use either, but stay consistent inside one answer.</p>
+
+  <div class="two">
+    <div>
+      <h4>Flavour 1 — "Step" style (used for stack/queue)</h4>
+<pre><code>Step 1: Allocate memory for the new node
+        and name it as NEWNODE
+Step 2: SET NEWNODE → DATA = VAL
+Step 3: IF FRONT = NULL
+            SET FRONT = REAR = NEWNODE
+            SET FRONT → NEXT = NULL
+        ELSE
+            SET REAR → NEXT = NEWNODE
+            SET REAR = NEWNODE
+        [END OF IF]
+Step 4: END</code></pre>
+    </div>
+    <div>
+      <h4>Flavour 2 — "Function" style (used for lists)</h4>
+<pre><code>Function CountNegative(HEAD)
+    COUNT ← 0
+    PTR ← HEAD
+    WHILE PTR ≠ NULL DO
+        IF PTR → DATA &lt; 0 THEN
+            COUNT ← COUNT + 1
+        END IF
+        PTR ← PTR → NEXT
+    END WHILE
+    RETURN COUNT
+End Function</code></pre>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <div class="t">Five habits that pick up marks</div>
+    <ol style="margin-bottom:0">
+      <li><b>Always write the node structure first</b>, even when not asked. Every key starts with <code>STRUCTURE Node … END STRUCTURE</code>.</li>
+      <li><b>Handle the empty case and the head case explicitly.</b> Keys always show <code>IF HEAD = NULL</code> and <code>IF deleting head</code> as separate branches.</li>
+      <li><b>Free what you unlink.</b> The keys write <code>FREE PTR</code> — one word, one mark.</li>
+      <li><b>State the complexity at the end</b> even if not asked; Set D awards 2 marks purely for a complexity table.</li>
+      <li><b>Draw the diagram.</b> "Identify the best Data Structure and Draw its Structure" is worth 2 marks on its own, before any code.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <div class="t">Navigation</div>
+    <p style="margin-bottom:0">Click the tabs, or press <b>←</b> / <b>→</b> to move between them. <b>Print all</b> opens every tab at once so the whole thing prints as one document. Everything is on this page — no other file needed.</p>
+  </div>
+</section>
+
+<!-- ================= 1 · STRUCTURES & POINTERS ================= -->
+<section class="panel" id="p-struct" role="tabpanel" hidden>
+  <h2 class="ptitle">1 · Structures and Pointers</h2>
+  <p class="pfile">source: structures and pointers.pdf · 6 programs</p>
+  <p class="plede">A <b>pointer</b> is a variable that stores the <i>address</i> of another variable. A <b>structure</b> is one named package holding several variables of possibly different types. Put them together and you get the node — which is every remaining tab on this page.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">2 marks: "draw its structure"</span></div>
+
+  <p>Memory is a street of numbered boxes, one byte each. A variable is a nickname for a box number.</p>
+<div class="dia">   int x = 10;              int *p = &amp;x;
+
+   address 1000             address 2000
+   +---------+              +---------+
+x  |   10    |  &lt;---------- |  1000   |  p
+   +---------+              +---------+
+    the VALUE                the ADDRESS of x
+
+   *p  reads 10   (contents of the box p points to)
+   &amp;x  gives 1000 (the box number of x)
+   *(&amp;p) == p     (* and &amp; cancel out)</div>
+
+<div class="dia">   struct Student { int rollNo; char name[25]; int mark; };
+
+   s1  +--------+--------------------------+--------+
+       | rollNo |          name[25]        |  mark  |
+       +--------+--------------------------+--------+
+        one package, three different types
+
+   s1.rollNo     &lt;- DOT   : s1 is a VARIABLE
+   p-&gt;rollNo     &lt;- ARROW : p is a POINTER
+   (*p).rollNo   &lt;- same as arrow (brackets are compulsory)</div>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+
+  <h4>Using a pointer</h4>
+  <ol>
+    <li><b>Declare</b> — <code>data_type *pointer_name;</code> e.g. <code>int *p;</code></li>
+    <li><b>Initialise</b> — store an address in it: <code>p = &amp;x;</code></li>
+    <li><b>Dereference</b> — read or write the target: <code>y = *p;</code> / <code>*p = 99;</code></li>
+  </ol>
+
+  <h4>Call by reference (the swap)</h4>
+  <ol>
+    <li>Caller passes <b>addresses</b>, not values: <code>swap(&amp;a, &amp;b);</code></li>
+    <li>Function receives copies of the addresses — but the copies still point at the originals.</li>
+    <li>Function reads and writes through <code>*</code>, so the caller's variables really change.</li>
+  </ol>
+
+  <h4>Declaring a structure — three ways (all examinable)</h4>
+  <ol>
+    <li><b>Define first, declare later:</b> <code>struct Student {…};</code> then <code>struct Student s1, s2;</code></li>
+    <li><b>Define and declare together:</b> <code>struct Student {…} s1, s2;</code></li>
+    <li><b>With typedef:</b> <code>typedef struct {…} Student;</code> then <code>Student s1;</code> — no <code>struct</code> keyword needed after this.</li>
+  </ol>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority</span></div>
+
+<pre><code>STRUCTURE Student
+    rollNo : INTEGER
+    name   : STRING
+    mark   : INTEGER
+END STRUCTURE
+
+Procedure SwapByReference(n1, n2)      <span class="cmt">// n1, n2 are POINTERS</span>
+    TEMP ← *n1
+    *n1  ← *n2
+    *n2  ← TEMP
+End Procedure
+
+Function ReadStudents(S, N)
+    FOR I = 0 TO N-1 DO
+        READ S[I].rollNo, S[I].name, S[I].mark
+        SUM ← SUM + S[I].mark
+    END FOR
+    AVG ← SUM / N
+    RETURN AVG
+End Function</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · from your PDF</span></div>
+
+  <h4>Program 1 — pointer declaration, initialisation, the two operators</h4>
+<pre><code>#include &lt;stdio.h&gt;
+int main() {
+    int *p;                       <span class="cmt">// p can hold the address of an int</span>
+    int x = 10, y = 20;
+    printf("Original: x=%d\t, y=%d\n", x, y);
+
+    <b>p = &amp;x;</b>                       <span class="cmt">// INITIALISE: p now holds the address of x</span>
+    <b>y = *p;</b>                       <span class="cmt">// DEREFERENCE: y gets the VALUE at that address = 10</span>
+
+    printf("Now Changed values: x=%d\t, y=%d\n", x, y);
+    printf(" p=%u\n",     p);     <span class="cmt">// the address stored inside p</span>
+    printf("&amp;p=%u\n",    &amp;p);     <span class="cmt">// the address OF p itself</span>
+    printf("*p=%d\n",    *p);     <span class="cmt">// 10 — the contents of x</span>
+    printf("*(&amp;p)=%u\n", *(&amp;p));  <span class="cmt">// same as p — * and &amp; are inverses</span>
+    printf("Address of x=%u\n", &amp;x);
+    printf("Address of y=%u\n", &amp;y);
+    return 0;
+}</code></pre>
+<pre><code>OUTPUT
+Original: x=10 , y=20
+Now Changed values: x=10 , y=10      <span class="cmt">&lt;- y changed, x did NOT</span>
+p=3271248256          &amp;p=3271248264
+*p=10                 *(&amp;p)=3271248256
+Address of x=3271248256
+Address of y=3271248260              <span class="cmt">&lt;- exactly 4 bytes after x = sizeof(int)</span></code></pre>
+
+  <h4>Program 2 — swap two numbers using pointers <span class="tag">CT1 Q6</span></h4>
+<pre><code>#include &lt;stdio.h&gt;
+void swap(int *n1, int *n2) {     <span class="cmt">// receives ADDRESSES</span>
+    int temp;
+    <b>temp = *n1;</b>                  <span class="cmt">// read through the pointer</span>
+    <b>*n1  = *n2;</b>                  <span class="cmt">// write through the pointer</span>
+    <b>*n2  = temp;</b>
+}
+int main() {
+    int a = 15, b = 100;
+    printf("Before Swapping: a=%d\t, b=%d\n", a, b);
+    <b>swap(&amp;a, &amp;b);</b>                <span class="cmt">// pass &amp;a and &amp;b, NOT a and b</span>
+    printf("After Swapping: a=%d\t, b=%d\n", a, b);
+    return 0;
+}
+OUTPUT   Before: a=15 , b=100      After: a=100 , b=15</code></pre>
+  <div class="box warn"><div class="t">The CT1 trap</div>The paper shows a <i>broken</i> version that swaps the pointers themselves (<code>int *temp = a; a = b; b = temp;</code>). That only rearranges the function's own local copies — the caller sees <b>10 20</b>, unchanged. Only writing through <code>*</code> changes the originals.</div>
+
+  <h4>Program 3 — sum, mean and standard deviation with a pointer to an array</h4>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main() {
+    float a[10], *ptr, mean, var, std, sum = 0, sumstd = 0;
+    int n, i;
+    printf("Enter the no of elements\n");   scanf("%d", &amp;n);
+    printf("Enter the array elements\n");
+    for (i = 0; i &lt; n; i++) scanf("%f", &amp;a[i]);
+
+    <b>ptr = a;</b>                              <span class="cmt">// array name IS &amp;a[0] — no &amp; needed</span>
+    for (i = 0; i &lt; n; i++) {
+        sum = sum + *ptr;                  <span class="cmt">// read the element</span>
+        <b>ptr++;</b>                            <span class="cmt">// moves 4 bytes = sizeof(float), not 1</span>
+    }
+    mean = sum / n;
+
+    <b>ptr = a;</b>                              <span class="cmt">// REWIND — or it walks off the end</span>
+    for (i = 0; i &lt; n; i++) { sumstd += pow((*ptr - mean), 2); ptr++; }
+    var = sumstd / n;
+    std = sqrt(var);
+    printf("Sum=%f\tMean=%f\tStandard deviation=%f\n", sum, mean, std);
+    return 0;
+}
+<span class="cmt">// compile with:  gcc file.c -lm     (-lm links the math library)</span>
+INPUT  6 elements: 12 13 44 34 44 32
+OUTPUT Sum=179.000000  Mean=29.833334  Standard deviation=13.069260</code></pre>
+
+  <h4>Program 4 — average marks with an array of structures <span class="tag">LAB 1</span></h4>
+<pre><code>#include &lt;stdio.h&gt;
+struct Student {                  <span class="cmt">// DEFINING the structure</span>
+    int  rollNo;
+    char name[25];
+    int  mark;
+} <b>s[100];</b>                         <span class="cmt">// DECLARING an ARRAY of structures</span>
+
+int main() {
+    int n, i, avg, sum = 0;
+    printf("Enter the no.of students\n");   scanf("%d", &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter Roll No, Name and Mark of Student:\n");
+        <b>scanf("%d%s%d", &amp;s[i].rollNo, s[i].name, &amp;s[i].mark);</b>
+        <span class="cmt">// NOTE: no &amp; before s[i].name — an array name is already an address</span>
+        sum = sum + s[i].mark;
+    }
+    avg = sum / n;
+    printf("Average Mark= %d\n", avg);
+
+    printf("Students with mark greater than average:\n Roll_No Name Mark\n");
+    for (i = 0; i &lt; n; i++)
+        if (s[i].mark &gt;= avg) printf("%d %s %d\n", s[i].rollNo, s[i].name, s[i].mark);
+
+    printf("Students with mark below average:\n Roll_No Name Mark\n");
+    for (i = 0; i &lt; n; i++)
+        if (s[i].mark &lt;  avg) printf("%d %s %d\n", s[i].rollNo, s[i].name, s[i].mark);
+    return 0;
+}</code></pre>
+
+  <h4>Program 5 — nested structure: employee with a date of joining</h4>
+<pre><code>#include &lt;stdio.h&gt;
+struct Date { int dd, mm, yyyy; };          <span class="cmt">// must be defined FIRST</span>
+
+struct Employee {
+    int  EmpID;
+    char Name[25];
+    <b>struct Date DOJ;</b>                       <span class="cmt">// NESTED structure</span>
+} s[100];
+
+int main() {
+    int n, i;
+    printf("Enter the no.of Employee\n");   scanf("%d", &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter EmpID, Name and DOJ of Employee %d\n", i + 1);
+        scanf("%d%s%d%d%d", &amp;s[i].EmpID, s[i].Name,
+              <b>&amp;s[i].DOJ.dd, &amp;s[i].DOJ.mm, &amp;s[i].DOJ.yyyy</b>);   <span class="cmt">// chained dots</span>
+    }
+    printf("Employee Detail:\n EmpID Name DOJ\n");
+    for (i = 0; i &lt; n; i++)
+        printf("%d %s %d-%d-%d\n", s[i].EmpID, s[i].Name,
+               s[i].DOJ.dd, s[i].DOJ.mm, s[i].DOJ.yyyy);
+    return 0;
+}
+OUTPUT  1001 sachin 22-5-1999
+        1002 Richard 22-2-2000</code></pre>
+
+  <h4>Program 6 — add two complex numbers using a structure</h4>
+<pre><code>#include &lt;stdio.h&gt;
+struct complex { int real, img; };
+
+int main() {
+    struct complex a, b, c;
+    printf("Enter a and b where a + ib is the first complex number.\n");
+    scanf("%d%d", &amp;a.real, &amp;a.img);
+    printf("Enter c and d where c + id is the second complex number.\n");
+    scanf("%d%d", &amp;b.real, &amp;b.img);
+    <b>c.real = a.real + b.real;</b>        <span class="cmt">// add componentwise</span>
+    <b>c.img  = a.img  + b.img;</b>
+    printf("Sum of the complex numbers: (%d) + (%di)\n", c.real, c.img);
+    return 0;
+}</code></pre>
+
+  <div class="box ok">
+    <div class="t">The six advantages of pointers — a standard 5-mark list</div>
+    <ol style="margin-bottom:0">
+      <li>Enables <b>dynamic memory allocation</b> (heap memory has no name, only an address).</li>
+      <li>Implements <b>call by reference</b> — a function can change the caller's variable.</li>
+      <li>Lets a function effectively <b>return more than one value</b>.</li>
+      <li>Gives <b>direct access to memory</b>.</li>
+      <li><b>Reduces storage and copying</b> — pass an 8-byte address, not a 400-byte structure.</li>
+      <li>Makes <b>complex data structures</b> possible — linked list, tree, graph.</li>
+    </ol>
+  </div>
+
+  <table>
+    <tr><th></th><th>Array</th><th>Structure</th></tr>
+    <tr><td>Elements</td><td>same data type (homogeneous)</td><td>different data types (heterogeneous)</td></tr>
+    <tr><td>Accessed by</td><td>index <code>a[i]</code></td><td><code>.</code> or <code>-&gt;</code> with the member name</td></tr>
+    <tr><td>Declared as</td><td><code>int a[20];</code></td><td>needs the <code>struct</code> keyword</td></tr>
+    <tr><td>Whole-object assignment</td><td>not allowed</td><td>allowed — <code>s2 = s1;</code> copies every member</td></tr>
+  </table>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">CT1 · FJ-I, 12 marks</span></div>
+
+  <p>Unit 1 is examined <b>only as objective questions</b> in FJ‑I — no pseudocode was asked. Six of the ten MCQs were structures/pointers. The framing is always one of three shapes:</p>
+  <ul>
+    <li><b>"Which syntax is correct?"</b> — member access, declaring an array of structures, allocating a node.</li>
+    <li><b>"What is the output?"</b> — a short main() with a deliberate pointer subtlety.</li>
+    <li><b>"What happens when this executes?"</b> — usually an uninitialised pointer, and the answer is a crash.</li>
+  </ul>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>CT1 · Q1</span><span>member access</span><span class="mk">1 mark</span></div>
+    <div class="q"><pre><code>struct date { int day, month, year; };
+struct student { char name[20]; struct date dob; };</code></pre>
+      Which will access the member <code>month</code> of student <code>s1</code>?<br>
+      A. <code>s1-&gt;dob-&gt;month</code> &nbsp; B. <code>s1.dob.month</code> &nbsp; C. <code>s1-&gt;dob.month</code> &nbsp; D. <code>dob.month(s1)</code></div>
+    <div class="a"><p><b class="key">B. <code>s1.dob.month</code></b></p>
+      <p><code>s1</code> is a structure <b>variable</b>, not a pointer, so the dot operator is used. <code>dob</code> is likewise a nested structure variable inside it, so a second dot reaches <code>month</code>. Arrow (<code>-&gt;</code>) would only be correct if <code>s1</code> were declared <code>struct student *s1;</code>.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>CT1 · Q2</span><span>array of structures</span><span class="mk">1 mark</span></div>
+    <div class="q">Correct syntax to declare a variable <code>s</code> for <b>10</b> student details?<br>
+      A. <code>struct student s;</code> &nbsp; B. <code>student s[10];</code> &nbsp; C. <code>struct student s[10];</code> &nbsp; D. <code>struct s[10];</code></div>
+    <div class="a"><p><b class="key">C. <code>struct student s[10];</code></b></p>
+      <p>In C the tag name alone is not a type — the keyword <code>struct</code> must precede it (so B is wrong; B would be valid only after a <code>typedef</code>, or in C++). D omits the tag. A declares one student, not ten.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>CT1 · Q4</span><span>allocating a node</span><span class="mk">1 mark</span></div>
+    <div class="q"><pre><code>struct node { int data; struct node *next; };
+int main() {
+    struct node *head;
+    // Missing Line
+    head-&gt;data = 100;  head-&gt;next = NULL;
+    printf("%d", head-&gt;data);
+}</code></pre>The missing line that produces 100?</div>
+    <div class="a"><p><b class="key">A. <code>head = (struct node *)malloc(sizeof(struct node));</code></b></p>
+      <p><code>head</code> is declared but points nowhere, so <code>head-&gt;data = 100</code> would write to a garbage address. <code>malloc</code> reserves a real block of <code>sizeof(struct node)</code> bytes on the heap and returns its address, which is stored in <code>head</code>. Option B is wrong because <code>*head</code> is the node, not the pointer — you must assign to <code>head</code> itself. D would make the crash certain.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>CT1 · Q6</span><span>predict the output</span><span class="mk">1 mark</span></div>
+    <div class="q"><pre><code>void swap(int *a, int *b) { int *temp = a; a = b; b = temp; }
+int main() { int x = 10, y = 20; swap(&amp;x, &amp;y); printf("%d %d", x, y); }</code></pre></div>
+    <div class="a"><p><b class="key">10 20</b> — unchanged.</p>
+      <p>C passes everything <b>by value</b>, so <code>a</code> and <code>b</code> are local copies of the two addresses. The function swaps the copies and then discards them when it returns; the memory at <code>&amp;x</code> and <code>&amp;y</code> is never written to. To actually swap you must dereference: <code>temp = *a; *a = *b; *b = temp;</code>.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>CT1 · Q8</span><span>pointer to pointer</span><span class="mk">1 mark</span></div>
+    <div class="q"><pre><code>int a = 5;  int *p = &amp;a;  int **pp = &amp;p;
+printf("%d", **pp);</code></pre></div>
+    <div class="a"><p><b class="key">5</b></p>
+      <p>Follow the arrows one dereference at a time: <code>pp</code> holds the address of <code>p</code>; <code>*pp</code> is <code>p</code>, which holds the address of <code>a</code>; <code>**pp</code> is <code>a</code>, which is 5. This is the same double-indirection idea used when a list function takes <code>struct Node **head</code> so it can modify the caller's head pointer.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>CT1 · Q10</span><span>uninitialised pointer</span><span class="mk">1 mark</span></div>
+    <div class="q"><pre><code>struct Data { int x; };
+int main() { struct Data *ptr;  ptr-&gt;x = 10;  printf("%d", ptr-&gt;x); }</code></pre>What happens when this is executed?</div>
+    <div class="a"><p><b class="key">C. Segmentation fault</b> (formally, undefined behaviour — a crash in practice).</p>
+      <p><code>ptr</code> is a <b>wild pointer</b>: declared but never made to point at anything, so it contains whatever garbage was on the stack. <code>ptr-&gt;x = 10</code> writes 10 to that garbage address. It <i>compiles</i> cleanly — the syntax is legal — so B is wrong; the failure is at run time. Fix: <code>struct Data *ptr = malloc(sizeof(struct Data));</code>.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Unit 1 bank</span><span>descriptive — likely in CT1</span><span class="mk">5 marks</span></div>
+    <div class="q">Explain why a structure can contain a <b>pointer to itself</b> but not an <b>instance of itself</b>.</div>
+    <div class="a">
+      <p>To finish compiling a structure the compiler must be able to compute <code>sizeof</code> for it.</p>
+      <p><b>Instance of itself — illegal.</b> <code>struct Node { int data; struct Node next; };</code> gives size = 4 + size, which expands forever and has no finite solution. The compiler reports "field has incomplete type".</p>
+      <p><b>Pointer to itself — legal.</b> <code>struct Node *next;</code> occupies the size of any pointer (8 bytes on a 64-bit machine), which is a fixed constant known <i>before</i> the structure is complete. So size = 4 + 4 padding + 8 = 16 bytes. Resolved.</p>
+      <p><b>Why it matters:</b> this one asymmetry is what makes every dynamic data structure possible — a node of small fixed size that can reach any number of other nodes created at run time. Linked lists, trees and graphs all rest on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 · SINGLY LINKED LIST ================= -->
+<section class="panel" id="p-sll" role="tabpanel" hidden>
+  <h2 class="ptitle">2 · Singly Linked List</h2>
+  <p class="pfile">source: Linked list / IMPLEMENTATION OF SINGLY LINKED LIST.pdf · Lab 5</p>
+  <p class="plede">Nodes scattered anywhere in the heap, chained by addresses. Each node is <code>[ data | next ]</code>; one pointer <code>head</code> holds the address of the first; the last node's <code>next</code> is <code>NULL</code>.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">draw this before any answer</span></div>
+
+<div class="dia">head
+ |
+ v
++----+----+   +----+----+   +----+------+
+| 10 | ●--|--&gt;| 20 | ●--|--&gt;| 30 | NULL |
++----+----+   +----+----+   +----+------+
+ data next
+
+INSERT AT BEGINNING (value 5)         DELETE A NODE (the 20)
+
+  new  +---+---+                        prev        curr
+       | 5 | ●-|--+                      |           |
+       +---+---+  |                      v           v
+                  v                    +----+--+  +----+--+  +----+--+
+head ---&gt;      +----+--+               | 10 | ●-|-X| 20 | ●-|-&gt;| 30 |N|
+   (2) head=new| 10 | ●-|...           +----+--+  +----+--+  +----+--+
+   (1) new-&gt;next = head                     \___________________^
+                                        prev-&gt;next = curr-&gt;next ; free(curr)</div>
+
+  <div class="box"><div class="t">The three rules that generate every function</div>
+    <ol style="margin-bottom:0">
+      <li><b>To insert:</b> link the new node <i>forward</i> first, then move the old pointer. Reverse the order and you lose the rest of the list.</li>
+      <li><b>To delete:</b> you need the <b>previous</b> node — a singly linked list cannot look backwards. Hence a <code>prev</code>/<code>temp</code> pair in every delete.</li>
+      <li><b>Unlink, then free.</b> Never <code>free</code> before rewiring.</li>
+    </ol>
+  </div>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+
+  <div class="two">
+    <div>
+      <h4>Insert at beginning — O(1)</h4>
+      <ol><li>Allocate NEWNODE and set its DATA.</li><li>SET NEWNODE → NEXT = HEAD.</li><li>SET HEAD = NEWNODE.</li></ol>
+      <h4>Insert at end — O(n)</h4>
+      <ol><li>Allocate NEWNODE, set DATA, set NEXT = NULL.</li><li>If HEAD = NULL, set HEAD = NEWNODE and stop.</li><li>Walk TEMP from HEAD while TEMP → NEXT ≠ NULL.</li><li>SET TEMP → NEXT = NEWNODE.</li></ol>
+    </div>
+    <div>
+      <h4>Delete from beginning — O(1)</h4>
+      <ol><li>If HEAD = NULL, print "List is empty" and stop.</li><li>SET TEMP = HEAD.</li><li>SET HEAD = HEAD → NEXT.</li><li>FREE TEMP.</li></ol>
+      <h4>Delete from end — O(n)</h4>
+      <ol><li>If HEAD = NULL, stop. If only one node, free it and set HEAD = NULL.</li><li>Walk TEMP to the last node, keeping PREV one behind.</li><li>SET PREV → NEXT = NULL.</li><li>FREE TEMP.</li></ol>
+    </div>
+  </div>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority</span></div>
+
+<pre><code>STRUCTURE Node
+    DATA : INTEGER
+    NEXT : POINTER TO Node
+END STRUCTURE
+
+Function InsertBeginning(HEAD, VAL)
+    Allocate NEWNODE
+    NEWNODE → DATA ← VAL
+    NEWNODE → NEXT ← HEAD
+    HEAD ← NEWNODE
+    RETURN HEAD
+End Function
+
+Function InsertEnd(HEAD, VAL)
+    Allocate NEWNODE
+    NEWNODE → DATA ← VAL ;  NEWNODE → NEXT ← NULL
+    IF HEAD = NULL THEN
+        HEAD ← NEWNODE
+    ELSE
+        TEMP ← HEAD
+        WHILE TEMP → NEXT ≠ NULL DO
+            TEMP ← TEMP → NEXT
+        END WHILE
+        TEMP → NEXT ← NEWNODE
+    END IF
+    RETURN HEAD
+End Function
+
+Function InsertAtPosition(HEAD, POS, VAL)
+    IF POS = 1 THEN RETURN InsertBeginning(HEAD, VAL)
+    TEMP ← HEAD ;  I ← 1
+    WHILE I &lt; POS-1 AND TEMP ≠ NULL DO
+        TEMP ← TEMP → NEXT ;  I ← I + 1
+    END WHILE
+    IF TEMP = NULL THEN PRINT "Invalid Position" ; RETURN HEAD
+    Allocate NEWNODE ;  NEWNODE → DATA ← VAL
+    NEWNODE → NEXT ← TEMP → NEXT
+    TEMP → NEXT ← NEWNODE
+    RETURN HEAD
+End Function
+
+Function DeleteByValue(HEAD, KEY)
+    IF HEAD = NULL THEN RETURN HEAD
+    IF HEAD → DATA = KEY THEN
+        TEMP ← HEAD ;  HEAD ← HEAD → NEXT ;  FREE TEMP ;  RETURN HEAD
+    END IF
+    PREV ← HEAD ;  CURR ← HEAD → NEXT
+    WHILE CURR ≠ NULL AND CURR → DATA ≠ KEY DO
+        PREV ← CURR ;  CURR ← CURR → NEXT
+    END WHILE
+    IF CURR = NULL THEN PRINT "Not found" ; RETURN HEAD
+    PREV → NEXT ← CURR → NEXT
+    FREE CURR
+    RETURN HEAD
+End Function
+
+Procedure Display(HEAD)
+    TEMP ← HEAD
+    WHILE TEMP ≠ NULL DO
+        PRINT TEMP → DATA
+        TEMP ← TEMP → NEXT
+    END WHILE
+End Procedure</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · the full lab program</span></div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+<b>struct Node { int data; struct Node *next; };</b>   <span class="cmt">// self-referential</span>
+<b>struct Node *head = NULL;</b>                       <span class="cmt">// GLOBAL — so no ** needed</span>
+
+<span class="cmt">/* ---------- CREATE: build n nodes, appending at the tail ---------- */</span>
+void createList() {
+    int n, i, value;
+    struct Node *newNode, *temp;
+    printf("Enter the number of nodes: ");  scanf("%d", &amp;n);
+    if (n &lt;= 0) { printf("Invalid number of nodes.\n"); return; }
+    head = NULL;
+    for (i = 1; i &lt;= n; i++) {
+        newNode = (struct Node *)malloc(sizeof(struct Node));
+        printf("Enter data for node %d: ", i);  scanf("%d", &amp;value);
+        newNode-&gt;data = value;
+        newNode-&gt;next = NULL;
+        if (head == NULL) { head = newNode; <b>temp = head;</b> }   <span class="cmt">// first node</span>
+        else              { <b>temp-&gt;next = newNode; temp = newNode;</b> } <span class="cmt">// append; temp
+                                                     tracks the tail so this
+                                                     stays O(1) per node</span>
+    }
+    printf("Linked List Created Successfully.\n");
+}
+
+<span class="cmt">/* ---------- DISPLAY: the universal traversal loop ---------- */</span>
+void display() {
+    struct Node *temp = head;
+    if (head == NULL) { printf("Linked List is Empty.\n"); return; }
+    printf("Linked List: ");
+    <b>while (temp != NULL) { printf("%d -&gt; ", temp-&gt;data); temp = temp-&gt;next; }</b>
+    printf("NULL\n");                 <span class="cmt">// this loop is WRONG for a circular list</span>
+}
+
+<span class="cmt">/* ---------- INSERT AT BEGINNING — O(1) ---------- */</span>
+void insertBeginning() {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    printf("Enter data: ");  scanf("%d", &amp;newNode-&gt;data);
+    <b>newNode-&gt;next = head;</b>            <span class="cmt">// 1. new node points at the old first node</span>
+    <b>head = newNode;</b>                  <span class="cmt">// 2. head moves to the new node</span>
+    printf("Node inserted at beginning.\n");   <span class="cmt">// swapping 1 and 2 loses the list</span>
+}
+
+<span class="cmt">/* ---------- INSERT AT END — O(n) ---------- */</span>
+void insertEnd() {
+    struct Node *newNode, *temp;
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    printf("Enter data: ");  scanf("%d", &amp;newNode-&gt;data);
+    newNode-&gt;next = NULL;
+    if (head == NULL) head = newNode;             <span class="cmt">// empty list</span>
+    else {
+        temp = head;
+        <b>while (temp-&gt;next != NULL) temp = temp-&gt;next;</b>  <span class="cmt">// walk to the LAST node
+                                                   (note: temp-&gt;next, not temp)</span>
+        temp-&gt;next = newNode;
+    }
+    printf("Node inserted at end.\n");
+}
+
+<span class="cmt">/* ---------- INSERT AFTER position pos — O(n) ---------- */</span>
+void insertMiddle() {
+    int pos, i;
+    struct Node *newNode, *temp;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    printf("Enter position after which to insert: ");  scanf("%d", &amp;pos);
+    temp = head;
+    for (i = 1; i &lt; pos &amp;&amp; temp != NULL; i++) temp = temp-&gt;next;
+    if (temp == NULL) { printf("Invalid Position.\n"); return; }
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    printf("Enter data: ");  scanf("%d", &amp;newNode-&gt;data);
+    <b>newNode-&gt;next = temp-&gt;next;</b>      <span class="cmt">// 1. new node takes over temp's successor</span>
+    <b>temp-&gt;next    = newNode;</b>          <span class="cmt">// 2. temp now points at the new node</span>
+    printf("Node inserted successfully.\n");
+}
+
+<span class="cmt">/* ---------- DELETE FROM BEGINNING — O(1) ---------- */</span>
+void deleteBeginning() {
+    struct Node *temp;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    <b>temp = head;</b>                     <span class="cmt">// 1. remember the node to free</span>
+    <b>head = head-&gt;next;</b>                <span class="cmt">// 2. unlink it</span>
+    <b>free(temp);</b>                       <span class="cmt">// 3. release it</span>
+    printf("First node deleted.\n");
+}
+
+<span class="cmt">/* ---------- DELETE FROM END — O(n) ---------- */</span>
+void deleteEnd() {
+    struct Node *temp, *prev;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    if (head-&gt;next == NULL) { free(head); head = NULL; }   <span class="cmt">// only one node</span>
+    else {
+        temp = head;
+        <b>while (temp-&gt;next != NULL) { prev = temp; temp = temp-&gt;next; }</b>
+        <b>prev-&gt;next = NULL;</b>            <span class="cmt">// second-last node becomes the last</span>
+        free(temp);
+    }
+    printf("Last node deleted.\n");
+}
+
+<span class="cmt">/* ---------- DELETE AT position pos — O(n) ---------- */</span>
+void deleteMiddle() {
+    int pos, i;
+    struct Node *temp, *prev;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    printf("Enter position to delete: ");  scanf("%d", &amp;pos);
+    if (pos == 1) { deleteBeginning(); return; }    <span class="cmt">// reuse the O(1) case</span>
+    temp = head;
+    for (i = 1; i &lt; pos &amp;&amp; temp != NULL; i++) { prev = temp; temp = temp-&gt;next; }
+    if (temp == NULL) { printf("Invalid Position.\n"); return; }
+    <b>prev-&gt;next = temp-&gt;next;</b>          <span class="cmt">// bridge over the doomed node</span>
+    free(temp);
+    printf("Node deleted successfully.\n");
+}
+
+int main() {
+    int choice;
+    while (1) {
+        printf("\n===== Singly Linked List Menu =====\n");
+        printf("1. Create Linked List\n2. Display\n3. Insert at Beginning\n");
+        printf("4. Insert at Middle\n5. Insert at End\n6. Delete from Beginning\n");
+        printf("7. Delete from Middle\n8. Delete from End\n9. Exit\n");
+        printf("Enter your choice: ");  scanf("%d", &amp;choice);
+        switch (choice) {
+            case 1: createList();       break;
+            case 2: display();          break;
+            case 3: insertBeginning();  break;
+            case 4: insertMiddle();     break;
+            case 5: insertEnd();        break;
+            case 6: deleteBeginning();  break;
+            case 7: deleteMiddle();     break;
+            case 8: deleteEnd();        break;
+            case 9: printf("Exiting...\n"); exit(0);
+            default: printf("Invalid Choice.\n");
+        }
+    }
+    return 0;
+}</code></pre>
+
+  <table>
+    <tr><th>Operation</th><th>Complexity</th><th>Why</th></tr>
+    <tr><td>Insert / delete at beginning</td><td><b>O(1)</b></td><td>two pointer assignments, no traversal</td></tr>
+    <tr><td>Insert / delete at end</td><td><b>O(n)</b></td><td>must walk to the last node (O(1) if a tail pointer is kept)</td></tr>
+    <tr><td>Insert / delete at position, Search, Display</td><td><b>O(n)</b></td><td>must traverse</td></tr>
+    <tr><td>Access the k-th element</td><td><b>O(n)</b></td><td>no random access — so binary search is impossible on a list</td></tr>
+  </table>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">Sets A, B, C, D</span></div>
+
+  <p>The SLL shows up in <b>two fixed slots</b>, and never as "write the whole menu program":</p>
+  <ul>
+    <li><b>Part A, Q1 (2 marks)</b> — a 4-line traversal loop with a twist (<code>ptr ← ptr.next.next</code>). You trace it and pick the printed sequence.</li>
+    <li><b>Part B, Q5 (5 marks)</b> — <i>"Write a pseudocode to traverse a singly linked list and …"</i>. Every set uses the same stem with a different task: count negatives (A), count evens (B), remove duplicates (C), find the middle node (D). <b>All four are the same traversal skeleton</b> with one line changed.</li>
+  </ul>
+  <div class="box ok"><div class="t">The skeleton that answers all of Part B Q5</div>
+<pre><code>PTR ← HEAD
+WHILE PTR ≠ NULL DO
+      &lt;&lt;&lt; the one line that differs &gt;&gt;&gt;
+      PTR ← PTR → NEXT
+END WHILE</code></pre>
+  Memorise this and you have 5 marks whatever they ask for.</div>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set B · Q1</span><span>trace</span><span class="mk">2 marks</span></div>
+    <div class="q">List: 10 → 20 → 30 → 40 → NULL.<pre><code>ptr ← head
+while ptr ≠ NULL do
+      print(ptr.data)
+      ptr ← ptr.next.next
+end while</code></pre>A. 10 20 30 40 &nbsp; B. 40 30 20 10 &nbsp; C. 10 20 30 &nbsp; D. 10 30</div>
+    <div class="a"><p><b class="key">D. 10 30</b></p>
+      <p>The pointer jumps <b>two</b> nodes each time, so it prints every alternate element.</p>
+<pre><code>ptr = node(10)  -&gt; print 10 -&gt; ptr = 10.next.next = node(30)
+ptr = node(30)  -&gt; print 30 -&gt; ptr = 30.next.next = 40.next = NULL
+ptr = NULL      -&gt; loop ends</code></pre>
+      <p><b>Set D is the same question</b> on 5 → 15 → 25 → 35 → 45, answer <b>5 25 45</b> (odd length, so it lands exactly on the last node).</p>
+      <p><span class="tag y">watch out</span> if the list had an <b>even</b> number of nodes and the last hop were <code>ptr.next.next</code> from the final node, <code>ptr.next</code> would already be NULL and <code>NULL.next</code> would crash. The safe loop condition is <code>while ptr ≠ NULL and ptr.next ≠ NULL</code>.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q5</span><span>Part B</span><span class="mk">5 marks</span></div>
+    <div class="q">Write a pseudocode to traverse a singly linked list and determine the number of <b>negative</b> elements present in it.</div>
+    <div class="a">
+<pre><code>FUNCTION CountNegativeElements(HEAD)
+    Input : HEAD — pointer to the first node
+    Output: COUNT — number of negative elements
+
+    COUNT ← 0
+    PTR ← HEAD
+    WHILE PTR ≠ NULL DO
+        IF PTR → DATA &lt; 0 THEN
+            COUNT ← COUNT + 1
+        END IF
+        PTR ← PTR → NEXT
+    END WHILE
+    RETURN COUNT
+END FUNCTION</code></pre>
+      <p><b>Time complexity O(n)</b> — every node is visited once. <b>Space O(1)</b> — only two extra variables.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set B · Q5</span><span>Part B</span><span class="mk">5 marks</span></div>
+    <div class="q">Write a pseudocode to traverse a singly linked list and count the number of <b>even</b> integer elements present in it.</div>
+    <div class="a">
+<pre><code>FUNCTION CountEvenElements(HEAD)
+    COUNT ← 0
+    PTR ← HEAD
+    WHILE PTR ≠ NULL DO
+        IF (PTR → DATA MOD 2) = 0 THEN
+            COUNT ← COUNT + 1
+        END IF
+        PTR ← PTR → NEXT
+    END WHILE
+    RETURN COUNT
+END FUNCTION</code></pre>
+      <p>Identical to the previous answer with one condition changed. <b>O(n)</b> time, <b>O(1)</b> space.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q5</span><span>Part B</span><span class="mk">5 marks</span></div>
+    <div class="q">Given a <b>sorted</b> singly linked list with repeated values, write a pseudocode to compress the list so all duplicates are removed.<br>
+      Input <code>10 → 10 → 20 → 30 → 30 → 40 → NULL</code> · Output <code>10 → 20 → 30 → 40 → NULL</code></div>
+    <div class="a">
+<pre><code>FUNCTION RemoveDuplicates(HEAD)
+    IF HEAD = NULL THEN RETURN HEAD
+
+    CURRENT ← HEAD
+    WHILE CURRENT → NEXT ≠ NULL DO
+        IF CURRENT → DATA = CURRENT → NEXT → DATA THEN
+            TEMP ← CURRENT → NEXT           <span class="cmt">// duplicate found</span>
+            CURRENT → NEXT ← TEMP → NEXT     <span class="cmt">// unlink it</span>
+            FREE TEMP                        <span class="cmt">// release it</span>
+        ELSE
+            CURRENT ← CURRENT → NEXT         <span class="cmt">// only advance when NOT deleting</span>
+        END IF
+    END WHILE
+    RETURN HEAD
+END FUNCTION</code></pre>
+      <p><b>The point to state:</b> because the list is <b>sorted</b>, all copies of a value sit next to each other, so comparing each node with only its immediate successor is enough — no nested loop is needed. <b>Time O(n), space O(1).</b></p>
+      <p><span class="tag y">easy mark lost</span> Do <b>not</b> advance <code>CURRENT</code> after a deletion — you would skip the next duplicate. That is why the advance sits in the <code>ELSE</code> branch. (For an <i>unsorted</i> list you would need two nested loops, O(n²).)</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set D · Q5</span><span>Part B</span><span class="mk">5 marks</span></div>
+    <div class="q">Give an algorithm to find the <b>middle node</b>. If the count is odd return the middle node; if even, return the <b>second</b> middle node.</div>
+    <div class="a">
+      <p><b>Method 1 — count then walk (this is the official key's method)</b></p>
+<pre><code>FUNCTION FindMiddle(HEAD)
+    IF HEAD = NULL THEN RETURN NULL
+
+    <span class="cmt">// Step 1: count the nodes</span>
+    COUNT ← 0 ;  TEMP ← HEAD
+    WHILE TEMP ≠ NULL DO
+        COUNT ← COUNT + 1
+        TEMP ← TEMP → NEXT
+    END WHILE
+
+    <span class="cmt">// Step 2: index of the middle (second middle when COUNT is even)</span>
+    MIDDLEINDEX ← (COUNT DIV 2) + 1
+
+    <span class="cmt">// Step 3: walk to it</span>
+    TEMP ← HEAD
+    FOR I = 1 TO MIDDLEINDEX - 1 DO
+        TEMP ← TEMP → NEXT
+    END FOR
+    RETURN TEMP
+END FUNCTION</code></pre>
+      <p><b>Check:</b> 5 nodes → index (5÷2)+1 = 3 → the 3rd node ✓. 6 nodes → (6÷2)+1 = 4 → the 4th, i.e. the <b>second</b> of the two middles ✓.</p>
+      <p><b>Method 2 — slow/fast pointer, one pass (worth adding for the extra mark)</b></p>
+<pre><code>SLOW ← HEAD ;  FAST ← HEAD
+WHILE FAST ≠ NULL AND FAST → NEXT ≠ NULL DO
+    SLOW ← SLOW → NEXT              <span class="cmt">// 1 step</span>
+    FAST ← FAST → NEXT → NEXT       <span class="cmt">// 2 steps</span>
+END WHILE
+RETURN SLOW</code></pre>
+      <p>The fast pointer covers twice the ground, so when it reaches the end the slow pointer is exactly halfway. <b>Both methods are O(n) time and O(1) space</b>, but method 2 makes a single pass instead of two.</p></div>
+  </div>
+</section>
+
+<!-- ================= 3 · STACK ================= -->
+<section class="panel" id="p-stack" role="tabpanel" hidden>
+  <h2 class="ptitle">3 · Stack — array and linked list</h2>
+  <p class="pfile">source: Stacks Implementation.pdf · Lab 7</p>
+  <p class="plede">A stack is a linear data structure in which <b>insertion and deletion happen at one end only, called the TOP</b>. Last In, First Out. Like a stack of plates: the last plate placed on top is the first removed, and you cannot pull one from the middle.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">2 marks: "draw its structure"</span></div>
+
+<div class="dia">ARRAY STACK  (MAX = 5, top starts at -1)          LINKED STACK
+
+        push          pop                            top
+          |            ^                              |
+          v            |                              v
+   +---+  +---+  +---+ | +---+  +---+            +----+---+   +----+---+
+   |   |  |   |  |40 |&lt;-+ |   |  |   |            | 40 | ●-|--&gt;| 30 | ●-|--&gt; ...
+   +---+  +---+  +---+   +---+  +---+             +----+---+   +----+---+
+     4      3      2       1      0                 push and pop both happen
+   index:   ...   top=2   ...                       HERE, at the head — the one
+                                                    O(1) operation an SLL has
+
+   top == -1        -&gt; EMPTY  (underflow if you pop)
+   top == MAX-1     -&gt; FULL   (overflow if you push)</div>
+
+  <table>
+    <tr><th>Operation</th><th>Meaning</th><th>Array test</th><th>Linked test</th><th>Time</th></tr>
+    <tr><td><code>push(x)</code></td><td>insert x on top</td><td>full if <code>top == MAX-1</code></td><td>full if <code>malloc</code> returns NULL</td><td>O(1)</td></tr>
+    <tr><td><code>pop()</code></td><td>remove and return the top</td><td>empty if <code>top == -1</code></td><td>empty if <code>top == NULL</code></td><td>O(1)</td></tr>
+    <tr><td><code>peek()</code> / <code>top()</code></td><td>read the top <b>without</b> removing</td><td>same</td><td>same</td><td>O(1)</td></tr>
+    <tr><td><code>display()</code></td><td>print top to bottom</td><td>—</td><td>—</td><td>O(n)</td></tr>
+  </table>
+  <p><b>Overflow</b> = push on a full stack. <b>Underflow</b> = pop or peek on an empty stack. Name both in any answer.</p>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+
+  <div class="two">
+    <div>
+      <h4>PUSH (array)</h4>
+      <ol><li>IF TOP = MAX − 1, print "Stack Overflow" and stop.</li><li>SET TOP = TOP + 1.</li><li>SET STACK[TOP] = VALUE.</li></ol>
+      <h4>POP (array)</h4>
+      <ol><li>IF TOP = −1, print "Stack Underflow" and stop.</li><li>SET VALUE = STACK[TOP].</li><li>SET TOP = TOP − 1.</li><li>RETURN VALUE.</li></ol>
+    </div>
+    <div>
+      <h4>PUSH (linked)</h4>
+      <ol><li>Allocate NEWNODE; if it fails, print "Stack Overflow".</li><li>SET NEWNODE → DATA = VALUE.</li><li>SET NEWNODE → NEXT = TOP.</li><li>SET TOP = NEWNODE.</li></ol>
+      <h4>POP (linked)</h4>
+      <ol><li>IF TOP = NULL, print "Stack Underflow" and stop.</li><li>SET TEMP = TOP; VALUE = TEMP → DATA.</li><li>SET TOP = TOP → NEXT.</li><li>FREE TEMP; RETURN VALUE.</li></ol>
+    </div>
+  </div>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority</span></div>
+
+<pre><code><span class="cmt">// ---------- ARRAY IMPLEMENTATION ----------</span>
+Procedure Push(STACK, TOP, MAX, VAL)
+Step 1: IF TOP = MAX - 1
+            PRINT "Stack Overflow"
+            Go to Step 4
+        [END OF IF]
+Step 2: SET TOP = TOP + 1
+Step 3: SET STACK[TOP] = VAL
+Step 4: END
+
+Function Pop(STACK, TOP)
+Step 1: IF TOP = -1
+            PRINT "Stack Underflow"
+            RETURN NULL
+        [END OF IF]
+Step 2: SET VAL = STACK[TOP]
+Step 3: SET TOP = TOP - 1
+Step 4: RETURN VAL
+
+Function Peek(STACK, TOP)
+Step 1: IF TOP = -1
+            PRINT "Stack is empty"
+            RETURN NULL
+        [END OF IF]
+Step 2: RETURN STACK[TOP]         <span class="cmt">// TOP is NOT changed</span>
+
+
+<span class="cmt">// ---------- LINKED IMPLEMENTATION ----------</span>
+STRUCTURE Node
+    DATA : INTEGER
+    NEXT : POINTER TO Node
+END STRUCTURE
+
+Procedure Push(TOP, VAL)
+Step 1: Allocate memory for the new node, name it NEWNODE
+        IF allocation fails, PRINT "Stack Overflow", Go to Step 5
+Step 2: SET NEWNODE → DATA = VAL
+Step 3: SET NEWNODE → NEXT = TOP
+Step 4: SET TOP = NEWNODE
+Step 5: END
+
+Function Pop(TOP)
+Step 1: IF TOP = NULL
+            PRINT "Stack Underflow"
+            RETURN NULL
+        [END OF IF]
+Step 2: SET PTR = TOP
+Step 3: SET VAL = PTR → DATA
+Step 4: SET TOP = TOP → NEXT
+Step 5: FREE PTR
+Step 6: RETURN VAL</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · both programs from your PDF</span></div>
+
+  <h4>Stack using an array</h4>
+<pre><code>#include &lt;stdio.h&gt;
+<b>#define MAX 5</b>
+
+int stack[MAX];
+<b>int top = -1;</b>                     <span class="cmt">// -1 means EMPTY. This convention drives everything.</span>
+
+void push(int value) {
+    if (<b>top == MAX - 1</b>) { printf("Stack Overflow\n"); return; }   <span class="cmt">// isFull</span>
+    <b>stack[++top] = value;</b>          <span class="cmt">// PRE-increment: move top up, THEN store</span>
+}
+
+int pop() {
+    if (<b>top == -1</b>) { printf("Stack Underflow\n"); return -1; }    <span class="cmt">// isEmpty</span>
+    <b>return stack[top--];</b>           <span class="cmt">// POST-decrement: read, THEN move top down</span>
+}
+
+int peek() {
+    if (top == -1) { printf("Stack is empty\n"); return -1; }
+    <b>return stack[top];</b>             <span class="cmt">// read WITHOUT changing top</span>
+}
+
+void display() {
+    int i;
+    if (top == -1) { printf("Stack is empty\n"); return; }
+    printf("Stack elements:\n");
+    <b>for (i = top; i &gt;= 0; i--)</b>      <span class="cmt">// print TOP-DOWN, not bottom-up</span>
+        printf("%d\n", stack[i]);
+}
+
+int main() {
+    push(10); push(20); push(30); push(40);
+    display();                                  <span class="cmt">// 40 30 20 10</span>
+    printf("Top element = %d\n", peek());       <span class="cmt">// 40  (stack unchanged)</span>
+    printf("Deleted element = %d\n", pop());    <span class="cmt">// 40  (stack shrinks)</span>
+    display();                                  <span class="cmt">// 30 20 10</span>
+    return 0;
+}</code></pre>
+  <div class="box warn"><div class="t">The two operators ARE the program</div>
+  <code>stack[++top]</code> increments <i>first</i> then stores, so the new element lands on a fresh slot. <code>stack[top--]</code> reads <i>first</i> then decrements, so it returns the element being removed. Swap the pre/post forms and the stack breaks — this is a classic viva question.</div>
+
+  <h4>Stack using a linked list</h4>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node { int data; struct Node *next; };
+<b>struct Node *top = NULL;</b>          <span class="cmt">// 'top' IS the head of the list</span>
+
+void push(int value) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    if (<b>newNode == NULL</b>) { printf("Stack Overflow\n"); return; }  <span class="cmt">// heap exhausted —
+                                    the ONLY way a linked stack overflows</span>
+    newNode-&gt;data = value;
+    <b>newNode-&gt;next = top;</b>           <span class="cmt">// exactly "insert at beginning" — O(1)</span>
+    <b>top = newNode;</b>
+}
+
+int pop() {
+    struct Node *temp;
+    int value;
+    if (<b>top == NULL</b>) { printf("Stack Underflow\n"); return -1; }
+    temp  = top;
+    value = temp-&gt;data;
+    <b>top   = top-&gt;next;</b>             <span class="cmt">// exactly "delete from beginning" — O(1)</span>
+    <b>free(temp);</b>                    <span class="cmt">// unlink first, THEN free</span>
+    return value;
+}
+
+int peek() {
+    if (top == NULL) { printf("Stack is empty\n"); return -1; }
+    return top-&gt;data;
+}
+
+void display() {
+    struct Node *temp;
+    if (top == NULL) { printf("Stack is empty\n"); return; }
+    temp = top;
+    printf("Stack elements:\n");
+    while (temp != NULL) { printf("%d\n", temp-&gt;data); temp = temp-&gt;next; }
+}
+
+int main() {
+    push(10); push(20); push(30); push(40);
+    display();                                  <span class="cmt">// 40 30 20 10</span>
+    printf("Top element = %d\n", peek());       <span class="cmt">// 40</span>
+    printf("Deleted element = %d\n", pop());    <span class="cmt">// 40</span>
+    display();                                  <span class="cmt">// 30 20 10</span>
+    return 0;
+}</code></pre>
+
+  <h4>Array vs linked stack — the comparison table (from your PDF, learn it whole)</h4>
+  <table>
+    <tr><th>Feature</th><th>Array stack</th><th>Linked-list stack</th></tr>
+    <tr><td>Memory allocation</td><td>static / fixed size</td><td>dynamic</td></tr>
+    <tr><td>Size</td><td>usually fixed</td><td>can grow as needed</td></tr>
+    <tr><td>Memory usage</td><td>may waste unused space</td><td>uses memory as needed</td></tr>
+    <tr><td>Overflow when</td><td>the array becomes full</td><td>heap memory is unavailable</td></tr>
+    <tr><td>Implementation</td><td>simpler</td><td>slightly more complex</td></tr>
+    <tr><td>Extra memory</td><td>no pointer per element</td><td>one pointer required per node</td></tr>
+    <tr><td>Access to top · Push · Pop</td><td>O(1) · O(1) · O(1)</td><td>O(1) · O(1) · O(1)</td></tr>
+  </table>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">Sets A, B, C, D</span></div>
+  <ul>
+    <li><b>Part A (2 marks)</b> — a push/pop sequence, and you state <i>how many elements remain and what they are</i> (Set A) or <i>the contents bottom-to-top</i> (Set D). Always given as a list of operations on an initially empty stack.</li>
+    <li><b>Part C (8 marks)</b> — two shapes. Either <b>define two similar-sounding operations and ask for pseudocode for each plus the difference</b> (Set B: <code>TopAndPop</code> vs <code>PopAndTop</code>), or a <b>real-world LIFO scenario</b> — browser back button, undo, call stack (Set C) — where you must name the stack, justify LIFO, and trace it.</li>
+  </ul>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q3</span><span>trace</span><span class="mk">2 marks</span></div>
+    <div class="q">Initial stack empty. Operations: <code>Push(10) Push(20) Pop() Push(30) Pop() Push(40) Pop() Pop() Push(50)</code>. Net effect on the number of elements, and what remains?</div>
+    <div class="a">
+<pre><code>Operation   Stack (bottom → top)   Note
+---------   --------------------   ----------------------
+Push(10)    10
+Push(20)    10 20
+Pop()       10                     removes 20
+Push(30)    10 30
+Pop()       10                     removes 30
+Push(40)    10 40
+Pop()       10                     removes 40
+Pop()       (empty)                removes 10
+Push(50)    50</code></pre>
+      <p><b class="key">B. 1 element; 50 (top)</b></p>
+      <p>Five pushes and four pops, so the net change is +1. Everything pushed before the fourth pop has been removed, leaving only 50.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set D · Q3</span><span>trace</span><span class="mk">2 marks</span></div>
+    <div class="q">Stack of maximum size 4. <code>PUSH(10) PUSH(20) POP() PUSH(30) PUSH(40) PUSH(50)</code>. Which elements are finally in the stack, bottom to top?</div>
+    <div class="a">
+<pre><code>PUSH(10)  -&gt; 10                     top=0
+PUSH(20)  -&gt; 10 20                  top=1
+POP()     -&gt; 10                     top=0  (20 removed)
+PUSH(30)  -&gt; 10 30                  top=1
+PUSH(40)  -&gt; 10 30 40               top=2
+PUSH(50)  -&gt; 10 30 40 50            top=3  = MAX-1, exactly full</code></pre>
+      <p><b class="key">A. 10, 30, 40, 50</b></p>
+      <p>The stack ends exactly full — one more push would report <b>Stack Overflow</b>. Note the pop happened while there was room, so the size limit never actually bit.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set B · Q10</span><span>Part C</span><span class="mk">8 marks (3+3+2)</span></div>
+    <div class="q">A stack is implemented using an array of size 5. <code>TopAndPop()</code> returns the top element and then removes it. <code>PopAndTop()</code> removes the top element and then returns the new top. Initially empty; <code>Push(10) Push(20) Push(30) Push(40)</code> is performed.<br>
+      (a) Pseudocode + output of <code>TopAndPop()</code>, show the stack (3) · (b) same for <code>PopAndTop()</code> (3) · (c) explain the difference using this example (2)</div>
+    <div class="a">
+      <p><b>Stack after the four pushes:</b> <code>[10, 20, 30, 40]</code> with <code>top = 3</code>.</p>
+      <p><b>(a) TopAndPop — 3 marks</b></p>
+<pre><code>Function TopAndPop(STACK, TOP)
+    IF TOP &lt; 0 THEN
+        PRINT "Stack Underflow"
+        RETURN NULL
+    END IF
+    VALUE ← STACK[TOP]        <span class="cmt">// 1. get the top element FIRST</span>
+    TOP   ← TOP - 1           <span class="cmt">// 2. then remove it</span>
+    RETURN VALUE
+End Function</code></pre>
+      <p><b>Output: 40.</b> Stack after: <code>[10, 20, 30]</code>, <code>top = 2</code>.</p>
+      <p><b>(b) PopAndTop — 3 marks</b></p>
+<pre><code>Function PopAndTop(STACK, TOP)
+    IF TOP &lt; 0 THEN
+        PRINT "Stack Underflow"
+        RETURN NULL
+    END IF
+    TOP ← TOP - 1             <span class="cmt">// 1. remove the top element FIRST</span>
+    IF TOP &lt; 0 THEN
+        PRINT "Stack is empty"
+        RETURN NULL           <span class="cmt">// the stack had exactly one element</span>
+    END IF
+    RETURN STACK[TOP]         <span class="cmt">// 2. then return the NEW top</span>
+End Function</code></pre>
+      <p><b>Output: 30.</b> Stack after: <code>[10, 20, 30]</code>, <code>top = 2</code>.</p>
+      <p><b>(c) The difference — 2 marks</b></p>
+      <table>
+        <tr><th></th><th>TopAndPop()</th><th>PopAndTop()</th></tr>
+        <tr><td>Returns</td><td><b>40</b> — the element that was removed</td><td><b>30</b> — the element now on top</td></tr>
+        <tr><td>Stack afterwards</td><td>[10, 20, 30]</td><td>[10, 20, 30] — <b>identical</b></td></tr>
+        <tr><td>Order of steps</td><td>read, then decrement</td><td>decrement, then read</td></tr>
+        <tr><td>Focus</td><td>what was <b>removed</b></td><td>what is <b>on top after</b> removal</td></tr>
+        <tr><td>Extra check needed</td><td>one underflow check</td><td><b>two</b> checks — the stack may become empty after the decrement</td></tr>
+      </table>
+      <p><b>Both leave the stack in the same state; only the returned value differs.</b> In C terms this is exactly <code>stack[top--]</code> versus <code>stack[--top]</code>.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q10</span><span>Part C — scenario</span><span class="mk">8 marks</span></div>
+    <div class="q">A browser's <b>Back</b> button: the user visits Home → About → Services → Blog → Contact → Careers, then presses Back three times, then visits FAQ. Identify the data structure, justify it, and show the state at each step.</div>
+    <div class="a">
+      <p><b>Data structure: a Stack.</b> Justification — the Back button must return to the <b>most recently</b> visited page first, which is exactly Last-In-First-Out. Each new page is <code>push</code>ed; each Back is a <code>pop</code>. No other page can be reached out of order, so the restricted access of a stack is a feature, not a limitation.</p>
+<pre><code>Action              Stack (bottom → top)
+------------------  --------------------------------------------------
+Visit Home          Home
+Visit About         Home → About
+Visit Services      Home → About → Services
+Visit Blog          Home → About → Services → Blog
+Visit Contact       Home → About → Services → Blog → Contact
+Visit Careers       Home → About → Services → Blog → Contact → Careers
+Back  (1)           Home → About → Services → Blog → Contact
+Back  (2)           Home → About → Services → Blog
+Back  (3)           Home → About → Services
+Visit FAQ           Home → About → Services → FAQ</code></pre>
+      <p><b>Pseudocode</b></p>
+<pre><code>Procedure VisitPage(TOP, URL)
+Step 1: Allocate NEWNODE ;  SET NEWNODE → URL = URL
+Step 2: SET NEWNODE → NEXT = TOP
+Step 3: SET TOP = NEWNODE
+Step 4: END
+
+Function GoBack(TOP)
+Step 1: IF TOP = NULL OR TOP → NEXT = NULL
+            PRINT "No previous page"
+            RETURN NULL
+        [END OF IF]
+Step 2: SET PTR = TOP
+Step 3: SET TOP = TOP → NEXT
+Step 4: FREE PTR
+Step 5: RETURN TOP → URL           <span class="cmt">// the page now displayed</span></code></pre>
+      <p><b>Note for full marks:</b> a real browser keeps <b>two</b> stacks — Back and Forward. Popping from the Back stack pushes onto the Forward stack, and visiting a new page (FAQ, above) <b>clears the Forward stack</b>, which is why you cannot go forward to Blog after visiting FAQ.</p></div>
+  </div>
+</section>
+
+<!-- ================= 4 · QUEUE ================= -->
+<section class="panel" id="p-queue" role="tabpanel" hidden>
+  <h2 class="ptitle">4 · Queue — array and linked list</h2>
+  <p class="pfile">source: Implementing Queue.pdf · Lab 8</p>
+  <p class="plede">A queue is a linear data structure in which <b>insertion happens at one end (REAR) and deletion at the other end (FRONT)</b>. First In, First Out — like students at a counter: whoever joins first is served first.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">2 marks: "draw its structure"</span></div>
+
+<div class="dia">ARRAY QUEUE                              LINKED QUEUE
+
+  dequeue                enqueue         front                        rear
+  &lt;----                    &lt;----           |                            |
+  +----+----+----+----+----+               v                            v
+  | 10 | 20 | 30 | 40 |    |          +----+---+   +----+---+   +----+------+
+  +----+----+----+----+----+          | 10 | ●-|--&gt;| 20 | ●-|--&gt;| 30 | NULL |
+    ^                   ^             +----+---+   +----+---+   +----+------+
+  front=0            rear=3            dequeue HERE          enqueue HERE
+                                       (O(1))                (O(1) thanks to rear)
+
+  front == -1  -&gt; EMPTY (underflow)
+  rear  == MAX-1 -&gt; "FULL" (overflow)  &lt;-- see the FALSE OVERFLOW warning below</div>
+
+  <table>
+    <tr><th>Operation</th><th>Meaning</th><th>Time</th></tr>
+    <tr><td><code>enqueue(x)</code></td><td>insert an element at the rear</td><td>O(1)</td></tr>
+    <tr><td><code>dequeue()</code></td><td>delete an element from the front</td><td>O(1)</td></tr>
+    <tr><td><code>peek()</code></td><td>view the front element</td><td>O(1)</td></tr>
+    <tr><td><code>isEmpty()</code> / <code>isFull()</code></td><td>check whether the queue is empty / full</td><td>O(1)</td></tr>
+    <tr><td><code>display()</code></td><td>display all elements front to rear</td><td>O(n)</td></tr>
+  </table>
+
+  <div class="box warn"><div class="t">The one flaw examiners love — false overflow</div>
+  In the linear array queue, <code>rear</code> only ever moves forward. Enqueue 5 items into a size-5 queue and dequeue 4: four cells are free, yet <code>rear == MAX-1</code> so the next enqueue prints <b>"Queue Overflow"</b>. The cure is the <b>circular queue</b>, where the indices wrap: <code>rear = (rear + 1) % MAX</code> and <code>front = (front + 1) % MAX</code>. Set C's Part A question is exactly this — see the model answers.</div>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+
+  <div class="two">
+    <div>
+      <h4>ENQUEUE (array)</h4>
+      <ol><li>IF REAR = MAX − 1, print "Queue Overflow" and stop.</li><li>IF FRONT = −1, set FRONT = 0 (first insertion).</li><li>SET REAR = REAR + 1.</li><li>SET QUEUE[REAR] = VALUE.</li></ol>
+      <h4>DEQUEUE (array)</h4>
+      <ol><li>IF FRONT = −1, print "Queue Underflow" and stop.</li><li>SET VALUE = QUEUE[FRONT].</li><li>SET FRONT = FRONT + 1.</li><li>IF FRONT &gt; REAR, reset FRONT = REAR = −1 (the queue has emptied).</li><li>RETURN VALUE.</li></ol>
+    </div>
+    <div>
+      <h4>ENQUEUE (linked)</h4>
+      <ol><li>Allocate NEWNODE, set DATA, set NEXT = NULL.</li><li>IF FRONT = NULL, set FRONT = REAR = NEWNODE.</li><li>ELSE set REAR → NEXT = NEWNODE, then REAR = NEWNODE.</li></ol>
+      <h4>DEQUEUE (linked)</h4>
+      <ol><li>IF FRONT = NULL, print "Queue Underflow" and stop.</li><li>SET PTR = FRONT; VALUE = PTR → DATA.</li><li>SET FRONT = FRONT → NEXT.</li><li>IF FRONT = NULL, set REAR = NULL too.</li><li>FREE PTR; RETURN VALUE.</li></ol>
+    </div>
+  </div>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority · this exact wording is in the answer key</span></div>
+
+<pre><code><span class="cmt">// ---------- LINKED IMPLEMENTATION (the key's preferred form) ----------</span>
+Procedure Enqueue(FRONT, REAR, VAL)
+Step 1: Allocate memory for the new node and name it as NEWNODE
+Step 2: SET NEWNODE → DATA = VAL
+Step 3: IF FRONT = NULL
+            SET FRONT = REAR = NEWNODE
+            SET FRONT → NEXT = REAR → NEXT = NULL
+        ELSE
+            SET REAR → NEXT = NEWNODE
+            SET REAR = NEWNODE
+            SET REAR → NEXT = NULL
+        [END OF IF]
+Step 4: END
+
+Procedure Dequeue(FRONT)
+Step 1: IF FRONT = NULL
+            WRITE "Underflow"
+            Go to Step 5
+        [END OF IF]
+Step 2: SET PTR = FRONT
+Step 3: SET FRONT = FRONT → NEXT
+Step 4: FREE PTR
+Step 5: END
+
+
+<span class="cmt">// ---------- ARRAY IMPLEMENTATION ----------</span>
+Procedure Add(Q, ITEM)
+    IF REAR = SIZE THEN
+        PRINT "Queue Overflow"
+    ELSE
+        REAR ← REAR + 1
+        Q[REAR] ← ITEM
+        IF FRONT = 0 THEN FRONT ← 1
+    END IF
+End Procedure
+
+Function Delete(Q)
+    IF FRONT = 0 OR FRONT &gt; REAR THEN
+        PRINT "Queue Underflow"
+    ELSE
+        ITEM ← Q[FRONT]
+        FRONT ← FRONT + 1
+        IF FRONT &gt; REAR THEN
+            FRONT ← 0 ;  REAR ← 0          <span class="cmt">// queue is now empty</span>
+        END IF
+        RETURN ITEM
+    END IF
+End Function</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · both programs from your PDF</span></div>
+
+  <h4>Queue using an array</h4>
+<pre><code>#include &lt;stdio.h&gt;
+<b>#define MAX 5</b>
+
+int queue[MAX];
+<b>int front = -1, rear = -1;</b>       <span class="cmt">// both -1 means EMPTY</span>
+
+void enqueue(int value) {
+    if (<b>rear == MAX - 1</b>) { printf("Queue Overflow\n"); return; }
+    if (<b>front == -1</b>) front = 0;  <span class="cmt">// the very first insertion activates front</span>
+    <b>rear++;</b>                       <span class="cmt">// rear ALWAYS moves forward, never back</span>
+    queue[rear] = value;
+    printf("%d inserted into queue\n", value);
+}
+
+int dequeue() {
+    int value;
+    if (<b>front == -1</b>) { printf("Queue Underflow\n"); return -1; }
+    <b>value = queue[front];</b>          <span class="cmt">// take from the FRONT — this is what makes it FIFO</span>
+    <b>front++;</b>
+    if (<b>front &gt; rear</b>) { front = -1; rear = -1; }  <span class="cmt">// emptied → reset both,
+                                     otherwise the queue can never be reused</span>
+    return value;
+}
+
+int peek() {
+    if (front == -1) { printf("Queue is empty\n"); return -1; }
+    return queue[front];
+}
+
+void display() {
+    int i;
+    if (front == -1) { printf("Queue is empty\n"); return; }
+    printf("Queue elements: ");
+    <b>for (i = front; i &lt;= rear; i++)</b>  <span class="cmt">// front to rear — the reverse of a stack</span>
+        printf("%d ", queue[i]);
+    printf("\n");
+}
+
+int main() {
+    enqueue(10); enqueue(20); enqueue(30); enqueue(40);
+    display();                                   <span class="cmt">// 10 20 30 40</span>
+    printf("Front element = %d\n", peek());      <span class="cmt">// 10</span>
+    printf("Deleted element = %d\n", dequeue()); <span class="cmt">// 10 — NOT 40. Compare with the stack.</span>
+    display();                                   <span class="cmt">// 20 30 40</span>
+    return 0;
+}</code></pre>
+
+  <h4>Queue using a linked list</h4>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node { int data; struct Node *next; };
+<b>struct Node *front = NULL, *rear = NULL;</b>   <span class="cmt">// TWO pointers — that is the trick</span>
+
+<span class="cmt">/* Enqueue operation */</span>
+void enqueue(int value) {
+    struct Node *newNode;
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    if (newNode == NULL) { printf("Queue Overflow\n"); return; }
+    newNode-&gt;data = value;
+    newNode-&gt;next = NULL;
+    if (<b>front == NULL</b>) { front = newNode; rear = newNode; }  <span class="cmt">// first node:
+                                          front and rear are the same node</span>
+    else { <b>rear-&gt;next = newNode; rear = newNode;</b> }          <span class="cmt">// append — O(1)
+                        WITHOUT the rear pointer this would be O(n)</span>
+    printf("%d inserted into queue\n", value);
+}
+
+<span class="cmt">/* Dequeue operation */</span>
+int dequeue() {
+    struct Node *temp;
+    int value;
+    if (front == NULL) { printf("Queue Underflow\n"); return -1; }
+    temp  = front;
+    value = temp-&gt;data;
+    <b>front = front-&gt;next;</b>            <span class="cmt">// remove from the head — O(1)</span>
+    if (<b>front == NULL</b>) { <b>rear = NULL;</b> }   <span class="cmt">// list emptied → reset rear too, or
+                                     rear becomes a DANGLING POINTER into
+                                     freed memory and the next enqueue
+                                     corrupts the heap</span>
+    free(temp);
+    return value;
+}
+
+<span class="cmt">/* Peek operation */</span>
+int peek() {
+    if (front == NULL) { printf("Queue is empty\n"); return -1; }
+    return front-&gt;data;
+}
+
+<span class="cmt">/* Display operation */</span>
+void display() {
+    struct Node *temp;
+    if (front == NULL) { printf("Queue is empty\n"); return; }
+    temp = front;
+    printf("Queue elements: ");
+    while (temp != NULL) { printf("%d ", temp-&gt;data); temp = temp-&gt;next; }
+    printf("\n");
+}
+
+int main() {
+    enqueue(10); enqueue(20); enqueue(30); enqueue(40);
+    display();                                   <span class="cmt">// 10 20 30 40</span>
+    printf("Front element = %d\n", peek());      <span class="cmt">// 10</span>
+    printf("Deleted element = %d\n", dequeue()); <span class="cmt">// 10</span>
+    display();                                   <span class="cmt">// 20 30 40</span>
+    return 0;
+}</code></pre>
+
+  <div class="box"><div class="t">Stack vs Queue in one line</div>
+  Same four pushes/enqueues of 10, 20, 30, 40. The <b>stack</b> removes from the end it inserted → <code>pop</code> returns <b>40</b> (LIFO). The <b>queue</b> removes from the opposite end → <code>dequeue</code> returns <b>10</b> (FIFO). If a question ever asks you to justify a choice, that single sentence is the justification.</div>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">Sets A, C, D</span></div>
+  <ul>
+    <li><b>Part A (2 marks)</b> — a circular-queue trace: given <code>front = rear = -1</code> and a list of operations, state the final <code>front</code> and <code>rear</code> (Set C).</li>
+    <li><b>Part B (5 marks)</b> — the standard stem: <i>"Give the algorithm for Enqueue and Dequeue and perform the following operations, showing the state of the queue after each operation"</i> (Set A Q6, Set C Q6). <b>Two halves: pseudocode + a step-by-step table.</b> Do both or you lose half the marks.</li>
+    <li><b>Part C (8 marks)</b> — a FIFO scenario: theme-park rides (Set A), print server (FJ‑III), hospital triage (Set D, which needs priority ordering). Draw the queue at each step, then give pseudocode for add and remove.</li>
+  </ul>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q6</span><span>Part B</span><span class="mk">5 marks</span></div>
+    <div class="q">Consider a Queue Q. Give the algorithm for Enqueue and Dequeue, and perform <code>Enqueue(A) Enqueue(B) Dequeue() Enqueue(C) Dequeue()</code>, showing the state after each operation.</div>
+    <div class="a">
+      <p><b>Enqueue</b></p>
+<pre><code>Step 1: Allocate memory for the new node and name it as NEWNODE
+Step 2: SET NEWNODE → DATA = VAL
+Step 3: IF FRONT = NULL
+            SET FRONT = REAR = NEWNODE
+            SET FRONT → NEXT = REAR → NEXT = NULL
+        ELSE
+            SET REAR → NEXT = NEWNODE
+            SET REAR = NEWNODE
+            SET REAR → NEXT = NULL
+        [END OF IF]
+Step 4: END</code></pre>
+      <p><b>Dequeue</b></p>
+<pre><code>Step 1: IF FRONT = NULL
+            WRITE "Underflow"
+            Go to Step 5
+        [END OF IF]
+Step 2: SET PTR = FRONT
+Step 3: SET FRONT = FRONT → NEXT
+Step 4: FREE PTR
+Step 5: END</code></pre>
+      <p><b>Operations on the Queue</b></p>
+<pre><code>Initially      Queue: [ ]
+Enqueue(A)     Queue: [A]
+Enqueue(B)     Queue: [A, B]
+Dequeue()      Queue: [B]          <span class="cmt">// A removed from the FRONT</span>
+Enqueue(C)     Queue: [B, C]
+Dequeue()      Queue: [C]          <span class="cmt">// B removed from the FRONT</span></code></pre></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q6</span><span>Part B — array form</span><span class="mk">5 marks</span></div>
+    <div class="q">A queue <code>A B C D E</code> with FRONT = 1 and REAR = 5. Perform: (a) Add F (b) Delete two letters (c) Add G (d) Add H (e) Delete four letters (f) Add I. Then write pseudocode for Add() and Delete().</div>
+    <div class="a">
+<pre><code>Start:              A B C D E        F = 1, R = 5
+(a) Add F           A B C D E F      F = 1, R = 6
+(b) Delete two          C D E F      F = 3, R = 6
+(c) Add G               C D E F G    F = 3, R = 7
+(d) Add H               C D E F G H  F = 3, R = 8
+(e) Delete four                 G H  F = 7, R = 8
+(f) Add I                       G H I F = 7, R = 9</code></pre>
+      <p><b>Notice:</b> FRONT increases on every deletion and REAR on every insertion — neither ever moves back. That is precisely the linear queue's weakness, and cells 1–6 are now permanently unusable.</p>
+<pre><code>Procedure Add(Q, ITEM)                Function Delete(Q)
+    IF REAR = SIZE THEN                   IF FRONT = 0 OR FRONT &gt; REAR THEN
+        PRINT "Queue Overflow"                PRINT "Queue Underflow"
+    ELSE                                  ELSE
+        REAR ← REAR + 1                       ITEM ← Q[FRONT]
+        Q[REAR] ← ITEM                        FRONT ← FRONT + 1
+        IF FRONT = 0 THEN                     IF FRONT &gt; REAR THEN
+            FRONT ← 1                             FRONT ← 0
+        END IF                                    REAR  ← 0
+    END IF                                    END IF
+End Procedure                                 RETURN ITEM
+                                          END IF
+                                      End Function</code></pre></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q3</span><span>circular queue trace</span><span class="mk">2 marks</span></div>
+    <div class="q">Circular queue of capacity 5, initially <code>front = rear = -1</code>. After <code>enqueue(10) enqueue(20) dequeue() enqueue(30) enqueue(40) enqueue(50)</code>, what are the final <code>front</code> and <code>rear</code> (0-indexed)?</div>
+    <div class="a">
+<pre><code>Operation      front  rear   array
+-----------    -----  ----   ------------------------
+start            -1    -1    [ _  _  _  _  _ ]
+enqueue(10)       0     0    [10  _  _  _  _ ]   first insert sets front = 0
+enqueue(20)       0     1    [10 20  _  _  _ ]
+dequeue()         1     1    [ _ 20  _  _  _ ]   10 removed, front advances
+enqueue(30)       1     2    [ _ 20 30  _  _ ]
+enqueue(40)       1     3    [ _ 20 30 40  _ ]
+enqueue(50)       1     4    [ _ 20 30 40 50 ]</code></pre>
+      <p><b class="key">A. front = 1, rear = 4</b></p>
+      <p>Each enqueue does <code>rear = (rear + 1) % 5</code> and each dequeue does <code>front = (front + 1) % 5</code>. Here rear never had to wrap because it only reached index 4. One more enqueue <i>would</i> wrap it to <code>(4+1)%5 = 0</code> — but the queue is full at that point (<code>(rear+1)%5 == front</code>).</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q10</span><span>Part C — scenario</span><span class="mk">8 marks (2+3+3)</span></div>
+    <div class="q">A theme park has one queue but two rides running simultaneously; one visitor per ride, first-come-first-served. Visitors V1…V7 arrive. Rules: (i) the first two go straight onto the rides, (ii) when a ride frees, the next in the queue takes it, (iii) V3 leaves the queue before taking a ride.<br>
+      1. Draw the queue and ride assignment at each step (2) · 2. Pseudocode to add a visitor (3) and to remove a visitor who leaves (3)</div>
+    <div class="a">
+      <p><b>Data structure: a Queue</b> — visitors are served strictly in arrival order, which is FIFO.</p>
+      <p><b>1. Step-by-step ride and queue status</b></p>
+<pre><code>Step  Ride 1  Ride 2  Queue                 Remarks
+----  ------  ------  --------------------  -----------------------------
+ 1      V1      V2    V3, V4, V5, V6, V7    V1 &amp; V2 assigned immediately
+ 2      V1      V2    V4, V5, V6, V7        V3 leaves the queue
+ 3      V4      V2    V5, V6, V7            V1 finishes, V4 takes Ride 1
+ 4      V4      V5    V6, V7                V2 finishes, V5 takes Ride 2
+ 5      V6      V5    V7                    V4 finishes, V6 takes Ride 1
+ 6      V6      V7    -                     V5 finishes, V7 takes Ride 2</code></pre>
+      <p><b>2a. Add a visitor to the queue — 3 marks</b></p>
+<pre><code>Step 1: Allocate memory for the new node and name it as NEW_VISITOR
+Step 2: SET NEW_VISITOR → ID = VISITOR_ID
+Step 3: IF FRONT = NULL
+            SET FRONT = REAR = NEW_VISITOR
+            SET FRONT → NEXT = REAR → NEXT = NULL
+        ELSE
+            SET REAR → NEXT = NEW_VISITOR
+            SET REAR = NEW_VISITOR
+            SET REAR → NEXT = NULL
+        [END OF IF]
+Step 4: END</code></pre>
+      <p><b>2b. Remove a visitor — 3 marks</b></p>
+      <p>Two cases. Removing the <b>front</b> visitor (taking a ride) is a plain dequeue:</p>
+<pre><code>Step 1: IF FRONT = NULL
+            WRITE "Underflow"
+            Go to Step 5
+        [END OF IF]
+Step 2: SET VISITOR = FRONT
+Step 3: SET FRONT = FRONT → NEXT
+Step 4: FREE VISITOR
+Step 5: END</code></pre>
+      <p>Removing a visitor from the <b>middle</b> (V3 getting tired and leaving) needs a search with a trailing pointer:</p>
+<pre><code>Procedure RemoveVisitorByID(FRONT, REAR, ID)
+Step 1: IF FRONT = NULL THEN WRITE "Queue empty" ; Go to Step 7
+Step 2: IF FRONT → ID = ID THEN
+            PTR = FRONT ;  FRONT = FRONT → NEXT ;  FREE PTR
+            IF FRONT = NULL THEN REAR = NULL
+            Go to Step 7
+        [END OF IF]
+Step 3: SET PREV = FRONT ;  SET CURR = FRONT → NEXT
+Step 4: WHILE CURR ≠ NULL AND CURR → ID ≠ ID DO
+            PREV = CURR ;  CURR = CURR → NEXT
+        END WHILE
+Step 5: IF CURR = NULL THEN WRITE "Visitor not found" ; Go to Step 7
+Step 6: SET PREV → NEXT = CURR → NEXT
+        IF CURR = REAR THEN SET REAR = PREV
+        FREE CURR
+Step 7: END</code></pre>
+      <p><b>Sentence that earns the last mark:</b> removing from the middle is strictly speaking <i>not</i> a queue operation — a pure Queue ADT only permits dequeue at the front. Because the scenario allows a visitor to leave from anywhere, the queue is implemented as a <b>linked list</b> so an arbitrary node can be unlinked in O(1) once found (O(n) to find it).</p></div>
+  </div>
+</section>
+
+<!-- ================= 5 · CIRCULAR LINKED LIST ================= -->
+<section class="panel" id="p-cll" role="tabpanel" hidden>
+  <h2 class="ptitle">5 · Circular Linked List</h2>
+  <p class="pfile">source: Linked list / circular linked list.pdf</p>
+  <p class="plede">Take a singly linked list and point the last node's <code>next</code> back at the first node instead of <code>NULL</code>. The program keeps one global pointer to the <b>last</b> node — not the first — because then <code>last-&gt;next</code> <i>is</i> the first node, giving O(1) access to both ends.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">2 marks: "draw its structure"</span></div>
+
+<div class="dia">   +----+----+   +----+----+   +----+----+
++-&gt;| 10 | ●--|--&gt;| 20 | ●--|--&gt;| 30 | ●--|--+
+|  +----+----+   +----+----+   +----+----+  |
++-------------------------------------------+
+   ^                              ^
+ first = last-&gt;next             last
+
+  * no NULL anywhere in the list
+  * one node alone points to ITSELF:  last-&gt;next == last
+  * traversal must stop by RETURNING TO THE START, not by finding NULL</div>
+
+  <div class="box warn"><div class="t">The traversal rule — this is a whole exam question on its own</div>
+<pre><code>WRONG:  while (temp != NULL) { ... temp = temp-&gt;next; }
+        &lt;- temp NEVER becomes NULL -&gt; INFINITE LOOP
+
+RIGHT:  temp = last-&gt;next;              <span class="cmt">// start at the first node</span>
+        do { print temp-&gt;data; temp = temp-&gt;next; }
+        while (temp != last-&gt;next);      <span class="cmt">// stop on returning to the start</span></code></pre>
+  It must be a <b>do…while</b>, not a <code>while</code>: <code>temp</code> starts equal to the first node, so a pre-tested loop would exit immediately and print nothing.</div>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+
+  <div class="two">
+    <div>
+      <h4>Insert at beginning — O(1)</h4>
+      <ol><li>Allocate NEWNODE, set its DATA.</li><li>IF LAST = NULL: set LAST = NEWNODE and NEWNODE → NEXT = NEWNODE (self-loop). Stop.</li><li>SET NEWNODE → NEXT = LAST → NEXT.</li><li>SET LAST → NEXT = NEWNODE.</li></ol>
+      <h4>Insert at end — O(1)</h4>
+      <ol><li>Steps 1–4 exactly as above, then…</li><li><b>SET LAST = NEWNODE.</b> ← the only difference</li></ol>
+    </div>
+    <div>
+      <h4>Delete from beginning — O(1)</h4>
+      <ol><li>IF LAST = NULL, stop.</li><li>SET TEMP = LAST → NEXT (the first node).</li><li>IF TEMP = LAST (only one node), set LAST = NULL; ELSE set LAST → NEXT = TEMP → NEXT.</li><li>FREE TEMP.</li></ol>
+      <h4>Delete from end — O(n)</h4>
+      <ol><li>IF only one node, free LAST and set LAST = NULL.</li><li>Walk TEMP from the first node while TEMP → NEXT ≠ LAST.</li><li>SET TEMP → NEXT = LAST → NEXT; FREE LAST; SET LAST = TEMP.</li></ol>
+    </div>
+  </div>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority</span></div>
+
+<pre><code>STRUCTURE Node
+    DATA : INTEGER
+    NEXT : POINTER TO Node
+END STRUCTURE
+LAST : POINTER TO Node ← NULL          <span class="cmt">// points to the LAST node</span>
+
+Procedure InsertBeginning(VAL)
+Step 1: Allocate NEWNODE ;  SET NEWNODE → DATA = VAL
+Step 2: IF LAST = NULL
+            SET LAST = NEWNODE
+            SET NEWNODE → NEXT = NEWNODE      <span class="cmt">// self-loop</span>
+        ELSE
+            SET NEWNODE → NEXT = LAST → NEXT  <span class="cmt">// point at the old first</span>
+            SET LAST → NEXT = NEWNODE         <span class="cmt">// close the ring</span>
+        [END OF IF]
+Step 3: END
+
+Procedure InsertEnd(VAL)
+Step 1: Allocate NEWNODE ;  SET NEWNODE → DATA = VAL
+Step 2: IF LAST = NULL
+            SET LAST = NEWNODE ;  SET NEWNODE → NEXT = NEWNODE
+        ELSE
+            SET NEWNODE → NEXT = LAST → NEXT
+            SET LAST → NEXT = NEWNODE
+            SET LAST = NEWNODE                <span class="cmt">// &lt;-- the ONLY extra line</span>
+        [END OF IF]
+Step 3: END
+
+Procedure DeleteBeginning()
+Step 1: IF LAST = NULL THEN RETURN
+Step 2: SET TEMP = LAST → NEXT
+Step 3: IF TEMP = LAST
+            SET LAST = NULL
+        ELSE
+            SET LAST → NEXT = TEMP → NEXT
+        [END OF IF]
+Step 4: FREE TEMP
+Step 5: END
+
+Procedure DeleteByValue(KEY)
+Step 1: IF LAST = NULL THEN RETURN
+Step 2: SET CURR = LAST → NEXT ;  SET PREV = LAST
+Step 3: REPEAT
+            IF CURR → DATA = KEY THEN
+                IF CURR = LAST AND CURR → NEXT = LAST THEN
+                    SET LAST = NULL                 <span class="cmt">// the only node</span>
+                ELSE
+                    SET PREV → NEXT = CURR → NEXT
+                    IF CURR = LAST THEN SET LAST = PREV
+                [END OF IF]
+                FREE CURR ;  RETURN
+            [END OF IF]
+            SET PREV = CURR ;  SET CURR = CURR → NEXT
+        UNTIL CURR = LAST → NEXT
+Step 4: END
+
+Procedure Display()
+Step 1: IF LAST = NULL THEN PRINT "List is empty" ; RETURN
+Step 2: SET TEMP = LAST → NEXT
+Step 3: REPEAT
+            PRINT TEMP → DATA
+            SET TEMP = TEMP → NEXT
+        UNTIL TEMP = LAST → NEXT
+Step 4: END</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · the full lab program</span></div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node { int data; struct Node *next; };
+<b>struct Node *last = NULL;</b>          <span class="cmt">// global reference to the LAST node</span>
+
+struct Node *createNode(int data) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode-&gt;data = data;
+    newNode-&gt;next = NULL;
+    return newNode;
+}
+
+<span class="cmt">/* Insert at beginning — O(1) */</span>
+void insertBeginning(int data) {
+    struct Node *newNode = createNode(data);
+    if (last == NULL) { last = newNode; <b>newNode-&gt;next = newNode;</b> }  <span class="cmt">// self-loop</span>
+    else {
+        <b>newNode-&gt;next = last-&gt;next;</b>   <span class="cmt">// new node points to the old FIRST node</span>
+        <b>last-&gt;next    = newNode;</b>       <span class="cmt">// last now points to the new FIRST node</span>
+    }
+}
+
+<span class="cmt">/* Insert at end — O(1). Same three lines, plus one. */</span>
+void insertEnd(int data) {
+    struct Node *newNode = createNode(data);
+    if (last == NULL) { last = newNode; newNode-&gt;next = newNode; }
+    else {
+        newNode-&gt;next = last-&gt;next;
+        last-&gt;next    = newNode;
+        <b>last          = newNode;</b>       <span class="cmt">// &lt;-- THE ONLY DIFFERENCE from insertBeginning</span>
+    }
+}
+
+<span class="cmt">/* Insert after a given value */</span>
+void insertAfter(int key, int data) {
+    struct Node *temp, *newNode;
+    if (last == NULL) return;
+    <b>temp = last-&gt;next;</b>               <span class="cmt">// start at the FIRST node</span>
+    <b>do {</b>
+        if (temp-&gt;data == key) {
+            newNode = createNode(data);
+            newNode-&gt;next = temp-&gt;next;
+            temp-&gt;next    = newNode;
+            <b>if (temp == last) last = newNode;</b>  <span class="cmt">// inserted after the tail →
+                                            the new node IS the tail</span>
+            return;
+        }
+        temp = temp-&gt;next;
+    <b>} while (temp != last-&gt;next);</b>    <span class="cmt">// stop when we come back around</span>
+}
+
+<span class="cmt">/* Display — do..while, NEVER while(temp != NULL) */</span>
+void display() {
+    struct Node *temp;
+    if (last == NULL) { printf("List is empty\n"); return; }
+    temp = last-&gt;next;
+    do { printf("%d ", temp-&gt;data); temp = temp-&gt;next; } while (temp != last-&gt;next);
+    printf("\n");
+}
+
+<span class="cmt">/* Delete from beginning — O(1) */</span>
+void deleteBeginning() {
+    struct Node *temp;
+    if (last == NULL) return;
+    temp = last-&gt;next;                <span class="cmt">// the first node</span>
+    if (<b>temp == last</b>) last = NULL;   <span class="cmt">// only one node in the ring</span>
+    else <b>last-&gt;next = temp-&gt;next;</b>    <span class="cmt">// skip over the old first node</span>
+    free(temp);
+}
+
+<span class="cmt">/* Delete from end — O(n): must find the node BEFORE last */</span>
+void deleteEnd() {
+    struct Node *temp, *prev;
+    if (last == NULL) return;
+    if (<b>last-&gt;next == last</b>) { free(last); last = NULL; return; }  <span class="cmt">// one node</span>
+    temp = last-&gt;next;
+    <b>while (temp-&gt;next != last) temp = temp-&gt;next;</b>   <span class="cmt">// walk to second-last</span>
+    prev = temp;
+    temp = last;
+    <b>prev-&gt;next = last-&gt;next;</b>         <span class="cmt">// second-last now closes the ring</span>
+    <b>last = prev;</b>                     <span class="cmt">// and becomes the new tail</span>
+    free(temp);
+}
+
+<span class="cmt">/* Delete a node by value */</span>
+void deleteNode(int key) {
+    struct Node *current, *prev;
+    if (last == NULL) return;
+    current = last-&gt;next;             <span class="cmt">// first node</span>
+    prev    = last;                   <span class="cmt">// its predecessor is the tail</span>
+    do {
+        if (current-&gt;data == key) {
+            if (current == last &amp;&amp; current-&gt;next == last) last = NULL;  <span class="cmt">// single node</span>
+            else {
+                prev-&gt;next = current-&gt;next;
+                if (current == last) last = prev;   <span class="cmt">// deleted the tail</span>
+            }
+            free(current);
+            return;
+        }
+        prev    = current;
+        current = current-&gt;next;
+    } while (current != last-&gt;next);
+}
+
+int main() {
+    insertEnd(10); insertEnd(20); insertEnd(30);
+    printf("Original list: ");                 display();  <span class="cmt">// 10 20 30</span>
+    insertBeginning(5);
+    printf("After insertion at beginning: ");  display();  <span class="cmt">// 5 10 20 30</span>
+    insertEnd(40);
+    printf("After insertion at end: ");        display();  <span class="cmt">// 5 10 20 30 40</span>
+    insertAfter(20, 25);
+    printf("After insertion in middle: ");     display();  <span class="cmt">// 5 10 20 25 30 40</span>
+    deleteBeginning();
+    printf("After deletion at beginning: ");   display();  <span class="cmt">// 10 20 25 30 40</span>
+    deleteEnd();
+    printf("After deletion at end: ");         display();  <span class="cmt">// 10 20 25 30</span>
+    deleteNode(25);
+    printf("After deletion in middle: ");      display();  <span class="cmt">// 10 20 30</span>
+    return 0;
+}</code></pre>
+
+  <table>
+    <tr><th>Operation</th><th>Complexity</th><th>Why</th></tr>
+    <tr><td>Insert at beginning / end</td><td><b>O(1)</b></td><td>keeping <code>last</code> gives instant access to both ends</td></tr>
+    <tr><td>Delete from beginning</td><td><b>O(1)</b></td><td><code>last-&gt;next</code> is the first node</td></tr>
+    <tr><td>Delete from end</td><td><b>O(n)</b></td><td>the predecessor of <code>last</code> must be found by walking</td></tr>
+    <tr><td>Search / insert after a value / display</td><td><b>O(n)</b></td><td>one full lap of the ring</td></tr>
+  </table>
+  <p><b>Applications:</b> round-robin CPU scheduling · the Josephus problem (tab 7) · circular buffers · turn rotation in multiplayer games · a playlist set to repeat.</p>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">Set C · Q7</span></div>
+  <p>The circular list appears as an <b>8-mark Part C scenario</b>, and the scenario is always <b>cyclic turn-taking</b>. Set C used round-robin CPU scheduling; the same shape covers any "keep going around the circle" story. The two sub-parts are fixed:</p>
+  <ul>
+    <li><b>(A, ~6 marks)</b> write the pseudocode that <i>cycles</i> through the list and shows the state after each round;</li>
+    <li><b>(B, ~2 marks)</b> write the routine that <b>removes a node</b> from the ring when it is finished.</li>
+  </ul>
+  <p>Part (B) is the payoff: removing from a circular list needs the trailing <code>prev</code> pointer and the "was it the head?" fix-up — that is what the 2 marks test.</p>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q7</span><span>Part C — scenario</span><span class="mk">8 marks (6+2)</span></div>
+    <div class="q">Five applications A1…A5 wait for CPU time. The scheduler uses <b>Round Robin</b> with time quantum 2, and the processes are stored in a <b>circular linked list</b> (node1 = A1 … node5 = A5). Burst times: A1 = 5, A2 = 3, A3 = 6, A4 = 4, A5 = 2.<br>
+      (A) Write the pseudocode showing the execution order cycle by cycle, with remaining times after each round (6) · (B) Remove an application from the list when its execution completes (2)</div>
+    <div class="a">
+      <p><b>Node structure and initial ring</b></p>
+<pre><code>STRUCTURE Process
+    name          : STRING
+    remainingTime : INTEGER
+    next          : POINTER TO Process
+END STRUCTURE
+
+  +--------+   +--------+   +--------+   +--------+   +--------+
++-&gt;| A1 | 5 |-&gt;| A2 | 3 |-&gt;| A3 | 6 |-&gt;| A4 | 4 |-&gt;| A5 | 2 |--+
+|  +--------+   +--------+   +--------+   +--------+   +--------+  |
++------------------------------------------------------------------+</code></pre>
+      <p><b>(A) Round-robin pseudocode — 6 marks</b></p>
+<pre><code>Procedure RoundRobin(HEAD, TIMEQUANTUM)
+Step 1: SET PTR = HEAD
+Step 2: REPEAT
+            SET ALLCOMPLETED = 1          <span class="cmt">// assume everything is finished</span>
+            SET START = PTR               <span class="cmt">// mark where this cycle began</span>
+            REPEAT
+                IF PTR → remainingTime &gt; 0 THEN
+                    SET ALLCOMPLETED = 0  <span class="cmt">// at least one process still needs CPU</span>
+                    IF PTR → remainingTime &gt; TIMEQUANTUM THEN
+                        PRINT PTR → name, "executes for", TIMEQUANTUM, "units"
+                        SET PTR → remainingTime = PTR → remainingTime - TIMEQUANTUM
+                    ELSE
+                        PRINT PTR → name, "executes for",
+                              PTR → remainingTime, "units (finishes)"
+                        SET PTR → remainingTime = 0
+                    [END OF IF]
+                    PRINT "Remaining time of", PTR → name, "=",
+                          PTR → remainingTime
+                [END OF IF]
+                SET PTR = PTR → NEXT      <span class="cmt">// move to the next process</span>
+            UNTIL PTR = START             <span class="cmt">// one full lap of the ring completed</span>
+        UNTIL ALLCOMPLETED = 1            <span class="cmt">// repeat until every burst time is 0</span>
+Step 3: END</code></pre>
+      <p><b>Execution trace with quantum = 2</b></p>
+<pre><code>CYCLE 1                                    remaining after
+  A1 runs 2 units                          A1 = 3
+  A2 runs 2 units                          A2 = 1
+  A3 runs 2 units                          A3 = 4
+  A4 runs 2 units                          A4 = 2
+  A5 runs 2 units  (finishes)              A5 = 0   &lt;- remove A5
+
+CYCLE 2
+  A1 runs 2 units                          A1 = 1
+  A2 runs 1 unit   (finishes)              A2 = 0   &lt;- remove A2
+  A3 runs 2 units                          A3 = 2
+  A4 runs 2 units  (finishes)              A4 = 0   &lt;- remove A4
+
+CYCLE 3
+  A1 runs 1 unit   (finishes)              A1 = 0   &lt;- remove A1
+  A3 runs 2 units  (finishes)              A3 = 0   &lt;- remove A3
+
+Execution order : A1 A2 A3 A4 A5 | A1 A2 A3 A4 | A1 A3
+Completion order: A5, A2, A4, A1, A3
+Total CPU time  : 5 + 3 + 6 + 4 + 2 = 20 units  (check: 10 + 7 + 3 = 20 ✓)</code></pre>
+      <p><b>(B) Remove a completed application — 2 marks</b></p>
+<pre><code>Function RemoveProcess(HEAD, TOREMOVE)
+Step 1: IF HEAD = NULL THEN RETURN NULL
+Step 2: IF HEAD = TOREMOVE AND HEAD → NEXT = HEAD    <span class="cmt">// only one node left</span>
+            FREE TOREMOVE
+            RETURN NULL
+        [END OF IF]
+Step 3: SET PREV = HEAD                              <span class="cmt">// find the predecessor</span>
+        WHILE PREV → NEXT ≠ TOREMOVE DO
+            SET PREV = PREV → NEXT
+        END WHILE
+Step 4: SET PREV → NEXT = TOREMOVE → NEXT            <span class="cmt">// unlink, ring stays closed</span>
+Step 5: IF TOREMOVE = HEAD THEN SET HEAD = TOREMOVE → NEXT
+Step 6: FREE TOREMOVE
+Step 7: RETURN HEAD
+End Function</code></pre>
+      <p><b>Why a circular linked list is the right choice</b> — state this even if not asked: after the last process the scheduler must continue with the first, and a circular list's tail already points back to the head, so no wrap-around test is needed. A finished process is removed by relinking two pointers in O(1), and the ring automatically stays valid as it shrinks. An array would require shifting every remaining process on each completion.</p>
+      <p><b>Complexity:</b> each round costs O(n) to walk the ring; with total burst time T and quantum q, the scheduler performs about ⌈T/q⌉ context switches → <b>O(n + T/q)</b> overall. Space O(n).</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Unit 2 bank</span><span>find-the-error</span><span class="mk">5 marks</span></div>
+    <div class="q">A student writes: <code>temp = head; while (temp != NULL) { print temp.data; temp = temp.next; }</code> to traverse a circular linked list. (a) Identify the error (b) Explain why it is a problem (c) Rewrite it correctly.</div>
+    <div class="a">
+      <p><b>(a) Error:</b> the loop condition <code>temp ≠ NULL</code> is wrong for a circular linked list.</p>
+      <p><b>(b) Reason:</b> in a circular list the last node's <code>next</code> points back to the first node, <b>not</b> to NULL. There is no NULL anywhere in the list, so <code>temp</code> never becomes NULL and the loop prints the list over and over — an <b>infinite loop</b>.</p>
+      <p><b>(c) Correct pseudocode:</b></p>
+<pre><code>TEMP ← HEAD
+IF HEAD ≠ NULL THEN
+    REPEAT
+        PRINT TEMP → DATA
+        TEMP ← TEMP → NEXT
+    UNTIL TEMP = HEAD
+END IF</code></pre>
+      <p>A <b>do…while</b> is required because <code>TEMP</code> starts equal to <code>HEAD</code>; a pre-tested <code>while (TEMP ≠ HEAD)</code> would exit immediately and print nothing. The outer <code>IF</code> guards the empty list.</p>
+      <p><b>Concept tested:</b> the structural difference between a linear list (terminated by NULL) and a circular list (terminated by returning to the start).</p></div>
+  </div>
+</section>
+
+<!-- ================= 6 · DOUBLY LINKED LIST ================= -->
+<section class="panel" id="p-dll" role="tabpanel" hidden>
+  <h2 class="ptitle">6 · Doubly Linked List</h2>
+  <p class="pfile">source: Linked list / DOUBLY LINKED LIST.pdf · Lab 6</p>
+  <p class="plede">One extra pointer per node buys backwards movement. Each node is <code>[ prev | data | next ]</code>. The cost is memory and two links to update per operation; the payoff is two-way traversal and <b>O(1) deletion of a node you already point at</b>.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">2 marks: "draw its structure"</span></div>
+
+<div class="dia">        head                                                tail
+         |                                                   |
+         v                                                   v
+   +------+----+---+     +---+----+---+     +---+----+------+
+   | NULL | 10 | ●-|----&gt;| ● | 20 | ●-|----&gt;| ● | 30 | NULL |
+   +------+----+---+&lt;----|---+----+---+&lt;----|---+----+------+
+     prev  data next
+
+  Exactly TWO pointers in the whole list are NULL: head-&gt;prev and tail-&gt;next.
+
+  DELETE the node X (O(1) once you hold X):
+        X-&gt;prev-&gt;next = X-&gt;next        <span style="color:#7f9a8b">// left neighbour skips X</span>
+        X-&gt;next-&gt;prev = X-&gt;prev        <span style="color:#7f9a8b">// right neighbour skips X</span>
+        free(X)                        <span style="color:#7f9a8b">// both with NULL guards</span></div>
+
+  <table>
+    <tr><th>Advantage</th><th>Cost</th></tr>
+    <tr><td>Traversal in <b>both</b> directions</td><td>one extra pointer per node — more memory</td></tr>
+    <tr><td><b>O(1)</b> deletion of a known node — <code>prev</code> is reachable, no search needed</td><td>every insert/delete updates <b>two</b> links per join → more code, more bugs</td></tr>
+    <tr><td>Insert <i>before</i> a given node is easy</td><td>two boundary cases (head, tail) need explicit NULL checks</td></tr>
+  </table>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+
+  <div class="two">
+    <div>
+      <h4>Insert at beginning</h4>
+      <ol><li>Allocate NEWNODE; set DATA; set PREV = NULL.</li><li>SET NEWNODE → NEXT = HEAD.</li><li>IF HEAD ≠ NULL, SET HEAD → PREV = NEWNODE.</li><li>SET HEAD = NEWNODE.</li></ol>
+      <h4>Insert at end</h4>
+      <ol><li>Allocate NEWNODE; set DATA; set NEXT = NULL.</li><li>IF HEAD = NULL: set PREV = NULL, HEAD = NEWNODE, stop.</li><li>Walk TEMP to the last node.</li><li>SET TEMP → NEXT = NEWNODE; SET NEWNODE → PREV = TEMP.</li></ol>
+    </div>
+    <div>
+      <h4>Delete a node TEMP</h4>
+      <ol><li>IF TEMP → PREV ≠ NULL, SET TEMP → PREV → NEXT = TEMP → NEXT; ELSE SET HEAD = TEMP → NEXT (deleting the head).</li><li>IF TEMP → NEXT ≠ NULL, SET TEMP → NEXT → PREV = TEMP → PREV.</li><li>FREE TEMP.</li></ol>
+      <h4>Reverse in place</h4>
+      <ol><li>For every node, <b>swap its PREV and NEXT</b>.</li><li>The node whose PREV becomes NULL after the swap is the new HEAD.</li></ol>
+    </div>
+  </div>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority</span></div>
+
+<pre><code>STRUCTURE Node
+    PREV : POINTER TO Node
+    DATA : INTEGER
+    NEXT : POINTER TO Node
+END STRUCTURE
+
+Function InsertBeginning(HEAD, VAL)
+    Allocate NEWNODE
+    NEWNODE → DATA ← VAL
+    NEWNODE → PREV ← NULL
+    NEWNODE → NEXT ← HEAD
+    IF HEAD ≠ NULL THEN
+        HEAD → PREV ← NEWNODE          <span class="cmt">// the old first node now looks back</span>
+    END IF
+    HEAD ← NEWNODE
+    RETURN HEAD
+End Function
+
+Function InsertEnd(HEAD, VAL)
+    Allocate NEWNODE
+    NEWNODE → DATA ← VAL ;  NEWNODE → NEXT ← NULL
+    IF HEAD = NULL THEN
+        NEWNODE → PREV ← NULL ;  HEAD ← NEWNODE ;  RETURN HEAD
+    END IF
+    TEMP ← HEAD
+    WHILE TEMP → NEXT ≠ NULL DO
+        TEMP ← TEMP → NEXT
+    END WHILE
+    TEMP → NEXT ← NEWNODE
+    NEWNODE → PREV ← TEMP              <span class="cmt">// the backward link</span>
+    RETURN HEAD
+End Function
+
+Function InsertAfter(HEAD, KEY, VAL)   <span class="cmt">// insert after the node holding KEY</span>
+    CURRENT ← HEAD
+    WHILE CURRENT ≠ NULL DO
+        IF CURRENT → DATA = KEY THEN
+            Allocate NEWNODE ;  NEWNODE → DATA ← VAL
+            NEWNODE → NEXT ← CURRENT → NEXT
+            NEWNODE → PREV ← CURRENT
+            IF CURRENT → NEXT ≠ NULL THEN
+                CURRENT → NEXT → PREV ← NEWNODE
+            END IF
+            CURRENT → NEXT ← NEWNODE
+            RETURN HEAD
+        END IF
+        CURRENT ← CURRENT → NEXT
+    END WHILE
+    RETURN HEAD
+End Function
+
+Function DeleteNode(HEAD, KEY)
+    CURRENT ← HEAD
+    WHILE CURRENT ≠ NULL AND CURRENT → DATA ≠ KEY DO
+        CURRENT ← CURRENT → NEXT
+    END WHILE
+    IF CURRENT = NULL THEN PRINT "Not found" ; RETURN HEAD
+    IF CURRENT → PREV ≠ NULL THEN
+        CURRENT → PREV → NEXT ← CURRENT → NEXT
+    ELSE
+        HEAD ← CURRENT → NEXT          <span class="cmt">// deleting the head</span>
+    END IF
+    IF CURRENT → NEXT ≠ NULL THEN
+        CURRENT → NEXT → PREV ← CURRENT → PREV
+    END IF
+    FREE CURRENT
+    RETURN HEAD
+End Function</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · the full lab program</span></div>
+
+  <div class="box warn"><div class="t">Two bugs in the printed PDF — fixed below</div>
+    <ol style="margin-bottom:0">
+      <li><code>insertMiddle()</code> has <code>return();</code> — not valid C. It must be <code>return;</code>.</li>
+      <li><code>display()</code> is missing the braces around its <code>while</code> body, so it prints the first value forever. Both are corrected in the listing below and marked <span class="tag y">fixed</span>.</li>
+    </ol>
+  </div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+<span class="cmt">// Structure for a doubly linked list node</span>
+<b>struct Node { int data; struct Node *prev; struct Node *next; };</b>
+struct Node *head = NULL;
+
+<span class="cmt">// Create the doubly linked list</span>
+void create() {
+    int n, i, value;
+    struct Node *newNode, *temp;
+    printf("Enter number of nodes: ");  scanf("%d", &amp;n);
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter value: ");  scanf("%d", &amp;value);
+        newNode = (struct Node *)malloc(sizeof(struct Node));
+        newNode-&gt;data = value;
+        newNode-&gt;prev = NULL;
+        newNode-&gt;next = NULL;
+        if (head == NULL) head = newNode;
+        else {
+            temp = head;
+            while (temp-&gt;next != NULL) temp = temp-&gt;next;   <span class="cmt">// walk to the tail</span>
+            <b>temp-&gt;next    = newNode;</b>                       <span class="cmt">// forward link</span>
+            <b>newNode-&gt;prev = temp;</b>                          <span class="cmt">// backward link</span>
+        }
+    }
+}
+
+<span class="cmt">// Insert at beginning — O(1)</span>
+void insertBeginning() {
+    int value;
+    struct Node *newNode;
+    printf("Enter value: ");  scanf("%d", &amp;value);
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode-&gt;data = value;
+    newNode-&gt;prev = NULL;
+    <b>newNode-&gt;next = head;</b>
+    <b>if (head != NULL) head-&gt;prev = newNode;</b>   <span class="cmt">// old first node looks back —
+                                    the line people forget</span>
+    head = newNode;
+    printf("Node inserted at beginning.\n");
+}
+
+<span class="cmt">// Insert at end — O(n) without a tail pointer</span>
+void insertEnd() {
+    int value;
+    struct Node *newNode, *temp;
+    printf("Enter value: ");  scanf("%d", &amp;value);
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode-&gt;data = value;
+    newNode-&gt;next = NULL;
+    if (head == NULL) { newNode-&gt;prev = NULL; head = newNode; return; }
+    temp = head;
+    while (temp-&gt;next != NULL) temp = temp-&gt;next;
+    <b>temp-&gt;next    = newNode;</b>
+    <b>newNode-&gt;prev = temp;</b>
+    printf("Node inserted at end.\n");
+}
+
+<span class="cmt">// Insert at a given position</span>
+void insertMiddle() {
+    int value, position, i;
+    struct Node *newNode, *temp;
+    printf("Enter position: ");  scanf("%d", &amp;position);
+    printf("Enter value: ");     scanf("%d", &amp;value);
+    if (position == 1) { insertBeginning(); <b>return;</b> }   <span class="tag y">fixed</span> <span class="cmt">was return();</span>
+    temp = head;
+    for (i = 1; i &lt; position - 1 &amp;&amp; temp != NULL; i++) temp = temp-&gt;next;
+    if (temp == NULL) { printf("Invalid position.\n"); return; }
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode-&gt;data = value;
+    <b>newNode-&gt;next = temp-&gt;next;</b>                 <span class="cmt">// 1. new -&gt; right neighbour</span>
+    <b>newNode-&gt;prev = temp;</b>                       <span class="cmt">// 2. new -&gt; left  neighbour</span>
+    <b>if (temp-&gt;next != NULL) temp-&gt;next-&gt;prev = newNode;</b>  <span class="cmt">// 3. right neighbour -&gt; new</span>
+    <b>temp-&gt;next = newNode;</b>                       <span class="cmt">// 4. left  neighbour -&gt; new</span>
+    printf("Node inserted at position %d.\n", position);
+    <span class="cmt">// FOUR links to set — that is the whole difference from a singly linked list</span>
+}
+
+<span class="cmt">// Delete from beginning</span>
+void deleteBeginning() {
+    struct Node *temp;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    temp = head;
+    head = head-&gt;next;
+    <b>if (head != NULL) head-&gt;prev = NULL;</b>        <span class="cmt">// the new first node has no
+                                            predecessor. Skip this and prev
+                                            dangles into freed memory.</span>
+    free(temp);
+}
+
+<span class="cmt">// Delete from end</span>
+void deleteEnd() {
+    struct Node *temp;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    temp = head;
+    while (temp-&gt;next != NULL) temp = temp-&gt;next;   <span class="cmt">// walk to the tail</span>
+    if (temp-&gt;prev != NULL) <b>temp-&gt;prev-&gt;next = NULL;</b>
+    else head = NULL;                              <span class="cmt">// only one node existed</span>
+    free(temp);
+    printf("Node deleted from end.\n");
+}
+
+<span class="cmt">// Delete from a given position</span>
+void deleteMiddle() {
+    int position, i;
+    struct Node *temp;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    printf("Enter position to delete: ");  scanf("%d", &amp;position);
+    if (position == 1) { deleteBeginning(); return; }
+    temp = head;
+    for (i = 1; i &lt; position &amp;&amp; temp != NULL; i++) temp = temp-&gt;next;
+    if (temp == NULL) { printf("Invalid position.\n"); return; }
+    <b>temp-&gt;prev-&gt;next = temp-&gt;next;</b>               <span class="cmt">// left neighbour skips temp</span>
+    <b>if (temp-&gt;next != NULL) temp-&gt;next-&gt;prev = temp-&gt;prev;</b>  <span class="cmt">// right one too</span>
+    free(temp);
+    printf("Node deleted from position %d.\n", position);
+}
+
+<span class="cmt">// Display the list</span>
+void display() {
+    struct Node *temp;
+    if (head == NULL) { printf("List is empty.\n"); return; }
+    temp = head;
+    printf("\nDoubly Linked List:\n");
+    <b>while (temp != NULL) {</b>                       <span class="tag y">fixed</span> <span class="cmt">braces were missing</span>
+        printf("%d &lt;-&gt; ", temp-&gt;data);
+        temp = temp-&gt;next;
+    <b>}</b>
+    printf("NULL\n");
+}
+
+<span class="cmt">// Bonus: the operation a singly linked list simply cannot do</span>
+void displayBackward() {
+    struct Node *temp = head;
+    if (temp == NULL) { printf("List is empty.\n"); return; }
+    while (temp-&gt;next != NULL) temp = temp-&gt;next;   <span class="cmt">// go to the tail first</span>
+    printf("Backward: ");
+    <b>while (temp != NULL) { printf("%d &lt;-&gt; ", temp-&gt;data); temp = temp-&gt;prev; }</b>
+    printf("NULL\n");
+}
+
+int main() {
+    int choice;
+    while (1) {
+        printf("\n===== DOUBLY LINKED LIST =====\n");
+        printf("1. Create\n2. Insert at Beginning\n3. Insert at End\n");
+        printf("4. Insert at Middle/Position\n5. Delete at Beginning\n");
+        printf("6. Delete at End\n7. Delete at Middle/Position\n");
+        printf("8. Display\n9. Exit\n");
+        printf("\nEnter your choice: ");  scanf("%d", &amp;choice);
+        switch (choice) {
+            case 1: create();           break;
+            case 2: insertBeginning();  break;
+            case 3: insertEnd();        break;
+            case 4: insertMiddle();     break;
+            case 5: deleteBeginning();  break;
+            case 6: deleteEnd();        break;
+            case 7: deleteMiddle();     break;
+            case 8: display();          break;
+            case 9: printf("Program terminated.\n"); exit(0);
+            default: printf("Invalid choice.\n");
+        }
+    }
+    return 0;
+}</code></pre>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">Sets A, C, D</span></div>
+  <p>The DLL is the <b>most-asked structure in Part C</b>, and it arrives in three shapes:</p>
+  <ul>
+    <li><b>The "identify the data structure" scenario (Set A Q7, 8 marks).</b> A story that needs <i>both</i> forward and backward movement — a music playlist with skip and go-back. Part A asks you to <b>name the structure and draw it</b> (2 marks), Part B asks for pseudocode for <b>two</b> operations (3 + 3).</li>
+    <li><b>A pure algorithm question (Set A Q9, 8 marks).</b> "Reverse the list in place… clearly show how you handle the prev and next pointers." The word <b>in-place</b> is a constraint: no new list, no auxiliary array or stack.</li>
+    <li><b>A comparison across structures (Set D Q7).</b> Insert after the middle in an <i>array</i>, access the middle in a <i>singly</i> list, delete the middle in a <i>doubly</i> list, then state all three complexities.</li>
+  </ul>
+  <div class="box"><div class="t">The giveaway phrase</div>Whenever the scenario mentions <b>going back</b>, <b>previous</b>, <b>undo</b>, <b>both directions</b>, or <b>both ends</b> — the answer is a Doubly Linked List, and saying so is worth the first 2 marks before you write any code.</div>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q7</span><span>Part C — scenario</span><span class="mk">8 marks (2+3+3)</span></div>
+    <div class="q">A music streaming app maintains a playlist where users can play, skip, or go back to previously played songs. Each node stores a song's title, artist and duration. Start: Song A → B → C → D → E. The user (a) adds Song F after Song C, (b) deletes Song B.<br>
+      A. Identify the best data structure and draw its structure (2) · B. Pseudocode for inserting a new song after a given song (3) and deleting a specific song (3)</div>
+    <div class="a">
+      <p><b>A. Data structure — 2 marks</b></p>
+      <p>The best data structure is a <b class="key">Doubly Linked List</b>. It allows efficient navigation both <b>forwards</b> (skipping songs) and <b>backwards</b> (going back to previously played songs), as well as efficient insertion and deletion of songs at arbitrary positions in the playlist. A singly linked list could not support "go back" without traversing from the head every time.</p>
+<pre><code>STRUCTURE SongNode
+    title    : STRING
+    artist   : STRING
+    duration : INTEGER
+    prev     : POINTER TO SongNode
+    next     : POINTER TO SongNode
+END STRUCTURE
+
+head
+ |
+ v
++------+---+   +---+---+   +---+---+   +---+---+   +---+------+
+| NULL | A | ↔ | ● | B | ↔ | ● | C | ↔ | ● | D | ↔ | E | NULL |
++------+---+   +---+---+   +---+---+   +---+---+   +---+------+
+
+After (a) add F after C:   A ↔ B ↔ C ↔ F ↔ D ↔ E
+After (b) delete B:        A ↔ C ↔ F ↔ D ↔ E</code></pre>
+      <p><b>B1. Insert a new song after a given song — 3 marks</b></p>
+<pre><code>Function InsertAfter(head, targetTitle, newSong)
+    current ← head
+    while current ≠ null do
+        if current.title = targetTitle then
+            newNode ← CreateNode(newSong.title, newSong.artist,
+                                 newSong.duration)
+            newNode.next ← current.next          <span class="cmt">// 1</span>
+            newNode.prev ← current               <span class="cmt">// 2</span>
+            if current.next ≠ null then
+                current.next.prev ← newNode      <span class="cmt">// 3  (skip if inserting at tail)</span>
+            end if
+            current.next ← newNode               <span class="cmt">// 4</span>
+            break
+        end if
+        current ← current.next
+    end while
+End Function</code></pre>
+      <p><b>B2. Delete a specific song — 3 marks</b></p>
+<pre><code>Function DeleteSong(head, targetTitle)
+    current ← head
+    while current ≠ null do
+        if current.title = targetTitle then
+            if current.prev ≠ null then
+                current.prev.next ← current.next
+            else
+                head ← current.next              <span class="cmt">// deleting the head</span>
+            end if
+            if current.next ≠ null then
+                current.next.prev ← current.prev
+            end if
+            free current
+            break
+        end if
+        current ← current.next
+    end while
+    return head
+End Function</code></pre>
+      <p><b>Complexity:</b> both are O(n) to <i>find</i> the target song and O(1) to relink. Deleting a node you already hold a pointer to is O(1) — which is exactly why a DLL beats an SLL here.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q9</span><span>Part C — algorithm</span><span class="mk">8 marks</span></div>
+    <div class="q">Design an algorithm that reverses a doubly linked list <b>in place</b>, so the first node becomes the last and so on, returning the new head. Clearly show how you handle the <code>prev</code> and <code>next</code> pointers and how you update the head.<br>
+      <i>In-place means: no new list is created, and no auxiliary arrays or stacks.</i></div>
+    <div class="a">
+      <p><b>The key insight:</b> in a doubly linked list you do not need to rebuild anything. Every node already stores <i>both</i> of its neighbours — so reversing the list means nothing more than <b>swapping <code>prev</code> and <code>next</code> in every node</b>. After the swap, the node whose <code>prev</code> is NULL is the new head.</p>
+      <p><b>Iterative version (preferred — O(1) space)</b></p>
+<pre><code>Function ReverseDLL(HEAD)
+    CURRENT ← HEAD
+    TEMP    ← NULL
+
+    WHILE CURRENT ≠ NULL DO
+        TEMP            ← CURRENT → PREV      <span class="cmt">// save the old prev</span>
+        CURRENT → PREV  ← CURRENT → NEXT      <span class="cmt">// swap the two pointers</span>
+        CURRENT → NEXT  ← TEMP
+        CURRENT         ← CURRENT → PREV      <span class="cmt">// move on — PREV now holds
+                                                 what NEXT used to</span>
+    END WHILE
+
+    IF TEMP ≠ NULL THEN
+        HEAD ← TEMP → PREV                    <span class="cmt">// TEMP trails the old tail</span>
+    END IF
+    RETURN HEAD
+End Function</code></pre>
+      <p><b>Recursive version (the official key's form)</b></p>
+<pre><code>struct Node *reverse(struct Node *curr) {
+    if (curr == NULL) return NULL;            <span class="cmt">// base case: empty / past the end</span>
+
+    struct Node *temp = curr-&gt;prev;           <span class="cmt">// swap next and prev</span>
+    curr-&gt;prev = curr-&gt;next;
+    curr-&gt;next = temp;
+
+    if (curr-&gt;prev == NULL) return curr;      <span class="cmt">// after the swap, a NULL prev
+                                                 means this is the NEW HEAD</span>
+    return reverse(curr-&gt;prev);               <span class="cmt">// curr-&gt;prev is the next node
+                                                 to process</span>
+}</code></pre>
+      <p><b>Trace on 10 ↔ 20 ↔ 30</b></p>
+<pre><code>before:  NULL &lt;- [10] &lt;-&gt; [20] &lt;-&gt; [30] -&gt; NULL      head = 10
+
+node 10: prev=NULL next=20   ->  prev=20   next=NULL
+node 20: prev=10   next=30   ->  prev=30   next=10
+node 30: prev=20   next=NULL ->  prev=NULL next=20   &lt;- prev is NULL: NEW HEAD
+
+after:   NULL &lt;- [30] &lt;-&gt; [20] &lt;-&gt; [10] -&gt; NULL      head = 30</code></pre>
+      <p><b>Complexity:</b> <b>Time O(n)</b> — each node is visited once and does constant work. <b>Space: O(1) for the iterative version</b> (three pointer variables), which fully satisfies the in-place requirement. The recursive version is also O(1) in <i>data</i> but uses <b>O(n) call-stack space</b>; mention this, because the question's note explicitly bans "auxiliary stacks" — the safest answer gives the iterative version and offers the recursive one as an alternative.</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set D · Q7</span><span>Part C — comparison</span><span class="mk">8 marks (2+2+2+2)</span></div>
+    <div class="q">A database contains n records. Write pseudocode to: (a) insert after the middle element if stored as an <b>array</b> (b) access the middle element if stored as a <b>singly linked list</b> (c) delete the middle element if stored as a <b>doubly linked list</b> (d) state their time complexities.</div>
+    <div class="a">
+      <p><b>(a) Insert after the middle — Array — 2 marks</b></p>
+<pre><code>Function InsertAfterMiddle(ARR, N, VALUE)
+    MID ← N DIV 2                          <span class="cmt">// lower middle when N is even</span>
+    FOR I = N DOWNTO MID + 1 DO            <span class="cmt">// shift right, walking BACKWARDS</span>
+        ARR[I] ← ARR[I - 1]
+    END FOR
+    ARR[MID + 1] ← VALUE
+    N ← N + 1
+End Function</code></pre>
+      <p><b>(b) Access the middle — Singly Linked List — 2 marks</b></p>
+<pre><code>Function AccessMiddle(HEAD, N)
+    MID ← N DIV 2
+    CURRENT ← HEAD
+    FOR I = 0 TO MID - 1 DO
+        CURRENT ← CURRENT → NEXT           <span class="cmt">// no random access: must walk</span>
+    END FOR
+    RETURN CURRENT → DATA
+End Function</code></pre>
+      <p><b>(c) Delete the middle — Doubly Linked List — 2 marks</b></p>
+<pre><code>Function DeleteMiddle(HEAD, N)
+    MID ← N DIV 2
+    CURRENT ← HEAD
+    FOR I = 0 TO MID - 1 DO
+        CURRENT ← CURRENT → NEXT
+    END FOR
+    IF CURRENT → PREV ≠ NULL THEN
+        CURRENT → PREV → NEXT ← CURRENT → NEXT
+    END IF
+    IF CURRENT → NEXT ≠ NULL THEN
+        CURRENT → NEXT → PREV ← CURRENT → PREV
+    END IF
+    IF CURRENT = HEAD THEN HEAD ← CURRENT → NEXT
+    FREE CURRENT
+    N ← N - 1
+    RETURN HEAD
+End Function</code></pre>
+      <p><b>(d) Time complexities — 2 marks</b></p>
+      <table>
+        <tr><th>Operation</th><th>Data structure</th><th>Complexity</th><th>Where the cost is</th></tr>
+        <tr><td>Insert after middle</td><td>Array</td><td><b>O(n)</b></td><td>finding the middle is O(1), but <b>shifting</b> n/2 elements is O(n)</td></tr>
+        <tr><td>Access middle</td><td>Singly linked list</td><td><b>O(n)</b></td><td>no random access — must traverse n/2 nodes</td></tr>
+        <tr><td>Delete middle</td><td>Doubly linked list</td><td><b>O(n)</b></td><td>traversal is O(n); the <b>unlink itself is O(1)</b></td></tr>
+      </table>
+      <p><b>The sentence that earns the last mark:</b> all three are O(n), but for different reasons — the array pays for <i>shifting</i>, the linked lists pay for <i>traversal</i>. If you already hold a pointer to the middle node, deletion in a doubly linked list drops to <b>O(1)</b> while the array still costs O(n).</p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q8</span><span>Part C — algorithm</span><span class="mk">8 marks</span></div>
+    <div class="q">Given an <b>unsorted</b> doubly linked list of n nodes, write an algorithm to remove duplicate nodes while <b>preserving the original order</b>.</div>
+    <div class="a">
+      <p><b>Approach:</b> the list is unsorted, so duplicates are not adjacent and the single-pass trick from tab 2 does not apply. Fix an outer node, scan the rest of the list with an inner pointer, and unlink every later node holding the same value. Keeping the outer node and deleting only <i>later</i> copies is what preserves the original order.</p>
+<pre><code>Function RemoveDuplicatesDLL(HEAD)
+    IF HEAD = NULL THEN RETURN HEAD
+
+    CURRENT ← HEAD
+    WHILE CURRENT ≠ NULL DO
+        RUNNER ← CURRENT → NEXT
+        WHILE RUNNER ≠ NULL DO
+            NEXTNODE ← RUNNER → NEXT            <span class="cmt">// save it BEFORE any free</span>
+            IF RUNNER → DATA = CURRENT → DATA THEN
+                <span class="cmt">// unlink RUNNER — both links, with NULL guards</span>
+                IF RUNNER → PREV ≠ NULL THEN
+                    RUNNER → PREV → NEXT ← RUNNER → NEXT
+                END IF
+                IF RUNNER → NEXT ≠ NULL THEN
+                    RUNNER → NEXT → PREV ← RUNNER → PREV
+                END IF
+                FREE RUNNER
+            END IF
+            RUNNER ← NEXTNODE
+        END WHILE
+        CURRENT ← CURRENT → NEXT
+    END WHILE
+    RETURN HEAD
+End Function</code></pre>
+      <p><b>Trace</b> on <code>10 ↔ 20 ↔ 10 ↔ 30 ↔ 20</code>: CURRENT = 10 removes the third node (10) → <code>10 ↔ 20 ↔ 30 ↔ 20</code>; CURRENT = 20 removes the last node (20) → <code>10 ↔ 20 ↔ 30</code>. The <b>first</b> occurrence of every value survives, so the original order is preserved.</p>
+      <p><b>Two points that earn marks:</b> (i) <code>NEXTNODE</code> must be saved <i>before</i> freeing <code>RUNNER</code>, or the inner loop follows a dangling pointer; (ii) <code>HEAD</code> can never be deleted here, because the outer pointer always precedes the inner one — so no head fix-up is needed.</p>
+      <p><b>Complexity: Time O(n²)</b> (every pair is compared), <b>Space O(1)</b>. Mention the alternative: using a <b>hash set</b> of values already seen reduces it to <b>O(n) time at O(n) space</b> — a clean time–space trade-off.</p></div>
+  </div>
+</section>
+
+<!-- ================= 7 · JOSEPHUS ================= -->
+<section class="panel" id="p-jos" role="tabpanel" hidden>
+  <h2 class="ptitle">7 · Josephus Problem</h2>
+  <p class="pfile">source: Linked list / Josephus-Problem.pdf</p>
+  <p class="plede"><b>n</b> people stand in a circle. Counting starts at a given person and goes around; every <b>k</b>-th person is eliminated. After each elimination, counting resumes from the person immediately after the one removed. Continue until one remains — the <b>survivor</b>.</p>
+
+  <div class="box ok"><div class="t">Read this first — it is guaranteed marks</div>
+  <b>Josephus is question 2 in every one of the four CT2 sets</b> (n=14 k=2 · n=9 k=3 · n=16 k=3 · n=10 k=4), and it also appeared as an 8-mark Part C question. The 30-second method in step 6 reproduces <b>every</b> official answer key exactly. Learn that one line and you own this question.</div>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">2 marks: draw the circle</span></div>
+
+<div class="dia">n = 5, k = 3          the circle shrinks after every elimination
+
+     1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -+        count 1,2,3   -&gt; ELIMINATE 3
+     ^                      |        resume at 4
+     +----------------------+
+
+     1 -&gt; 2 -&gt; 4 -&gt; 5 -+              count 4,5,1   -&gt; ELIMINATE 1
+     ^                 |              resume at 2
+     +-----------------+
+
+     2 -&gt; 4 -&gt; 5 -+                   count 2,4,5   -&gt; ELIMINATE 5
+     ^            |                   resume at 2
+     +------------+
+
+     2 -&gt; 4 -+                        count 2,4,2   -&gt; ELIMINATE 2
+     ^       |
+     +-------+
+
+     4 -+   only one node left:  curr-&gt;next == curr    SURVIVOR = 4
+     ^  |
+     +--+
+
+Elimination order:  3 -&gt; 1 -&gt; 5 -&gt; 2        Survivor: 4</div>
+
+  <p><b>Why a circular linked list is the natural model</b> — say all three in the exam:</p>
+  <ol>
+    <li>The arrangement really <b>is</b> circular: after the last person, counting continues with the first, and a circular list's last node already points back to the first — no wrap-around test needed.</li>
+    <li>A person is eliminated by <b>relinking two pointers</b> and freeing the node — O(1), no shifting (an array would need to shift every remaining person).</li>
+    <li>The shrinking circle stays correct <b>automatically</b>, and the terminating test is trivially <code>curr-&gt;next == curr</code> (a lone node points at itself).</li>
+  </ol>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+  <ol>
+    <li>Build a circular linked list of the n people (the last node's <code>next</code> points back to the first).</li>
+    <li>SET CURR = first node, PREV = the last node (so PREV → NEXT = CURR).</li>
+    <li>WHILE more than one node remains (<code>CURR → NEXT ≠ CURR</code>):
+      <ol style="margin-top:3px">
+        <li>Move forward <b>k − 1</b> times, keeping PREV one step behind CURR.</li>
+        <li>CURR is now the k-th person — <b>unlink</b> it: SET PREV → NEXT = CURR → NEXT.</li>
+        <li>Print/record the eliminated person, then FREE CURR.</li>
+        <li>SET CURR = PREV → NEXT — counting resumes from the very next survivor.</li>
+      </ol>
+    </li>
+    <li>The single remaining node is the survivor; return its data.</li>
+  </ol>
+  <div class="box warn"><div class="t">The two off-by-one traps</div>
+  You move forward <b>k − 1</b> times, not k — because the person you are standing on already counts as 1. And after an elimination you resume from <code>PREV → NEXT</code> (the next survivor), <b>not</b> from PREV itself.</div>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority</span></div>
+
+<pre><code>STRUCTURE Node
+    NUM  : INTEGER
+    NEXT : POINTER TO Node
+END STRUCTURE
+
+Function Josephus(HEAD, K)
+Step 1: SET CURR = HEAD
+Step 2: SET PREV = last node of the circular list      <span class="cmt">// PREV → NEXT = CURR</span>
+Step 3: WHILE CURR → NEXT ≠ CURR DO                    <span class="cmt">// more than one remains</span>
+            REPEAT K - 1 TIMES
+                SET PREV = CURR
+                SET CURR = CURR → NEXT                 <span class="cmt">// count K-1 forward</span>
+            END REPEAT
+            PRINT "Eliminated:", CURR → NUM
+            SET PREV → NEXT = CURR → NEXT              <span class="cmt">// unlink the K-th person</span>
+            FREE CURR
+            SET CURR = PREV → NEXT                     <span class="cmt">// resume after the victim</span>
+        END WHILE
+Step 4: RETURN CURR → NUM                              <span class="cmt">// the survivor</span>
+End Function
+
+Procedure CreateCircularList(HEAD, N)
+Step 1: SET HEAD = NULL ;  SET REAR = NULL
+Step 2: FOR I = 1 TO N DO
+            Allocate TEMP ;  SET TEMP → NUM = I ;  SET TEMP → NEXT = NULL
+            IF HEAD = NULL THEN SET HEAD = TEMP
+            ELSE SET REAR → NEXT = TEMP
+            SET REAR = TEMP
+        END FOR
+Step 3: SET REAR → NEXT = HEAD             <span class="cmt">// &lt;-- CLOSE THE CIRCLE. The one line
+                                              that turns a list into a ring.</span>
+Step 4: END</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · the full lab program</span></div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct node { int num; struct node *next; };
+
+void create(struct node **);
+void display(struct node *);
+int  survivor(struct node **, int);
+
+int main() {
+    struct node *head = NULL;
+    int survive, skip;
+    <b>create(&amp;head);</b>                    <span class="cmt">// ** because create() must SET head</span>
+    printf("The persons in circular list are:\n");
+    display(head);
+    printf("Enter the number of persons to be skipped: ");
+    scanf("%d", &amp;skip);
+    survive = survivor(&amp;head, skip);
+    printf("The person to survive is : %d\n", survive);
+    free(head);
+    return 0;
+}
+
+int survivor(struct node **head, int k) {
+    struct node *p, *q;
+    int i;
+    <b>q = p = *head;</b>                    <span class="cmt">// p = current, q = trails one behind</span>
+    <b>while (p-&gt;next != p) {</b>             <span class="cmt">// "more than one node left" test:
+                                       a lone node points at ITSELF</span>
+        <b>for (i = 0; i &lt; k - 1; i++) {</b>  <span class="cmt">// step forward k-1 times, NOT k</span>
+            q = p;
+            p = p-&gt;next;
+        }
+        <b>q-&gt;next = p-&gt;next;</b>             <span class="cmt">// unlink the k-th person</span>
+        printf("%d has been killed.\n", p-&gt;num);
+        <b>free(p);</b>                       <span class="cmt">// unlink first, THEN free</span>
+        <b>p = q-&gt;next;</b>                   <span class="cmt">// resume counting after the victim</span>
+    }
+    *head = p;
+    return (p-&gt;num);
+}
+
+void create(struct node **head) {
+    struct node *temp, *rear;
+    int a, ch;
+    do {
+        printf("Enter a number: ");  scanf("%d", &amp;a);
+        temp = (struct node *)malloc(sizeof(struct node));
+        temp-&gt;num  = a;
+        temp-&gt;next = NULL;
+        if (*head == NULL) *head = temp;      <span class="cmt">// first node</span>
+        else rear-&gt;next = temp;               <span class="cmt">// append at the tail</span>
+        rear = temp;
+        printf("Do you want to add a number [1/0]? ");  scanf("%d", &amp;ch);
+    } while (ch != 0);
+    <b>rear-&gt;next = *head;</b>               <span class="cmt">// CLOSE THE CIRCLE — the key line</span>
+}
+
+void display(struct node *head) {
+    struct node *temp = head;
+    printf("%d ", temp-&gt;num);          <span class="cmt">// print the first node BEFORE the loop...</span>
+    temp = temp-&gt;next;
+    <b>while (head != temp)</b> {            <span class="cmt">// ...so the "back to start" test works</span>
+        printf("%d ", temp-&gt;num);
+        temp = temp-&gt;next;
+    }
+    printf("\n");
+}</code></pre>
+
+<pre><code>OUTPUT   (7 people, skip = 3)
+The persons in circular list are: 1 2 3 4 5 6 7
+3 has been killed.
+6 has been killed.
+2 has been killed.
+7 has been killed.
+5 has been killed.
+1 has been killed.
+The person to survive is : 4</code></pre>
+
+  <p><b>Complexity:</b> each elimination costs up to k − 1 pointer steps and there are n − 1 eliminations → <b>O(n · k)</b>, quoted as <b>O(n²)</b> in the worst case. <b>Space O(n)</b> for the nodes.</p>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">every set</span></div>
+  <table>
+    <tr><th>Where</th><th>Marks</th><th>Exact framing</th></tr>
+    <tr><td><b>Part A, Q2</b> — all four sets</td><td>2</td><td>"In a Josephus problem with n = __ people standing in a circle and every __ person (k = __) is eliminated, what is the position of the last survivor (<b>1-based indexing</b>)?" — a bare number is the answer, no working demanded.</td></tr>
+    <tr><td><b>Part C, Q7</b> — Set B</td><td>8</td><td>A story (20 friends, secret gift). (1) survivor with k = 3, <b>show all calculations</b> (4) · (2) redo with k = 4, <b>explain the method</b> (2) · (3) <b>suggest a modification</b> so a chosen friend wins (2)</td></tr>
+  </table>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">learn the recurrence — it is 30 seconds per question</span></div>
+
+  <div class="box ok"><div class="t">The 30-second method — verified against all four official keys</div>
+    <p>Use the standard Josephus recurrence, with <b>0-based</b> positions, then add 1 at the very end:</p>
+<pre><code>        J(1) = 0
+        J(i) = ( J(i-1) + k ) mod i          for i = 2, 3, ... n
+
+        Answer (1-based) = J(n) + 1</code></pre>
+    <p>Write one row per <code>i</code>. For n = 14 that is 13 tiny additions — under a minute, and far safer than drawing a circle and crossing people out.</p>
+    <p><b>Special shortcut when k = 2:</b> write n = 2<sup>m</sup> + L where 2<sup>m</sup> is the largest power of 2 that is ≤ n. Then the survivor is <b>2L + 1</b>.</p>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q2</span><span>Part A</span><span class="mk">2 marks</span></div>
+    <div class="q">n = 14 people, every <b>second</b> person (k = 2) is eliminated. Position of the last survivor (1-based)?</div>
+    <div class="a">
+      <p><b class="key">Position 13.</b></p>
+      <p><b>Fast method (k = 2 shortcut):</b> 14 = 8 + 6, so 2<sup>m</sup> = 8 and L = 6. Survivor = 2L + 1 = <b>2(6) + 1 = 13</b>.</p>
+      <p><b>Check with the recurrence</b> (0-based J, then +1):</p>
+<pre><code>i : 1  2  3  4  5  6  7  8  9 10 11 12 13 14
+J : 0  0  2  0  2  4  6  0  2  4  6  8 10 12    -&gt; J(14) = 12
+Answer = 12 + 1 = 13  ✓</code></pre></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set B · Q2</span><span>Part A</span><span class="mk">2 marks</span></div>
+    <div class="q">n = 9, every <b>third</b> person (k = 3) is eliminated. Position of the last survivor?</div>
+    <div class="a">
+      <p><b class="key">Position 1.</b></p>
+<pre><code>J(1)=0
+J(2)=(0+3) mod 2 = 1        J(6)=(3+3) mod 6 = 0
+J(3)=(1+3) mod 3 = 1        J(7)=(0+3) mod 7 = 3
+J(4)=(1+3) mod 4 = 0        J(8)=(3+3) mod 8 = 6
+J(5)=(0+3) mod 5 = 3        J(9)=(6+3) mod 9 = 0
+
+Answer = J(9) + 1 = 0 + 1 = 1  ✓</code></pre></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q2</span><span>Part A</span><span class="mk">2 marks</span></div>
+    <div class="q">n = 16, k = 3. Position of the last survivor?</div>
+    <div class="a">
+      <p><b class="key">Position 8.</b></p>
+<pre><code>continue the k = 3 table above from J(9) = 0:
+J(10)=(0+3) mod 10 = 3      J(14)=(12+3) mod 14 = 1
+J(11)=(3+3) mod 11 = 6      J(15)=(1+3)  mod 15 = 4
+J(12)=(6+3) mod 12 = 9      J(16)=(4+3)  mod 16 = 7
+J(13)=(9+3) mod 13 = 12
+
+Answer = 7 + 1 = 8  ✓</code></pre></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set D · Q2</span><span>Part A</span><span class="mk">2 marks</span></div>
+    <div class="q">n = 10, every <b>fourth</b> person (k = 4) is eliminated. Position of the last survivor?</div>
+    <div class="a">
+      <p><b class="key">Position 5.</b></p>
+<pre><code>J(1)=0
+J(2)=(0+4) mod 2 = 0        J(7)=(4+4)  mod 7  = 1
+J(3)=(0+4) mod 3 = 1        J(8)=(1+4)  mod 8  = 5
+J(4)=(1+4) mod 4 = 1        J(9)=(5+4)  mod 9  = 0
+J(5)=(1+4) mod 5 = 0        J(10)=(0+4) mod 10 = 4
+J(6)=(0+4) mod 6 = 4
+
+Answer = 4 + 1 = 5  ✓</code></pre></div>
+  </div>
+
+  <div class="box"><div class="t">Ready-made survivor table — if the numbers match, just read it off</div>
+<pre><code>n :   2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
+k=2:  1  3  1  3  5  7  1  3  5  7  9 11 13 15  1  3  5  7  9
+k=3:  2  2  1  4  1  4  7  1  4  7 10 13  2  5  8 11 14 17 20
+k=4:  1  2  2  1  5  2  6  1  5  9  1  5  9 13  1  5  9 13 17
+k=5:  2  1  2  2  1  6  3  8  3  8  1  6 11  1  6 11 16  2  7</code></pre>
+  <span class="lead">Every value in this table was generated from the recurrence and matches the four official CT answer keys (n=14 k=2 → 13 · n=9 k=3 → 1 · n=16 k=3 → 8 · n=10 k=4 → 5 · n=20 k=3 → 20 · n=20 k=4 → 17 · n=7 k=3 → 4, which is also your lab program's output).</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set B · Q7</span><span>Part C — scenario</span><span class="mk">8 marks (4+2+2)</span></div>
+    <div class="q">20 friends sit in a circle numbered 1 to 20. Starting from friend 1, every 3rd person is eliminated until one remains, who receives a gift.<br>
+      1. Determine the winner, <b>showing all calculations</b> (4) · 2. Repeat for every 4th person, <b>explaining the method</b> (2) · 3. <b>Suggest a modification</b> so that friend number 7 is guaranteed to win (2)</div>
+    <div class="a">
+      <p><b>Part 1 — n = 20, k = 3 → winner is friend 20 (4 marks)</b></p>
+      <p>Show it round by round (this is what "show all calculations" means):</p>
+<pre><code>Round 1: eliminate 3, 6, 9, 12, 15, 18
+         remaining: 1 2 4 5 7 8 10 11 13 14 16 17 19 20
+Round 2: eliminate 1, 5, 10, 14, 19
+         remaining: 2 4 7 8 11 13 16 17 20
+Round 3: eliminate 4, 11, 17
+         remaining: 2 7 8 13 16 20
+Round 4: eliminate 7, 16
+         remaining: 2 8 13 20
+Round 5: eliminate 8          remaining: 2 13 20
+Round 6: eliminate 2          remaining: 13 20
+Round 7: eliminate 13         remaining: 20
+
+Full elimination sequence:
+3, 6, 9, 12, 15, 18, 1, 5, 10, 14, 19, 4, 11, 17, 7, 16, 8, 2, 13, 20</code></pre>
+      <p><b class="key">Friend number 20 survives and gets the special gift.</b></p>
+      <p><b>Verification with the recurrence</b> (fast and worth showing):</p>
+<pre><code>J(16)=7 (from Set C above)
+J(17)=(7+3)  mod 17 = 10        J(19)=(13+3) mod 19 = 16
+J(18)=(10+3) mod 18 = 13        J(20)=(16+3) mod 20 = 19
+
+Answer = 19 + 1 = 20  ✓  matches the round-by-round elimination</code></pre>
+      <p><b>Part 2 — n = 20, k = 4 → winner is friend 17 (2 marks)</b></p>
+      <p><b>Method:</b> the same procedure — count 4 people at a time around the circle, eliminate the 4th, and continue counting from the person immediately after, wrapping past 20 back to 1.</p>
+<pre><code>Round 1: eliminate 4, 8, 12, 16, 20
+         remaining: 1 2 3 5 6 7 9 10 11 13 14 15 17 18 19
+Round 2: continue after 20 → eliminate 5, 10, 15, 1, 7, 14, 2, 11, 19
+         remaining: 3 6 9 13 17 18
+Round 3: continue after 19 → eliminate 13, 6, 3, 9
+         remaining: 17 18
+Round 4: eliminate 18         remaining: 17
+
+Full sequence: 4, 8, 12, 16, 20, 5, 10, 15, 1, 7, 14, 2, 11, 19, 13, 6, 3, 9, 18, 17</code></pre>
+      <p><b class="key">Friend number 17 receives the gift when every 4th person is eliminated.</b> (Recurrence check: J(20) with k = 4 is 16, and 16 + 1 = 17 ✓.)</p>
+      <p><b>Part 3 — guarantee that friend 7 wins (2 marks)</b></p>
+      <p>Because the survivor is completely determined by n, k and the starting point, you can <b>engineer</b> the outcome. Three valid answers — give one, with reasoning:</p>
+      <ol>
+        <li><b>Change k.</b> With n = 20 fixed, compute J(20, k) + 1 for k = 1, 2, 3, … until it equals 7. From the table, <b>k = 5 makes friend 7 the survivor</b> (J(20,5) = 6, so 6 + 1 = 7). Announce "every 5th person" and friend 7 wins.</li>
+        <li><b>Change the seating.</b> Keep k = 3, where the winning <i>position</i> is 20. Simply seat friend 7 in <b>position 20</b> — the survivor position is fixed by the maths, so whoever occupies it wins.</li>
+        <li><b>Change the starting point.</b> Keep k = 3; the survivor is 20 counting from person 1, i.e. the survivor is always <b>13 positions after the start</b> (20 − 1 − 6 in modular terms). Start the count so that friend 7 lands on that offset.</li>
+      </ol>
+      <p><b>The reasoning to state:</b> the Josephus process is deterministic — no randomness — so the survivor is a pure function of (n, k, starting position). Fixing any two and solving for the third guarantees the result.</p></div>
+  </div>
+</section>
+
+<!-- ================= 8 · POLYNOMIAL ADDITION ================= -->
+<section class="panel" id="p-poly" role="tabpanel" hidden>
+  <h2 class="ptitle">8 · Polynomial Addition using a Linked List</h2>
+  <p class="pfile">source: Polynomial-Addition.pdf</p>
+  <p class="plede">A polynomial such as 5x⁴ + 3x² + 1 is just a bag of (coefficient, exponent) pairs. Each node stores <code>[ coeff | exp | next ]</code>, and <b>only non-zero terms are stored</b> — so missing powers simply do not appear.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">4 of the 8 marks are for this drawing</span></div>
+
+<div class="dia">P(x) = 5x^4 + 3x^2 + 1
+
+  +---+---+---+   +---+---+---+   +---+---+------+
+  | 5 | 4 | ●-|--&gt;| 3 | 2 | ●-|--&gt;| 1 | 0 | NULL |
+  +---+---+---+   +---+---+---+   +---+---+------+
+  coeff exp next
+
+  * terms kept in DESCENDING order of exponent
+  * the missing x^3 and x^1 terms are simply ABSENT — that is the whole
+    advantage over an array indexed by exponent, which would need 5 cells
+
+Q(x) = 6x^3 + 2x^2 + 4x
+
+  +---+---+---+   +---+---+---+   +---+---+------+
+  | 6 | 3 | ●-|--&gt;| 2 | 2 | ●-|--&gt;| 4 | 1 | NULL |
+  +---+---+---+   +---+---+---+   +---+---+------+
+
+ADDITION = a single MERGE pass, keyed on the EXPONENT
+
+  exp 4 : only P     -&gt;  5x^4
+  exp 3 : only Q     -&gt;  6x^3
+  exp 2 : BOTH       -&gt;  (3+2)x^2 = 5x^2      &lt;-- coefficients ADD
+  exp 1 : only Q     -&gt;  4x
+  exp 0 : only P     -&gt;  1
+
+  RESULT: 5x^4 + 6x^3 + 5x^2 + 4x + 1</div>
+
+  <div class="box warn"><div class="t">The one thing to never get wrong</div>Terms are combined when their <b>exponents</b> match, and it is the <b>coefficients</b> that are added. You never add exponents in polynomial addition. (Set C asks for <b>subtraction</b> instead — same algorithm, with the sign flipped on Q's coefficients.)</div>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+  <ol>
+    <li>Create an empty result list R with head and tail pointers.</li>
+    <li>WHILE both P and Q still have terms:
+      <ul style="margin-top:3px">
+        <li>If <b>P.exp = Q.exp</b> — append (P.coeff + Q.coeff, P.exp) to R and advance <b>both</b>.</li>
+        <li>Else if <b>P.exp &gt; Q.exp</b> — append P's term to R and advance <b>P</b>.</li>
+        <li>Else — append Q's term to R and advance <b>Q</b>.</li>
+      </ul>
+    </li>
+    <li>Append whatever remains of P.</li>
+    <li>Append whatever remains of Q.</li>
+    <li>Return R.</li>
+  </ol>
+  <p>Steps 3 and 4 are essential — when one list runs out the other may still have terms, and forgetting them silently truncates the answer. That is a mark lost every time.</p>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority · 4 of the 8 marks</span></div>
+
+<pre><code>STRUCTURE Node
+    COEFF : INTEGER
+    EXP   : INTEGER
+    NEXT  : POINTER TO Node
+END STRUCTURE
+
+Function AddPolynomials(HEAD1, HEAD2)
+    RESULTHEAD ← NULL
+    RESULTTAIL ← NULL
+    P1 ← HEAD1
+    P2 ← HEAD2
+
+    WHILE P1 ≠ NULL AND P2 ≠ NULL DO
+        IF P1.EXP = P2.EXP THEN
+            SUMCOEFF ← P1.COEFF + P2.COEFF
+            NEWNODE  ← CreateNode(SUMCOEFF, P1.EXP)
+            P1 ← P1.NEXT ;  P2 ← P2.NEXT
+        ELSE IF P1.EXP &gt; P2.EXP THEN
+            NEWNODE ← CreateNode(P1.COEFF, P1.EXP)
+            P1 ← P1.NEXT
+        ELSE
+            NEWNODE ← CreateNode(P2.COEFF, P2.EXP)
+            P2 ← P2.NEXT
+        END IF
+
+        <span class="cmt">// append NEWNODE to the result list</span>
+        IF RESULTHEAD = NULL THEN
+            RESULTHEAD ← NEWNODE ;  RESULTTAIL ← NEWNODE
+        ELSE
+            RESULTTAIL.NEXT ← NEWNODE ;  RESULTTAIL ← NEWNODE
+        END IF
+    END WHILE
+
+    WHILE P1 ≠ NULL DO                      <span class="cmt">// leftovers from P1</span>
+        NEWNODE ← CreateNode(P1.COEFF, P1.EXP)
+        RESULTTAIL.NEXT ← NEWNODE ;  RESULTTAIL ← NEWNODE
+        P1 ← P1.NEXT
+    END WHILE
+
+    WHILE P2 ≠ NULL DO                      <span class="cmt">// leftovers from P2</span>
+        NEWNODE ← CreateNode(P2.COEFF, P2.EXP)
+        RESULTTAIL.NEXT ← NEWNODE ;  RESULTTAIL ← NEWNODE
+        P2 ← P2.NEXT
+    END WHILE
+
+    RETURN RESULTHEAD
+End Function</code></pre>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · the full program</span></div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+<span class="cmt">// Structure for a polynomial term node</span>
+<b>struct Node { int coeff; int exp; struct Node *next; };</b>
+
+<span class="cmt">// Function to create a new node</span>
+struct Node *createNode(int coeff, int exp) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    if (!newNode) { printf("Memory allocation failed.\n"); return NULL; }
+    newNode-&gt;coeff = coeff;
+    newNode-&gt;exp   = exp;
+    newNode-&gt;next  = NULL;
+    return newNode;
+}
+
+<span class="cmt">// Insert a term at the END of a polynomial list</span>
+void insertTerm(struct Node **head, int coeff, int exp) {
+    <b>if (coeff == 0) return;</b>            <span class="cmt">// never store a zero term — a zero
+                                        coefficient must not occupy a node</span>
+    struct Node *newNode = createNode(coeff, exp);
+    if (*head == NULL) { *head = newNode; return; }
+    struct Node *temp = *head;
+    while (temp-&gt;next != NULL) temp = temp-&gt;next;   <span class="cmt">// walk to the tail</span>
+    temp-&gt;next = newNode;
+    <span class="cmt">// note: ** is needed because this may change the caller's head</span>
+}
+
+<span class="cmt">// Function to add two polynomials — the MERGE</span>
+struct Node *addPolynomials(struct Node *poly1, struct Node *poly2) {
+    struct Node *result = NULL;
+
+    <span class="cmt">// Traverse both lists until one becomes empty</span>
+    while (poly1 != NULL &amp;&amp; poly2 != NULL) {
+        <b>if (poly1-&gt;exp &gt; poly2-&gt;exp) {</b>                <span class="cmt">// P's term is bigger</span>
+            insertTerm(&amp;result, poly1-&gt;coeff, poly1-&gt;exp);
+            poly1 = poly1-&gt;next;
+        }
+        <b>else if (poly1-&gt;exp &lt; poly2-&gt;exp) {</b>           <span class="cmt">// Q's term is bigger</span>
+            insertTerm(&amp;result, poly2-&gt;coeff, poly2-&gt;exp);
+            poly2 = poly2-&gt;next;
+        }
+        <b>else {</b>                                       <span class="cmt">// SAME EXPONENT → ADD</span>
+            int sumCoeff = poly1-&gt;coeff + poly2-&gt;coeff;
+            insertTerm(&amp;result, sumCoeff, poly1-&gt;exp);
+            poly1 = poly1-&gt;next;
+            poly2 = poly2-&gt;next;                     <span class="cmt">// advance BOTH</span>
+        }
+    }
+
+    <b>while (poly1 != NULL)</b> {              <span class="cmt">// append remaining terms of poly1</span>
+        insertTerm(&amp;result, poly1-&gt;coeff, poly1-&gt;exp);
+        poly1 = poly1-&gt;next;
+    }
+    <b>while (poly2 != NULL)</b> {              <span class="cmt">// append remaining terms of poly2</span>
+        insertTerm(&amp;result, poly2-&gt;coeff, poly2-&gt;exp);
+        poly2 = poly2-&gt;next;
+    }
+    return result;
+}
+
+<span class="cmt">// Function to display a polynomial list</span>
+void displayPolynomial(struct Node *poly) {
+    if (poly == NULL) { printf("0\n"); return; }
+    while (poly != NULL) {
+        printf("%dx^%d", poly-&gt;coeff, poly-&gt;exp);
+        poly = poly-&gt;next;
+        if      (poly != NULL &amp;&amp; poly-&gt;coeff &gt;= 0) printf(" + ");
+        else if (poly != NULL)                     printf(" ");
+        <span class="cmt">// a negative coefficient prints its own '-', so no " + " before it</span>
+    }
+    printf("\n");
+}
+
+int main() {
+    struct Node *poly1 = NULL, *poly2 = NULL, *result = NULL;
+
+    <span class="cmt">// First Polynomial: 5x^4 + 3x^2 + 1</span>
+    insertTerm(&amp;poly1, 5, 4);
+    insertTerm(&amp;poly1, 3, 2);
+    insertTerm(&amp;poly1, 1, 0);
+
+    <span class="cmt">// Second Polynomial: 6x^3 + 2x^2 + 4x</span>
+    insertTerm(&amp;poly2, 6, 3);
+    insertTerm(&amp;poly2, 2, 2);
+    insertTerm(&amp;poly2, 4, 1);
+
+    printf("First Polynomial: ");   displayPolynomial(poly1);
+    printf("Second Polynomial: ");  displayPolynomial(poly2);
+
+    result = addPolynomials(poly1, poly2);
+    printf("Resultant Sum: ");      displayPolynomial(result);
+    return 0;
+}</code></pre>
+
+<pre><code>OUTPUT
+First Polynomial:  5x^4 + 3x^2 + 1x^0
+Second Polynomial: 6x^3 + 2x^2 + 4x^1
+Resultant Sum:     5x^4 + 6x^3 + 5x^2 + 4x^1 + 1x^0</code></pre>
+
+  <p><b>Precondition:</b> both lists must already be in <b>descending</b> exponent order — the merge relies on it. <b>Time O(m + n)</b> for m and n terms; each term is looked at exactly once. <b>Space O(m + n)</b> for the result.</p>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">Set A Q8 · Set C Q9</span></div>
+  <p>Polynomials appear as an <b>8-mark Part C question with a fixed two-part shape</b>, and both sets used identical wording:</p>
+  <ul>
+    <li><b>(a) 4 marks</b> — "Illustrate the linked list representation for each of the two polynomials." <b>This is a drawing question.</b> Draw both chains of <code>[coeff, exp]</code> nodes ending in <code>null</code>. Four marks for a picture.</li>
+    <li><b>(b) 4 marks</b> — "Write pseudocode that <b>adds</b> (Set A) / <b>subtracts</b> (Set C) two such polynomials and returns the resulting polynomial."</li>
+    <li>Sometimes a <b>(d) result</b> and <b>(e) complexity</b> are split out for 2 marks each. Always finish with "Time = O(m + n)".</li>
+  </ul>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set A · Q8</span><span>Part C</span><span class="mk">8 marks (4+4)</span></div>
+    <div class="q">P₁(x) = 6x³ + 9x² + 7x + 1 and P₂(x) = 8x³ + 5x² + 4x + 5.<br>(a) Illustrate the linked list representation for each (4) · (b) Write pseudocode that adds two such polynomials and returns the result (4)</div>
+    <div class="a">
+      <p><b>(a) Linked list representation — 4 marks</b></p>
+<pre><code>P₁(x) = 6x³ + 9x² + 7x + 1
+
+  +---+---+---+   +---+---+---+   +---+---+---+   +---+---+------+
+  | 6 | 3 | ●-|--&gt;| 9 | 2 | ●-|--&gt;| 7 | 1 | ●-|--&gt;| 1 | 0 | NULL |
+  +---+---+---+   +---+---+---+   +---+---+---+   +---+---+------+
+
+  shorthand:  [6, 3] → [9, 2] → [7, 1] → [1, 0] → null
+
+P₂(x) = 8x³ + 5x² + 4x + 5
+
+  +---+---+---+   +---+---+---+   +---+---+---+   +---+---+------+
+  | 8 | 3 | ●-|--&gt;| 5 | 2 | ●-|--&gt;| 4 | 1 | ●-|--&gt;| 5 | 0 | NULL |
+  +---+---+---+   +---+---+---+   +---+---+---+   +---+---+------+
+
+  shorthand:  [8, 3] → [5, 2] → [4, 1] → [5, 0] → null</code></pre>
+      <p><b>(b) Pseudocode to add — 4 marks</b></p>
+<pre><code>Function AddPolynomials(head1, head2)
+    resultHead ← null ;  resultTail ← null
+    p1 ← head1 ;  p2 ← head2
+
+    while p1 ≠ null and p2 ≠ null do
+        if p1.exponent = p2.exponent then
+            sumCoeff ← p1.coefficient + p2.coefficient
+            newNode  ← CreateNode(sumCoeff, p1.exponent)
+            p1 ← p1.next ;  p2 ← p2.next
+        else if p1.exponent &gt; p2.exponent then
+            newNode ← CreateNode(p1.coefficient, p1.exponent)
+            p1 ← p1.next
+        else
+            newNode ← CreateNode(p2.coefficient, p2.exponent)
+            p2 ← p2.next
+        end if
+
+        // Append newNode to result list
+        if resultHead = null then
+            resultHead ← newNode ;  resultTail ← newNode
+        else
+            resultTail.next ← newNode ;  resultTail ← newNode
+        end if
+    end while
+
+    while p1 ≠ null do                    // append remaining terms
+        newNode ← CreateNode(p1.coefficient, p1.exponent)
+        resultTail.next ← newNode ;  resultTail ← newNode
+        p1 ← p1.next
+    end while
+
+    while p2 ≠ null do
+        newNode ← CreateNode(p2.coefficient, p2.exponent)
+        resultTail.next ← newNode ;  resultTail ← newNode
+        p2 ← p2.next
+    end while
+
+    return resultHead
+End Function</code></pre>
+      <p><b>Result</b></p>
+<pre><code>(6+8)x³ + (9+5)x² + (7+4)x + (1+5)
+= 14x³ + 14x² + 11x + 6
+
+  [14, 3] → [14, 2] → [11, 1] → [6, 0] → null</code></pre>
+      <p>Here every exponent matched, so the merge took the "equal" branch four times and neither leftover loop ran. <b>Time O(m + n) = O(4 + 4) = O(n).</b></p></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Set C · Q9</span><span>Part C — subtraction</span><span class="mk">8 marks (4+4)</span></div>
+    <div class="q">P₁(x) = 8x³ + 9x² + 4x + 6 and P₂(x) = 3x³ + 2x² + 2x + 1.<br>(a) Illustrate the linked list representation (4) · (b) Write pseudocode that <b>subtracts</b> two such polynomials (4)</div>
+    <div class="a">
+      <p><b>(a) Representation — 4 marks</b></p>
+<pre><code>P₁:  [8, 3] → [9, 2] → [4, 1] → [6, 0] → null
+P₂:  [3, 3] → [2, 2] → [2, 1] → [1, 0] → null</code></pre>
+      <p><b>(b) Pseudocode to subtract (P₁ − P₂) — 4 marks</b></p>
+      <p><b>The only change from addition:</b> wherever a term comes from P₂, its coefficient is <b>negated</b>.</p>
+<pre><code>Function SubtractPolynomials(P1, P2)
+    resultHead ← null ;  resultTail ← null
+
+    while P1 ≠ null OR P2 ≠ null do
+        if P1 ≠ null and P2 ≠ null then
+            if P1.exp = P2.exp then
+                newNode ← CreateNode(P1.coeff - P2.coeff, P1.exp)   <span class="cmt">// SUBTRACT</span>
+                P1 ← P1.next ;  P2 ← P2.next
+            else if P1.exp &gt; P2.exp then
+                newNode ← CreateNode(P1.coeff, P1.exp)
+                P1 ← P1.next
+            else
+                newNode ← CreateNode(-P2.coeff, P2.exp)   <span class="cmt">// NEGATE — P2 alone</span>
+                P2 ← P2.next
+            end if
+        else if P1 ≠ null then                            <span class="cmt">// remaining P1 terms</span>
+            newNode ← CreateNode(P1.coeff, P1.exp)
+            P1 ← P1.next
+        else                                              <span class="cmt">// remaining P2 terms</span>
+            newNode ← CreateNode(-P2.coeff, P2.exp)        <span class="cmt">// NEGATE</span>
+            P2 ← P2.next
+        end if
+
+        if resultHead = null then
+            resultHead ← newNode ;  resultTail ← newNode
+        else
+            resultTail.next ← newNode ;  resultTail ← newNode
+        end if
+    end while
+
+    return resultHead
+End Function</code></pre>
+      <p><b>Result</b></p>
+<pre><code>(8-3)x³ + (9-2)x² + (4-2)x + (6-1)
+= 5x³ + 7x² + 2x + 5
+
+  [5, 3] → [7, 2] → [2, 1] → [5, 0] → null</code></pre>
+      <p><b>Worth an extra mark:</b> if a subtraction makes a coefficient zero (e.g. 3x² − 3x²), that term must <b>not</b> be inserted into the result — a zero coefficient should not occupy a node. Add the guard <code>if newCoeff ≠ 0</code> before appending, exactly as <code>insertTerm()</code> does in the C program.</p>
+      <p><b>Complexity:</b> <b>Time O(m + n)</b>, <b>Space O(m + n)</b>.</p></div>
+  </div>
+</section>
+
+<!-- ================= 9 · SPARSE MATRIX ================= -->
+<section class="panel" id="p-sparse" role="tabpanel" hidden>
+  <h2 class="ptitle">9 · Sparse Matrix — linked representation</h2>
+  <p class="pfile">source: SPARSE-matrices.pdf, pages 1–3</p>
+  <p class="plede">A matrix is <b>sparse</b> when <b>most of its elements are zero</b>. Storing all of them wastes enormous memory, so you store <b>only the non-zero elements</b>, each tagged with where it lives — the <b>triplet</b> <code>(row, column, value)</code>.</p>
+
+  <div class="step"><span class="num">1</span><h3>Diagram</h3><span class="hint">4 of the 8 marks are for this</span></div>
+
+<div class="dia">The 4 x 5 matrix from the program        20 cells, only 4 non-zero
+
+        col: 0  1  2  3  4
+   row 0 :   0  0  3  0  0
+   row 1 :   0  0  0  0  7
+   row 2 :   0  0  0  0  0
+   row 3 :   1  0  0  4  0
+
+TRIPLET LINKED LIST — one node per non-zero element, row-major order
+
+ +---+---+---+---+   +---+---+---+---+   +---+---+---+---+   +---+---+---+------+
+ | 0 | 2 | 3 | ●-|--&gt;| 1 | 4 | 7 | ●-|--&gt;| 3 | 0 | 1 | ●-|--&gt;| 3 | 3 | 4 | NULL |
+ +---+---+---+---+   +---+---+---+---+   +---+---+---+---+   +---+---+---+------+
+  row col val next
+
+ shorthand:  [0,2,3] → [1,4,7] → [3,0,1] → [3,3,4] → NULL
+
+ Row 2 is all zeros, so it contributes NO node at all.</div>
+
+  <div class="box"><div class="t">The header node — CT asks for it explicitly</div>
+  Set B's question says "write the complete triplet representation <b>including the header</b>". The header is an extra first triplet <code>(rows, columns, count-of-non-zeros)</code> that records the matrix's true dimensions — without it you could not rebuild the original matrix, because trailing all-zero rows and columns leave no trace. For the matrix above the header is <b>(4, 5, 4)</b>.</div>
+
+  <div class="step"><span class="num">2</span><h3>Algorithm</h3><span class="hint">for understanding</span></div>
+  <ol>
+    <li>SET HEAD = NULL and TAIL = NULL, and COUNT = 0.</li>
+    <li>FOR each row i from 0 to rows − 1:
+      <ol style="margin-top:3px"><li>FOR each column j from 0 to cols − 1:
+        <ul><li>IF A[i][j] ≠ 0: create a node with row = i, col = j, value = A[i][j], next = NULL; append it at TAIL; increment COUNT.</li></ul>
+      </li></ol>
+    </li>
+    <li>(If a header is required) prepend the triplet (rows, cols, COUNT).</li>
+    <li>RETURN HEAD.</li>
+  </ol>
+  <p>Scanning <b>row by row, then column by column</b> is called <b>row-major order</b>, and it matters: the list comes out already sorted by (row, column), which is the precondition any later operation — addition, transpose, search — relies on.</p>
+
+  <div class="step"><span class="num">3</span><h3>Pseudocode</h3><span class="hint">exam priority · 4 of the 8 marks</span></div>
+
+<pre><code>STRUCTURE Node
+    ROW   : INTEGER
+    COL   : INTEGER
+    VALUE : INTEGER
+    NEXT  : POINTER TO Node
+END STRUCTURE
+
+Function SparseToTriplet(MAT, ROWS, COLS)
+    HEAD ← NULL
+    TAIL ← NULL
+    COUNT ← 0
+
+    FOR I = 0 TO ROWS - 1 DO                   <span class="cmt">// row-major scan</span>
+        FOR J = 0 TO COLS - 1 DO
+            IF MAT[I][J] ≠ 0 THEN
+                Allocate NEWNODE
+                NEWNODE.ROW   ← I
+                NEWNODE.COL   ← J
+                NEWNODE.VALUE ← MAT[I][J]
+                NEWNODE.NEXT  ← NULL
+                IF HEAD = NULL THEN
+                    HEAD ← NEWNODE ;  TAIL ← NEWNODE
+                ELSE
+                    TAIL.NEXT ← NEWNODE ;  TAIL ← NEWNODE
+                END IF
+                COUNT ← COUNT + 1
+            END IF
+        END FOR
+    END FOR
+
+    <span class="cmt">// prepend the header triplet (rows, cols, number of non-zeros)</span>
+    Allocate HEADER
+    HEADER.ROW ← ROWS ;  HEADER.COL ← COLS ;  HEADER.VALUE ← COUNT
+    HEADER.NEXT ← HEAD
+    HEAD ← HEADER
+
+    RETURN HEAD
+End Function</code></pre>
+
+  <p><b>Time complexity O(ROWS × COLS)</b> — every cell must be examined once to decide whether it is non-zero. <b>Space complexity O(k)</b>, where k is the number of non-zero elements. Note the <code>TAIL</code> pointer: it makes each append O(1), so the whole build stays O(rows × cols) instead of degrading to O(rows × cols × k).</p>
+
+  <div class="step"><span class="num">4</span><h3>Annotated code</h3><span class="hint">exam priority · the full program</span></div>
+
+  <div class="box warn"><div class="t">One bug in the printed PDF — fixed below</div>
+  In <code>main()</code>, the closing brace of the outer <code>for</code> loop is missing, so <code>displaySparseList()</code> and <code>return 0;</code> end up <i>inside</i> the loop. There is also a stray extra <code>}</code> after <code>displaySparseList</code>. Both are corrected below and marked <span class="tag y">fixed</span>.</div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+<span class="cmt">// Structure for a sparse matrix node — the TRIPLET</span>
+<b>struct Node { int row; int col; int value; struct Node *next; };</b>
+
+<span class="cmt">// Function to create a new node</span>
+struct Node *createNode(int r, int c, int val) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    if (!newNode) { printf("Memory allocation failed.\n"); return NULL; }
+    newNode-&gt;row   = r;
+    newNode-&gt;col   = c;
+    newNode-&gt;value = val;
+    newNode-&gt;next  = NULL;
+    return newNode;
+}
+
+<span class="cmt">// Function to insert a non-zero element at the END of the list</span>
+void insertElement(struct Node **head, int r, int c, int val) {
+    struct Node *newNode = createNode(r, c, val);
+    if (*head == NULL) { *head = newNode; return; }     <span class="cmt">// first element</span>
+    struct Node *temp = *head;
+    <b>while (temp-&gt;next != NULL) temp = temp-&gt;next;</b>       <span class="cmt">// walk to the tail — O(k).
+                          Keeping a tail pointer would make this O(1).</span>
+    temp-&gt;next = newNode;
+    <span class="cmt">// appending at the END is what keeps the list in row-major order</span>
+}
+
+<span class="cmt">// Function to display the linked list representation</span>
+void displaySparseList(struct Node *head) {
+    if (head == NULL) { printf("The matrix has no non-zero elements.\n"); return; }
+    printf("\n--- Triplet Linked List Representation ---\n");
+    printf("Row\tColumn\tValue\n");
+    printf("-----------------------------\n");
+    struct Node *temp = head;
+    while (temp != NULL) {
+        printf("%d\t%d\t%d\n", temp-&gt;row, temp-&gt;col, temp-&gt;value);
+        temp = temp-&gt;next;
+    }
+}                                     <span class="tag y">fixed</span> <span class="cmt">a stray extra } was here</span>
+
+int main() {
+    <span class="cmt">// Define a 4x5 sparse matrix with mostly zeros</span>
+    int rows = 4, cols = 5;
+    int matrix[4][5] = {
+        {0, 0, 3, 0, 0},
+        {0, 0, 0, 0, 7},
+        {0, 0, 0, 0, 0},
+        {1, 0, 0, 4, 0}
+    };
+    struct Node *sparseHead = NULL;
+
+    <span class="cmt">// Display the original matrix</span>
+    printf("--- Original 4x5 Matrix ---\n");
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) printf("%d ", matrix[i][j]);
+        printf("\n");
+    }
+
+    <span class="cmt">// Convert the matrix to a sparse linked list by scanning for non-zeros</span>
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) {
+            <b>if (matrix[i][j] != 0)</b>
+                insertElement(&amp;sparseHead, i, j, matrix[i][j]);
+        }
+    <b>}</b>                                 <span class="tag y">fixed</span> <span class="cmt">this closing brace was missing</span>
+
+    <span class="cmt">// Display the compressed representation</span>
+    displaySparseList(sparseHead);
+    return 0;
+}</code></pre>
+
+<pre><code>OUTPUT
+--- Original 4x5 Matrix ---
+0 0 3 0 0
+0 0 0 0 7
+0 0 0 0 0
+1 0 0 4 0
+
+--- Triplet Linked List Representation ---
+Row     Column  Value
+-----------------------------
+0       2       3
+1       4       7
+3       0       1
+3       3       4</code></pre>
+
+  <p><b>Read the saving off the output:</b> 20 cells become 4 nodes. On a realistic 10 000 × 10 000 matrix that is 100 000 000 cells (≈ 400 MB as <code>int</code>) reduced to a handful of nodes.</p>
+
+  <table>
+    <tr><th></th><th>Full 2-D array</th><th>Triplet linked list</th></tr>
+    <tr><td>Space</td><td>O(rows × cols) — always</td><td><b>O(k)</b>, k = non-zero count</td></tr>
+    <tr><td>Access element (i, j)</td><td><b>O(1)</b> — address arithmetic</td><td>O(k) — must traverse</td></tr>
+    <tr><td>Build / scan</td><td>—</td><td>O(rows × cols)</td></tr>
+    <tr><td>Best when</td><td>the matrix is dense</td><td>most elements are zero</td></tr>
+  </table>
+  <p><b>The disadvantage to state:</b> random access is lost. Reading element (i, j) drops from O(1) to O(k), and for a <i>dense</i> matrix the triplet form uses <b>more</b> memory than the array (three integers plus a pointer per element instead of one integer).</p>
+
+  <div class="step"><span class="num">5</span><h3>CT question pattern</h3><span class="hint">Set B · Q9</span></div>
+  <p>Sparse matrices appear as an <b>8-mark Part C question</b> in exactly two halves — and both halves are easy marks if you have practised them:</p>
+  <ul>
+    <li><b>(a) 4 marks</b> — "Write the complete triplet representation of matrix S, <b>including the header</b>." You are given a small matrix (4 × 5 in Set B) and simply list the triplets. <b>Do not forget the header</b> <code>(rows, cols, count)</code> — it is named in the question.</li>
+    <li><b>(b) 4 marks</b> — "Write pseudocode for a function <code>SparseToTriplet(mat, rows, cols)</code> that accepts a 2-D array, <b>scans the matrix in row-major order</b>, and constructs and returns the triplet representation."</li>
+  </ul>
+  <p>The phrase "row-major order" in the question is a hint you should echo back in your answer — outer loop over rows, inner loop over columns.</p>
+
+  <div class="step"><span class="num">6</span><h3>Model answers</h3><span class="hint">write these exactly</span></div>
+
+  <div class="ct">
+    <div class="src"><span>Set B · Q9</span><span>Part C</span><span class="mk">8 marks (4+4)</span></div>
+    <div class="q">Consider the sparse matrix A of size 4 × 5:
+<pre><code>[ 0 0 3 0 4 ]
+[ 0 0 0 0 0 ]
+[ 2 0 0 0 1 ]
+[ 0 5 0 0 0 ]</code></pre>
+      (a) Write the complete triplet representation of matrix S, including the header (4) · (b) Write pseudocode for <code>SparseToTriplet(mat, rows, cols)</code> that accepts a 2-D array of size rows × cols, scans it in row-major order, and constructs and returns the triplet representation as a list of tuples (4)</div>
+    <div class="a">
+      <p><b>(a) Triplet representation — 4 marks</b></p>
+      <p>Scan row by row, left to right, recording only the non-zero entries with their 0-based row and column:</p>
+<pre><code>row 0:  A[0][2] = 3   A[0][4] = 4
+row 1:  (all zeros — contributes nothing)
+row 2:  A[2][0] = 2   A[2][4] = 1
+row 3:  A[3][1] = 5
+
+Number of non-zero elements = 5
+
+TRIPLETS
+   Header : (4, 5, 5)        &lt;- rows, columns, count of non-zeros
+            (0, 2, 3)
+            (0, 4, 4)
+            (2, 0, 2)
+            (2, 4, 1)
+            (3, 1, 5)
+
+As a linked list:
+  [4,5,5] → [0,2,3] → [0,4,4] → [2,0,2] → [2,4,1] → [3,1,5] → NULL
+   header</code></pre>
+      <p><b>Why the header matters:</b> without it the representation loses the matrix's true size. Here rows 1 has no entries and column 3 has none at all — reading the triplets alone you could not tell whether the matrix was 4 × 5 or 4 × 6. The header restores that, and its third field gives the node count for free.</p>
+      <p><b>(b) Pseudocode — 4 marks</b></p>
+<pre><code>SparseToTriplet(mat, rows, cols)
+{
+    // Initialise the list of triplets
+    triplet_list ← [ ]
+
+    // Count non-zero elements
+    count ← 0
+
+    // Scan the matrix in ROW-MAJOR order
+    for i from 0 to rows - 1
+        for j from 0 to cols - 1
+            if mat[i][j] ≠ 0
+                triplet_list.append( (i, j, mat[i][j]) )
+                count ← count + 1
+            end if
+        end for
+    end for
+
+    // Prepend the header (rows, cols, count)
+    triplet_list.insert(0, (rows, cols, count))
+
+    return triplet_list
+}</code></pre>
+      <p><b>Complexity:</b> <b>Time O(rows × cols)</b> — every cell is examined exactly once, whether or not it is zero. <b>Space O(k)</b> where k is the number of non-zero elements (here k = 5, so 6 triplets including the header, versus 20 cells in the full array).</p>
+      <p><b>Node-based version</b>, if the question asks for a linked list rather than a list of tuples — swap the <code>append</code> for the standard tail insertion:</p>
+<pre><code>IF HEAD = NULL THEN
+    HEAD ← NEWNODE ;  TAIL ← NEWNODE
+ELSE
+    TAIL.NEXT ← NEWNODE ;  TAIL ← NEWNODE
+END IF</code></pre></div>
+  </div>
+
+  <div class="ct">
+    <div class="src"><span>Unit 2 bank</span><span>scenario — likely variant</span><span class="mk">8 marks</span></div>
+    <div class="q">A scientific application generates a 10 000 × 10 000 matrix in which only a small number of elements are non-zero. (a) Why is a normal 2-D array inefficient? (3) (b) Design a linked-list representation (3) (c) Pseudocode to build it (5) (d) Time and space complexity (2) (e) One disadvantage (2)</div>
+    <div class="a">
+      <p><b>(a) Why the 2-D array is inefficient — 3 marks.</b> The matrix contains 10 000 × 10 000 = <b>100 000 000 elements</b>. At 4 bytes per <code>int</code> that is <b>400 MB</b> of RAM. If only a handful are non-zero, essentially all of that memory stores the number 0 — pure waste. Beyond memory, every operation must visit all 10⁸ cells, so <b>time</b> is wasted too, and the allocation may simply fail on a modest machine.</p>
+      <p><b>(b) Linked-list representation — 3 marks.</b> Store only the non-zero elements. Each node holds a triplet:</p>
+<pre><code>[ row | column | value | next ]
+
+Example:  [2,5,10] → [100,20,25] → [500,700,18] → NULL</code></pre>
+      <p><b>(c) Pseudocode — 5 marks.</b> Identical to <code>SparseToTriplet</code> above (row-major double loop, append a node at the tail whenever <code>A[i][j] ≠ 0</code>).</p>
+      <p><b>(d) Complexity — 2 marks.</b> <b>Time O(rows × columns)</b> — every cell must be inspected once to classify it. <b>Space O(k)</b>, k = number of non-zero elements.</p>
+      <p><b>(e) Disadvantage — 2 marks.</b> <b>Random access is lost.</b> Reading element (i, j) in a full array is O(1) address arithmetic; in the linked representation it requires traversal, which is <b>O(k)</b>. Secondary points: each node carries pointer and index overhead, so for a <i>dense</i> matrix the sparse form uses more memory than the array; and the scattered nodes have poor cache locality.</p></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const tabs=[...document.querySelectorAll('#tabs button')];
+function show(id,push){
+  tabs.forEach(t=>t.setAttribute('aria-selected', t.dataset.p===id));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden = (p.id!=='p-'+id));
+  const t=tabs.find(t=>t.dataset.p===id); if(t) t.scrollIntoView({block:'nearest',inline:'nearest'});
+  window.scrollTo({top:0});
+  if(push) history.replaceState(null,'','#'+id);
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.p,true)));
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+  const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+  const j=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;
+  show(tabs[j].dataset.p,true);
+});
+function toggleTheme(){
+  const r=document.documentElement;
+  const cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  r.setAttribute('data-theme',cur==='dark'?'light':'dark');
+}
+function printAll(){
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=false);
+  window.print();
+  setTimeout(()=>show(location.hash.slice(1)||'start',false),300);
+}
+show((location.hash.slice(1)||'start'),false);
+</script>
+</body>
+</html>
